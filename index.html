@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#11151a" />
+  <title>Starfall Isles — Duelist's Crossing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Starfall Isles home"><span class="brand-mark">✦</span><span>STARFALL <i>ISLES</i></span></a>
+      <div class="location"><span class="live-dot"></span><span id="locationName">CRESCENT HARBOR</span><span class="location-sep">/</span><span class="chapter">DUELIST'S CROSSING</span></div>
+      <div class="top-actions"><button class="icon-button" id="mapButton" aria-label="Open map">⌖</button><button class="icon-button" id="soundButton" aria-label="Toggle sound">♫</button><button class="avatar" title="Duelist profile">K</button></div>
+    </header>
+    <section class="stage">
+      <canvas id="world" aria-label="Explore Starfall Isles using WASD or arrow keys"></canvas>
+      <div class="world-vignette"></div>
+      <div class="hud-top">
+        <div class="player-card"><div class="player-portrait">K</div><div><div class="eyebrow">ROOKIE DUELIST <span class="rank-dot">✦</span></div><strong>KAI</strong><div class="xp-track"><span></span></div></div><div class="level">LV <b>03</b></div></div>
+        <div class="chip-counter"><span class="chip-icon">✦</span><div><small>STAR CHIPS</small><b id="chipCount">02 <em>/ 12</em></b></div><button id="chipHelp" class="help">i</button></div>
+      </div>
+      <div class="quest-card"><div class="quest-label"><span class="quest-pin">✧</span> CURRENT OBJECTIVE <span class="quest-line"></span></div><h2 id="questTitle">A challenger awaits</h2><p id="questText">Find Mira near the harbor and win your first duel.</p><div class="quest-reward"><span>REWARD</span><span>✦ +2 STAR CHIPS</span></div></div>
+      <div class="minimap-wrap"><div class="minimap-head"><span>ISLE MAP</span><button id="expandMap">↗</button></div><canvas id="minimap" width="160" height="112"></canvas><div class="map-footer"><i></i> CRESCENT HARBOR</div></div>
+      <div class="hint-pill" id="hintPill"><kbd>E</kbd><span>Talk to Mira</span></div>
+      <div class="toast" id="toast"></div>
+      <div class="center-message" id="centerMessage"><div class="msg-glyph">✧</div><span>STAR CHIP FOUND</span><b>+1</b></div>
+      <nav class="bottom-bar">
+        <div class="controls-hint"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>MOVE</span><span class="control-divider"></span><kbd class="key-single">E</kbd><span>INTERACT</span></div>
+        <div class="quick-actions"><button class="action-button active" data-panel="world"><span>⌖</span><small>EXPLORE</small></button><button class="action-button" data-panel="collection"><span>▤</span><small>COLLECTION</small><b id="cardCount">08</b></button><button class="action-button" data-panel="journal"><span>☷</span><small>JOURNAL</small></button></div>
+        <div class="deck-status"><div class="deck-stack"><i></i><i></i><i></i></div><span>ACTIVE DECK</span><b>38 <small>CARDS</small></b></div>
+      </nav>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+  <script src="game.js"></script>
+</body>
+</html>
