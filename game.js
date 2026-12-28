@@ -56,7 +56,10 @@
     {name:'Dark Magical Circle', type:'spell', rarity:'Rare', stars:0, atk:0, cost:2, icon:'◎', theme:'magic', effect:{kind:'destroyStrongest'}, desc:'Destroy the opponent’s strongest monster.'},
     {name:'Mystic Space Typhoon', type:'spell', rarity:'Rare', stars:0, atk:0, cost:2, icon:'☄', theme:'generic', effect:{kind:'destroyStrongest'}, desc:'Destroy the opponent’s strongest monster.'},
     {name:'Toon World', type:'spell', rarity:'Epic', stars:0, atk:0, cost:2, icon:'☁', theme:'toon', effect:{kind:'field', theme:'toon', bonus:400}, desc:'Field Spell: all Toons gain +400 ATK while this is active.'},
-    {name:'Sealed Apocrypha', type:'spell', rarity:'Legendary', stars:0, atk:0, cost:3, icon:'⛧', theme:'generic', effect:{kind:'destroyAllEnemy'}, desc:'A forbidden card. Destroy all opponent monsters. Cannot be bought.'}
+    {name:'Sealed Apocrypha', type:'spell', rarity:'Legendary', stars:0, atk:0, cost:3, icon:'⛧', theme:'generic', effect:{kind:'destroyAllEnemy'}, desc:'A forbidden card. Destroy all opponent monsters. Cannot be bought.'},
+    {name:'Tidebound Oracle', type:'monster', rarity:'Epic', stars:6, atk:2100, cost:3, icon:'☽', theme:'magic', onSummon:{kind:'draw', n:1}, desc:'A memory-keeper of the Drowned Archive. On Summon: draw 1 card.'},
+    {name:'Harbor Sentinel', type:'monster', rarity:'Epic', stars:5, atk:2000, cost:3, icon:'⚓', theme:'warrior', desc:'A steadfast guardian sworn to keep the harbor lamps burning.'},
+    {name:'Starfall Covenant', type:'spell', rarity:'Legendary', stars:0, atk:0, cost:2, icon:'✶', theme:'generic', effect:{kind:'field', theme:'all', bonus:300}, desc:'Field Spell: all of Ultima’s monsters gain +300 ATK. A promise written across the tide.'}
   ];
 
   const THEME_DECKS = {
@@ -67,7 +70,9 @@
     dragon:[30,31,29,28,36,25,23,24,22],
     wind:[32,33,28,36,23,25,34,22],
     warrior:[29,28,30,34,36,23,25,24,22],
-    rare:[30,31,26,28,36,25,24,34,23,22,38]
+    rare:[30,31,26,28,36,25,24,34,23,22,38],
+    tide:[39,30,28,36,23,24,22,34,25,17,29],
+    crown:[41,26,31,24,28,36,25,22,23,30,34]
   };
   const DECKS = {
     grave:{name:'Gravekeeper Covenant', subtitle:'Necrovalley control • Turn 1 field',
@@ -238,7 +243,14 @@
     version:4, started:false, x:900, y:1080, dir:'down', muted:false, difficulty:'standard',
     money:120, chips:2, cards:[...STARTING_CARDS], ownedShop:{}, won:{}, talked:{}, dialogueChoices:{},
     duelCount:0, rematchWins:0, shopBuys:0, deck:'grave', deckSealed:false, chipsFound:[],
-    shadowWins:{hunter:0,special:0}, story:{yugi:false, grandfatherRescued:false, ceremonialDone:false},
+    shadowWins:{hunter:0,special:0}, story:{
+      yugi:false, grandfatherRescued:false, ceremonialDone:false,
+      harborOath:false, rodWhisper:false, keeperWarning:false, ringWhisper:false, estatePlan:false,
+      grandpaHome:false, sevenRelics:false, afterCeremony:false, starfallBegins:false,
+      archiveFound:false, lamplighterMet:false, lampsLit:0, regentConfronted:false, covenantDone:false,
+      covenantChoice:null, epilogueDone:false
+    },
+    storyLog:[], storyTalks:{}, storyProgress:{},
     majorChoices:{}, morality:0, reputation:0,
     items:{puzzle:false,eye:false,rod:false,ring:false,scale:false,key:false,tauk:false},
     itemsEarned:{puzzle:false,eye:false,rod:false,ring:false,scale:false,key:false,tauk:false},
@@ -314,19 +326,794 @@
   // ---------------------------------------------------------------------------
   // Campaign, side activities, HUD, and modal helpers
   // ---------------------------------------------------------------------------
+  // ---------------------------------------------------------------------------
+  // Extended story scenes — a long-form second act after the original twelve chapters
+  // ---------------------------------------------------------------------------
+  const storyPicked = eventId => {
+    const talks = state.storyTalks || {};
+    for (const [slot, value] of Object.entries(talks)) if (slot.startsWith(eventId + ':')) return value;
+    return null;
+  };
+  const STORY_EVENTS = {
+    harborOath: {
+      id:'harborOath', kicker:'CRESCENT HARBOR • AFTER YUGI’S REQUEST', glyph:'✧', location:'Harbor Square',
+      title:'The Harbor Oath',
+      objective:'Meet Yugi and the harbor friends beside the square, hear what the Rare Hunters have cost them, and choose the promise Ultima makes.',
+      unlockText:'Accept Yugi’s request and open the main story first.',
+      unlock:()=>!!state.story.yugi,
+      isDone:()=>!!state.story.harborOath,
+      complete:()=>{ state.story.harborOath = true; },
+      rewards:{coins:40},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'The square after the storm',
+          text:`The gold light of afternoon lies across the harbor square. Yugi sits on the low stone rail with the Puzzle cradled in both hands, and for once he is not the only one waiting.\n\nJoey is there with his sleeves rolled up. Tea has brought a thermos of tea and a first-aid kit nobody has needed yet. Tristan leans against the lamp post, watching the Shadow Docks across the water. Mai stands a little apart, arms crossed, pretending she is only passing through.\n\n“You told me you would help find my grandfather,” Yugi says quietly. “I never asked what it would cost you. So before we go any further, I want everyone here to hear what kind of promise we’re making.”`},
+        {speaker:'Joey Wheeler', glyph:'★', title:'What the Hunters take',
+          text:`Joey turns his duel disk over in his hands. “Rare Hunters don’t just take cards. They take the story you spent years building. A guy at the docks lost his whole Gravekeeper binder in one shadow game and hasn’t dueled since.”\n\n“The tournament circuit is supposed to be a ladder,” Tristan adds. “Not a hunting ground. But nobody official will say the Hunters’ names out loud.”\n\nMai’s eyes narrow. “Fear is how they keep the seats empty. If everyone waits for somebody else to stand up, the Hunters get to write the rules.”`},
+        {speaker:'Téa Gardner', glyph:'✧', title:'A promise with a shape',
+          text:`Tea pours the tea and sets a cup in front of Ultima. “An oath is only worth something if it changes what you do when it gets expensive. So what is it going to be, Ultima? What does this harbor get from you?”\n\nYugi looks up. “Whatever you choose, I’ll stand by it—as long as you can stand by it too. That’s what friendship means to me.”\n\nThe four friends wait. The tide clicks softly against the pilings below.`},
+        {speaker:'Ultima', glyph:'✵', title:'The oath Ultima chooses',
+          text:`Ultima looks around the circle: at Yugi’s open face, at Joey’s restlessness, at Tea’s steady gaze, at Mai watching from the edge.\n\nThis answer will be remembered. It becomes a permanent part of Ultima’s story and is recorded in the journal.`,
+          choices:[
+            {key:'shelter', tone:'good', label:'GOOD • OATH OF SHELTER', quote:'“No one in this harbor faces the dark alone. Not while I can stand beside them.”',
+              detail:'Open-handed protection with no price attached. Permanent choice: +2 Reputation, +1 Morality, and the harbor trusts Ultima.',
+              reply:`Yugi’s shoulders ease. Joey grins and puts his hand in the middle of the circle. “Now that’s a promise worth a duel!”\n\nTea sets her hand on top of his. Tristan follows. After a moment, Mai sighs and adds hers. “Fine. But I’m holding you all to it.”\n\nThe oath is not a spell or a contract. It is simply a choice, made in daylight, with witnesses.`,
+              permanent:true, majorKey:'Harbor Oath', apply:()=>{ state.reputation += 2; state.morality += 1; }},
+            {key:'fair', tone:'neutral', label:'NEUTRAL • OATH OF FAIR TRADE', quote:'“We watch each other’s backs, and we keep the ledger honest.”',
+              detail:'Mutual aid with clear agreements. Permanent choice: +1 Reputation and 50 duel coins for the harbor watch fund.',
+              reply:`Joey snorts. “A ledger. Romantic.”\n\n“It’s practical,” Ultima says. “Nobody carries the whole weight, and nobody gets forgotten.”\n\nYugi nods slowly. “That’s fair. If we all put something in, nobody has to be the hero alone.” Mai drops a few coins into the watch fund first, just to make a point.`,
+              permanent:true, majorKey:'Harbor Oath', apply:()=>{ state.reputation += 1; state.money += 50; }},
+            {key:'debt', tone:'bad', label:'BAD • OATH OF LEVERAGE', quote:'“I’ll protect this harbor—and everyone will remember who holds the note.”',
+              detail:'Ultima turns the promise into influence. Permanent choice: +120 duel coins, −2 Reputation, −1 Morality. The harbor will remember the strings.',
+              reply:`The silence lasts a beat too long.\n\nJoey’s hand drops. Tea’s expression closes like a door. Yugi still nods, because he made a promise to stand by Ultima’s choice, but there is a new distance in his eyes.\n\nMai counts out a handful of coins with a thin smile. “Leverage. At least you’re honest about it.” The coins are real. So is the chill that follows Ultima back to the rail.`,
+              permanent:true, majorKey:'Harbor Oath', apply:()=>{ state.money += 120; state.reputation -= 2; state.morality -= 1; }}
+          ]},
+        {speaker:'Yugi Muto', glyph:'♟', title:'One table, many hands',
+          text:`Yugi rises and lifts the Puzzle. “Then that’s the Harbor Oath. Whatever the Hunters bring, they don’t get to decide what we mean to each other.”\n\nBelow the square, a gull wheels toward the dark tower on the far shore. The path to the Duelist Kingdom Gate is open, but the harbor now has a voice of its own—and it remembers the shape of Ultima’s promise.`}
+      ],
+      end:{title:'An Oath Beside the Tide', text:`The Harbor Oath is spoken and recorded. Yugi and the others return to their posts with a new steadiness between them. Word will travel along the docks: Ultima has chosen the kind of duelist he intends to be.`},
+      log:'Ultima gathered with Yugi, Joey, Tea, Tristan, and Mai at the harbor square and spoke the Harbor Oath.'
+    },
+    rodWhisper: {
+      id:'rodWhisper', kicker:'SHADOW DOCKS • THE MILLENNIUM ROD', glyph:'♜', location:'Shadow Docks',
+      title:'What the Rod Heard',
+      objective:'Walk the Shadow Docks with the Millennium Rod and listen—without surrendering—to the voice that coils inside it.',
+      unlockText:'Complete the Harbor Oath and win the Millennium Rod from the Hooded Rare Hunter.',
+      unlock:()=>!!state.story.harborOath && !!state.itemsEarned.rod,
+      isDone:()=>!!state.story.rodWhisper,
+      complete:()=>{ state.story.rodWhisper = true; },
+      rewards:{coins:70},
+      beats:[
+        {speaker:'Millennium Rod', glyph:'♜', title:'A voice below the tide',
+          text:`The Shadow Docks are quiet after the Hunter’s defeat. The Millennium Rod hangs at Ultima’s side, its surface warm as a coal that refuses to cool.\n\n“You beat him fair,” the Serpent’s Will murmurs. “No command from me. No hand on your wrist. Do you know how rare that is?”\n\nA coil of thought brushes against Ultima’s mind and stops exactly at the boundary. The Rod is not used to asking permission.`},
+        {speaker:'The Serpent’s Will', glyph:'♜', title:'An old remembered court',
+          text:`“When I was younger—yes, the Rod can be younger—I belonged to a court beneath this island. A man named Voss wore the Regent’s chain. He wanted every promise in one ledger, every voice in one hymn. He thought peace was another word for silence.”\n\nThe tide slides over the dock steps. “He failed then. The Lamplighters shut the Archive beneath the ruins and bound it with seven lamps of story-light. But seven relics have just started to sing, Ultima. And I can feel something counting.”`},
+        {speaker:'Ultima', glyph:'✵', title:'How the Rod travels',
+          text:`The Rod’s attention settles on Ultima and waits. It offers no order, only a question: how will Ultima carry this thing that used to be a weapon against the will?`,
+          choices:[
+            {key:'listen', label:'“You speak, I weigh. That is all.”', quote:'“You can tell me what you hear, but I decide what it means.”',
+              reply:`The Serpent’s Will gives a low, amused hum. “Then I will speak carefully. You are annoyingly difficult to impress, and I find I am beginning to like that.”\n\nThe ribbon of thought settles behind Ultima’s shoulder like a patient shadow.`},
+            {key:'guard', label:'“Stay quiet unless silence would hurt someone.”', quote:'“If something here threatens a person, warn me. Otherwise keep your counsel to yourself.”',
+              reply:`“A warden’s bargain,” the Rod says. “I have worn that voice before. I will wait, Ultima. It has been a long time since anyone asked me to be quiet for someone else’s sake.”`},
+            {key:'defy', label:'“Try to order me and I’ll leave you with the Hunter.”', quote:'“I know what you are. Mind tricks work only on people who want answers more than they want freedom.”',
+              reply:`The ancient voice does not flinch. “Good. If I ever forget that I am only a voice, remind me with words like those. I will not test you today.”`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'A count beneath the isle',
+          text:`Ultima leaves the docks with the Rod quiet at his side. Far below the foundations of Starfall, something old has felt the first relic answer its count—and for the first time in years, it is no longer alone.`}
+      ],
+      end:{title:'The Rod’s Confession', text:`The Serpent’s Will has revealed a memory: a Regent named Voss, a Drowned Archive beneath Dark Ruins, and seven lamps of story-light. Sol the Watchman may know more.`},
+      log:'The Millennium Rod remembered Regent Voss and the Drowned Archive beneath the ruins. Ultima chose how the Rod would be allowed to speak.'
+    },
+    keeperWarning: {
+      id:'keeperWarning', kicker:'SHRINE HEIGHTS • THE OLD WATCH', glyph:'♜', location:'Shrine Heights',
+      title:'The Keeper’s Warning',
+      objective:'Find Sol the Watchman near Shrine Heights after the Shrine Invitational and ask what he knows about the lamps beneath the isle.',
+      unlockText:'Win the Shrine Invitational and hear the Millennium Rod’s memory first.',
+      unlock:()=>!!state.story.rodWhisper && !!state.tournaments.shrine.champion,
+      isDone:()=>!!state.story.keeperWarning,
+      complete:()=>{ state.story.keeperWarning = true; },
+      rewards:{coins:80, reputation:1},
+      beats:[
+        {speaker:'Sol', glyph:'♜', title:'The watchman’s ledger',
+          text:`Sol is waiting at the pine edge where the path turns up toward the shrine. He holds a battered brass lantern that does not need oil. “The Rod told you about the Archive. I can see it in the way you’re carrying yourself.”\n\nHe sets the lantern on a stump. “I was a Lamplighter before I was a watchman. There are three story-lamps guarding the Drowned Archive: one at the Harbor Beacon, one at the Archive Gate, and one here under the Star Shrine. All three have gone dark.”`},
+        {speaker:'Necrova', glyph:'☥', title:'A voice from the old stone',
+          text:`The air beside the pine trees cools. Necrova’s spirit gathers at the edge of the lantern light, grave-mist winding through her cloak.\n\n“The lamps do not burn oil,” she says. “They burn witness. When a harbor forgets the promises made beside it, a lamp goes dark. When a keeper stops listening, the wick grows cold. The Regent beneath the ruins only has to wait for us to become forgetful.”\n\nSol nods without surprise. He has walked these paths too long to be startled by the dead.`},
+        {speaker:'Sol', glyph:'♜', title:'What waits below',
+          text:`“The seal was never a wall,” Sol says. “It was a covenant. Seven relics gathered wake the Archive’s heart, and the Ceremonial Duel would ring the bell loud enough to wake the rest. I am not telling you to stop. I am telling you the cost of being ready.”\n\nHe looks up the hill toward the shrine. “Win your tournaments. Find your answers. When the star cracks above Dark Ruins, remember the lamps. They are how we hold the path open.”`},
+        {speaker:'Ultima', glyph:'✵', title:'A promise to a lantern',
+          text:`The brass lantern between them flickers without flame. Sol waits, patient as stone.`,
+          choices:[
+            {key:'promise', label:'“If the lamps go dark, I’ll relight them myself.”',
+              reply:`Sol’s weathered face creases. “That is a heavier promise than you know. Good. Heavy promises are the only ones that keep.”\n\nHe presses the cold lantern into Ultima’s hands for a moment, just long enough to feel its weight, then sets it back on the stump.`},
+            {key:'ask', label:'“Teach me what a lamp needs.”',
+              reply:`“Witness,” Sol says. “And consent. A lamp cannot be forced alight any more than a person can. You ask, you listen, and you stay until it catches. You already know how to do that, Ultima. You just do not call it lighting lamps yet.”`},
+            {key:'doubt', label:'“What if I fail?”',
+              reply:`Sol studies him. “Then someone will come after you with a wick and a steady hand. That is what an oath is for. Now go and make sure that person has less work to do.”`}
+          ]},
+        {speaker:'Sol', glyph:'♜', title:'The watch continues',
+          text:`The path down the hill is the same as it was, but Ultima sees it differently now—three hidden points of darkness around an island that has not noticed it is holding its breath.`}
+      ],
+      end:{title:'The Lampkeeper’s Map', text:`Sol has named the three story-lamps and admitted he was once a Lamplighter. When the star cracks above Dark Ruins, the lamps must be relit.`},
+      log:'Sol the Watchman revealed the three story-lamps guarding the Drowned Archive and explained that the seal is a covenant, not a wall.'
+    },
+    ringWhisper: {
+      id:'ringWhisper', kicker:'DARK RUINS • THE MILLENNIUM RING', glyph:'◎', location:'Dark Ruins',
+      title:'The Ring Remembers',
+      objective:'Examine the Millennium Ring in the Dark Ruins after beating Arcana and decide who gets to see what the Thief’s Echo remembers.',
+      unlockText:'Win the Shrine Invitational, hear Sol’s warning, and take the Millennium Ring from Arcana.',
+      unlock:()=>!!state.story.keeperWarning && !!state.itemsEarned.ring,
+      isDone:()=>!!state.story.ringWhisper,
+      complete:()=>{ state.story.ringWhisper = true; },
+      rewards:{coins:60},
+      beats:[
+        {speaker:'The Thief’s Echo', glyph:'◎', title:'A page in the dark',
+          text:`The Millennium Ring hums as Ultima walks among the broken pillars of Dark Ruins. Arcana’s shadow still stains the stones, but the Ring’s laughter is brighter than that.\n\n“Arcana was paid,” the Echo says. “Paid to collect relics. Paid to keep the Ceremonial Duel from happening. And paid by a man who has been dead for a very long time.”\n\nIn the dust at Ultima’s feet, a page of vellum appears—brittle, sealed in wax. It bears one line of ancient script and a map: a stair beneath the ruins, a door with seven sockets, and the words THE DROWNED ARCHIVE KEEPS THE FIRST PROMISE.`},
+        {speaker:'Ultima', glyph:'✵', title:'Who holds the page',
+          text:`The page is real. Its wax seal is warm. The Ring watches with delight, offering no advice about what should happen next—only waiting to see what Ultima will be.\n\nYugi is not far away. The harbor friends are not far away. This page could be shared, copied, or kept.`,
+          choices:[
+            {key:'share', tone:'good', label:'GOOD • BRING THE PAGE TO YUGI', quote:'“Secrets like this get people hurt when they are kept alone.”',
+              detail:'Permanent choice: trust Yugi and the harbor circle with the Ring’s revelation. +2 Reputation, +1 Morality.',
+              reply:`Ultima wraps the page carefully and carries it straight back to the harbor. Yugi reads it twice, then holds it up to the light so everyone can see. “Then we plan together,” he says. “No one walks into the dark alone.”\n\nThe Thief’s Echo sighs in theatrical disappointment. “Trust. How terribly heroic. I suppose I can live with that.”`,
+              permanent:true, majorKey:'Ring’s Revelation', apply:()=>{ state.reputation += 2; state.morality += 1; }},
+            {key:'copy', tone:'neutral', label:'NEUTRAL • COPY IT FOR THE CIRCLE', quote:'“They need the map. I’ll keep the original safe.”',
+              detail:'Permanent choice: share a careful copy while holding the original page. +1 Reputation and 50 duel coins saved from the expedition fund.',
+              reply:`Ultima copies the script by lantern light and hands the copy to Yugi. “The route is yours. I’ll hold the original so nothing happens to it.”\n\nYugi studies the copy, then nods. “All right. Just don’t make a habit of carrying the whole burden alone.” The original page goes into Ultima’s journal; the harbor gets its map.`,
+              permanent:true, majorKey:'Ring’s Revelation', apply:()=>{ state.reputation += 1; state.money += 50; }},
+            {key:'hide', tone:'bad', label:'BAD • KEEP THE PAGE SECRET', quote:'“The fewer people know the door exists, the more valuable the key becomes.”',
+              detail:'Permanent choice: conceal the Ring’s page for leverage. +130 duel coins from selling safe copies of the location, −2 Reputation, −1 Morality.',
+              reply:`Ultima folds the page and says nothing. The Thief’s Echo clicks its tongue. “Now that is a secret with teeth.”\n\nLater, a fence at the docks pays generously for a few carefully untraceable details about the ruin’s stair. The coins are good. The look Yugi gives Ultima when the rumors reach him is not.`,
+              permanent:true, majorKey:'Ring’s Revelation', apply:()=>{ state.reputation -= 2; state.morality -= 1; state.money += 130; }}
+          ]},
+        {speaker:'The Thief’s Echo', glyph:'◎', title:'What the Regent wants',
+          text:`“Voss believes he is saving the island,” the Ring murmurs. “That is what makes him dangerous. He does not want to burn the harbor. He wants to own its story so completely that nothing can ever go wrong again. When you meet him, Ultima, remember: a cage can be built from good intentions.”`}
+      ],
+      end:{title:'The First Promise', text:`The Ring’s page shows a stair under Dark Ruins, a door with seven sockets, and the first line of the Starfall Covenant: THE DROWNED ARCHIVE KEEPS THE FIRST PROMISE.`},
+      log:'The Millennium Ring revealed a hidden page pointing to the Drowned Archive and warning that Regent Voss believes a cage built from good intentions is mercy.'
+    },
+    estatePlan: {
+      id:'estatePlan', kicker:'THE OLD ESTATE • AFTER THE RESCUE', glyph:'◉', location:'The Old Estate',
+      title:'The Estate Plan',
+      objective:'Return to the Old Estate with Yugi and Pegasus, hear what the rescued estate could become, and make a permanent decision about its future.',
+      unlockText:'Rescue Yugi’s grandfather from Pegasus and hear the Ring’s revelation first.',
+      unlock:()=>!!state.story.grandfatherRescued && !!state.story.ringWhisper,
+      isDone:()=>!!state.story.estatePlan,
+      complete:()=>{ state.story.estatePlan = true; },
+      rewards:{coins:50},
+      beats:[
+        {speaker:'Pegasus Crawford', glyph:'◉', title:'A house with too many rooms',
+          text:`The Old Estate feels different in daylight. The curtains are open. Pegasus sits at the long rosewood table without a deck in front of him, turning a porcelain cup by its handle.\n\n“I built this place to hold everything I was afraid to lose,” he says. “Then a friend of mine reminded me that a house is only worth the people who can walk through it. So. You rescued my guest, you hold my Eye, and you have proven sharper than my better instincts. What should become of it?”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'A door left open',
+          text:`Yugi stands at the tall window, looking out toward the harbor. “Grandpa used to say a game shop is a place where kids learn how to lose without losing themselves. I think this estate could be something like that—if it belongs to more than one person.”\n\nPegasus smiles faintly. “A sanctuary, a school, a vault. Three very different futures. I will honor whichever one Ultima chooses, and I will bind the decision into the estate’s charter today.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The estate’s future',
+          text:`The room waits. This is a permanent decision and will shape the epilogue of Ultima’s story and how the island remembers Pegasus’s house.`,
+          choices:[
+            {key:'sanctuary', tone:'good', label:'GOOD • SANCTUARY FOR THE DISPLACED', quote:'“Open it as a refuge for duelists and families who lost everything to the Hunters.”',
+              detail:'Permanent choice: the estate becomes a sanctuary. +2 Reputation, +1 Morality, and Pegasus gives Ultima a Starlight Charm.',
+              reply:`Pegasus bows his head. “A sanctuary. Yes. I think I can furnish a few bedrooms better than I furnished a throne room.”\n\nYugi’s face lights up. “I can ask Tea to help organize the welcome desk. Grandpa knows everyone who’s ever been cheated at a card table. This could actually work.” Pegasus presses a small Starlight Charm into Ultima’s hand as the charter is signed beside the window.`,
+              permanent:true, majorKey:'Pegasus Estate', apply:()=>{ state.reputation += 2; state.morality += 1; state.inventory.gifts.charm = (state.inventory.gifts.charm || 0) + 1; }},
+            {key:'academy', tone:'neutral', label:'NEUTRAL • A DUEL ACADEMY', quote:'“Turn it into a school where duelists learn the game and the ethics behind it.”',
+              detail:'Permanent choice: the estate becomes an academy. +1 Reputation and 60 duel coins from the founding endowment.',
+              reply:`Pegasus laughs, light and surprised. “A school. With rules I did not write. How novel.”\n\nYugi nods. “Students need a place to make mistakes safely. And teachers who will tell them when they are wrong.” The first scholarship is drafted before the tea goes cold. Pegasus sets a founding purse aside for Ultima’s part in opening the doors.`,
+              permanent:true, majorKey:'Pegasus Estate', apply:()=>{ state.reputation += 1; state.money += 60; }},
+            {key:'vault', tone:'bad', label:'BAD • ULTIMA’S PRIVATE VAULT', quote:'“Keep it closed. Keep it safe. Keep it under my seal alone.”',
+              detail:'Permanent choice: the estate becomes Ultima’s private vault. +180 duel coins in estate valuables, −2 Reputation, −1 Morality.',
+              reply:`Pegasus’s smile does not quite reach his eyes. “A vault. I have had one of those before. It was very quiet.”\n\nHe signs the charter without another word. On the way out, Ultima can take as many of the estate’s unclaimed valuables as he can carry, and the old portraits watch him do it. Satisfying, for a moment. The silence afterward is larger than the house.`,
+              permanent:true, majorKey:'Pegasus Estate', apply:()=>{ state.reputation -= 2; state.morality -= 1; state.money += 180; }}
+          ]},
+        {speaker:'Pegasus Crawford', glyph:'◉', title:'A host, not a lord',
+          text:`Pegasus rises and walks Ultima to the door himself. “Whatever the place becomes, it will not be built on secrets alone. You have my word—and I suspect you will hold me to it.”\n\nAt the gate, the roses have started to climb the iron again. Somewhere beyond them, a star is still waiting to fall.`}
+      ],
+      end:{title:'The Charter Is Signed', text:`The Old Estate’s future is now part of the permanent record. Pegasus has stepped down from being its lord, and the harbor has a new place to gather.`},
+      log:'Ultima decided the future of Pegasus’s estate and signed its charter before Yugi and Pegasus.'
+    },
+    grandpaHome: {
+      id:'grandpaHome', kicker:'CRESCENT HARBOR • THE GAME SHOP TABLE', glyph:'♟', location:'Harbor Square',
+      title:'Grandpa’s Homecoming',
+      objective:'Join Yugi and his grandfather at the harbor tables. Grandpa has a meal, a story, and a question for Ultima.',
+      unlockText:'Settle the future of Pegasus’s estate first.',
+      unlock:()=>!!state.story.estatePlan && !!state.story.grandfatherRescued,
+      isDone:()=>!!state.story.grandpaHome,
+      complete:()=>{ state.story.grandpaHome = true; },
+      rewards:{coins:90, reputation:2, gift:'charm'},
+      beats:[
+        {speaker:'Solomon “Grandpa” Muto', glyph:'♟', title:'A card table and a hot meal',
+          text:`The harbor tables have been pushed together and covered with a checkered cloth. Grandpa Muto is somehow already serving stew from a pot that should not fit on a card table, and he is doing it while shuffling a deck one-handed.\n\n“Sit, sit! You’re the one who went into that gilded peacock’s house for my grandson.” He fills a bowl before Ultima can argue. “Eat first. Heroes always forget to eat.”`},
+        {speaker:'Solomon “Grandpa” Muto', glyph:'♟', title:'What the cards are for',
+          text:`“I’ve dueled a long time,” Grandpa says, lowering himself onto a bench. “Long enough to know cards don’t make a duelist. What you do when the last card in your hand is not enough—that’s the real game.”\n\nHe taps the table beside Ultima’s bowl. “Yugi tells me you’ve got the whole harbor watching you now. That’s a heavy thing. Don’t let it turn you into a statue. A duelist who is afraid of losing the crowd stops playing the game they love.”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'Small ordinary things',
+          text:`Yugi sits across from Ultima, and for a moment he is just a grandson at a table with his grandfather. “Before all this, I used to come home from school and Grandpa would be in the back room rebuilding a deck he’d already rebuilt a hundred times. I used to think it was boring.”\n\nHe smiles. “It wasn’t boring. It was safe. That’s what I want to keep making. Not just winning duels—coming back to a table like this.”`},
+        {speaker:'Ultima', glyph:'✵', title:'What Ultima carries home',
+          text:`Grandpa slides a small Starlight Charm across the cloth along with a small stack of duel coins from the rescued game-shop till. “For the road,” he says. “Now tell me: what are you planning to do with all that power you’re collecting?”`,
+          choices:[
+            {key:'table', label:'“Build a table where more people can sit.”',
+              reply:`Grandpa’s eyes crinkle. “Good answer. A bigger table, not a bigger throne. Come back when you’re hungry.”`},
+            {key:'truth', label:'“Keep the promises I made, even when it’s hard.”',
+              reply:`“That’s the only kind worth making,” Grandpa says. “They’ll be heavy. That’s how you know they’re real.”`},
+            {key:'future', label:'“Make sure the next generation has less to fear.”',
+              reply:`Yugi looks up at that. “Then we should start by making this table a little bigger right now.” Grandpa is already pulling up another chair.`}
+          ]},
+        {speaker:'Solomon “Grandpa” Muto', glyph:'♟', title:'After the bowls are empty',
+          text:`The lanterns come on. Grandpa packs away the dishes and refuses every offer of help. Yugi walks Ultima back toward the square, lighter than he has looked in days.\n\n“Whatever’s coming next,” Yugi says, “we’ve got a place to come back to. That’s worth something.”`}
+      ],
+      end:{title:'A Place at the Table', text:`Grandpa is home, the harbor is fed, and a Starlight Charm and 90 duel coins have been pressed into Ultima’s keeping. The game shop is open again.`},
+      log:'Grandpa Muto came home to the harbor, shared a meal with Yugi and Ultima, and reminded them that the point of the game is having a table to return to.'
+    },
+    sevenRelics: {
+      id:'sevenRelics', kicker:'CRESCENT HARBOR • ALL SEVEN RELICS', glyph:'✵', location:'Harbor Square',
+      title:'Seven Relics, One Table',
+      objective:'Lay all seven Millennium Items on the harbor table with Yugi and prepare for the Ceremonial Duel.',
+      unlockText:'Win the Champions Circuit, hold all seven Millennium Items at once, and finish Grandpa’s Homecoming.',
+      unlock:()=>relicCount() === 7 && !!state.story.grandpaHome,
+      isDone:()=>!!state.story.sevenRelics,
+      complete:()=>{ state.story.sevenRelics = true; },
+      rewards:{coins:110, reputation:1},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'Seven lights on one cloth',
+          text:`The harbor square is quiet. Yugi spreads a dark cloth across a stone table and, one by one, the seven Millennium Items are laid upon it.\n\nThe Puzzle. The Eye. The Rod. The Ring. The Scale. The Key. The Tauk. For a moment they are only old gold in the lantern light. Then the symbols begin to glow, softly, like windows in a distant house.`},
+        {speaker:'The Seven Voices', glyph:'✦', title:'What the relics remember',
+          text:`“A friend asked for help, and you answered,” says the Nameless Pharaoh from the Puzzle.\n\n“I see a heart that keeps choosing to stay open,” says the Watching Eye.\n\n“You never let me give you orders,” says the Serpent’s Will, almost fondly. “Good.”\n\n“You took my ring from a thief and did not gloat,” laughs the Thief’s Echo. “I am still impressed.”\n\n“You have carried victory and doubt without letting either become a tyrant,” says the Justiciar.\n\n“You knocked on doors that were closed and waited to be invited,” says the Gatekeeper.\n\n“I have kept the margins clear for you,” says the Silent Scribe. “This page is yours.”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'What the duel is for',
+          text:`Yugi looks across the glowing table. “Tomorrow—or whenever you’re ready—I want to duel you with everything I have. Not as enemies. Not as a test you can fail. As friends who trust each other enough to go all out.”\n\nHe smiles. “The others will be watching. Tea will probably cry. Joey will definitely yell. So tell me—what are you bringing to the table?”`},
+        {speaker:'Ultima', glyph:'✵', title:'How Ultima enters the Ceremonial Duel',
+          text:`The seven relics listen. So does Yugi.`,
+          choices:[
+            {key:'friendship', label:'“I’m bringing the friend who stayed.”',
+              reply:`Yugi’s grin is bright enough to rival the relics. “Then we’re both bringing our best. That’s the duel I want.”`},
+            {key:'challenge', label:'“I’m bringing everything I’ve learned. Don’t hold back.”',
+              reply:`“I wouldn’t dream of it,” Yugi says, and there is a competitive spark in his eye that the Pharaoh himself would recognize.`},
+            {key:'future', label:'“I’m bringing a future that doesn’t end when the duel does.”',
+              reply:`“That’s the best thing to bring,” Yugi says softly. “Win or lose, we’re still here afterward. Still friends.”`}
+          ]},
+        {speaker:'Yugi Muto', glyph:'♟', title:'The table is set',
+          text:`Yugi lifts the Puzzle and holds it out. Ultima takes it. For a heartbeat they are both holding the same golden chain.\n\n“Whenever you’re ready,” Yugi says. “The Ceremonial Duel is waiting.”`}
+      ],
+      end:{title:'Seven Lights Ready', text:`All seven Millennium Items have answered. The Ceremonial Duel is now open from Yugi’s harbor-square table—and when it ends, an even longer road begins.`},
+      log:'Ultima and Yugi laid the seven Millennium Items on the harbor table and prepared for the Ceremonial Duel.'
+    },
+    afterCeremony: {
+      id:'afterCeremony', kicker:'CRESCENT HARBOR • AFTER THE CEREMONIAL DUEL', glyph:'✵', location:'Crescent Harbor',
+      title:'After the Ceremony',
+      objective:'Walk back to the harbor square with Yugi after the Ceremonial Duel. Something is stirring above Dark Ruins.',
+      unlockText:'Complete the Ceremonial Duel with all seven relics and Yugi’s table scene first.',
+      unlock:()=>!!state.story.ceremonialDone && !!state.story.sevenRelics,
+      isDone:()=>!!state.story.afterCeremony,
+      complete:()=>{ state.story.afterCeremony = true; },
+      rewards:{coins:110, reputation:1},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'The quiet after the last card',
+          text:`The harbor is still golden. Yugi walks beside Ultima with his hands in his pockets, the Puzzle steady against his chest. Behind them, scattered friends are collecting cups and reliving every turn of the duel in loud, overlapping voices.\n\n“I always wondered what this part would feel like,” Yugi says. “The part after the big game. It’s strange. I’m not empty. I’m just… full, and quiet.”`},
+        {speaker:'The Nameless Pharaoh', glyph:'△', title:'A door in the sky',
+          text:`Light gathers briefly around the Puzzle, and the Pharaoh’s voice joins them—calm, ancient, and gentle.\n\n“You fought well, both of you. A ceremony is not a finish line. It is a way of remembering why the journey was worth taking.”\n\nA wind moves across the harbor, carrying the smell of rain and hot stone. High above the Dark Ruins, a single star seems to slip sideways, then split into a thin bright line.`},
+        {speaker:'Téa Gardner', glyph:'✧', title:'The star over the ruins',
+          text:`“Ultima!” Tea points across the water. “Is that supposed to happen?”\n\nAbove the broken pillars, the sky has opened along a seam no wider than a thread. Light pours through it in a straight silver line, touching the ruins, then the water, then the harbor square where they stand.\n\nThe glow at Ultima’s belt answers. One by one, the seven relics at the table begin to hum.`},
+        {speaker:'Ultima', glyph:'✵', title:'What comes after the ending',
+          text:`Yugi looks from the sky to Ultima. “I think our next chapter just started without asking.”`,
+          choices:[
+            {key:'together', label:'“Then we walk into it together.”',
+              reply:`“Together,” Yugi says. “Same as before. Same as always.”`},
+            {key:'ready', label:'“I’ve been ready since the harbor.”',
+              reply:`Yugi laughs. “I believe you. Let’s make sure the harbor is ready too.”`},
+            {key:'careful', label:'“Carefully. We don’t know what’s on the other side.”',
+              reply:`“That’s why we look before we leap,” Yugi says. “And why we bring friends.”`}
+          ]},
+        {speaker:'Yugi Muto', glyph:'♟', title:'One more road',
+          text:`The seam in the sky closes slowly, leaving a silver afterimage on the water. But the hum of the relics does not fade.\n\nThe harbor has not been saved once and for all. It has only been given another morning. And somewhere beneath the Dark Ruins, something old has finished counting to seven.`}
+      ],
+      end:{title:'A New Chapter Opens', text:`The Ceremonial Duel is complete, and a star has split the sky above Dark Ruins. The road to the Drowned Archive—and the Starfall Covenant—is beginning.`},
+      log:'After the Ceremonial Duel, a silver seam opened in the sky above Dark Ruins and all seven relics began to hum.'
+    },
+    starfallBegins: {
+      id:'starfallBegins', kicker:'DARK RUINS • THE STARFALL', glyph:'✷', location:'Dark Ruins',
+      title:'Starfall Begins',
+      objective:'Go to Dark Ruins where the sky split open. Meet the Lamplighter and learn why the ancient seal has begun to wake.',
+      unlockText:'Finish After the Ceremony first.',
+      unlock:()=>!!state.story.afterCeremony,
+      isDone:()=>!!state.story.starfallBegins,
+      complete:()=>{ state.story.starfallBegins = true; },
+      rewards:{coins:100, reputation:1},
+      beats:[
+        {speaker:'Dark Ruins', glyph:'✦', title:'A crack of silver light',
+          text:`A thin line of silver light stands in the air above the broken pillars of Dark Ruins, not falling, not rising—simply present, like a sentence waiting to be finished.\n\nThe air hums against the seven relics. Dust slides upward from the stones in lazy spirals. At the center of the ruins, a stair that was never there before spirals down into blue-dark.\n\nSomeone is sitting on the top step, polishing a brass lamp that gives no flame.`},
+        {speaker:'Orin Vale, the Lamplighter', glyph:'✦', title:'The man on the stair',
+          text:`He is older than the stones around him, with a patched coat and soot on his fingers. “Easy,” he says, without looking up. “The stair won’t bite. The thing under it might.”\n\nHe stands, tucks the cloth into his pocket, and offers a hand rough with old burns. “Orin Vale. Lamplighter. I keep the lamps your friend Sol used to tend. Or I did, until they started going out.”`},
+        {speaker:'Orin Vale', glyph:'✦', title:'The sleeping Regent',
+          text:`Orin rests the unlit lamp against his hip. “Seven relics answered, and a Ceremonial Duel rang the old bell. That woke the Drowned Archive, and waking the Archive woke him.”\n\n“Regent Voss,” he says the name like a bad tooth. “He ruled these islands once. Not cruelly, understand. Orderly. Every promise filed. Every risk measured. Every person safe in a box. He tried to bind the whole island into one story that could never surprise him again.”\n\nHe looks down the stair. “The Lamplighters shut him in with the first covenant. Three lamps keep him dreaming. All three are dark now.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The first step down',
+          text:`The silver thread in the sky pulses once, as if a heartbeat had moved behind it. Orin slips the unlit lamp into his coat and gestures toward the stair.\n\n“I can’t relight the lamps alone. I can’t even make the Archive listen alone. But you’ve got a way of walking into stories and coming out with people still free.” He smiles, tired and real. “Shall we see what the old Regent has been keeping?”`}
+      ],
+      end:{title:'The Lamplighter’s Welcome', text:`Orin Vale has explained the Drowned Archive, Regent Voss, and the three lamps that keep the Regent dreaming. The Archive is open below Dark Ruins.`},
+      log:'At Dark Ruins, Orin Vale the Lamplighter revealed that the Ceremonial Duel woke Regent Voss and the Drowned Archive, and that all three story-lamps have gone dark.'
+    },
+    archiveFound: {
+      id:'archiveFound', kicker:'THE DROWNED ARCHIVE • BELOW DARK RUINS', glyph:'☽', location:'The Drowned Archive',
+      title:'The Drowned Archive',
+      objective:'Descend the silver stair with Orin, find the Archive’s memory-keeper, and win the Tidebound Echo’s duel to claim the Tidebound Oracle card.',
+      unlockText:'Meet Orin Vale at Dark Ruins during Starfall Begins.',
+      unlock:()=>!!state.story.starfallBegins,
+      isDone:()=>!!state.story.archiveFound,
+      complete:()=>{ state.story.archiveFound = true; },
+      rewards:{coins:180, reputation:1, card:39},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'Below the tide line',
+          text:`The stair takes a long time to descend. Water beads on the stone walls, then flows upward in thin silver ribbons, defying the sea somewhere far above.\n\n“The Archive isn’t a place for books,” Orin says. “It’s a place for promises. Every oath spoken over this island leaves a little tide-mark here. The first one is at the bottom.”\n\nAt the foot of the stair, a vast drowned hall opens before them. Towering shelves hold glowing vials of memories, each one a harbor promise, a handshake, a duel fought on a morning nobody else remembers.`},
+        {speaker:'The Tidebound Oracle', glyph:'☽', title:'The keeper of remembered things',
+          text:`A figure unfolds from the still water at the center of the hall. She is tall and blue-lit, her robe made of slow currents, her eyes reflecting every lantern that ever shone on Starfall.\n\n“I remember you,” the Oracle says. “Not the you standing here. The you who has not happened yet.”\n\nOrin lowers his lamp. “She’s the Archive’s memory. She doesn’t open the way to Voss for anyone who hasn’t proven they can carry what they find here.”`},
+        {speaker:'The Tidebound Oracle', glyph:'☽', title:'A question in the shape of a duel',
+          text:`The water around the Oracle rises and forms a second figure—a reflection of Ultima’s own determination, a duelist shaped from every choice that brought him here. It lifts a deck of blue-lit cards.\n\n“Not a test of strength,” the Oracle says. “A question. Can you meet your own story without flinching? Defeat the Echo, and the Archive will remember you as its guest, not its prisoner.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The Echo waits',
+          text:`The Tidebound Echo shuffles its cards. Orin steps back, already holding his lamp high to light the field.\n\n“Whenever you’re ready,” the Oracle says. “The Archive has all the time there is—but I suspect you do not.”`}
+      ],
+      duel:{name:'The Tidebound Echo', title:'Echo of Ultima’s Resolve', theme:'tide', passive:{name:'Tide Memory', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}},
+      end:{title:'The Archive Remembers You', text:`The Tidebound Echo folds back into calm water. The Oracle places a card in Ultima’s hand—the Tidebound Oracle—and marks him as a guest of the Drowned Archive. Behind her, a sealed passage leads deeper toward Regent Voss’s court, but the dark lamps along it must be relit first.`},
+      log:'Ultima entered the Drowned Archive, met the Tidebound Oracle, and defeated the Tidebound Echo to become an acknowledged guest of the Archive.'
+    },
+    lamplighterMet: {
+      id:'lamplighterMet', kicker:'THE DROWNED ARCHIVE • ORIN’S CHARGE', glyph:'✦', location:'The Drowned Archive',
+      title:'The Lamplighter’s Charge',
+      objective:'Hear Orin Vale’s plan for relighting the three lamps and open the road to Regent Voss’s court.',
+      unlockText:'Become a guest of the Drowned Archive during The Drowned Archive.',
+      unlock:()=>!!state.story.archiveFound,
+      isDone:()=>!!state.story.lamplighterMet,
+      complete:()=>{ state.story.lamplighterMet = true; },
+      rewards:{coins:90, reputation:1},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'Three wicks, three witnesses',
+          text:`Orin kneels beside the sealed passage and holds his lamp against the first of three dark brackets. Nothing happens. “Figured. Voss has drowned the wicks in forgetfulness. We have to go back up and relight them where the harbor can see.”\n\nHe counts on soot-stained fingers. “The Harbor Beacon out on the Moonlit Pier. The Archive Gate right here beneath the ruins. The Star Shrine lamp up on Shrine Heights. One lamp wakes the next. Light all three and this passage opens for good.”`},
+        {speaker:'Orin Vale', glyph:'✦', title:'How a lamp wakes',
+          text:`“A lamp can’t be forced,” Orin says. “Each one has a guardian—a promise somebody broke, or a fear somebody left behind. You don’t beat the lamp into burning. You face what guards it, and you give it a better answer than the one that went dark.”\n\nHe stands and brushes dust from his knees. “Also, I should warn you: Voss will hear every lamp you light. He is very patient and very old, and he will try to make you believe that being safe matters more than being free.”`},
+        {speaker:'Ultima', glyph:'✵', title:'What Ultima promises the Lamplighter',
+          text:`Orin looks at the seven relics at Ultima’s side, then at his face. “I’ve watched a lot of people walk down here thinking they were the main character of somebody else’s story. You’re not one of those. So what do you say we do with the light?”`,
+          choices:[
+            {key:'all', label:'“Light every lamp and open the archive to the living.”',
+              reply:`Orin grins. “That’s the first answer I’ve liked in a hundred years.”`},
+            {key:'together', label:'“We do it together, one lamp at a time.”',
+              reply:`“Good,” Orin says. “I’m too old to carry the whole harbor alone, and you’re too young to make it a habit.”`},
+            {key:'learn', label:'“Teach me what each lamp remembers.”',
+              reply:`“Now that’s a Lamplighter’s question,” Orin says, and there is real warmth in his voice.`}
+          ]},
+        {speaker:'Orin Vale', glyph:'✦', title:'Back to the light',
+          text:`Orin shoulders his coat. “The Harbor Beacon first. It is the oldest of the three, and the Unlit Tide has been sitting below it since the last storm. I’ll meet you there.”\n\nHe turns back at the top of the silver stair. “And Ultima—when Voss starts talking, he will sound reasonable. That’s how you know it’s him.”`}
+      ],
+      end:{title:'The Charge Accepted', text:`Orin Vale has named the three lamps and their guardians. Relight the Harbor Beacon, the Archive Gate, and the Star Shrine lamp to open Regent Voss’s court.`},
+      log:'Orin Vale explained the three lamps: the Harbor Beacon, the Archive Gate, and the Star Shrine. Ultima promised to relight them one at a time.'
+    },
+    lamp1: {
+      id:'lamp1', kicker:'MOONLIT PIER • THE HARBOR BEACON', glyph:'✦', location:'Moonlit Pier',
+      title:'The First Lamp',
+      objective:'Relight the Harbor Beacon at Moonlit Pier. Defeat the Unlit Tide to remind the lamp what it is meant to witness.',
+      unlockText:'Finish The Lamplighter’s Charge with Orin Vale.',
+      unlock:()=>!!state.story.lamplighterMet,
+      isDone:()=>(state.story.lampsLit || 0) >= 1,
+      complete:()=>{ state.story.lampsLit = Math.max(1, state.story.lampsLit || 0); },
+      rewards:{coins:140, reputation:1},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'A lantern drowned in salt',
+          text:`The Harbor Beacon rises from the end of Moonlit Pier, its glass black with old storm-salt. Orin stands beneath it, his coat snapping in the wind.\n\n“This was the first lamp ever lit on Starfall,” he says. “A fisherman promised the sea he would come home, and the harbor lit this lamp so he could find the way. When the promise was forgotten, the Unlit Tide moved in.”\n\nThe water below the pier swells. A figure of dark seawater and drowned lantern-light rises to the boards, dripping silence.`},
+        {speaker:'The Unlit Tide', glyph:'≈', title:'The promise that lost its way',
+          text:`“No one comes back,” the Tide says in a hundred overlapping whispers. “The sea keeps what it takes. Promises are only words floating on water.”\n\nOrin lifts his lamp. “Don’t try to argue it out of its grief, Ultima. Show it a different answer. Duel it—and mean every card you play.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The first wick',
+          text:`Ultima steps onto the wet boards. The seven relics at his side catch the moon. The Unlit Tide raises a deck made of reflections.\n\n“Then let’s give the harbor something to remember.”`}
+      ],
+      duel:{name:'The Unlit Tide', title:'Guardian of the Harbor Beacon', theme:'tide', passive:{name:'Drowned Current', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}},
+      end:{title:'The Harbor Beacon Burns', text:`The Unlit Tide breaks into silver spray, and a warm gold flame catches in the black beacon glass. For a breath, every ship in the harbor seems to turn toward the light. Orin laughs out loud. “One down! The Archive Gate is next.” The flame settles into the lamp, steady and alive.`},
+      log:'Ultima defeated the Unlit Tide and relit the Harbor Beacon at Moonlit Pier.'
+    },
+    lamp2: {
+      id:'lamp2', kicker:'DARK RUINS • THE ARCHIVE GATE', glyph:'✦', location:'Dark Ruins',
+      title:'The Second Lamp',
+      objective:'Relight the lamp at the Archive Gate beneath Dark Ruins. Face the Keeper of Embers and give the old watchman a reason to let the fire live.',
+      unlockText:'Relight the Harbor Beacon first.',
+      unlock:()=>!!state.story.lamplighterMet && (state.story.lampsLit || 0) >= 1,
+      isDone:()=>(state.story.lampsLit || 0) >= 2,
+      complete:()=>{ state.story.lampsLit = Math.max(2, state.story.lampsLit || 0); },
+      rewards:{coins:150, reputation:1},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'The lamp that remembers failure',
+          text:`The stair down to the Archive Gate is shorter now, as if the ruins are learning the way. A stone lamp stands beside the sealed door, cold as a closed eye.\n\nA broad, stooped figure tends its wick with fingers of banked coal. He does not look up when Ultima approaches.\n\n“Another Lamplighter,” the figure rasps. “Another one who thinks a single bright night can make up for all the dark ones.”`},
+        {speaker:'The Keeper of Embers', glyph:'♨', title:'A watchman who stopped believing',
+          text:`“I kept this gate for three hundred years,” the Keeper says. “I watched promises break one by one. I decided the kindest thing was to let the fire go out, so no one would expect it to save them.”\n\nOrin’s jaw tightens. “He was a good keeper once. Voss didn’t corrupt him with power. He wore him down with disappointment.”\n\nThe Keeper finally looks at Ultima. “Prove me wrong, if you can. Or leave me in peace.”`},
+        {speaker:'Ultima', glyph:'✵', title:'An answer for the embers',
+          text:`The cold lamp waits. Ultima can feel the Keeper’s exhaustion like a weight in the room—and beneath it, faint as a spark, the old wish to be useful again.`,
+          choices:[
+            {key:'hope', label:'“A light does not have to last forever to be worth lighting.”',
+              reply:`The Keeper’s coal-dark fingers twitch. “That is not how I remember it.” He rises. “Show me, then.”`},
+            {key:'choose', label:'“You don’t have to guard the gate alone anymore.”',
+              reply:`“Alone,” the Keeper repeats. The word sounds foreign. “I… had not considered that.” He lifts his deck. “Very well. Let us see if you can carry a watch.”`},
+            {key:'truth', label:'“I can’t promise no one will ever be disappointed again.”',
+              reply:`The Keeper nods slowly. “No. You are honest at least. That is better than a bright lie.” He rises to face Ultima.`}
+          ]}
+      ],
+      duel:{name:'The Keeper of Embers', title:'Watchman of the Archive Gate', theme:'dragon', passive:{name:'Ember Guard', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}},
+      end:{title:'The Archive Gate Burns', text:`The Keeper of Embers sets down his coal-dark deck and bows his head. A small orange flame catches in the Archive Gate lamp. He stares at it as if seeing the sun after a long winter. “Go on,” he says quietly. “I will keep the watch tonight. All you need to do is ask.” The sealed door behind him shifts with a sound like a held breath released.`},
+      log:'Ultima faced the Keeper of Embers and relit the lamp at the Archive Gate. The old watchman agreed to share the watch instead of carrying it alone.'
+    },
+    lamp3: {
+      id:'lamp3', kicker:'SHRINE HEIGHTS • THE STAR SHRINE LAMP', glyph:'✦', location:'Shrine Heights',
+      title:'The Third Lamp',
+      objective:'Relight the Star Shrine lamp at Shrine Heights. Face the Hollow Choir and teach the last dark lamp to sing with its own voice.',
+      unlockText:'Relight the Harbor Beacon and the Archive Gate first.',
+      unlock:()=>!!state.story.lamplighterMet && (state.story.lampsLit || 0) >= 2,
+      isDone:()=>(state.story.lampsLit || 0) >= 3,
+      complete:()=>{ state.story.lampsLit = Math.max(3, state.story.lampsLit || 0); },
+      rewards:{coins:170, reputation:1, card:40},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'The last dark window',
+          text:`The Star Shrine lamp stands at the highest point of the island, where the path from the estate meets the old stone arch. Its glass is clear, but the wick inside is wound with seven iron threads.\n\n“Voss made this one himself,” Orin says. “He didn’t put a monster here. He put a chorus.”\n\nAir moves through the empty shrine—one voice, then three, then a choir all speaking the same careful words.`},
+        {speaker:'The Hollow Choir', glyph:'♬', title:'Every voice made safe',
+          text:`“No one has to choose,” the Choir sings. “We will choose for you. No one has to lose. We will take the risk away. No one has to be alone. We will decide who you love, what you fear, when you rest. Give us your voice, Ultima, and you will never make a mistake again.”\n\nOrin lifts his lamp, but the flame gutters. “They’re not lying about the offer. That’s what makes them frightening.”`},
+        {speaker:'Ultima', glyph:'✵', title:'Seven threads, one wick',
+          text:`The iron threads tighten around the wick. Ultima steps beneath the arch, and the seven relics at his side begin to glow.\n\n“A mistake is not the same as a cage,” he says. The Hollow Choir goes silent. Then, together, they raise their decks.`}
+      ],
+      duel:{name:'The Hollow Choir', title:'Voices of the Star Shrine Lamp', theme:'wind', passive:{name:'Choir of Echoes', type:'lp', value:500, desc:'Starts with +500 LP.'}},
+      end:{title:'Every Lamp Is Burning', text:`The seven iron threads snap one by one. The Choir splits into seven separate voices, startled at having their own thoughts again, then fades into a warm rising hum. The Star Shrine lamp blooms with silver-gold fire. A card crystallizes in Ultima’s hand—the Harbor Sentinel—and out across the island, three distant lights answer. Orin grips Ultima’s shoulder. “All three. The Archive Gate is open. Voss is waiting.”`},
+      log:'Ultima defeated the Hollow Choir and relit the Star Shrine lamp. All three lamps now burn, opening the road to Regent Voss’s court.'
+    },
+    regentConfronted: {
+      id:'regentConfronted', kicker:'THE DROWNED ARCHIVE • THE REGENT’S COURT', glyph:'♛', location:'The Regent’s Court',
+      title:'The Regent’s Court',
+      objective:'Enter the opened passage beneath the Archive and confront Regent Voss. Defeat his Crown deck to break his hold on the Drowned Archive.',
+      unlockText:'Relight all three lamps: Harbor Beacon, Archive Gate, and Star Shrine.',
+      unlock:()=>!!state.story.lamplighterMet && (state.story.lampsLit || 0) >= 3,
+      isDone:()=>!!state.story.regentConfronted,
+      complete:()=>{ state.story.regentConfronted = true; },
+      rewards:{coins:280, reputation:2},
+      beats:[
+        {speaker:'Regent Voss', glyph:'♛', title:'A reasonable man in a drowned court',
+          text:`The passage opens into a round court floored with black water. At its center waits a tall man in a regent’s chain, his face kind, his hands folded, his eyes the gray of a harbor before a storm.\n\n“Ultima,” he says, as though welcoming a neighbor. “I have watched every choice you made. You have a rare gift for making people believe the next morning will be better. I used to have that gift too.”\n\nOrin stops at the edge of the water. “Don’t let him make you hate him. That’s another cage.”`},
+        {speaker:'Regent Voss', glyph:'♛', title:'The world he wanted',
+          text:`“I did not build the Archive to rule,” Voss says. “I built it so no family would ever wake to a Rare Hunter at the door. Every danger answered in advance. Every duel fair. Every oath kept because the choice to break it had been gently removed.”\n\nHe gestures at the water. “You carry seven relics that can open anything. I am offering you the only thing that will keep them from becoming a tyrant’s tools: a covenant that never changes, written by someone who cares enough to enforce it.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The answer to a perfect cage',
+          text:`Voss’s court waits, patient as a held breath. Above them, the three lamps cast gold, orange, and silver light down through the water.`,
+          choices:[
+            {key:'free', label:'“A promise that removes the choice to break it is just a lock.”',
+              reply:`For the first time, something flickers across Voss’s face—not anger. Grief. “I know,” he says quietly. “I have known for a very long time. Knowing was not enough to make me stop.”`},
+            {key:'people', label:'“The harbor is safer because people choose each other, not because someone chooses for them.”',
+              reply:`“A beautiful thought,” Voss says. “And fragile. Fragile things require constant tending.” He unfolds his hands. “So be it. Let us see which story holds.”`},
+            {key:'duty', label:'“You were supposed to keep them safe, not keep them small.”',
+              reply:`Voss’s jaw tightens. “Small things survive,” he says. “But I see you will not be persuaded by survival alone. Then we will settle this the old way.”`}
+          ]},
+        {speaker:'Regent Voss', glyph:'♛', title:'The crown laid on the water',
+          text:`Voss lifts a deck from the black water. Every card is white at the edges, as if new and old at once. The Regent’s chain around his neck glows with the same light as the sealed court.\n\n“One duel,” he says. “Your freedom against my order. No tricks. No pets. No shadow. Only the game we both love, played to its end.”\n\nOrin lifts his lantern. The water stills. The court becomes a duel field.`}
+      ],
+      duel:{name:'Regent Voss', title:'The Hollow Regent', theme:'crown', passive:{name:'Crown Aura', type:'lp', value:500, desc:'+500 LP and +100 ATK.'}},
+      end:{title:'The Regent Bows', text:`The last white-edged card falls. Regent Voss looks at his empty field for a long moment, then laughs—quiet, surprised, almost young.\n\n“You broke my order with a game,” he says. “Of course you did. That is what the first Lamplighters did too.” He rests his crown on the black water, where it sinks without a ripple. “The covenant is yours to renew, Ultima. Choose better than I did.”\n\nOrin lets out a breath he has been holding for a hundred years. “The heart of the Archive is open.”`},
+      log:'Ultima defeated Regent Voss in the Regent’s Court. Voss surrendered his crown and left the renewal of the Starfall Covenant in Ultima’s hands.'
+    },
+    covenantDone: {
+      id:'covenantDone', kicker:'THE HEART OF THE DROWNED ARCHIVE • THE FIRST PROMISE', glyph:'✶', location:'The Heart of the Archive',
+      title:'The Starfall Covenant',
+      objective:'Enter the heart of the Archive, read the first promise of Starfall, and decide how the Drowned Archive should be kept.',
+      unlockText:'Defeat Regent Voss in the Regent’s Court first.',
+      unlock:()=>!!state.story.regentConfronted,
+      isDone:()=>!!state.story.covenantDone,
+      complete:()=>{ state.story.covenantDone = true; },
+      rewards:{coins:100, card:41},
+      beats:[
+        {speaker:'The First Promise', glyph:'✶', title:'What was written before the Regent',
+          text:`Beyond the court, the Archive opens into a round chamber of still water and starlight. At its center hangs a single sheet of gold, turning slowly in the air.\n\nOrin reads the ancient line aloud: “NO SINGLE HAND HOLDS THE STAR. A LAMP IS NOT A CROWN. A PROMISE IS NOT A CHAIN. WHERE TWO OR MORE REMEMBER TOGETHER, THE DARK CANNOT OWN THE LIGHT.”\n\n“That’s the Starfall Covenant,” he says. “The Lamplighters wrote it as a promise, not a spell. The Archive will take its shape from whoever renews it.”`},
+        {speaker:'Orin Vale', glyph:'✦', title:'Three ways to keep a promise',
+          text:`“You could open the Archive to everyone,” Orin says. “Let people walk in and read their own promises. It would be messy. Some would misuse it. But no one would ever be small in the dark again.”\n\n“Or you could share the keeping. A council of lamps—Yugi, the estate, the shrine, the harbor—bound to answer to each other. Slower, but harder to corrupt.”\n\nHe glances at Ultima’s hands. “Or you could seal it under your own hand and decide who deserves to walk in. I’ve seen that look before. I’d be lying if I said I didn’t understand it.”`},
+        {speaker:'The Seven Relics', glyph:'✦', title:'They do not answer for Ultima',
+          text:`The relics at Ultima’s side stir—but they do not choose. The Puzzle waits. The Eye watches. The Ring quiets its laughter. The Scale rests level. The Key stays still. The Tauk leaves a blank margin. The Rod keeps its counsel.\n\nThis choice is Ultima’s alone. It is permanent, and the epilogue will remember it.`},
+        {speaker:'Ultima', glyph:'✵', title:'Renew the Starfall Covenant',
+          text:`The golden sheet turns toward Ultima and waits for a hand—or a word.`,
+          choices:[
+            {key:'open', tone:'good', label:'GOOD • OPEN THE ARCHIVE TO EVERY ISLANDER', quote:'“No single hand holds the star. Let everyone read their own promises.”',
+              detail:'Permanent choice: the Archive becomes a shared inheritance. +3 Reputation, +2 Morality, and the Starfall Covenant card.',
+              reply:`Ultima sets his palm against the golden sheet. “No single hand holds the star.”\n\nThe Archive blooms outward—not flooding the island, but opening like a thousand lit windows along the walls of the world. Every person on Starfall feels, for one breath, the shape of their own promises. Orin laughs until he has to sit down on the stairs. “Messy,” he says. “Beautiful. Exactly right.”`,
+              permanent:true, majorKey:'Starfall Covenant', apply:()=>{ state.story.covenantChoice = 'open'; state.reputation += 3; state.morality += 2; }},
+            {key:'shared', tone:'neutral', label:'NEUTRAL • SHARE STEWARDSHIP THROUGH A COUNCIL', quote:'“Let a council of keepers hold the keys—Yugi, the estate, the shrine, and the harbor.”',
+              detail:'Permanent choice: the Archive is held in trust by many hands. +1 Reputation and 80 duel coins from the renewed Archive fund, plus the Starfall Covenant card.',
+              reply:`Ultima sets his palm against the golden sheet. “No single hand holds the star. Let many hands hold it together.”\n\nThe Archive answers with a chord of seven separate bells. Orin nods slowly. “A council. Good. Argument is slower than certainty, but it leaves room for people to grow.” The new keepers will meet at the harbor table, and Ultima will have a seat—but not the only one.`,
+              permanent:true, majorKey:'Starfall Covenant', apply:()=>{ state.story.covenantChoice = 'shared'; state.reputation += 1; state.money += 80; }},
+            {key:'sealed', tone:'bad', label:'BAD • SEAL THE ARCHIVE UNDER ULTIMA ALONE', quote:'“I’ll hold the key. If the Archive opens again, it will be my decision.”',
+              detail:'Permanent choice: the Archive is sealed under Ultima’s sole authority. +200 duel coins from the Archive vaults, −3 Reputation, −1 Morality, and the Starfall Covenant card.',
+              reply:`Ultima sets his palm against the golden sheet. “No single hand holds the star,” he reads. Then, quietly: “Until I decide otherwise.”\n\nThe Archive folds inward with a sound like a door closing in a house where a party has just ended. Orin watches him take the master key. “I hoped you would choose differently,” he says, not unkindly. “I’ll still keep my lamp lit. Someone should be able to find the way back in.” The vaults open for Ultima, and the island’s heart beats a little quieter.`,
+              permanent:true, majorKey:'Starfall Covenant', apply:()=>{ state.story.covenantChoice = 'sealed'; state.reputation -= 3; state.morality -= 1; state.money += 200; }}
+          ]},
+        {speaker:'Orin Vale', glyph:'✦', title:'The covenant renewed',
+          text:`The golden sheet settles into Ultima’s hand as a card—the Starfall Covenant. The Drowned Archive will remember this moment as long as it remembers anything.\n\nOrin lifts his lantern toward the stair. “Come on. The harbor is waiting to hear what happened, and I have a pot of tea older than some of these stones.”`}
+      ],
+      end:{title:'The Starfall Covenant Renewed', text:`Ultima renewed the first promise of Starfall. The Starfall Covenant card is now part of the collection, and the Archive’s future has been permanently shaped. One last walk remains: the harbor, the people, and the next morning.`},
+      log:'Ultima renewed the Starfall Covenant in the heart of the Drowned Archive.'
+    },
+    epilogueDone: {
+      id:'epilogueDone', kicker:'STARFALL ISLES • THE NEXT MORNING', glyph:'✵', location:'Starfall Isles',
+      title:'The Last Light',
+      objective:'Return to the harbor and walk the island one more time. See what Ultima’s choices have made, and decide what the next road holds.',
+      unlockText:'Renew the Starfall Covenant in the heart of the Archive first.',
+      unlock:()=>!!state.story.covenantDone,
+      isDone:()=>!!state.story.epilogueDone,
+      complete:()=>{ state.story.epilogueDone = true; },
+      rewards:{coins:500, reputation:2, gift:'charm'},
+      beats:[
+        {speaker:'Starfall Isles', glyph:'✵', title:'What the harbor remembers',
+          text:()=>epilogueReflection(0)},
+        {speaker:'The Seven Relics', glyph:'✦', title:'What the relics keep',
+          text:()=>epilogueReflection(1)},
+        {speaker:'The Cottage & the Table', glyph:'⌂', title:'What waits at home',
+          text:()=>epilogueReflection(2)},
+        {speaker:'Yugi Muto', glyph:'♟', title:'One more question before breakfast',
+          text:`Yugi finds Ultima on the harbor rail the next morning. He is carrying two cups of Grandpa’s tea and looks like he has slept for the first time in weeks.\n\n“So,” he says, handing one over. “The Archive is settled. The lamps are lit. The harbor is still standing. What are you going to do with all these ordinary mornings?”`,
+          choices:[
+            {key:'harbor', label:'“Stay. Keep the lamps and the table full.”',
+              reply:`Yugi grins. “Good. I was hoping you’d say that. There’s a new kid at the shop who needs someone to teach him how to lose gracefully.”`},
+            {key:'road', label:'“See what’s beyond the next horizon—and come back.”',
+              reply:`“Bring back stories,” Yugi says. “And cards. And maybe someone who knows how to make better tea than Grandpa. Actually, no one knows that.”`},
+            {key:'teach', label:'“Help the next generation find their own game.”',
+              reply:`“Then we’d better build more tables,” Yugi says. “I know a sanctuary, an academy, or an archive that might have room.” He laughs at his own joke.`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'The story goes on',
+          text:()=>epilogueReflection(3)}
+      ],
+      end:{title:'The Last Light', text:`The harbor bells ring softly across the water. The story that began when Ultima answered a friend in need has become a home, a table, seven lamps, and a morning that belongs to no one but the people who wake into it. Starfall Isles remembers.`},
+      log:'Ultima walked the harbor at the end of the long story, saw the shape of every choice, and chose what the next ordinary morning would hold.'
+    }
+  };
+  const STORY_EVENT_ORDER = Object.keys(STORY_EVENTS);
+  const storyEventById = id => STORY_EVENTS[id] || null;
+  const storyDoneCount = () => STORY_EVENT_ORDER.filter(id => STORY_EVENTS[id].isDone()).length;
+
+  function epilogueReflection(part) {
+    const oath = storyPicked('harborOath');
+    const estate = storyPicked('estatePlan');
+    const ring = storyPicked('ringWhisper');
+    const covenant = state.story.covenantChoice || storyPicked('covenantDone') || 'open';
+    const married = PARTNER_IDS.filter(id => state.relationships[id]?.married).map(id => partnerInfo(id).name);
+    const incarnated = PARTNER_IDS.filter(id => state.relationships[id]?.incarnated).map(id => partnerInfo(id).name);
+    const children = PARTNER_IDS.flatMap(id => state.relationships[id]?.children || []);
+    if (part === 0) {
+      const lampLine = covenant === 'open'
+        ? `The Archive stands open to every islander. On the harbor wall, someone has painted the first promise in letters a child can read: NO SINGLE HAND HOLDS THE STAR.`
+        : covenant === 'shared'
+          ? `The Archive is held in trust by a council of keepers. Their first meeting at the harbor table lasted until dawn and ended with tea, three arguments, and a unanimous vote to meet again.`
+          : `The Archive sleeps behind Ultima’s seal. Orin still lights his lamp on the pier every evening, and sometimes Ultima stands beside him in the dark, saying nothing.`;
+      const oathLine = oath === 'debt'
+        ? `The Harbor Oath is spoken of carefully in some houses and warmly in others. Ultima has begun the slower work of becoming someone people trust without checking the ledger.`
+        : oath === 'fair'
+          ? `The Harbor Oath still hangs beside the dockmaster’s ledger: fair work, fair shares, no one left carrying the whole weight.`
+          : `The Harbor Oath is carved above the harbor gate in letters weathered by salt: NO ONE IN THIS HARBOR FACES THE DARK ALONE.`;
+      return `Morning comes to Crescent Harbor in layers of gold and green. The gulls are loud. The bread is warm. The three story-lamps are still lit—on the pier, beneath the ruins, and high on the shrine hill.\n\n${oathLine}\n\n${lampLine}`;
+    }
+    if (part === 1) {
+      return `The seven Millennium Items sit in a place of honor by the harbor table—not as trophies, but as witnesses. One by one, their alter egos speak to Ultima in the quiet before the harbor fully wakes.\n\n“You protected a friend first,” says the Nameless Pharaoh. “Everything else followed from that.”\n\n“I saw every heart you broke and every one you chose to spare,” says the Watching Eye. “You are still learning. Good.”\n\n“You never gave me the satisfaction of an order,” says the Serpent’s Will. “I have decided to find that admirable.”\n\n“You returned what was never yours to keep,” says the Thief’s Echo. “Well. Mostly. I am choosing to remember the best parts.”\n\n“I weigh choices, not people,” says the Justiciar. “You gave me much to weigh, and more to admire.”\n\n“Every door you opened, you knocked on first,” says the Gatekeeper. “That is the only key that matters.”\n\n“I kept the margins clear,” says the Silent Scribe. “You filled them with a life worth reading.”`;
+    }
+    if (part === 2) {
+      const estateLine = estate === 'sanctuary'
+        ? `Pegasus’s old estate has become a sanctuary: warm beds, open doors, a long table where displaced duelists and their families can find their footing again.`
+        : estate === 'vault'
+          ? `The old estate stands closed under Ultima’s seal. Fewer people walk its halls than before. The roses, at least, do not know how to stop climbing.`
+          : `The old estate is a duel academy now, its classrooms loud with students arguing about the ethics of a well-timed trap card.`;
+      const ringLine = ring === 'hide'
+        ? `Some of the Ring’s secrets remain half-buried. Trust, once dented, is being hammered back into shape one honest morning at a time.`
+        : `The Ring’s page hangs framed in the harbor archive, where anyone can read it and no one has to carry it alone.`;
+      const houseLine = !state.house.owned
+        ? `Ultima’s cottage fund is still growing. There is no hurry. The harbor itself has plenty of tables.`
+        : married.length
+          ? `The shared harbor cottage is full of light—${incarnated.length ? `${incarnated.join(' and ')} move through it in their own living bodies, entirely themselves, by their own choice. ` : ''}${married.join(' and ')} share its rooms and its mornings.`
+          : `Ultima’s harbor cottage is quiet and full of books, with a light left on above the door for whenever someone comes by.`;
+      const familyLine = children.length
+        ? `The Family Room is louder than it used to be. There are boots by the door and cards on the table and a family built from consent, patience, and a great many shared meals.`
+        : `The Family Room waits, ready for whatever shape the future takes—or stays a room for chosen family and friends.`;
+      return `The silver seam above Dark Ruins has faded into blue sky. ${estateLine}\n\n${ringLine}\n\n${houseLine} ${familyLine}`;
+    }
+    return `Yugi finishes his tea and bumps his shoulder against Ultima’s. Down the pier, Orin is showing a group of children how to trim a lamp wick. Sol is pretending not to listen from his bench. Somewhere in the square, Tea laughs at something Joey said, and Ivy is opening the card shop shutters.\n\n“Same time tomorrow?” Yugi asks.\n\nUltima looks at the harbor—the lamps, the people, the open road beyond the water—and smiles. The story is not over. It is simply, at last, free to continue.`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Extended story runtime — beats, choices, story duels, and traversal targets
+  // ---------------------------------------------------------------------------
+  const STORY_SPOTS = {
+    harborOath:{x:840,y:1060,npc:'yugi',label:'Meet Yugi and the harbor circle'},
+    rodWhisper:{x:360,y:470,label:'Listen to the Millennium Rod at the Shadow Docks'},
+    keeperWarning:{x:1620,y:840,npc:'sol',label:'Ask Sol the Watchman about the lamps'},
+    ringWhisper:{x:1860,y:1030,label:'Examine the Millennium Ring in Dark Ruins'},
+    estatePlan:{x:1840,y:520,npc:'pegasus',label:'Return to the Old Estate'},
+    grandpaHome:{x:840,y:1060,npc:'yugi',label:'Join Grandpa and Yugi at the harbor table'},
+    sevenRelics:{x:840,y:1060,npc:'yugi',label:'Lay the seven relics out with Yugi'},
+    afterCeremony:{x:840,y:1060,npc:'yugi',label:'Walk back to Yugi at the harbor square'},
+    starfallBegins:{x:1860,y:1030,label:'Inspect the silver seam at Dark Ruins'},
+    archiveFound:{x:1860,y:1030,label:'Descend the silver stair beneath Dark Ruins'},
+    lamplighterMet:{x:1860,y:1030,label:'Hear Orin Vale’s plan at the Archive Gate'},
+    lamp1:{x:450,y:1160,label:'Relight the Harbor Beacon on Moonlit Pier'},
+    lamp2:{x:1860,y:1030,label:'Relight the lamp at the Archive Gate'},
+    lamp3:{x:1525,y:385,label:'Relight the Star Shrine lamp'},
+    regentConfronted:{x:1860,y:1030,label:'Enter the Regent’s Court beneath Dark Ruins'},
+    covenantDone:{x:1860,y:1030,label:'Enter the heart of the Drowned Archive'},
+    epilogueDone:{x:900,y:1080,npc:'yugi',label:'Begin the next morning in Crescent Harbor'}
+  };
+  const ensureStoryProgress = id => {
+    if (!state.storyProgress || typeof state.storyProgress !== 'object') state.storyProgress = {};
+    if (!state.storyProgress[id]) state.storyProgress[id] = {beat:0, duelWon:false, done:false};
+    const p = state.storyProgress[id];
+    if (typeof p.beat !== 'number') p.beat = 0;
+    return p;
+  };
+  const activeStoryEvents = () => STORY_EVENT_ORDER.map(id => STORY_EVENTS[id]).filter(ev => !ev.isDone() && ev.unlock());
+  const storySpotFor = (evOrId) => STORY_SPOTS[typeof evOrId === 'string' ? evOrId : evOrId.id] || null;
+  const npcStoryEvent = npcId => activeStoryEvents().find(ev => storySpotFor(ev)?.npc === npcId) || null;
+  const storyPickedAt = (id, beat) => (state.storyTalks || {})[`${id}:${beat}`] || null;
+  const storyText = t => typeof t === 'function' ? t() : String(t ?? '');
+  const storyParagraphs = t => storyText(t).split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+  function storyCtaHtml(npcId) {
+    const ev = npcStoryEvent(npcId);
+    if (!ev) return '';
+    return `<div class="duel-actions"><button class="primary-button" data-open-story="${ev.id}">CONTINUE STORY • ${esc(ev.title.toUpperCase())}</button></div>`;
+  }
+  function storyNextHint(id) {
+    const idx = STORY_EVENT_ORDER.indexOf(id);
+    for (let i = idx + 1; i < STORY_EVENT_ORDER.length; i++) {
+      const ev = STORY_EVENTS[STORY_EVENT_ORDER[i]];
+      if (!ev.isDone() && ev.unlock()) return ev;
+    }
+    return null;
+  }
+
+  function openStoryEvent(id, beatArg, opts={}) {
+    const ev = storyEventById(id);
+    if (!ev) return;
+    const done = ev.isDone() || !!state.storyProgress?.[id]?.done;
+    const replay = opts.replay !== undefined ? !!opts.replay : done;
+    if (!replay && !ev.unlock()) { toast(`Story locked: ${ev.unlockText}`); return; }
+    const prog = ensureStoryProgress(id);
+    const last = ev.beats.length - 1;
+    const beat = Math.max(0, Math.min(last, typeof beatArg === 'number' ? beatArg : (prog.beat || 0)));
+    const b = ev.beats[beat];
+    const slot = `${id}:${beat}`;
+    const chosen = (state.storyTalks || {})[slot] || null;
+    const choice = b.choices ? b.choices.find(c => c.key === chosen) : null;
+    let choiceHtml = '';
+    let gateOpen = true;
+    if (b.choices) {
+      if (choice) {
+        choiceHtml = `<div class="story-choice-picked ${choice.tone || ''}"><span class="tag ${choice.tone==='good'?'teal':choice.tone==='bad'?'danger':'gold'}">${choice.permanent ? 'PERMANENT CHOICE' : 'CHOICE RECORDED'} • ${esc(choice.label)}</span><p class="dialogue-copy">${storyParagraphs(choice.reply)}</p>${choice.permanent && choice.detail ? `<p class="consent-note">${esc(choice.detail)}</p>` : ''}</div>`;
+      } else {
+        gateOpen = false;
+        choiceHtml = `<h3 style="margin-top:14px">Choose Ultima’s reply ${b.choices.some(c=>c.permanent) ? '<span class="permanent-badge">MAJOR • PERMANENT</span>' : ''}</h3><div class="choice-grid">${b.choices.map(c => `<button class="choice-button ${c.tone || ''}" data-story-choice="${id}" data-beat="${beat}" data-key="${esc(c.key)}"><b>${esc(c.label)}</b>${c.quote ? `<em>${esc(c.quote)}</em>` : ''}${c.detail ? `<small>${esc(c.detail)}</small>` : (c.permanent ? '' : '<small>This reply helps shape the scene. It is recorded in your chronicle.</small>')}</button>`).join('')}</div>`;
+      }
+    }
+    const isLast = beat === last;
+    const needsDuel = isLast && !!ev.duel && !prog.duelWon && !done && !replay;
+    let nextLabel = beat < last ? 'CONTINUE →' : (replay || done ? 'FINISH SCENE' : needsDuel ? 'CONTINUE TO THE DUEL' : 'COMPLETE CHAPTER');
+    const nextHtml = gateOpen ? `<button class="primary-button" data-story-next="${id}" data-beat="${beat}" data-replay="${replay ? '1' : ''}">${nextLabel}</button>` : `<span class="footer-note">CHOOSE A REPLY TO CONTINUE</span>`;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(ev.kicker)} • BEAT ${beat+1}/${ev.beats.length}${replay ? ' • REPLAY' : ''}</div><h2>${esc(ev.title)}</h2><p class="modal-sub">${esc(ev.objective)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">${b.glyph || '✦'}</span><div><small>${esc(b.speaker)}</small><b>${esc(b.title || '')}</b></div></div><div class="dialogue-copy story-text">${storyParagraphs(b.text)}</div></div>
+      ${choiceHtml}
+      <div class="modal-footer"><span class="footer-note">${esc(ev.location.toUpperCase())} • ${replay || done ? 'COMPLETED SCENE' : `CHAPTER ${id}`.toUpperCase()}${ev.duel && !prog.duelWon && !done ? ' • STORY DUEL AHEAD' : ''}</span><div class="duel-actions" style="margin:0"><button class="secondary-button" data-close>${replay || done ? 'CLOSE' : 'STEP AWAY'}</button>${nextHtml}</div></div>`, 'wide story-modal');
+  }
+
+  function chooseStoryOption(id, beat, key) {
+    const ev = storyEventById(id), b = ev?.beats?.[beat];
+    const choice = b?.choices?.find(c => c.key === key);
+    if (!ev || !choice) return;
+    if (ev.isDone() || state.storyProgress?.[id]?.done) return;
+    const slot = `${id}:${beat}`;
+    if (!state.storyTalks || typeof state.storyTalks !== 'object') state.storyTalks = {};
+    if (state.storyTalks[slot]) return;
+    state.storyTalks[slot] = key;
+    if (choice.permanent) {
+      if (choice.majorKey) state.majorChoices[choice.majorKey] = choice.tone || key;
+      if (typeof choice.apply === 'function') choice.apply();
+    }
+    save(); updateHud();
+    openStoryEvent(id, beat);
+  }
+
+  function advanceStory(id, beat, replay) {
+    const ev = storyEventById(id);
+    if (!ev) return;
+    const prog = ensureStoryProgress(id);
+    if (replay || prog.done) {
+      if (beat + 1 < ev.beats.length) openStoryEvent(id, beat + 1, {replay:true});
+      else showStoryEnd(id, [], true);
+      return;
+    }
+    const b = ev.beats[beat];
+    if (b.choices && !storyPickedAt(id, beat)) return;
+    if (beat + 1 < ev.beats.length) {
+      prog.beat = beat + 1; save();
+      openStoryEvent(id, beat + 1);
+      return;
+    }
+    prog.beat = beat;
+    if (ev.duel && !prog.duelWon) { save(); openStoryDuelPrompt(id); return; }
+    completeStoryEvent(id);
+  }
+
+  function openStoryDuelPrompt(id) {
+    const ev = storyEventById(id);
+    if (!ev?.duel) { completeStoryEvent(id); return; }
+    const d = ev.duel;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">STORY DUEL • ${esc(ev.location.toUpperCase())}</div><h2>${esc(d.name)}</h2><p class="modal-sub">${esc(d.title || ev.title)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">⚔</span><div><small>STORY OPPONENT</small><b>${esc(d.name)}</b></div></div><p class="dialogue-copy">${esc(ev.objective)}</p></div>
+      <div class="duel-stakes"><b>Passive:</b> ${esc(d.passive?.name || 'None')} — ${esc(d.passive?.desc || 'No special passive.')}. <b>Stakes:</b> This is a story duel. Losing costs no coins, cards, or progress, and Ultima can retry whenever he chooses.</div>
+      <div class="duel-actions"><button class="secondary-button" data-story-back="${id}" data-beat="${ev.beats.length - 1}">BACK TO THE SCENE</button><button class="primary-button" data-story-duel="${id}">FACE ${esc(d.name.toUpperCase())}</button></div>`, 'small');
+  }
+
+  function startStoryDuel(id) {
+    const ev = storyEventById(id);
+    if (!ev?.duel) { completeStoryEvent(id); return; }
+    const d = ev.duel;
+    const opponent = {id:`story_${id}`, name:d.name, title:d.title || ev.title, theme:d.theme || 'magic', passive:d.passive || {name:'None', type:'none', value:0, desc:'No special passive.'}, art:'✦', color:'#e6c98b'};
+    sfx('duel');
+    beginDuel(opponent, {context:{type:'story', storyId:id}});
+  }
+
+  function finishStoryDuel(ctx, won) {
+    const id = ctx.storyId, ev = storyEventById(id);
+    if (!ev) return;
+    const prog = ensureStoryProgress(id);
+    if (won) {
+      prog.duelWon = true; prog.beat = ev.beats.length - 1; save();
+      completeStoryEvent(id);
+    } else {
+      save(); updateHud();
+      showDuelResult(false, `${ev.duel.name} holds the field`, 'No coins, cards, or story progress are lost. The scene can be replayed or the duel retried whenever Ultima is ready.', `<button class="primary-button" data-story-duel="${id}">TRY THE DUEL AGAIN</button><button class="secondary-button" data-story-back="${id}" data-beat="${ev.beats.length - 1}">BACK TO THE SCENE</button>`);
+    }
+  }
+
+  function completeStoryEvent(id, alreadyWon=false) {
+    const ev = storyEventById(id);
+    if (!ev) return;
+    const prog = ensureStoryProgress(id);
+    if (prog.done || (!alreadyWon && ev.isDone())) { showStoryEnd(id, [], true); return; }
+    ev.complete();
+    const got = [];
+    const r = ev.rewards || {};
+    if (r.coins) { const coins = coinBonus(r.coins); state.money += coins; got.push(`+${coins} duel coins`); }
+    if (r.reputation) { state.reputation += r.reputation; got.push(`+${r.reputation} Reputation`); }
+    if (r.card !== undefined && cardPool[r.card] && !state.cards.includes(r.card)) { state.cards.push(r.card); got.push(`${cardPool[r.card].name} added to the collection`); }
+    if (r.gift && GIFTS[r.gift]) { state.inventory.gifts[r.gift] = (state.inventory.gifts[r.gift] || 0) + 1; got.push(`${GIFTS[r.gift].name} added to gifts`); }
+    prog.done = true; prog.beat = ev.beats.length - 1;
+    if (!Array.isArray(state.storyLog)) state.storyLog = [];
+    if (!state.storyLog.some(e => e.id === id)) state.storyLog.unshift({id, title:ev.title, log:ev.log});
+    save(); updateHud(); sfx('win');
+    showStoryEnd(id, got, false);
+  }
+
+  function showStoryEnd(id, got=[], replay=false) {
+    const ev = storyEventById(id);
+    if (!ev) return;
+    const nextEv = storyNextHint(id);
+    const nextHint = nextEv
+      ? `<div class="consent-note">Next story scene available: <b>${esc(nextEv.title)}</b> — ${esc(storySpotFor(nextEv)?.label || nextEv.location)}.</div>`
+      : '';
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">${replay ? 'STORY REPLAY COMPLETE' : 'STORY CHAPTER COMPLETE'} • ${esc(ev.location.toUpperCase())}</div><h2>${esc(ev.end.title)}</h2><p class="modal-sub">${esc(ev.end.text)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">${ev.glyph || '✦'}</span><div><small>${esc(ev.title.toUpperCase())}</small><b>${esc(ev.kicker)}</b></div></div><p class="dialogue-copy">${esc(ev.log)}</p></div>
+      ${got.length ? `<div class="duel-stakes"><b>Rewards:</b> ${esc(got.join(' • '))}</div>` : ''}
+      ${replay ? '' : nextHint}
+      <div class="duel-actions"><button class="primary-button" data-close>CONTINUE THE JOURNEY</button></div>`, 'wide story-modal');
+  }
+
   const campaign = [
     {chapter:'I', kind:'STORY', icon:'✧', title:'A Friend in Need', desc:'Find Yugi at the harbor square. He has news about his grandfather and needs Ultima’s help.', reward:'Millennium Puzzle', done:()=>state.story.yugi},
-    {chapter:'II', kind:'TRIALS', icon:'⚔', title:'The Duelist Kingdom Gate', desc:'Prove both halves of your deck: defeat Jax in the Toon-only showcase and Rowan in the Gravekeeper-only trial.', reward:'Kingdom invitation', done:()=>!!state.won.jax && !!state.won.rowan},
-    {chapter:'III', kind:'SIDE', icon:'▤', title:'Ivy’s Cabinet', desc:'Spend duel coins at Ivy’s card shop to add a card, gift, or wedding ring to your inventory.', reward:'Shop unlocked', done:()=>state.shopBuys > 0},
-    {chapter:'IV', kind:'TOURNAMENT', icon:'♛', title:'Harbor Rookie Cup', desc:'Enter the Rookie Cup with Star Chips and win all three rounds to claim the Millennium Key.', reward:'Millennium Key', done:()=>state.tournaments.rookie.champion},
-    {chapter:'V', kind:'SHADOW', icon:'☠', title:'Shadow at the Docks', desc:'Accept the Hooded Rare Hunter’s Shadow Game. Win to claim the Millennium Rod and protect your deck.', reward:'Millennium Rod', done:()=>(state.shadowWins.hunter || 0) > 0},
-    {chapter:'VI', kind:'TOURNAMENT', icon:'♛', title:'Shrine Invitational', desc:'Win the Shrine Invitational to earn the Millennium Scale.', reward:'Millennium Scale', done:()=>state.tournaments.shrine.champion},
-    {chapter:'VII', kind:'SHADOW', icon:'☠', title:'The Special Rare Hunter', desc:'Face Arcana in a high-stakes Shadow Game to win the Millennium Ring.', reward:'Millennium Ring', done:()=>(state.shadowWins.special || 0) > 0},
-    {chapter:'VIII', kind:'STORY', icon:'◉', title:'Pegasus’s Game', desc:'With three Millennium Items, face Pegasus at the old estate and rescue Yugi’s grandfather.', reward:'Millennium Eye', done:()=>!!state.story.grandfatherRescued},
-    {chapter:'IX', kind:'TOURNAMENT', icon:'♛', title:'Champions Circuit', desc:'Win the Champions Circuit to earn the Millennium Tauk.', reward:'Millennium Tauk', done:()=>state.tournaments.champions.champion},
-    {chapter:'X', kind:'FINALE', icon:'✦', title:'The Ceremonial Duel', desc:'With all seven Millennium Items, duel Yugi and honor the friendship that began this journey.', reward:'Ultima’s next chapter', done:()=>state.story.ceremonialDone},
-    {chapter:'XI', kind:'PARTNER', icon:'♥', title:'A Home Beside the Harbor', desc:'Marry someone you love and buy the shared harbor cottage.', reward:'Shared home', done:()=>PARTNER_IDS.some(id=>state.relationships[id].married) && state.house.owned},
-    {chapter:'XII', kind:'FAMILY', icon:'⌂', title:'A Future of Their Choosing', desc:'Prepare the Family Room and choose an age-appropriate adoption or mentorship family plan with your spouse.', reward:'Family chapter', done:()=>PARTNER_IDS.some(id=>state.relationships[id].children.length > 0)}
+    {chapter:'II', kind:'STORY', icon:'✧', title:STORY_EVENTS.harborOath.title, desc:STORY_EVENTS.harborOath.objective, reward:'Harbor Oath • 40 ◈', done:()=>STORY_EVENTS.harborOath.isDone(), storyId:'harborOath'},
+    {chapter:'III', kind:'TRIALS', icon:'⚔', title:'The Duelist Kingdom Gate', desc:'Prove both halves of your deck: defeat Jax in the Toon-only showcase and Rowan in the Gravekeeper-only trial.', reward:'Kingdom invitation', done:()=>!!state.won.jax && !!state.won.rowan},
+    {chapter:'IV', kind:'SIDE', icon:'▤', title:'Ivy’s Cabinet', desc:'Spend duel coins at Ivy’s card shop to add a card, gift, or wedding ring to your inventory.', reward:'Shop unlocked', done:()=>state.shopBuys > 0},
+    {chapter:'V', kind:'TOURNAMENT', icon:'♛', title:'Harbor Rookie Cup', desc:'Enter the Rookie Cup with Star Chips and win all three rounds to claim the Millennium Key.', reward:'Millennium Key', done:()=>state.tournaments.rookie.champion},
+    {chapter:'VI', kind:'SHADOW', icon:'☠', title:'Shadow at the Docks', desc:'Accept the Hooded Rare Hunter’s Shadow Game. Win to claim the Millennium Rod and protect your deck.', reward:'Millennium Rod', done:()=>(state.shadowWins.hunter || 0) > 0},
+    {chapter:'VII', kind:'STORY', icon:'♜', title:STORY_EVENTS.rodWhisper.title, desc:STORY_EVENTS.rodWhisper.objective, reward:'Rod’s memory • 70 ◈', done:()=>STORY_EVENTS.rodWhisper.isDone(), storyId:'rodWhisper'},
+    {chapter:'VIII', kind:'TOURNAMENT', icon:'♛', title:'Shrine Invitational', desc:'Win the Shrine Invitational to earn the Millennium Scale.', reward:'Millennium Scale', done:()=>state.tournaments.shrine.champion},
+    {chapter:'IX', kind:'STORY', icon:'♜', title:STORY_EVENTS.keeperWarning.title, desc:STORY_EVENTS.keeperWarning.objective, reward:'Lampkeeper’s map • 80 ◈', done:()=>STORY_EVENTS.keeperWarning.isDone(), storyId:'keeperWarning'},
+    {chapter:'X', kind:'SHADOW', icon:'☠', title:'The Special Rare Hunter', desc:'Face Arcana in a high-stakes Shadow Game to win the Millennium Ring.', reward:'Millennium Ring', done:()=>(state.shadowWins.special || 0) > 0},
+    {chapter:'XI', kind:'STORY', icon:'◎', title:STORY_EVENTS.ringWhisper.title, desc:STORY_EVENTS.ringWhisper.objective, reward:'Ring’s page • 60 ◈', done:()=>STORY_EVENTS.ringWhisper.isDone(), storyId:'ringWhisper'},
+    {chapter:'XII', kind:'STORY', icon:'◉', title:'Pegasus’s Game', desc:'With three Millennium Items, face Pegasus at the old estate and rescue Yugi’s grandfather.', reward:'Millennium Eye', done:()=>!!state.story.grandfatherRescued},
+    {chapter:'XIII', kind:'STORY', icon:'◉', title:STORY_EVENTS.estatePlan.title, desc:STORY_EVENTS.estatePlan.objective, reward:'Estate charter • 50 ◈', done:()=>STORY_EVENTS.estatePlan.isDone(), storyId:'estatePlan'},
+    {chapter:'XIV', kind:'STORY', icon:'♟', title:STORY_EVENTS.grandpaHome.title, desc:STORY_EVENTS.grandpaHome.objective, reward:'Family meal • 90 ◈ + charm', done:()=>STORY_EVENTS.grandpaHome.isDone(), storyId:'grandpaHome'},
+    {chapter:'XV', kind:'TOURNAMENT', icon:'♛', title:'Champions Circuit', desc:'Win the Champions Circuit to earn the Millennium Tauk.', reward:'Millennium Tauk', done:()=>state.tournaments.champions.champion},
+    {chapter:'XVI', kind:'STORY', icon:'✵', title:STORY_EVENTS.sevenRelics.title, desc:STORY_EVENTS.sevenRelics.objective, reward:'Seven lights • 110 ◈', done:()=>STORY_EVENTS.sevenRelics.isDone(), storyId:'sevenRelics'},
+    {chapter:'XVII', kind:'FINALE', icon:'✦', title:'The Ceremonial Duel', desc:'With all seven Millennium Items gathered at Yugi’s table, duel Yugi and honor the friendship that began this journey.', reward:'Ultima’s next chapter', done:()=>state.story.ceremonialDone},
+    {chapter:'XVIII', kind:'STORY', icon:'✵', title:STORY_EVENTS.afterCeremony.title, desc:STORY_EVENTS.afterCeremony.objective, reward:'A new chapter • 110 ◈', done:()=>STORY_EVENTS.afterCeremony.isDone(), storyId:'afterCeremony'},
+    {chapter:'XIX', kind:'STORY', icon:'✷', title:STORY_EVENTS.starfallBegins.title, desc:STORY_EVENTS.starfallBegins.objective, reward:'Orin’s welcome • 100 ◈', done:()=>STORY_EVENTS.starfallBegins.isDone(), storyId:'starfallBegins'},
+    {chapter:'XX', kind:'STORY', icon:'☽', title:STORY_EVENTS.archiveFound.title, desc:STORY_EVENTS.archiveFound.objective, reward:'Tidebound Oracle card • 180 ◈', done:()=>STORY_EVENTS.archiveFound.isDone(), storyId:'archiveFound'},
+    {chapter:'XXI', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamplighterMet.title, desc:STORY_EVENTS.lamplighterMet.objective, reward:'Three lamps named • 90 ◈', done:()=>STORY_EVENTS.lamplighterMet.isDone(), storyId:'lamplighterMet'},
+    {chapter:'XXII', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamp1.title, desc:STORY_EVENTS.lamp1.objective, reward:'Harbor Beacon lit • 140 ◈', done:()=>STORY_EVENTS.lamp1.isDone(), storyId:'lamp1'},
+    {chapter:'XXIII', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamp2.title, desc:STORY_EVENTS.lamp2.objective, reward:'Archive Gate lit • 150 ◈', done:()=>STORY_EVENTS.lamp2.isDone(), storyId:'lamp2'},
+    {chapter:'XXIV', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamp3.title, desc:STORY_EVENTS.lamp3.objective, reward:'Harbor Sentinel card • 170 ◈', done:()=>STORY_EVENTS.lamp3.isDone(), storyId:'lamp3'},
+    {chapter:'XXV', kind:'STORY', icon:'♛', title:STORY_EVENTS.regentConfronted.title, desc:STORY_EVENTS.regentConfronted.objective, reward:'Regent’s crown • 280 ◈', done:()=>STORY_EVENTS.regentConfronted.isDone(), storyId:'regentConfronted'},
+    {chapter:'XXVI', kind:'STORY', icon:'✶', title:STORY_EVENTS.covenantDone.title, desc:STORY_EVENTS.covenantDone.objective, reward:'Starfall Covenant card • 100 ◈', done:()=>STORY_EVENTS.covenantDone.isDone(), storyId:'covenantDone'},
+    {chapter:'XXVII', kind:'FINALE', icon:'✵', title:STORY_EVENTS.epilogueDone.title, desc:STORY_EVENTS.epilogueDone.objective, reward:'The next morning • 500 ◈ + charm', done:()=>STORY_EVENTS.epilogueDone.isDone(), storyId:'epilogueDone'},
+    {chapter:'XXVIII', kind:'PARTNER', icon:'♥', title:'A Home Beside the Harbor', desc:'Marry someone you love and buy the shared harbor cottage.', reward:'Shared home', done:()=>PARTNER_IDS.some(id=>state.relationships[id].married) && state.house.owned},
+    {chapter:'XXIX', kind:'FAMILY', icon:'⌂', title:'A Future of Their Choosing', desc:'Prepare the Family Room and choose an age-appropriate adoption or mentorship family plan with your spouse.', reward:'Family chapter', done:()=>PARTNER_IDS.some(id=>state.relationships[id].children.length > 0)}
   ];
   const SIDE_QUESTS = [
     {id:'chips', title:'A Trail of Stars', desc:'Recover all eight Star Chips hidden around the isle.', done:()=>state.chipsFound.length >= CHIPS.length},
@@ -353,8 +1140,17 @@
       }
     }
     const next = campaign.find(q => !q.done());
-    if (next) return {kind:`CHAPTER ${next.chapter} • ${next.kind}`, title:next.title, text:next.desc, reward:next.reward};
-    return {kind:'POST-GAME', title:'The Isles Remember', text:'Every chapter is complete. Revisit rivals, defend your relics, upgrade the cottage, and keep dueling for rare cards and coins.', reward:'Endless circuit'};
+    if (next) {
+      const ev = next.storyId ? storyEventById(next.storyId) : null;
+      if (ev) {
+        const spot = storySpotFor(ev);
+        const available = !ev.isDone() && ev.unlock();
+        const where = available && spot ? ` Go to ${ev.location}: ${spot.label}.` : '';
+        return {kind:`CHAPTER ${next.chapter} • ${next.kind}`, title:ev.title, text:available ? `${ev.objective}${where}` : ev.unlockText, reward:next.reward};
+      }
+      return {kind:`CHAPTER ${next.chapter} • ${next.kind}`, title:next.title, text:next.desc, reward:next.reward};
+    }
+    return {kind:'POST-GAME', title:'The Isles Remember', text:'Every chapter is complete. Revisit any completed story scene from the journal, defend your relics, upgrade the cottage, and keep dueling for rare cards and coins.', reward:'Endless circuit'};
   }
 
   function esc(s) {
@@ -411,6 +1207,10 @@
     if (state.reputation >= 4) known.push('They have noticed the harbor trusts Ultima.');
     if (state.reputation <= -3) known.push('They have heard the sharper rumors about Ultima and are careful around him.');
     if (state.deckSealed) known.push('They have heard Ultima’s advanced deck was sealed by a Rare Hunter.');
+    if (state.story.harborOath) known.push('They have heard the Harbor Oath spoken beside the square.');
+    if ((state.story.lampsLit || 0) > 0) known.push(`They know ${state.story.lampsLit} of the three story-lamps are burning.`);
+    if (state.story.starfallBegins) known.push('They speak quietly about the silver seam that opened above Dark Ruins.');
+    if (state.story.covenantDone) known.push('They know Ultima renewed the Starfall Covenant in the Drowned Archive.');
     return `${npc.unique || ''} ${known.join(' ')}`.trim();
   }
 
@@ -423,8 +1223,12 @@
     }).join('');
     const permanent = Object.keys(state.majorChoices).length ?
       `<h3 class="journal-section-title">PERMANENT CHOICES</h3><div class="choice-summary">${Object.entries(state.majorChoices).map(([k,v])=>`<span class="tag ${v==='good'?'teal':v==='bad'?'danger':'gold'}">${esc(k)} • ${esc(v)}</span>`).join('')}</div>` : '';
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">FIELD NOTES • ${campaignProgress()} / ${campaign.length} CHAPTERS • ${championNames().length} TITLES</div><h2>Adventurer's journal</h2><p class="modal-sub">Ultima’s progress across Starfall Isles. Every chapter and side activity is available whenever you choose.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+    const chronicleEntries = (Array.isArray(state.storyLog) ? state.storyLog : []).filter(e => e && e.id && storyEventById(e.id));
+    const chronicle = chronicleEntries.length
+      ? `<h3 class="journal-section-title">STORY CHRONICLE • COMPLETED SCENES • REPLAY ANY</h3><div class="side-grid">${chronicleEntries.map(e => { const ev = storyEventById(e.id); return `<div class="side-item done"><span>✦</span><div><b>${esc(ev.title)}</b>${esc(e.log || ev.log)}<div style="margin-top:7px"><button class="secondary-button" data-story-replay="${esc(e.id)}">REVISIT SCENE</button></div></div></div>`; }).join('')}</div>` : '';
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">FIELD NOTES • ${campaignProgress()} / ${campaign.length} CHAPTERS • ${storyDoneCount()} STORY SCENES • ${championNames().length} TITLES</div><h2>Adventurer's journal</h2><p class="modal-sub">Ultima’s progress across Starfall Isles. Every chapter and side activity is available whenever you choose.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <h3 class="journal-section-title">MAIN STORY</h3><div class="journal-list">${items}</div>
+      ${chronicle}
       <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div>
       <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Mira, Whimsy, and Necrova each have independent romance arcs. Affection, dates, consent, rings, marriages, incarnations, homes, and family plans are chosen openly and can wait as long as you like.</p><div class="relationship-list" style="margin-top:10px">${rels}</div>${permanent}
       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
@@ -584,6 +1388,7 @@
         ${npc.lock?`<p class="modal-sub"><span class="tag gold">DECK TRIAL</span> This duel requires Ultima’s ${DECKS[npc.lock].name}.</p>`:''}
       </div></div>
       ${shopButton}
+      ${storyCtaHtml(npc.id)}
       ${relicActions}
       <div class="duel-actions"><button class="secondary-button" data-duel="${npc.id}">${state.won[npc.id]?'REMATCH ':'CHALLENGE '}${esc(npc.name.toUpperCase())} • ◈ ${npc.rewardMoney}</button></div>
       ${dialogueChoiceBlock(npc)}
@@ -622,12 +1427,13 @@
         </div>`, 'wide');
       return;
     }
-    const ceremonialReady = relicCount() === 7 && !state.story.ceremonialDone;
+    const ceremonialReady = relicCount() === 7 && !state.story.ceremonialDone && !!state.story.sevenRelics;
     const relicActions = relicActionsHtml(npcById('yugi'));
     openModal(`<div class="modal-head"><div><div class="modal-kicker">YUGI MUTO • FRIEND • ORIGINAL-STORY ARC</div><h2>${state.story.ceremonialDone?'The bond endures':'Stand with Yugi'}</h2><p class="modal-sub">${state.story.ceremonialDone?'The Ceremonial Duel is complete. Yugi still leaves the challenge open whenever Ultima wants a rematch.':'Yugi smiles. “You stayed. Whatever happens next, we face it together.”'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<div class="awareness">${esc(npcAwareness(npcById('yugi')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Heart of the Cards</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${state.won.pegasus?'Grandpa is home safe. “He asks about you, you know. He says any friend of mine is welcome at the game shop.”':'Pegasus’s estate remains closed until the Millennium Items answer you. The current puzzle may require tournaments, Shadow Games, and friends across the island.'}</p></div></div>
+      ${storyCtaHtml('yugi')}
       ${relicActions}
-      <div class="duel-actions"><button class="secondary-button" data-duel="yugi">${state.won.yugi?'REMATCH YUGI':'FRIENDLY DUEL WITH YUGI'} • ◈ ${npcById('yugi').rewardMoney}</button>${ceremonialReady?`<button class="primary-button" data-ceremonial-duel>THE CEREMONIAL DUEL • ALL 7 RELICS</button>`:''}${state.story.ceremonialDone?`<span class="tag teal">CEREMONIAL DUEL COMPLETE</span>`:`<span class="tag gold">RELICS ${relicCount()}/7 FOR FINALE</span>`}</div>
+      <div class="duel-actions"><button class="secondary-button" data-duel="yugi">${state.won.yugi?'REMATCH YUGI':'FRIENDLY DUEL WITH YUGI'} • ◈ ${npcById('yugi').rewardMoney}</button>${ceremonialReady?`<button class="primary-button" data-ceremonial-duel>THE CEREMONIAL DUEL • ALL 7 RELICS</button>`:''}${state.story.ceremonialDone?`<span class="tag teal">CEREMONIAL DUEL COMPLETE</span>`:`<span class="tag gold">RELICS ${relicCount()}/7 FOR FINALE${relicCount()===7 && !state.story.sevenRelics ? ' • LAY THEM OUT IN “SEVEN RELICS, ONE TABLE” FIRST' : ''}</span>`}</div>
       <div class="modal-footer"><span class="footer-note">COMPLETED CHAPTERS ${campaignProgress()}/${campaign.length} • GOLDEN PUZZLE ${state.items.puzzle?'HELD':'MISSING'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
   function resolveYugiChoice(tone) {
@@ -658,6 +1464,7 @@
     const defeated = !!state.won.pegasus;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">THE OLD ESTATE • PEGASUS CRAWFORD • ${relicCount()} RELICS ANSWER</div><h2>${defeated ? 'Pegasus’s Game' : ready ? 'The Estate Opens' : 'A Gilded Gate'}</h2><p class="modal-sub">${defeated ? 'Pegasus keeps a careful eye on the Millennium Eye he lost to Ultima, but he honors the rescue of Yugi’s grandfather.' : ready ? 'The gates open for Ultima. Pegasus waits at the far end of a rose-lined table, two decks and a promise on the line.' : 'The estate gate remains sealed. It needs three Millennium Items to open for the rescue duel. A friendly spar is still possible if Ultima wants to test himself.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <div class="npc-layout"><div class="portrait"><span>◉</span><small>PEGASUS</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<div class="awareness">${esc(npcAwareness(npcById('pegasus')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Toon Eye</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${defeated ? 'Grandpa is safe. Returning here after the rescue is a rematch and a chance to defend the Millennium Eye if Pegasus challenges for it.' : 'Defeat Pegasus with three Millennium Items to rescue Yugi’s grandfather and claim the Millennium Eye. Win or lose, every dialogue option with Pegasus is available below.'}</p></div></div>
+      ${storyCtaHtml('pegasus')}
       ${relicActions}
       <div class="duel-actions">${defeated?`<button class="secondary-button" data-duel="pegasus">REMATCH PEGASUS • ◈ ${npcById('pegasus').rewardMoney}</button>`:`<button class="primary-button" data-duel="pegasus" data-friendly="${ready?'':'true'}">${ready?'FACE PEGASUS • RESCUE GRANDPA':'FRIENDLY SPAR WITH PEGASUS'}</button>`}</div>
       ${dialogueChoiceBlock(npcById('pegasus'))}
@@ -804,6 +1611,7 @@
     }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • ${p.name.toUpperCase()} • ${p.ageLabel.toUpperCase()} • CONSENSUAL ROMANCE</div><h2>A moment with ${p.name}</h2><p class="modal-sub">Romance is independent for each partner, gradual, and always Ultima-led. Nothing here is graphic; stopping a private scene leaves it incomplete and revisitable.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p></div></div>
+      ${storyCtaHtml(id)}
       <div class="action-list">
         <div class="action-row"><div class="action-copy"><b>Conversation</b><small>${choices.length?'Choose how Ultima responds. Each response is available once.':'All first conversations shared.'}</small></div>${choices.length?`<div class="romance-options row" style="margin:0">${choices.map(([key,label])=>`<button class="secondary-button" data-romance-choice="${id}" data-choice="${key}">${label}</button>`).join('')}</div>`:''}</div>
         <div class="action-row"><div class="action-copy"><b>Give a gift</b><small>Favored gifts and the Starlight Charm raise affection by 2; other gifts raise it by 1. Cap 5.</small></div></div>${gifts}
@@ -1349,6 +2157,7 @@
     if (ctx.type === 'tournament') tags.push(`<span class="tag gold">${esc(TOURNAMENTS[ctx.tournamentId].short)} • ROUND ${d.round}</span>`);
     if (ctx.type === 'relic') tags.push(`<span class="tag violet">RELIC DUEL • ${esc(relicById(ctx.relic).name.toUpperCase())}</span>`);
     if (ctx.type === 'ceremonial') tags.push('<span class="tag gold">CEREMONIAL DUEL</span>');
+    if (ctx.type === 'story') tags.push('<span class="tag gold">STORY DUEL</span>');
     if (state.deckSealed) tags.push('<span class="tag danger">RESERVE DECK</span>');
     const stakes = ctx.type === 'shadow' ? `<div class="duel-stakes"><b>${ai.name}:</b> ${ai.id === 'special' || d.opponent.id === 'special' ? 'Lose: 20% duel coins and one Millennium Item. Win: coins, rare card, Millennium Ring, and reclaimed items.' : 'Lose: advanced decks sealed. Win: coins, rare card, Millennium Rod, and sealed decks restored.'}</div>` : '';
     const hand = p.hand.map((id,i) => {
@@ -1376,6 +2185,7 @@
     if (!duel) return;
     const d = duel; duel = null;
     const ctx = d.context, npc = ctx.npcId ? npcById(ctx.npcId) : null;
+    if (ctx.type === 'story') return finishStoryDuel(ctx, won);
     if (ctx.type === 'tournament') return finishTournament(ctx, won);
     if (ctx.type === 'ceremonial') {
       if (won) {
@@ -1884,9 +2694,19 @@
   function nearestTarget() {
     let best = null;
     const consider = (dist, max, obj) => {
-      if (dist <= max && (!best || dist < best.dist)) best = Object.assign({dist}, obj);
+      if (dist > max) return;
+      if (!best || dist < best.dist || (obj.priority && dist <= best.dist + 2)) best = Object.assign({dist}, obj);
     };
+    for (const ev of activeStoryEvents()) {
+      const s = storySpotFor(ev);
+      if (!s) continue;
+      const dist = Math.hypot(s.x - state.x, s.y - state.y);
+      consider(dist, 92, {type:'story', id:ev.id, label:s.label, priority:true});
+    }
     for (const n of npcs) {
+      // When an unlocked story beat is anchored to this NPC, the story prompt
+      // takes precedence even as the NPC wanders around their post.
+      if (npcStoryEvent(n.id)) continue;
       const dist = Math.hypot(n.x - state.x, n.y - state.y);
       let label = `Talk to ${n.name}`;
       if (n.partner) label = `Spend time with ${n.name}`;
@@ -1913,7 +2733,8 @@
       return;
     }
     sfx('open');
-    if (t.type === 'npc') openNpc(npcById(t.id));
+    if (t.type === 'story') { sfx('page'); openStoryEvent(t.id); }
+    else if (t.type === 'npc') openNpc(npcById(t.id));
     else if (t.type === 'shop') showShop();
     else if (t.type === 'house') openHouse();
     else if (t.type === 'tournament') showTournamentHub();
@@ -1941,7 +2762,8 @@
       pill.innerHTML = `<kbd>E</kbd><span>${esc(t.label)}</span>`;
     }
     if (touchBtn) {
-      touchBtn.textContent = t.type === 'npc' ? (npcById(t.id)?.partner ? 'TALK' : 'TALK')
+      touchBtn.textContent = t.type === 'story' ? 'STORY'
+        : t.type === 'npc' ? (npcById(t.id)?.partner ? 'TALK' : 'TALK')
         : t.type === 'shop' ? 'SHOP'
         : t.type === 'house' ? 'HOME'
         : t.type === 'tournament' ? 'CIRCUIT'
@@ -2275,6 +3097,24 @@
       return;
     }
     if (has('data-yugi-choice')) { sfx('page'); resolveYugiChoice(get('data-yugi-choice')); return; }
+    if (has('data-open-story')) { sfx('page'); openStoryEvent(get('data-open-story')); return; }
+    if (has('data-story-choice')) {
+      sfx('page');
+      chooseStoryOption(get('data-story-choice'), Number(get('data-beat')), get('data-key'));
+      return;
+    }
+    if (has('data-story-next')) {
+      sfx('page');
+      advanceStory(get('data-story-next'), Number(get('data-beat')), get('data-replay') === '1');
+      return;
+    }
+    if (has('data-story-duel')) { startStoryDuel(get('data-story-duel')); return; }
+    if (has('data-story-back')) {
+      sfx('page');
+      openStoryEvent(get('data-story-back'), Number(get('data-beat')));
+      return;
+    }
+    if (has('data-story-replay')) { sfx('page'); openStoryEvent(get('data-story-replay'), 0, {replay:true}); return; }
     if (has('data-shadow-accept')) {
       const id = get('data-shadow-accept');
       sfx('duel');
