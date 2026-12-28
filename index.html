@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#11151a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0c1518" />
+  <meta name="description" content="Starfall Isles — a mature, consensual open-world deck-dueling RPG starring Ultima." />
   <title>Starfall Isles — Duelist's Crossing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,29 +15,107 @@
   <main class="game-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Starfall Isles home"><span class="brand-mark">✦</span><span>STARFALL <i>ISLES</i></span></a>
-      <div class="location"><span class="live-dot"></span><span id="locationName">CRESCENT HARBOR</span><span class="location-sep">/</span><span class="chapter">DUELIST'S CROSSING</span></div>
-      <div class="top-actions"><button class="icon-button" id="mapButton" aria-label="Open map">⌖</button><button class="icon-button" id="soundButton" aria-label="Toggle sound">♫</button><button class="avatar" title="Duelist profile">K</button></div>
-    </header>
-    <section class="stage">
-      <canvas id="world" aria-label="Explore Starfall Isles using WASD or arrow keys"></canvas>
-      <div class="world-vignette"></div>
-      <div class="hud-top">
-        <div class="player-card"><div class="player-portrait">U</div><div><div class="eyebrow">ROOKIE DUELIST <span class="rank-dot">✦</span></div><strong>ULTIMA</strong><div class="xp-track"><span></span></div></div><div class="level">LV <b>03</b></div></div>
-        <div class="chip-counter"><span class="chip-icon">✦</span><div><small>STAR CHIPS</small><b id="chipCount">02 <em>/ 12</em></b></div><button id="chipHelp" class="help">i</button></div>
+      <div class="location"><span class="live-dot"></span><span id="locationName">CRESCENT HARBOR</span><span class="location-sep">/</span><span class="chapter" id="chapterName">DUELIST'S CROSSING</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="mapButton" aria-label="Open map" title="Map">⌖</button>
+        <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button>
+        <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Sound">♫</button>
+        <span class="avatar" title="Ultima, age 25">U</span>
       </div>
-      <div class="quest-card"><div class="quest-label"><span class="quest-pin">✧</span> CURRENT OBJECTIVE <span class="quest-line"></span></div><h2 id="questTitle">A challenger awaits</h2><p id="questText">Find Mira near the harbor and win your first duel.</p><div class="quest-reward"><span>REWARD</span><span>✦ +2 STAR CHIPS</span></div></div>
-      <div class="minimap-wrap"><div class="minimap-head"><span>ISLE MAP</span><button id="expandMap">↗</button></div><canvas id="minimap" width="160" height="112"></canvas><div class="map-footer"><i></i> CRESCENT HARBOR</div></div>
-      <div class="hint-pill" id="hintPill"><kbd>E</kbd><span>Talk to Mira</span></div>
-      <div class="toast" id="toast"></div>
-      <div class="center-message" id="centerMessage"><div class="msg-glyph">✧</div><span>STAR CHIP FOUND</span><b>+1</b></div>
+    </header>
+
+    <section class="stage" id="stage">
+      <canvas id="world" aria-label="Explore Starfall Isles. Use WASD, arrow keys, or the touch joystick."></canvas>
+      <div class="world-vignette"></div>
+
+      <div class="hud-top">
+        <div class="player-card">
+          <div class="player-portrait">U</div>
+          <div class="player-meta">
+            <div class="eyebrow">DUELIST • AGE 25 <span class="rank-dot">✦</span></div>
+            <strong>ULTIMA</strong>
+            <div class="xp-track"><span id="xpFill"></span></div>
+          </div>
+          <div class="level">LV <b id="levelValue">01</b></div>
+        </div>
+        <div class="wallet">
+          <div class="chip-counter" title="Star Chips are tournament currency only.">
+            <span class="chip-icon">✦</span>
+            <div><small>STAR CHIPS · TOURNAMENTS</small><b id="chipCount">02</b></div>
+            <button id="chipHelp" class="help" aria-label="Star chip help">i</button>
+          </div>
+          <div class="coin-counter" title="Duel winnings spend on cards, gifts, rings, and your home.">
+            <span class="coin-icon">◈</span>
+            <div><small>DUEL COINS</small><b id="moneyCount">120</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quest-card">
+        <div class="quest-label"><span class="quest-pin">✧</span> <span id="questKind">CURRENT OBJECTIVE</span> <span class="quest-line"></span></div>
+        <h2 id="questTitle">A friend in need</h2>
+        <p id="questText">Find Yugi near the harbor square and hear him out.</p>
+        <div class="quest-reward"><span>REWARD</span><span id="questReward">A friend's trust</span></div>
+      </div>
+
+      <div class="minimap-wrap">
+        <div class="minimap-head"><span>ISLE MAP</span><button id="expandMap" aria-label="Expand map">↗</button></div>
+        <canvas id="minimap" width="176" height="120"></canvas>
+        <div class="map-footer"><i></i> <span id="miniLocation">CRESCENT HARBOR</span></div>
+      </div>
+
+      <div class="hint-pill" id="hintPill" hidden><kbd>E</kbd><span>Talk</span></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="touch-controls" id="touchControls">
+        <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="joystick-ring"></div><div class="joystick-knob" id="joystickKnob"></div></div>
+        <button class="touch-action" id="touchAction" aria-label="Interact">TALK</button>
+      </div>
+
       <nav class="bottom-bar">
-        <div class="controls-hint"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>MOVE</span><span class="control-divider"></span><kbd class="key-single">E</kbd><span>INTERACT</span></div>
-        <div class="quick-actions"><button class="action-button active" data-panel="world"><span>⌖</span><small>EXPLORE</small></button><button class="action-button" data-panel="collection"><span>▤</span><small>COLLECTION</small><b id="cardCount">08</b></button><button class="action-button" data-panel="journal"><span>☷</span><small>JOURNAL</small></button></div>
-        <div class="deck-status"><div class="deck-stack"><i></i><i></i><i></i></div><span>ACTIVE DECK</span><b>38 <small>CARDS</small></b></div>
+        <div class="controls-hint">
+          <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>MOVE</span>
+          <span class="control-divider"></span><kbd class="key-single">E</kbd><span>INTERACT</span>
+        </div>
+        <div class="quick-actions">
+          <button class="action-button active" data-panel="world"><span>⌖</span><small>EXPLORE</small></button>
+          <button class="action-button" data-panel="journal"><span>☷</span><small>JOURNAL</small></button>
+          <button class="action-button" data-panel="collection"><span>▤</span><small>DECK</small><b id="cardCount">16</b></button>
+          <button class="action-button" data-panel="relics"><span>◈</span><small>RELICS</small></button>
+          <button class="action-button" data-panel="tournaments"><span>♛</span><small>CIRCUIT</small></button>
+        </div>
+        <div class="deck-status"><div class="deck-stack"><i></i><i></i><i></i></div><span id="activeDeckLabel">ACTIVE DECK</span><b id="deckSize">24 <small>CARDS</small></b></div>
       </nav>
     </section>
   </main>
-  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"></section></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+
+  <div class="start-screen" id="startScreen">
+    <div class="start-panel">
+      <div class="logo-glyph">✧</div>
+      <div class="modal-kicker">AN OPEN-WORLD DUELING RPG • MATURE THEMES • NON-GRAPHIC</div>
+      <h1>STARFALL ISLES</h1>
+      <p class="start-lead">Walk the harbor as <b>Ultima</b>, a 25-year-old duelist with a Gravekeeper and Toon deck. Stand beside Yugi, face Rare Hunters in Shadow Games, earn the seven Millennium Items, build a home, and choose who shares it.</p>
+      <div class="difficulty-picker" aria-label="Difficulty">
+        <span class="picker-label">DIFFICULTY</span>
+        <div class="difficulty-options" id="difficultyOptions">
+          <button class="diff-button" data-difficulty="story">STORY<small>Forgiving</small></button>
+          <button class="diff-button active" data-difficulty="standard">STANDARD<small>Balanced</small></button>
+          <button class="diff-button" data-difficulty="veteran">VETERAN<small>Sharp decks</small></button>
+          <button class="diff-button" data-difficulty="shadow">SHADOW<small>Harsh stakes</small></button>
+        </div>
+      </div>
+      <div class="start-actions">
+        <button class="primary-button" id="continueButton" hidden>CONTINUE JOURNEY →</button>
+        <button class="primary-button" id="newGameButton">BEGIN NEW JOURNEY →</button>
+      </div>
+      <div class="fine-print">WASD / ARROWS / TOUCH JOYSTICK TO WALK · E TO INTERACT · ALL QUESTS AVAILABLE ANY TIME</div>
+    </div>
+  </div>
+
   <script src="game.js"></script>
 </body>
 </html>
