@@ -141,22 +141,395 @@
       unique:'“The circuit remembers every champion. It also remembers every duelist who earned the crowd.”'}
   ];
   const npcById = id => npcs.find(n => n.id === id);
+
+  // Per-character voice: greetings, permanent-choice replies, and duel lines.
+  const NPC_DIALOGUE = {
+    ivy: {
+      hello: '“Welcome in. Cards on the left, promises on the right, and don’t touch the till unless you’re paying.”',
+      duel: '“If you beat me, I’ll pretend the shop discount was your idea.”',
+      good: 'Ivy shakes her head with a fond smile. “You’re going to make me go soft. Take the charm—and don’t argue.”',
+      neutral: 'Ivy slides 65 coins across the counter. “Fair trade, fair books. I can live with that.”',
+      bad: 'Ivy watches the coins disappear into Ultima’s palm. “You drive a hard bargain. I’ll remember the sound of it.”',
+      win: 'Ivy taps the counter twice. “Fine. You’re as good as the gossip says. Buy something.”',
+      lose: 'Ivy smirks. “Come back when your deck’s had a meal.”'
+    },
+    rowan: {
+      hello: '“Gravekeeper trial rules: patience, position, and no blinking when the tomb opens.”',
+      duel: '“Let’s see whether your Necrovalley holds longer than mine.”',
+      good: '“You’d really do that?” Rowan straightens and offers a hand. “Then I’ll guard your flank in the next trial.”',
+      neutral: '“A clean exchange,” Rowan says, counting the coins. “No hard feelings.”',
+      bad: 'Rowan’s jaw sets. “I’ll pay. But don’t call it a favor.”',
+      win: 'Rowan bows. “Your valley is deeper than mine. I’ll study that match.”',
+      lose: 'Rowan allows a thin smile. “Tomb discipline. Remember it.”'
+    },
+    jax: {
+      hello: '“Toon World’s a stage, and I’m the one who decides when the curtain drops.”',
+      duel: '“Hope you like slapstick. My Toons play rough.”',
+      good: '“Free help? From you?” Jax laughs. “Okay, now I have to see what the catch is. Take the charm.”',
+      neutral: '“Coin for company,” Jax says. “Fair. I’ll write a song about it anyway.”',
+      bad: 'Jax twirls a card between his fingers. “Sharp. I’ll remember the edge, even if I laugh later.”',
+      win: 'Jax sweeps an imaginary hat off his head. “Bravo. You earned that bow.”',
+      lose: 'Jax grins. “Stick around. The show’s better from the audience.”'
+    },
+    sol: {
+      hello: '“The pines keep their own counsel. I just keep the lanterns dry.”',
+      duel: '“Old watch against young road. Let’s see who blinks first.”',
+      good: 'Sol pauses, then nods once. “That’s the kind of help that keeps a watch going. Here.”',
+      neutral: '“A fair arrangement,” Sol says, sliding the coins over. “Debts are lighter when they’re named.”',
+      bad: 'Sol’s eyes narrow. “You take, and you call it a favor. The pines will remember your footsteps.”',
+      win: 'Sol sets his lantern down. “Good. The road’s safer when the watch breeds new watchmen.”',
+      lose: 'Sol offers a hand up. “The night doesn’t end at one fall. Catch your breath.”'
+    },
+    mai: {
+      hello: '“Let me guess. You’re here to see whether I’m as good as the harbor says. I am.”',
+      duel: '“Harpies don’t wait for permission. Keep up.”',
+      good: 'Mai raises an eyebrow. “No price. Huh. I’ll stop assuming everyone’s selling something—for today.”',
+      neutral: 'Mai flicks a coin and catches it. “Clear terms. I like clear terms.”',
+      bad: 'Mai’s smile sharpens. “You’re quick to name a price when it’s someone else’s need.”',
+      win: 'Mai rests a hand on her hip. “Not bad. You made me work for that.”',
+      lose: 'Mai flips her hair. “Wind wins today. Tomorrow I might be bored enough to let you try again.”'
+    },
+    tea: {
+      hello: '“I’m not just here to cheer. I play too, and I’ve got a mean habit of surviving bad hands.”',
+      duel: '“Don’t go easy just because we’re friends. I’ll notice.”',
+      good: 'Téa beams. “That’s the Ultima I know. Take this—and I mean it.”',
+      neutral: 'Téa tucks the payment away. “Fair trade between friends is still fair. I respect that.”',
+      bad: 'Téa’s smile fades. “I’ll pay. I just wish you hadn’t made it a transaction.”',
+      win: 'Téa laughs. “Okay, that was a great duel. Rematch when I’ve rebuilt my deck?”',
+      lose: 'Téa offers a handshake. “You made me think on every turn. I’ll get you next time.”'
+    },
+    joey: {
+      hello: '“Brooklyn’s finest, right here. You want a duel or a story? Either way, I win.”',
+      duel: '“Alright, Ultima. Show me what the harbor’s been talking about!”',
+      good: 'Joey claps Ultima on the shoulder. “See? That’s what friends do. Here—don’t say I never gave you anything.”',
+      neutral: 'Joey counts out the coins. “Fair’s fair. Just don’t make me do math again.”',
+      bad: 'Joey’s grin turns flat. “Wow. Okay. I’ll pay. But we’re not square after this.”',
+      win: 'Joey pumps a fist. “That was awesome! You’ve got guts, Ultima.”',
+      lose: 'Joey grins. “Ha! Told ya. Buy me a drink and we’ll call it even.”'
+    },
+    tristan: {
+      hello: '“I’m not the loudest duelist on the island. I’m just the one who’s still standing at the end.”',
+      duel: '“Steady wins. You’ll see.”',
+      good: 'Tristan nods slowly. “You didn’t have to do that. That’s exactly why I’m giving you this.”',
+      neutral: 'Tristan takes the coins without complaint. “Clean, simple, done. I can work with that.”',
+      bad: 'Tristan’s expression hardens. “I’ll pay. But I’ll be watching how you handle the next person who needs help.”',
+      win: 'Tristan dips his head. “You earned that. Good match.”',
+      lose: 'Tristan grins faintly. “Told you. Steady wins.”'
+    },
+    yugi: {
+      hello: '“Hey, Ultima. Grandpa was asking about you. And the Puzzle has been humming all morning.”',
+      duel: '“Let’s give them a duel worth remembering.”',
+      win: '“That was incredible. I could feel every card you played.”',
+      lose: '“Another duel, then. I’m not going anywhere.”'
+    },
+    pegasus: {
+      hello: '“Do come in. I’ve set out two cups, one deck, and a great many regrets.”',
+      duel: '“Shall we play the game we love? I promise to be entertaining.”',
+      win: '“Ah. A duelist after my own heart. You have earned your answers.”',
+      lose: '“Not yet, I’m afraid. But the door isn’t closed.”'
+    },
+    hunter: {
+      hello: '“You’re either brave or you haven’t read the rules. I respect both.”',
+      duel: '“Your deck against mine. Let the shadow keep what it wins.”',
+      win: '“Impossible. You cheated the shadow.”',
+      lose: '“The shadow remembers, Ultima. Your decks are mine until you earn them back.”'
+    },
+    special: {
+      hello: '“Arcana, at your service. The best prizes always have sharp edges.”',
+      duel: '“Let’s raise the stakes until the room stops spinning.”',
+      win: '“A rare defeat. How delightfully uncomfortable.”',
+      lose: '“The house takes its due. Don’t worry—I’ll keep it warm.”'
+    },
+    steward: {
+      hello: '“The Starfall Circuit is open. Star Chips to enter, nerves to finish.”',
+      duel: '“As Steward, I must remind you I’m not required to go easy.”',
+      win: '“A fine exhibition. The crowd will remember it.”',
+      lose: '“The circuit rewards preparation. Return when yours is complete.”'
+    }
+  };
+
+  // Lines change as the story advances so the harbor feels like it is reacting.
+  const NPC_BANTER = {
+    ivy: {
+      start: '“First rule of the shop: duel coins only. Star Chips are for the tournament bracket, not my till.”',
+      mid: '“Word is you spoke the Harbor Oath. I’ve had three people ask if I’m hiring bodyguards. I told them to buy cards instead.”',
+      lamps: '“The lighthouse has been burning all night. Folks say it’s the tide. I say a light like that has a person behind it.”',
+      covenant: '“You renewed the covenant and all you brought back was a card? Put it behind glass and tell the story right.”'
+    },
+    rowan: {
+      start: '“The Gravekeeper tomb doesn’t open for tourists. Show me your valley first.”',
+      mid: '“A Harbor Oath is only a promise. A trial is a promise with proof.”',
+      lamps: '“Necrovalley’s keeper has been quiet since the beacon lit. That’s not peace. That’s listening.”',
+      covenant: '“You’ve walked the Archive and come back with your deck. I’d ask for details, but some doors should stay secret.”'
+    },
+    jax: {
+      start: '“Toon World runs on timing. Miss a beat and the whole crowd turns on you.”',
+      mid: '“Harbor Oath, huh? Sounds like a long-running show. Try not to drop the curtain early.”',
+      lamps: '“The Star Shrine lamp lit up gold the other night. Even my Toons went quiet.”',
+      covenant: '“Tell me the Archive had a stage. No stage? Tragic. I would have booked it.”'
+    },
+    sol: {
+      start: '“The shrine lamp’s been dark since before I took the watch. Keep your path steady and the hill will meet you.”',
+      mid: '“The lamps listen, Ultima. When you speak to one, speak like it can answer.”',
+      lamps: '“Three lamps burning. Three old promises keeping their word. That’s rarer than treasure.”',
+      covenant: '“The first promise held. I’ll keep the lanterns trimmed a while longer—someone has to teach the next watch.”'
+    },
+    mai: {
+      start: '“Harpies don’t follow oaths. They follow whoever gives them the best fight.”',
+      mid: '“That Harbor Oath was sweet. Sweet doesn’t win a tournament, but it fills the seats.”',
+      lamps: '“I saw the beacon catch from the terrace. Made me want to duel somebody. You’ll do.”',
+      covenant: '“The harbor looks different when it’s not hiding. So do a few of the people in it.”'
+    },
+    tea: {
+      start: '“Yugi’s been carrying a lot on his own. If you’re stepping beside him, step all the way.”',
+      mid: '“The Harbor Oath was good, Ultima. Now I want to see you keep it when it’s boring and expensive.”',
+      lamps: '“Every lamp you light makes the harbor feel a little less dark. I’m glad you’re the one doing it.”',
+      covenant: '“You chose a future for the Archive and came back to tell us. That’s what friends do.”'
+    },
+    joey: {
+      start: '“I don’t trust anyone who talks about ‘the rules’ without looking me in the eye. You’re okay so far.”',
+      mid: '“That oath was solid. Just don’t let it turn into one of those speeches nobody remembers the morning after.”',
+      lamps: '“Three lamps, one harbor. I’d call that a winning streak.”',
+      covenant: '“You know what the best part of saving the island is? Breakfast after.”'
+    },
+    tristan: {
+      start: '“The docks have been quiet. Quiet like a held breath. Keep your eyes up.”',
+      mid: '“You made a promise in front of everybody. I’ll take that at face value until somebody shows me otherwise.”',
+      lamps: '“The night watch has been easier since the lamps came back on. I owe you a coffee.”',
+      covenant: '“You did the hard part. The ordinary mornings are the reward. Don’t waste them.”'
+    },
+    yugi: {
+      start: '“Grandpa always said the first duel of a friendship is the hardest. He was right.”',
+      mid: '“The Puzzle feels warmer since the Harbor Oath. I think it likes having a table full of friends.”',
+      lamps: '“Every time a lamp lights, the Puzzle hums a note. I’m starting to learn the song.”',
+      covenant: '“We changed the island. Now we get to find out what ordinary life feels like on top of it.”',
+      epilogue: '“Same time tomorrow? I’m serious. Bring a deck.”'
+    },
+    pegasus: {
+      start: '“The estate is very quiet without guests. You’ll have to forgive my enthusiasm when the gate finally opens.”',
+      mid: '“I hear you have been making promises beside the harbor. Do bring one when you visit.”',
+      lamps: '“The roses have been blooming since the lamps came on. I choose to believe the flowers know.”',
+      covenant: '“You held a future in your hands and chose to share it. I find I sleep better knowing that.”'
+    },
+    hunter: {
+      start: '“Stakes are simple out here: your deck against mine. Refusing is also an answer.”',
+      mid: '“You keep collecting relics and friends. Rare Hunting used to be easier before people started trusting each other.”',
+      lamps: '“The lights are bad for shadow games. The shadows keep their edges.”',
+      covenant: '“The shadow is quieter now. I don’t like it.”'
+    },
+    special: {
+      start: '“I do hope you’ll accept my game. The best treasures are won with something at stake.”',
+      mid: '“You’ve been busy. I can smell the relics from here. Do save one for me.”',
+      lamps: '“Three lamps burning and a regent waiting. How theatrical.”',
+      covenant: '“You changed the rules of the house. I’ll have to find a new game.”'
+    },
+    steward: {
+      start: '“The Harbor Rookie Cup is open to anyone with Star Chips and nerve.”',
+      mid: '“The crowd’s louder this week. Winning does that.”',
+      lamps: '“Three lamps lit and a champion circuit running. The island hasn’t been this lively in years.”',
+      covenant: '“Every champion gets a plaque. Yours will need a longer wall.”'
+    }
+  };
+
+  const PARTNER_BANTER = {
+    mira: {
+      start: '“The harbor’s old maps don’t show the Dark Ruins half so clearly as a lantern at night. Walk with me sometime.”',
+      early: '“You’re still here. Good. I was starting to think I’d charted you as a passing storm.”',
+      mid: '“I keep thinking about the Harbor Oath when I draw the shoreline. A map is a promise too, you know.”',
+      lamps: '“I saw the beacon light from the pier. I’ve never been so glad to be wrong about a forecast.”',
+      covenant: '“You came back from the Archive with the same hands and a steadier voice. I like that.”',
+      epilogue: '“Morning, Ultima. The tide’s low and the kettle’s on. Stay a while.”'
+    },
+    whimsy: {
+      start: '“Toon World’s more fun when someone real is watching. Don’t tell the cards I said that.”',
+      early: '“You keep showing up. Most people only visit the fun parts of me.”',
+      mid: '“That Harbor Oath had rhythm. If I’d written it, I’d have added more confetti.”',
+      lamps: '“The Star Shrine lamp sang when it lit. I drew a little star in the margin of the sky to celebrate.”',
+      covenant: '“You chose a story that lets people surprise you. Even a Toon can’t ask for more than that.”',
+      epilogue: '“Same ink, same sky, same you. I’m glad I stayed.”'
+    },
+    necrova: {
+      start: '“The valley is quiet tonight. Quiet is not the same as empty.”',
+      early: '“You walk softly for someone who carries so many voices.”',
+      mid: '“The Harbor Oath reached even the old cemetery. The dead appreciate being remembered in daylight.”',
+      lamps: '“The three lights are steady. I have not seen the valley this calm since before the Archive woke.”',
+      covenant: '“You touched the first promise and did not flinch. I will remember that, even after the lamps burn low.”',
+      epilogue: '“The morning is yours, Ultima. I am simply glad to stand in it with you.”'
+    }
+  };
+
+  const PARTNER_DUEL_LINES = {
+    mira: '“Let’s see if you can keep up with a cartographer’s eye.”',
+    whimsy: '“I hope you like surprises. My Toons certainly do.”',
+    necrova: '“Necrovalley remembers every challenger. Let us make this one worth remembering.”'
+  };
+
+  function dialogueStage() {
+    if (state.story.epilogueDone) return 'epilogue';
+    if (state.story.covenantDone) return 'covenant';
+    if (state.story.starfallBegins || (state.story.lampsLit || 0) > 0) return 'lamps';
+    if (state.story.harborOath || state.story.ringWhisper || state.story.keeperWarning || state.story.rodWhisper) return 'mid';
+    if (state.story.yugi) return 'early';
+    return 'start';
+  }
+  function npcBanter(id) {
+    const lines = NPC_BANTER[id];
+    if (!lines) return '';
+    const stage = dialogueStage();
+    if (lines[stage]) return lines[stage];
+    if (stage === 'epilogue') return lines.covenant || lines.lamps || lines.mid || lines.start || '';
+    if (stage === 'covenant') return lines.lamps || lines.mid || lines.start || '';
+    if (stage === 'lamps') return lines.mid || lines.start || '';
+    if (stage === 'mid') return lines.mid || lines.start || '';
+    return lines.start || '';
+  }
+  function partnerBanter(id) {
+    const lines = PARTNER_BANTER[id];
+    if (!lines) return '';
+    const stage = dialogueStage();
+    return lines[stage] || (stage === 'epilogue' ? lines.covenant : stage === 'covenant' ? lines.lamps : stage === 'lamps' ? lines.mid : stage === 'mid' ? lines.early : stage === 'early' ? lines.start : '') || lines.start || '';
+  }
+
   const PARTNER_IDS = ['mira', 'whimsy', 'necrova'];
   const PARTNERS = [
     {id:'mira', name:'Mira', art:'✧', tone:'moonlit', ageLabel:'25', favorGift:'bloom',
       intro:'Mira leans on the harbor rail, the moon behind her. “Ultima, I’m glad you came back. We’ve still got plenty to discover.”',
-      lines:{honest:'“I like how straightforward you are. It makes it easy to trust you.”', shared:'“You always find a way to make a duel feel like an adventure.”', flirt:'“Careful, Ultima. Keep looking at me like that and I might start hoping you mean it.”'},
+      lines:{honest:'“I like how straightforward you are. It makes it easy to trust you.” Mira tucks a loose strand of hair behind her ear. “I’m trying to be just as honest back. It’s harder than it looks.”', shared:'“You always find a way to make a duel feel like an adventure.” She laughs. “Most people only see the cards. You see the story.”', flirt:'“Careful, Ultima. Keep looking at me like that and I might start hoping you mean it.” She does not look away.'},
       date:'Mira walks beside you, sharing stories between the passing waves.'},
     {id:'whimsy', name:'Whimsy', art:'☼', tone:'rose', ageLabel:'Adult spirit', favorGift:'quill',
       intro:'Whimsy flickers into view inside a swirl of bright ink. “You can see me. Good. I was starting to think I’d have to throw a card at your head.”',
-      lines:{honest:'“You listen like I’m a person, not a trick. I won’t forget that.”', shared:'“Toon World is more fun when you’re the one playing.”', flirt:'“Oh, charming and sincere. Dangerous combination, Ultima.”'},
+      lines:{honest:'“You listen like I’m a person, not a trick. I won’t forget that.” She spins a little ink star between her fingers. “Most people never get past the paint.”', shared:'“Toon World is more fun when you’re the one playing.” She grins. “You play like someone who actually enjoys the joke.”', flirt:'“Oh, charming and sincere. Dangerous combination, Ultima.” Her ink brightens at the edges. “I might have to keep you.”'},
       date:'Whimsy drifts beside you, drawing little stars in the air as you walk.'},
     {id:'necrova', name:'Necrova', art:'☥', tone:'violet', ageLabel:'Adult spirit', favorGift:'lily',
       intro:'Necrova waits beneath the old stone arch, still as dusk. “Only you hear the valley breathe. I do not take that trust lightly.”',
-      lines:{honest:'“There is honesty in your voice. The dead value that more than promises.”', shared:'“Necrovalley is quiet with you near. I find I do not mind sharing the silence.”', flirt:'“You are bold to look at a keeper of graves that way. I am... not offended.”'},
+      lines:{honest:'“There is honesty in your voice. The dead value that more than promises.” Necrova’s gaze softens by a degree. “Promises are rarer in the valley than most believe.”', shared:'“Necrovalley is quiet with you near. I find I do not mind sharing the silence.” She looks toward the graves. “It has been a long time since silence felt like company.”', flirt:'“You are bold to look at a keeper of graves that way. I am... not offended.” A dry warmth enters her voice. “Do not mistake that for indifference.”'},
       date:'Necrova walks close beside you, her cloak brushing the quiet path.'}
   ];
   const partnerInfo = id => PARTNERS.find(p => p.id === id);
+
+  const PARTNER_DATE_DIALOGUE = {
+    mira: {
+      pier: [
+        ['Mira', '“I used to chart this pier every morning before the fog lifted. I never had a reason to stay until now.”'],
+        ['Ultima', '“Then tonight we’ll stay until the lanterns go out.”'],
+        ['Mira', '“Careful. I might hold you to that.”']
+      ],
+      garden: [
+        ['Mira', '“Look at the lanterns. Every one of them is somebody’s promise to come back.”'],
+        ['Ultima', '“Which one is yours?”'],
+        ['Mira', '“The one right behind us. I’m making it now.”']
+      ],
+      cafe: [
+        ['Mira', '“Two teas, and something sweet. You pick. I want to see what you think I’d like.”'],
+        ['Ultima', '“Cinnamon... and a second cup. In case we stay a while.”'],
+        ['Mira', '“You read maps and people. Noted.”']
+      ],
+      terrace: [
+        ['Mira', '“The tidepools keep little skies in them. It’s like having a dozen maps in the palm of your hand.”'],
+        ['Ultima', '“Which one are we in?”'],
+        ['Mira', '“Whichever one has you in it.”']
+      ]
+    },
+    whimsy: {
+      pier: [
+        ['Whimsy', '“The moon’s doing that silver-ink thing on the water. If I were a better Toon, I’d paint it.”'],
+        ['Ultima', '“It looks pretty good from here.”'],
+        ['Whimsy', '“Flatterer. Do it again.”']
+      ],
+      garden: [
+        ['Whimsy', '“Fireflies are just tiny lanterns that forgot to be cards. I love them.”'],
+        ['Ultima', '“Do Toons have fireflies?”'],
+        ['Whimsy', '“We have whatever we decide to keep. I’m keeping tonight.”']
+      ],
+      cafe: [
+        ['Whimsy', '“I don’t actually eat, but I love ordering. It makes me feel real.”'],
+        ['Ultima', '“Then order two of whatever looks fun.”'],
+        ['Whimsy', '“You’re going to be a terrible influence. Good.”']
+      ],
+      terrace: [
+        ['Whimsy', '“Look—the pools are showing my stars back to me.”'],
+        ['Ultima', '“Maybe they wanted to see you too.”'],
+        ['Whimsy', '“That’s the nicest thing anyone’s said to me in a tidepool.”']
+      ]
+    },
+    necrova: {
+      pier: [
+        ['Necrova', '“The moon on the water is almost like a lamp left burning for the dead.”'],
+        ['Ultima', '“Do they need a light to find their way?”'],
+        ['Necrova', '“They need to know they are remembered. Tonight it is enough.”']
+      ],
+      garden: [
+        ['Necrova', '“Flowers grow so stubbornly over old ground. I find that comforting.”'],
+        ['Ultima', '“Life keeps choosing the same place to begin again.”'],
+        ['Necrova', '“Yes. I am glad I am not the only one who sees it.”']
+      ],
+      cafe: [
+        ['Necrova', '“I do not often drink tea among the living. It tastes like a morning I once knew.”'],
+        ['Ultima', '“Then we’ll make a new one.”'],
+        ['Necrova', '“You say that so easily. I am beginning to believe you.”']
+      ],
+      terrace: [
+        ['Necrova', '“The tidepools are mirrors the sea cannot break. I used to come here to remember what I looked like.”'],
+        ['Ultima', '“And now?”'],
+        ['Necrova', '“Now I come to see who I am becoming.”']
+      ]
+    }
+  };
+
+  const PARTNER_SCENE_VOICE = {
+    mira: [
+      'Mira sets two cups on the rail and draws you gently into the lantern light. “I’ve been hoping for a quiet evening like this. Stay close?”',
+      'Mira traces the rim of her cup, listening. “Tell me what you’re thinking. I want the real answer, not the polished one.”',
+      'Mira laughs softly against your shoulder. “You make it easy to be myself. That’s rarer than any treasure I’ve charted.”',
+      'Mira tucks her hand into yours. “Let’s keep this one. Not as a secret—just as ours.”'
+    ],
+    whimsy: [
+      'Whimsy settles beside you in a drift of warm ink-light. “I can turn off the show for a while, if you want. Just be here?”',
+      'Whimsy listens without a single joke, then smiles. “You know what’s strange? I don’t feel like I have to perform with you. Tell me what you’re thinking.”',
+      'Whimsy laughs, bright and unguarded, and the ink-motes around her turn gold. “I like this version of us. Quiet, and real, and ours.”',
+      'Whimsy curls close, her glow soft as a low lantern. “I’m glad I stayed. I’m glad you saw me. Let’s keep tonight.”'
+    ],
+    necrova: [
+      'Necrova sets her grave-mist aside and sits beside you, still as evening. “I have not wanted quiet company in a long time. Stay near?”',
+      'Necrova listens with the gravity she gives an oath. “You do not have to be certain with me. Tell me what is in your heart, and I will hold it gently.”',
+      'Necrova’s cool hand finds yours, her voice low and warm. “You make the quiet feel like a place I could belong. I had forgotten that feeling.”',
+      'Necrova rests her forehead gently against yours. “Whatever comes after tonight, this was chosen freely. I will treasure that.”'
+    ]
+  };
+
+  const PARTNER_STORY = {
+    mira: {
+      proposal: 'Ultima opens the ring box. “Mira, I want a future where we choose each other openly—not because a card or relic says so, but because we both mean it. Will you marry me?”\n\nMira’s eyes shine in the harbor light. “Yes. I want that too—if we keep choosing it every day.”',
+      accepted: 'Mira looks at the ring on her hand, then at Ultima, and laughs softly. “I meant every word. Every day, Ultima.”',
+      vows: 'Ultima: “Mira, you taught me that a map is a promise. I promise to keep choosing you—through every low tide and every open road.”\n\nMira: “Ultima, I promise to chart the future beside you, not for you. Wherever we go, I’ll choose you again.”',
+      weddingScene: 'Ultima and Mira exchange vows beside the harbor as the evening lights come on. Yugi cheers loudest. Mira laughs through her vows, squeezes Ultima’s hands, and the two of them step into married life as equals.',
+      familyTalk: 'Mira sets down her compass. “I’ve been thinking about the Family Room. If we adopt, I want the child to set the pace. No pressure—just a home where they’re safe and free to be themselves.”',
+      adoptNote: 'Ultima and Mira begin the careful adoption process with trusted adult guardians. Mira clears a shelf for books and a second chair by the window. “Whenever they’re ready,” she says. “We’ll be here.”',
+      mentorNote: 'Ultima and Mira begin the adoption process and open the cottage to a young duelist for supervised, age-appropriate mentorship. Mira grins. “They can help me draw maps. You can teach them how to lose gracefully.”'
+    },
+    whimsy: {
+      proposal: 'Ultima opens the ring box. “Whimsy, I want a future where we choose each other openly—not because a card or relic says so, but because we both mean it. Will you marry me?”\n\nWhimsy’s ink swirls bright and still. “Yes—not because a card says so. Because I want to build a life with you, with my own voice.”',
+      accepted: 'Whimsy turns the ring in the light and grins. “Look at that. Real gold, real promise, real me. I’m saying yes again, for the record.”',
+      vows: 'Ultima: “Whimsy, you are not a trick or a card. You are a person I choose. I promise to keep choosing you, in every form, on every stage.”\n\nWhimsy: “Ultima, I promise to keep being wholly myself beside you—and to keep surprising you.”',
+      weddingScene: 'Ultima and Whimsy exchange vows beneath a swirl of warm ink-light. She laughs through her tears and remains wholly herself as a spirit for now. The Incarnation Quest is open to them whenever she freely chooses it.',
+      incarnationTalk: 'Whimsy studies her translucent hands. “If I do this, I want it to be my choice. Not a reward. Not a card effect. Mine.”\n\nUltima: “Always. You tell me when.”',
+      incarnationScene: 'The Bonded Incarnation Rite answers Whimsy’s choice. Light and ink gather into a warm, living form; she takes Ultima’s hands with a laugh of wonder. “Still me,” she says, testing her own voice. “Still me—and now I can hold your hand for real.” The Millennium Item witnesses her freedom rather than owning it.',
+      familyTalk: 'Whimsy sits cross-legged on the Family Room rug, drawing tiny stars between her fingers. “I want to be the kind of grown-up who makes room for a kid to be strange and safe and loud. Adoption, mentorship—whatever we choose, we choose it together. And I promise not to turn bedtime into a toon gag. Mostly.”',
+      adoptNote: 'Ultima and Whimsy begin the careful adoption process with trusted adult guardians, keeping the child’s dignity and pace at the center. Whimsy paints a small star on the Family Room ceiling. “For whoever needs a light,” she says.',
+      mentorNote: 'Ultima and Whimsy begin the adoption process and welcome a young duelist into a supervised, age-appropriate mentorship. Whimsy’s eyes sparkle. “I’ll teach them card tricks. You teach them how to be kind when they lose.”'
+    },
+    necrova: {
+      proposal: 'Ultima opens the ring box. “Necrova, I want a future where we choose each other openly—not because a card or relic says so, but because we both mean it. Will you marry me?”\n\nNecrova’s voice is steady as stone. “Yes, Ultima. I have stood at the edge of many endings. I choose this beginning.”',
+      accepted: 'Necrova lifts her hand and watches the ring catch the lantern light. “I have heard many vows in the valley. Yours is the first I have wanted to answer.”',
+      vows: 'Ultima: “Necrova, I do not fear the valley with you beside me. I promise to choose you, in life and in whatever comes after.”\n\nNecrova: “Ultima, I promise to walk beside you with my own will and my own name. I choose you.”',
+      weddingScene: 'Ultima and Necrova speak their vows beneath the old stone arch, her voice steady and her choice her own. She remains wholly herself as a spirit for now. The Incarnation Quest is open to them whenever she freely chooses it.',
+      incarnationTalk: 'Necrova looks toward the old stone arch, then back at Ultima. “A body is not a cage if it is chosen. I want hands to hold yours, a voice that carries across a room. I choose this.”\n\nUltima: “Then we do it together.”',
+      incarnationScene: 'The Bonded Incarnation Rite answers Necrova’s choice. Grave-mist and gold light fold into a steady, living form; she takes Ultima’s hands and smiles in the same familiar voice. “Still myself,” she says softly. “Still choosing you.” The relic witnesses her freedom rather than owning it.',
+      familyTalk: 'Necrova folds her hands in her lap. “Children should not be taught to fear the dark. If we adopt, I want them to know they are safe and free to ask questions. Whatever path we choose, we walk it with them—at their pace.”',
+      adoptNote: 'Ultima and Necrova begin the careful adoption process with trusted adult guardians. Necrova sets a small night-light in the Family Room. “So they can find their way to us,” she says.',
+      mentorNote: 'Ultima and Necrova begin the adoption process and welcome a young duelist into a supervised, age-appropriate mentorship. Necrova nods once. “I will teach them that quiet is not the same as empty.”'
+    }
+  };
 
   const RELICS = [
     {id:'puzzle', name:'Millennium Puzzle', glyph:'△', alter:'The Nameless Pharaoh', itemEcho:'A golden eye opens, and a young, ancient voice asks what Ultima intends to protect.', talking:'“A friend asked for your help, and you answered. That is how every true story begins.”', replies:{stand:'“I decide my own path. I’ll hear you, but I won’t be moved without reason.” The Pharaoh sounds pleased. “Good. Freedom is the first thing worth protecting.”', counsel:'“What do you see in the road ahead?” The Pharaoh answers, “A choice that costs something. Choose the person you can be afterward.”', doubt:'“I am not sure I’m strong enough for all of this.” The Pharaoh answers, “Strength is a habit. Start with the next kind thing.”'}, desc:'Alter ego of the Puzzle. It can speak to Ultima, never control him.'},
@@ -189,23 +562,23 @@
     rookie:{id:'rookie', name:'Harbor Rookie Cup', short:'ROOKIE CUP', entryChips:2, prizeChips:3, prizeMoney:240, item:'key', prizeCard:19,
       desc:'A three-round opener for new circuit duelists. Star Chips are required to enter and the winner earns tournament chips, coins, and the Millennium Key.',
       rounds:[
-        {id:'rookie1', name:'Dockhand Duelist', theme:'warrior', passive:{name:'Dockside Grit', type:'lp', value:300, desc:'+300 LP.'}, rewardMoney:45},
-        {id:'rookie2', name:'Harbor Regular', theme:'wind', passive:{name:'Salt Breeze', type:'atk', value:100, desc:'+100 ATK.'}, rewardMoney:55},
-        {id:'rookie3', name:'Cup Finalist Mira', theme:'toon', passive:{name:'Harbor Resolve', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:70}
+        {id:'rookie1', name:'Dockhand Duelist', theme:'warrior', passive:{name:'Dockside Grit', type:'lp', value:300, desc:'+300 LP.'}, rewardMoney:45, duelLine:'“I load cargo all day. Carrying this match should be easy.”'},
+        {id:'rookie2', name:'Harbor Regular', theme:'wind', passive:{name:'Salt Breeze', type:'atk', value:100, desc:'+100 ATK.'}, rewardMoney:55, duelLine:'“Wind’s off the water today. Hope your deck likes rough weather.”'},
+        {id:'rookie3', name:'Cup Finalist Mira', theme:'toon', passive:{name:'Harbor Resolve', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:70, duelLine:'“I charted every turn of this bracket. Let’s see if you can surprise me.”'}
       ]},
     shrine:{id:'shrine', name:'Shrine Invitational', short:'SHRINE INVITATIONAL', entryChips:3, prizeChips:4, prizeMoney:380, item:'scale', prizeCard:25,
       desc:'Three veteran rounds at the old shrine. Entry costs Star Chips; victory awards the Millennium Scale and a rare card.',
       rounds:[
-        {id:'shrine1', name:'Shrine Acolyte', theme:'magic', passive:{name:'Candlelight', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:60},
-        {id:'shrine2', name:'Gravekeeper Warden', theme:'grave', passive:{name:'Warden’s Oath', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:75},
-        {id:'shrine3', name:'High Priestess Solenne', theme:'wind', passive:{name:'Sky Choir', type:'draw', value:1, desc:'Draw +1 at duel start.'}, rewardMoney:95}
+        {id:'shrine1', name:'Shrine Acolyte', theme:'magic', passive:{name:'Candlelight', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:60, duelLine:'“I lit a candle for your deck. Then I decided to beat it anyway.”'},
+        {id:'shrine2', name:'Gravekeeper Warden', theme:'grave', passive:{name:'Warden’s Oath', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:75, duelLine:'“The valley does not open for the impatient. Show me your patience.”'},
+        {id:'shrine3', name:'High Priestess Solenne', theme:'wind', passive:{name:'Sky Choir', type:'draw', value:1, desc:'Draw +1 at duel start.'}, rewardMoney:95, duelLine:'“The shrine has heard many champions. Let us hear what your story sounds like.”'}
       ]},
     champions:{id:'champions', name:'Champions Circuit', short:'CHAMPIONS CIRCUIT', entryChips:4, prizeChips:6, prizeMoney:650, item:'tauk', prizeCard:31,
       desc:'The island’s toughest bracket. Entry costs Star Chips; the champion claims the Millennium Tauk and a Legendary card.',
       rounds:[
-        {id:'champ1', name:'Circuit Contender', theme:'dragon', passive:{name:'Dragon’s Roar', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:85},
-        {id:'champ2', name:'Rare Hunter Ace', theme:'rare', passive:{name:'Hunter’s Edge', type:'energy', value:1, desc:'+1 energy each turn.'}, rewardMoney:100},
-        {id:'champ3', name:'Grand Champion Orion', theme:'magic', passive:{name:'Crown Aura', type:'lp', value:600, desc:'+600 LP and +100 ATK.'}, rewardMoney:130}
+        {id:'champ1', name:'Circuit Contender', theme:'dragon', passive:{name:'Dragon’s Roar', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:85, duelLine:'“Every champion starts as a contender. Today I stop being one.”'},
+        {id:'champ2', name:'Rare Hunter Ace', theme:'rare', passive:{name:'Hunter’s Edge', type:'energy', value:1, desc:'+1 energy each turn.'}, rewardMoney:100, duelLine:'“The circuit pays well. The shadow pays better. Let’s see which one you choose.”'},
+        {id:'champ3', name:'Grand Champion Orion', theme:'magic', passive:{name:'Crown Aura', type:'lp', value:600, desc:'+600 LP and +100 ATK.'}, rewardMoney:130, duelLine:'“I have held this title three years. Come and show me why you think you can hold it better.”'}
       ]}
   };
   const HOUSE_DEF = {
@@ -216,6 +589,11 @@
       {id:'garden', name:'Lantern Garden', price:240, glyph:'✿', desc:'A lantern-lit garden. Shop gifts cost 15% less.'},
       {id:'familyRoom', name:'Family Room', price:300, glyph:'⌂', desc:'A warm room prepared in advance. Required before planning a family.'}
     ]
+  };
+  const HOUSE_LINES = {
+    mira: 'Mira has pinned a hand-drawn chart of the island over the mantel, with a tiny lantern in the corner marked “home.”',
+    whimsy: 'Whimsy’s ink-stars drift along the ceiling beams, gathering brightest over the kitchen table whenever someone laughs.',
+    necrova: 'Necrova keeps a small silver lamp burning in the window. “So the dark knows this is a welcome place,” she says.'
   };
   const CHIPS = [
     {x:520,y:300}, {x:820,y:260}, {x:1250,y:300}, {x:1750,y:560},
@@ -849,6 +1227,458 @@
       log:'Ultima walked the harbor at the end of the long story, saw the shape of every choice, and chose what the next ordinary morning would hold.'
     }
   };
+
+  // Spoken exchanges layered onto each story beat. Keeping these separate from the
+  // narrative beats lets old saves keep their beat progress while every scene gains
+  // more back-and-forth between the characters.
+  const STORY_DIALOGUE = {
+    harborOath: {
+      0: [
+        ['Joey Wheeler', '“And no small print this time. I’ve read enough small print to last me a lifetime.”'],
+        ['Téa Gardner', '“Joey, you have never read small print in your life.”'],
+        ['Joey Wheeler', '“I’ve had it read to me. Same thing.”'],
+        ['Tristan Taylor', '“He practiced that joke on the walk over. Give him his moment.”'],
+        ['Mai Valentine', '“Can we be serious for five minutes?”'],
+        ['Yugi Muto', '“That’s all I’m asking for. Five minutes, and an honest promise.”']
+      ],
+      1: [
+        ['Joey Wheeler', '“I’m not letting that happen to another kid. Not while I’ve got a deck and a loud voice.”'],
+        ['Tristan Taylor', '“Then we fill the seats again. People show up when somebody stands first.”'],
+        ['Mai Valentine', '“Or when the ones who stood stop disappearing. Fear keeps a harbor quiet better than any lock.”']
+      ],
+      2: [
+        ['Téa Gardner', '“So what does this harbor get from you, Ultima? Not a speech. A promise you can keep on a bad day.”'],
+        ['Joey Wheeler', '“And nothing fancy. Fancy promises fall apart in the rain.”'],
+        ['Yugi Muto', '“Whatever you choose, I’ll stand by it—as long as you can stand by it too.”']
+      ],
+      3: [
+        ['Mai Valentine', '“Take your time. We’re not going anywhere.”'],
+        ['Tristan Taylor', '“Speak plainly. That’s all any of us want.”'],
+        ['Yugi Muto', '“No right answer, Ultima. Just yours.”']
+      ],
+      4: [
+        ['Joey Wheeler', '“So what’s the first move? Please say something I can hit with a card.”'],
+        ['Yugi Muto', '“The Duelist Kingdom Gate. If the Hunters want to use the old road against us, we’ll walk it first.”'],
+        ['Mai Valentine', '“And if they’re already waiting there?”'],
+        ['Yugi Muto', '“Then they’ll find out what a promise looks like when it has witnesses.”'],
+        ['Téa Gardner', '“I’m bringing the first-aid kit anyway.”']
+      ]
+    },
+    rodWhisper: {
+      0: [
+        ['The Serpent’s Will', '“Most people hold a relic like a weapon. You hold it like a question. Interesting.”'],
+        ['Ultima', '“I’m holding it like a responsibility. You’d do well to remember the difference.”'],
+        ['The Serpent’s Will', '“A responsibility. Yes. I will try that word on.”']
+      ],
+      1: [
+        ['Ultima', '“Voss. You keep saying his name like he is still here.”'],
+        ['The Serpent’s Will', '“Men like Voss are never fully gone. They leave the shape of their certainty behind.”'],
+        ['Ultima', '“The Lamplighters shut him in. Why didn’t they destroy him?”'],
+        ['The Serpent’s Will', '“Because binding a story and burning it are different things. They were keepers, not butchers. Perhaps they were wrong.”']
+      ],
+      2: [
+        ['The Serpent’s Will', '“You are deciding how to carry me. Good. I would rather be carried carefully than obeyed.”'],
+        ['Ultima', '“Then stop trying to sound like an order.”'],
+        ['The Serpent’s Will', '“Habit. I am told it is becoming.”']
+      ],
+      3: [
+        ['The Serpent’s Will', '“Below us, the old stones are listening. I had forgotten how much I disliked that.”'],
+        ['Ultima', '“You can hear the Archive from here?”'],
+        ['The Serpent’s Will', '“I can hear something counting. Seventeen steps down. Six left to turn. A door with seven empty sockets.”'],
+        ['Ultima', '“Then we’ll open it with consent, not command.”'],
+        ['The Serpent’s Will', '“How irritatingly decent of you.”']
+      ]
+    },
+    keeperWarning: {
+      0: [
+        ['Sol', '“Put that lantern down, Ultima. It’s not going to bite. It’s had plenty of chances.”'],
+        ['Ultima', '“You were expecting me?”'],
+        ['Sol', '“I was expecting the Rod to bring someone. The Rod has always been a restless thing.”']
+      ],
+      1: [
+        ['Sol', '“Necrova. I wondered whether the stone still knew my name.”'],
+        ['Necrova', '“Stone remembers every footstep, watchman. The lamp only remembers the promises.”'],
+        ['Ultima', '“You two have met?”'],
+        ['Necrova', '“We have passed each other in the dark. It is easier to be civil down here.”']
+      ],
+      2: [
+        ['Ultima', '“How many lamps are there?”'],
+        ['Sol', '“Three that matter. Beacon, Archive Gate, Shrine. The harbor lit them from the same flame.”'],
+        ['Ultima', '“And if one goes dark?”'],
+        ['Sol', '“Then the next grows heavier. When all three are out, the stair opens. That is what Voss has been waiting for.”']
+      ],
+      3: [
+        ['Sol', '“There is no right answer I’m fishing for. Tell me what you actually mean.”'],
+        ['Necrova', '“A promise made to a lantern is still a promise. Choose it with care.”']
+      ],
+      4: [
+        ['Sol', '“When you find the lamps, remember they are not doors to kick open.”'],
+        ['Ultima', '“They’re promises to keep.”'],
+        ['Sol', '“Now you sound like a Lamplighter. Don’t tell Orin I said that.”'],
+        ['Ultima', '“Orin?”'],
+        ['Sol', '“You’ll meet him when the stair opens. He’s been waiting longer than I have.”']
+      ]
+    },
+    ringWhisper: {
+      0: [
+        ['The Thief’s Echo', '“You’re walking among broken pillars with a smile. I always liked that about you.”'],
+        ['Ultima', '“You’re a ring. You don’t have opinions about my smile.”'],
+        ['The Thief’s Echo', '“I have several. Most of them are flattering.”'],
+        ['The Thief’s Echo', '“The page is real. I watched them hide it. They were so proud of their little wax seal.”']
+      ],
+      1: [
+        ['The Thief’s Echo', '“Share it, copy it, keep it. Three different stories. I want to see which one you think is yours.”'],
+        ['Ultima', '“You’re enjoying this.”'],
+        ['The Thief’s Echo', '“Immensely.”']
+      ],
+      2: [
+        ['The Thief’s Echo', '“A cage built from good intentions. That’s Voss. He’ll offer you a key and call it peace.”'],
+        ['Ultima', '“You sound like you’ve met him.”'],
+        ['The Thief’s Echo', '“I’ve stolen from better men. He was the only one who thanked me afterward.”']
+      ]
+    },
+    estatePlan: {
+      0: [
+        ['Pegasus Crawford', '“Tea? The rose tea is from the garden. I find it tastes less bitter when the roses aren’t cut.”'],
+        ['Ultima', '“You’re stalling, Pegasus.”'],
+        ['Pegasus Crawford', '“I am savoring. There is a difference, I am told.”']
+      ],
+      1: [
+        ['Yugi Muto', '“Grandpa always said a game shop should have one crooked shelf and one chair that squeaks.”'],
+        ['Pegasus Crawford', '“I could arrange for the chair. The crooked shelf may be beyond my talents.”'],
+        ['Yugi Muto', '“You’d be surprised. He’s got a whole system.”']
+      ],
+      2: [
+        ['Pegasus Crawford', '“I will honor whichever future you choose. That is not generosity; it is the least a host owes a guest.”'],
+        ['Yugi Muto', '“And I’ll help. Whatever we build, we build it together.”']
+      ],
+      3: [
+        ['Pegasus Crawford', '“One more thing. When guests come to this house, I would like them to leave lighter than they arrived.”'],
+        ['Ultima', '“That sounds like a promise.”'],
+        ['Pegasus Crawford', '“I believe it is. I have not made one of those in some time.”']
+      ]
+    },
+    grandpaHome: {
+      0: [
+        ['Solomon “Grandpa” Muto', '“No, no, sit. You’ve got the look of someone who’s been fighting shadows on an empty stomach.”'],
+        ['Ultima', '“It’s that obvious?”'],
+        ['Solomon “Grandpa” Muto', '“It’s always obvious. That’s why I made extra.”'],
+        ['Yugi Muto', '“Grandpa, you didn’t know we were coming.”'],
+        ['Solomon “Grandpa” Muto', '“I knew I’d feed somebody.”']
+      ],
+      1: [
+        ['Solomon “Grandpa” Muto', '“Now, what’s this about a dark archive and a star in the sky?”'],
+        ['Yugi Muto', '“It’s a long story, Grandpa.”'],
+        ['Solomon “Grandpa” Muto', '“Then eat while you tell it. Stories are better with stew.”']
+      ],
+      2: [
+        ['Yugi Muto', '“I used to think Grandpa rebuilding the same deck was boring.”'],
+        ['Solomon “Grandpa” Muto', '“It was boring. That was the point. Some things should be boring in a good way.”'],
+        ['Yugi Muto', '“It wasn’t boring. It was safe.”']
+      ],
+      3: [
+        ['Solomon “Grandpa” Muto', '“So. What are you planning to do with all that power you’re collecting?”'],
+        ['Ultima', '“Ask me plainly, huh?”'],
+        ['Solomon “Grandpa” Muto', '“At my table, everyone gets asked plainly.”']
+      ],
+      4: [
+        ['Yugi Muto', '“I’ll walk you back to the square.”'],
+        ['Solomon “Grandpa” Muto', '“And you, Ultima—door’s open. Lunch is at noon, which means whenever you’re hungry.”'],
+        ['Ultima', '“That’s noon?”'],
+        ['Solomon “Grandpa” Muto', '“Exactly.”']
+      ]
+    },
+    sevenRelics: {
+      0: [
+        ['Yugi Muto', '“I’ve seen these relics apart. Together, they feel like a room full of people listening.”'],
+        ['Ultima', '“Does that mean they approve?”'],
+        ['Yugi Muto', '“It means they’re waiting to hear what we do next.”']
+      ],
+      1: [
+        ['The Nameless Pharaoh', '“A friend asked for help, and you answered.”'],
+        ['The Serpent’s Will', '“And I am still waiting to hear the part where he takes orders from me.”'],
+        ['The Thief’s Echo', '“You’re never going to let that go, are you?”'],
+        ['The Watching Eye', '“He is not. I can see it in every version of him.”']
+      ],
+      2: [
+        ['Yugi Muto', '“Tomorrow—or whenever you’re ready—I want to duel you with everything I have.”'],
+        ['Ultima', '“You’re not worried I’ll take it easy on you?”'],
+        ['Yugi Muto', '“If you took it easy on me, I’d make you duel me again.”']
+      ],
+      3: [
+        ['The Watching Eye', '“He means it. I can see his heart.”'],
+        ['Yugi Muto', '“Please don’t look at my heart. It’s nervous enough.”'],
+        ['The Justiciar', '“Nervous hearts often make the honest choice. Weigh it well, Ultima.”']
+      ],
+      4: [
+        ['The Seven Voices', '“We will be watching—as witnesses, not judges.”'],
+        ['Yugi Muto', '“Good. I’d rather have witnesses than a verdict.”'],
+        ['Ultima', '“And I’d rather have a friend across the table than seven relics on the shelf.”'],
+        ['Yugi Muto', '“Bold words. I’m holding you to them.”']
+      ]
+    },
+    afterCeremony: {
+      0: [
+        ['Joey Wheeler', '“Hey! Don’t think I didn’t see that last turn. That was nasty, Ultima. Nasty in a good way!”'],
+        ['Téa Gardner', '“Joey, you shouted loud enough to wake every gull on the island.”'],
+        ['Joey Wheeler', '“They deserved to hear about it!”']
+      ],
+      1: [
+        ['The Nameless Pharaoh', '“You fought well, both of you.”'],
+        ['Ultima', '“You saw it all?”'],
+        ['The Nameless Pharaoh', '“Every card. Every choice. I would expect nothing less from Yugi’s friend.”'],
+        ['Yugi Muto', '“And from my friend too.”']
+      ],
+      2: [
+        ['Téa Gardner', '“Ultima! Is that supposed to happen?”'],
+        ['Joey Wheeler', '“If it’s not, I’d appreciate everybody looking less calm about it.”'],
+        ['Tristan Taylor', '“That light’s coming from Dark Ruins. Straight above the pillars.”'],
+        ['Mai Valentine', '“Then we don’t stand under it. We go find out what it wants.”']
+      ],
+      3: [
+        ['Yugi Muto', '“I think our next chapter just started without asking.”'],
+        ['Ultima', '“It’s rude not to knock.”'],
+        ['Yugi Muto', '“It’s the sky. I don’t think it knows how.”']
+      ],
+      4: [
+        ['Joey Wheeler', '“So... do we bring snacks? I’m bringing snacks.”'],
+        ['Téa Gardner', '“We’re not walking into a mystic staircase with a picnic basket.”'],
+        ['Mai Valentine', '“Let him bring the basket, Tea. We’ll call it a long walk.”'],
+        ['Yugi Muto', '“We leave in the morning. Tell Grandpa where we’re going.”'],
+        ['Ultima', '“Together?”'],
+        ['Yugi Muto', '“Together.”']
+      ]
+    },
+    starfallBegins: {
+      0: [
+        ['Orin Vale', '“Easy. The stair won’t bite. The thing under it might.”'],
+        ['Ultima', '“And you are?”'],
+        ['Orin Vale', '“Orin Vale. Lamplighter. Or I was, before the lamps decided they’d had enough of me.”'],
+        ['Ultima', '“The lamps decided?”'],
+        ['Orin Vale', '“Metaphorically. Mostly.”']
+      ],
+      1: [
+        ['Orin Vale', '“Seven relics answered, and a Ceremonial Duel rang the old bell. That woke the Archive.”'],
+        ['Ultima', '“And waking the Archive woke him.”'],
+        ['Orin Vale', '“Regent Voss.”'],
+        ['Ultima', '“You say his name like a bad tooth.”'],
+        ['Orin Vale', '“He was a good ruler on paper. The paper was the problem.”']
+      ],
+      2: [
+        ['Orin Vale', '“Three lamps keep him dreaming. All three are dark now.”'],
+        ['Ultima', '“So the lock is going to fail.”'],
+        ['Orin Vale', '“The lock already failed. We’re just having a polite conversation before it notices.”'],
+        ['Ultima', '“And what do you need from me?”'],
+        ['Orin Vale', '“Someone who can walk into a story and come out with people still free. That’s a rare thing.”']
+      ],
+      3: [
+        ['Orin Vale', '“Shall we see what the old Regent has been keeping?”'],
+        ['Ultima', '“You’re not going to warn me to be careful?”'],
+        ['Orin Vale', '“I’m going to ask you what you want to find. That’s more useful.”'],
+        ['Ultima', '“I want to find a way to keep everyone free.”'],
+        ['Orin Vale', '“Good. Hold on to that. The Archive is very good at making people forget what they came for.”']
+      ]
+    },
+    archiveFound: {
+      0: [
+        ['Orin Vale', '“The stair takes a long time to descend. Don’t look down.”'],
+        ['Ultima', '“Is it because of the height?”'],
+        ['Orin Vale', '“It’s because the water is looking back.”'],
+        ['Orin Vale', '“The Archive isn’t a place for books. It’s a place for promises.”']
+      ],
+      1: [
+        ['The Tidebound Oracle', '“I remember you. Not the you standing here. The you who has not happened yet.”'],
+        ['Ultima', '“That’s either comforting or unnerving.”'],
+        ['The Tidebound Oracle', '“Most true things are both.”'],
+        ['Orin Vale', '“She’s the Archive’s memory. She doesn’t open the way for anyone who hasn’t proven they can carry what they find.”']
+      ],
+      2: [
+        ['The Tidebound Oracle', '“Can you meet your own story without flinching? Defeat the Echo, and the Archive will remember you as its guest.”'],
+        ['Ultima', '“No pressure.”'],
+        ['Orin Vale', '“On the bright side, if you lose, I’ll make sure the Archive remembers your name.”'],
+        ['Ultima', '“That is not reassuring.”'],
+        ['Orin Vale', '“I’m a Lamplighter. Reassuring isn’t in the job description.”']
+      ],
+      3: [
+        ['Orin Vale', '“Whenever you’re ready. The Archive has all the time there is.”'],
+        ['Ultima', '“But I’m guessing I don’t.”'],
+        ['Orin Vale', '“You guessed right. The lamps won’t stay dark forever.”']
+      ]
+    },
+    lamplighterMet: {
+      0: [
+        ['Orin Vale', '“Figured. Voss has drowned the wicks in forgetfulness.”'],
+        ['Ultima', '“And the lamps can’t be relit down here?”'],
+        ['Orin Vale', '“Not alone. We have to go back up and relight them where the harbor can see.”']
+      ],
+      1: [
+        ['Orin Vale', '“A lamp can’t be forced. You face what guards it, and you give it a better answer than the one that went dark.”'],
+        ['Ultima', '“What if I don’t have a better answer?”'],
+        ['Orin Vale', '“Then you listen until you do. That’s what half the watch is.”']
+      ],
+      2: [
+        ['Orin Vale', '“Voss will hear every lamp you light. He is very patient and very old, and he will try to make you believe safety matters more than freedom.”'],
+        ['Ultima', '“It sounds reasonable.”'],
+        ['Orin Vale', '“That’s how you know it’s him. Reasonable is his favorite mask.”']
+      ],
+      3: [
+        ['Orin Vale', '“What do you say we do with the light?”'],
+        ['Ultima', '“You’re asking me?”'],
+        ['Orin Vale', '“I’m done deciding alone. Look where it got the last watch.”']
+      ],
+      4: [
+        ['Orin Vale', '“The Harbor Beacon first. It’s the oldest. The Unlit Tide has been sitting under it since the last storm.”'],
+        ['Ultima', '“Any advice?”'],
+        ['Orin Vale', '“When Voss starts talking, he’ll sound reasonable. Don’t argue with him. Answer him.”'],
+        ['Ultima', '“What’s the difference?”'],
+        ['Orin Vale', '“Arguments are about winning. Answers are about meaning it.”']
+      ]
+    },
+    lamp1: {
+      0: [
+        ['Orin Vale', '“This was the first lamp ever lit on Starfall. A fisherman promised the sea he would come home.”'],
+        ['Ultima', '“And the harbor believed him enough to light a lamp.”'],
+        ['Orin Vale', '“That’s the whole trick. Someone has to believe first.”']
+      ],
+      1: [
+        ['The Unlit Tide', '“No one comes back. The sea keeps what it takes. Promises are only words floating on water.”'],
+        ['Orin Vale', '“Don’t try to argue it out of its grief. Show it a different answer.”'],
+        ['Ultima', '“And if it won’t listen?”'],
+        ['Orin Vale', '“Then you duel with every card you’ve got and mean it.”']
+      ],
+      2: [
+        ['The Unlit Tide', '“You would promise the sea? The sea has heard promises before.”'],
+        ['Ultima', '“I’m not promising the sea. I’m promising the people waiting on the pier.”'],
+        ['Orin Vale', '“Light the wick, Ultima. Not with words. With what you do.”']
+      ]
+    },
+    lamp2: {
+      0: [
+        ['The Keeper of Embers', '“Another Lamplighter. Another one who thinks a single bright night can make up for all the dark ones.”'],
+        ['Orin Vale', '“He was a good keeper once. Voss didn’t corrupt him with power. He wore him down with disappointment.”'],
+        ['Ultima', '“Three hundred years is a long time to be disappointed.”']
+      ],
+      1: [
+        ['The Keeper of Embers', '“I kept this gate for three hundred years. I watched promises break one by one.”'],
+        ['Ultima', '“And you decided the kindest thing was to let the fire go out.”'],
+        ['The Keeper of Embers', '“I decided no one should expect it to save them.”'],
+        ['Orin Vale', '“That’s not kindness, old friend. That’s just being tired.”']
+      ],
+      2: [
+        ['The Keeper of Embers', '“Prove me wrong, if you can. Or leave me in peace.”'],
+        ['Ultima', '“I’m not here to prove anything. I’m here to relight the lamp.”'],
+        ['The Keeper of Embers', '“Then say something worth the spark.”']
+      ],
+      3: [
+        ['The Keeper of Embers', '“If I light it again, what happens when it goes out?”'],
+        ['Orin Vale', '“Then we light it again. That’s the part you forgot.”'],
+        ['The Keeper of Embers', '“And if no one comes?”'],
+        ['Ultima', '“Then I’ll come. That’s what a promise is for.”']
+      ]
+    },
+    lamp3: {
+      0: [
+        ['Orin Vale', '“Voss made this one himself. He didn’t put a monster here. He put a chorus.”'],
+        ['Ultima', '“A chorus?”'],
+        ['Orin Vale', '“Listen. They’ll be very reasonable. They always are.”']
+      ],
+      1: [
+        ['The Hollow Choir', '“No one has to choose. We will choose for you. No one has to lose. We will take the risk away.”'],
+        ['Ultima', '“You forgot the part where you take our voices.”'],
+        ['The Hollow Choir', '“We keep them safe.”'],
+        ['Orin Vale', '“They’re not lying about the offer. That’s what makes them frightening.”']
+      ],
+      2: [
+        ['Ultima', '“A mistake is not the same as a cage.”'],
+        ['The Hollow Choir', '“Then you will make mistakes.”'],
+        ['Ultima', '“Yes. Mine. That’s the difference.”'],
+        ['Orin Vale', '“Seven threads, one wick. Pull them loose!”']
+      ]
+    },
+    regentConfronted: {
+      0: [
+        ['Regent Voss', '“Ultima. I have watched every choice you made. You have a rare gift for making people believe the next morning will be better.”'],
+        ['Ultima', '“You sound like you miss it.”'],
+        ['Regent Voss', '“I used to have that gift too. Then I learned what it costs to be wrong about tomorrow.”'],
+        ['Orin Vale', '“Don’t let him make you hate him. That’s another cage.”']
+      ],
+      1: [
+        ['Regent Voss', '“I built the Archive so no family would ever wake to a Rare Hunter at the door.”'],
+        ['Ultima', '“And in doing so, you became the Hunter at everyone’s door.”'],
+        ['Regent Voss', '“A Hunter takes. I protect. The distinction matters.”'],
+        ['Orin Vale', '“Tell that to the people who never got to choose.”']
+      ],
+      2: [
+        ['Regent Voss', '“You carry seven relics that can open anything. I offer a covenant that never changes, written by someone who cares enough to enforce it.”'],
+        ['Ultima', '“A promise that removes the choice to break it is just a lock.”'],
+        ['Orin Vale', '“Careful. He’ll turn that around.”'],
+        ['Regent Voss', '“Let us see which story holds.”']
+      ],
+      3: [
+        ['Regent Voss', '“One duel. Your freedom against my order. No tricks. No pets. No shadow.”'],
+        ['Ultima', '“Just the game we both love.”'],
+        ['Regent Voss', '“Played to its end.”'],
+        ['Orin Vale', '“The court is yours, Ultima. All three lamps are watching.”']
+      ]
+    },
+    covenantDone: {
+      0: [
+        ['Orin Vale', '“I’ve held my lamp to that page for a hundred years. It never once answered.”'],
+        ['Ultima', '“It wasn’t waiting for your lamp.”'],
+        ['Orin Vale', '“No. It was waiting for someone who could choose without being told.”']
+      ],
+      1: [
+        ['Orin Vale', '“Open it to everyone, share it through a council, or seal it under your own hand.”'],
+        ['Ultima', '“You’ve seen all three tried?”'],
+        ['Orin Vale', '“I’ve seen the last one tried. It’s why we’re standing down here.”']
+      ],
+      2: [
+        ['The Seven Relics', '“We do not choose for him.”'],
+        ['Orin Vale', '“They’re waiting.”'],
+        ['Ultima', '“So am I.”'],
+        ['Orin Vale', '“Then choose, Ultima. Not for the harbor. For the person you want to be tomorrow.”']
+      ],
+      3: [
+        ['Orin Vale', '“Whatever you choose, I’ll keep my lamp lit.”'],
+        ['Ultima', '“Even if I choose wrong?”'],
+        ['Orin Vale', '“Especially then. That’s when a light matters most.”']
+      ],
+      4: [
+        ['Orin Vale', '“The golden sheet settled into a card. The Archive will remember this moment.”'],
+        ['Ultima', '“Will it remember us kindly?”'],
+        ['Orin Vale', '“Kindly isn’t the Archive’s job. Remembering is. What we do next is ours.”'],
+        ['Ultima', '“Then let’s go tell the harbor.”'],
+        ['Orin Vale', '“And have that tea. I wasn’t joking about the pot.”']
+      ]
+    },
+    epilogueDone: {
+      0: [
+        ['Téa Gardner', '“Do you think the harbor feels different?”'],
+        ['Joey Wheeler', '“It’s louder. Good louder.”'],
+        ['Mai Valentine', '“It’s still standing. That’s a start.”']
+      ],
+      1: [
+        ['The Nameless Pharaoh', '“You protected a friend first. Everything else followed from that.”'],
+        ['Ultima', '“It got a lot heavier than protecting one friend.”'],
+        ['The Nameless Pharaoh', '“The first promise always does. That is why it matters.”']
+      ],
+      2: [
+        ['Ultima', '“This place feels like home.”'],
+        ['Yugi Muto', '“It’s supposed to. You built it with people who chose to stay.”']
+      ],
+      3: [
+        ['Yugi Muto', '“So. The Archive is settled. The lamps are lit. What are you going to do with all these ordinary mornings?”'],
+        ['Ultima', '“Eat breakfast first.”'],
+        ['Yugi Muto', '“Now you’re talking.”']
+      ],
+      4: [
+        ['Yugi Muto', '“Same time tomorrow?”'],
+        ['Ultima', '“Same time tomorrow.”'],
+        ['Orin Vale', '“Bring a lamp. Or just bring yourself. The light’s better with company.”']
+      ]
+    }
+  };
+
   const STORY_EVENT_ORDER = Object.keys(STORY_EVENTS);
   const storyEventById = id => STORY_EVENTS[id] || null;
   const storyDoneCount = () => STORY_EVENT_ORDER.filter(id => STORY_EVENTS[id].isDone()).length;
@@ -934,6 +1764,11 @@
   const storyPickedAt = (id, beat) => (state.storyTalks || {})[`${id}:${beat}`] || null;
   const storyText = t => typeof t === 'function' ? t() : String(t ?? '');
   const storyParagraphs = t => storyText(t).split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('');
+  function storyDialogueHtml(id, beat) {
+    const lines = STORY_DIALOGUE[id]?.[beat] || [];
+    if (!lines.length) return '';
+    return `<div class="story-exchanges"><div class="story-exchanges-label">SCENE DIALOGUE</div>${lines.map(([who, line]) => `<div class="story-exchange"><b>${esc(who)}</b><span>${esc(line)}</span></div>`).join('')}</div>`;
+  }
   function storyCtaHtml(npcId) {
     const ev = npcStoryEvent(npcId);
     if (!ev) return '';
@@ -976,7 +1811,7 @@
     let nextLabel = beat < last ? 'CONTINUE →' : (replay || done ? 'FINISH SCENE' : needsDuel ? 'CONTINUE TO THE DUEL' : 'COMPLETE CHAPTER');
     const nextHtml = gateOpen ? `<button class="primary-button" data-story-next="${id}" data-beat="${beat}" data-replay="${replay ? '1' : ''}">${nextLabel}</button>` : `<span class="footer-note">CHOOSE A REPLY TO CONTINUE</span>`;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(ev.kicker)} • BEAT ${beat+1}/${ev.beats.length}${replay ? ' • REPLAY' : ''}</div><h2>${esc(ev.title)}</h2><p class="modal-sub">${esc(ev.objective)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">${b.glyph || '✦'}</span><div><small>${esc(b.speaker)}</small><b>${esc(b.title || '')}</b></div></div><div class="dialogue-copy story-text">${storyParagraphs(b.text)}</div></div>
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">${b.glyph || '✦'}</span><div><small>${esc(b.speaker)}</small><b>${esc(b.title || '')}</b></div></div><div class="dialogue-copy story-text">${storyParagraphs(b.text)}</div>${storyDialogueHtml(id, beat)}</div>
       ${choiceHtml}
       <div class="modal-footer"><span class="footer-note">${esc(ev.location.toUpperCase())} • ${replay || done ? 'COMPLETED SCENE' : `CHAPTER ${id}`.toUpperCase()}${ev.duel && !prog.duelWon && !done ? ' • STORY DUEL AHEAD' : ''}</span><div class="duel-actions" style="margin:0"><button class="secondary-button" data-close>${replay || done ? 'CLOSE' : 'STEP AWAY'}</button>${nextHtml}</div></div>`, 'wide story-modal');
   }
@@ -1263,12 +2098,66 @@
     }).join('');
     openModal(`<div class="modal-head"><div><div class="modal-kicker">MILLENNIUM ITEMS • ${relicCount()} / 7 • ALTER EGOS SPEAK ONLY TO ULTIMA</div><h2>The Seven Relics</h2><p class="modal-sub">Each relic carries an alter ego that advises, challenges, or warns—but never controls Ultima. Ultima remains the author of every choice.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="relic-grid">${cards}</div><div class="modal-footer"><span class="footer-note">RELICS ARE EARNED THROUGH YUGI’S STORY, SHADOW GAMES, AND TOURNAMENTS.</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
+  const RELIC_CONTEXT = {
+    puzzle: {
+      early:'“The harbor is watching to see what kind of friend you are. Do not perform for them. Simply be one.”',
+      mid:'“Yugi carries his grandfather’s absence quietly. Check on him when the duels are over, not only when they begin.”',
+      lamps:'“Three lamps are burning because you answered what guarded them. Remember that the next darkness will ask a different question.”',
+      late:'“You held a promise open for others to choose. I have seen kingdoms built on less courage.”'
+    },
+    eye: {
+      early:'“Your choices are visible even when you think no one is looking. That is not a threat. It is an invitation to be someone you recognize.”',
+      mid:'“I see the shape of Voss in the dark below. He is not a monster. That will make him harder to answer.”',
+      lamps:'“Every lamp you lit changed the color of someone’s tomorrow. I can see them one by one.”',
+      late:'“You chose a story larger than your own comfort. I am still learning what to call that. Perhaps simply: good.”'
+    },
+    rod: {
+      early:'“You have not asked me for power once. It is beginning to feel like a challenge.”',
+      mid:'“Down in the dark, Voss will speak of order. He means it. That does not make him right.”',
+      lamps:'“Three lamps. Three answers. You are becoming inconveniently difficult to predict.”',
+      late:'“A cage built from good intentions is still a cage. You saw that. Most people never do.”'
+    },
+    ring: {
+      early:'“Secrets are heavy things. You can carry one, but carrying it alone is a bad habit.”',
+      mid:'“The page I showed you is only the first secret. The Archive is full of things people buried for their own good.”',
+      lamps:'“Every lamp is a little theft from the dark. I approve.”',
+      late:'“You gave the future a key instead of a lock. Even a thief can respect that.”'
+    },
+    scale: {
+      early:'“Weigh your kindness by what it costs you when no one is watching.”',
+      mid:'“You promised the harbor something. Keep the scale level even when it grows expensive.”',
+      lamps:'“Each guardian asked for an answer, not a victory. You gave them both.”',
+      late:'“You balanced freedom against safety and did not let either become a tyrant. That is rare.”'
+    },
+    key: {
+      early:'“A closed door is not always a rejection. Sometimes it is a boundary. You understand the difference.”',
+      mid:'“The Archive was sealed with respect for the dark inside it. Doors remember how they were closed.”',
+      lamps:'“You knocked on three doors made of grief and fear. They opened because you asked properly.”',
+      late:'“You left the Archive open to people who have not arrived yet. That is a door built for the future.”'
+    },
+    tauk: {
+      early:'“I am keeping a margin for this part of your story. Leave room for the people who travel with you.”',
+      mid:'“The harbor’s promises are being written into the Archive as we speak. Yours will take the shape of your acts.”',
+      lamps:'“Three lights, three promises, one page. I have kept it clean.”',
+      late:'“You wrote a chapter others will read long after tonight. I only held the pen steady.”'
+    }
+  };
+  function relicContextLine(id) {
+    const lines = RELIC_CONTEXT[id];
+    if (!lines) return '';
+    const stage = dialogueStage();
+    if (stage === 'start' || stage === 'early') return lines.early;
+    if (stage === 'mid') return lines.mid;
+    if (stage === 'lamps') return lines.lamps;
+    return lines.late;
+  }
   function showRelicVoice(id) {
     const r = relicById(id);
     if (!r || !state.items[id]) return;
     const chosen = state.relicTalks[id];
     const reply = chosen ? `<p class="dialogue-copy">${esc(r.replies[chosen])}</p>` : `<p class="dialogue-copy">“${esc(r.talking.replace(/^“|”$/g,''))}”</p><p class="consent-note">Ultima chooses how to answer. The alter ego can speak, but it cannot act through him.</p><div class="choice-grid">${[['stand','Stand your ground','“I decide my own path.”'],['counsel','Ask for counsel','“What would you have me consider?”'],['doubt','Admit a doubt','“I am not certain.”']].map(([tone,title,quote])=>`<button class="choice-button" data-relic-reply="${id}" data-tone="${tone}"><b>${title.toUpperCase()}</b>${quote}</button>`).join('')}</div>`;
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">${r.name.toUpperCase()} • ALTER EGO: ${r.alter.toUpperCase()}</div><h2>A voice only Ultima hears</h2><p class="modal-sub">${esc(r.itemEcho)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="relic-card owned" style="margin-bottom:12px"><div class="relic-glyph">${r.glyph}</div><div><b>${r.alter}</b><small>${esc(r.desc)}</small></div></div>${reply}<div class="duel-actions"><button class="secondary-button" data-relic="${id}">RETURN TO RELICS</button><button class="secondary-button" data-close>CLOSE</button></div>`, 'small');
+    const contextLine = relicContextLine(id);
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">${r.name.toUpperCase()} • ALTER EGO: ${r.alter.toUpperCase()}</div><h2>A voice only Ultima hears</h2><p class="modal-sub">${esc(r.itemEcho)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="relic-card owned" style="margin-bottom:12px"><div class="relic-glyph">${r.glyph}</div><div><b>${r.alter}</b><small>${esc(r.desc)}</small></div></div>${reply}${contextLine?`<p class="dialogue-copy" style="min-height:0;opacity:.92"><b style="color:#ecd39a">${esc(r.alter)} adds:</b> ${esc(contextLine)}</p>`:''}<div class="duel-actions"><button class="secondary-button" data-relic="${id}">RETURN TO RELICS</button><button class="secondary-button" data-close>CLOSE</button></div>`, 'small');
   }
 
   function showMap() {
@@ -1330,6 +2219,7 @@
     }).join('');
     const ringOwned = state.inventory.ring > 0;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">IVY’S CARD SHOP • DUEL COINS ACCEPTED • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>The Duelist’s Cabinet</h2><p class="modal-sub">Coins come from duels, tournaments, and Shadow Game victories. Spend them on cards, gifts, a wedding ring, or your shared home.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <p class="dialogue-copy">${esc(NPC_DIALOGUE.ivy.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('ivy'))}</p>
       ${state.deckSealed?`<p class="consent-note">The Hooded Rare Hunter sealed your advanced decks. Pay 200 duel coins to recover them now, or defeat the Hunter in a Shadow Game.</p><div class="duel-actions" style="margin:0 0 12px"><button class="primary-button" data-recover-deck>RECOVER DECK • ◈ 200</button></div>`:''}
       <div class="shop-grid">${cards}</div>
       <div class="shop-section"><h3>GIFTS & PROMISES</h3><div class="shop-item-grid">${gifts}<article class="shop-item"><span>◈</span><div><b>Wedding Ring${ringOwned?' ×1':''}</b><small>A ring for a proposal. Required before any of the three partners can accept a promise of marriage. Consumed when the proposal is accepted.</small></div><button class="buy-button" data-buy-ring data-price="${RING_PRICE}" ${ringOwned?'disabled':''}>${ringOwned?'OWNED':`◈ ${RING_PRICE} BUY`}</button></article></div></div>
@@ -1383,6 +2273,8 @@
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(npc.title.toUpperCase())}</div><h2>${esc(npc.name)}</h2><p class="modal-sub">${npc.id==='ivy' ? 'Ivy runs the card shop and still finds time to duel anyone brave enough to ask. All shop purchases use duel coins; Star Chips are tournament-only.' : 'A world duelist on Starfall Isles. Ultima can talk, duel, or answer with a permanent moral choice.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div>
         ${note?`<p class="consent-note">${esc(note)}</p>`:''}
+        ${NPC_DIALOGUE[npc.id]?.hello?`<p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id].hello)}</p>`:''}
+        ${npcBanter(npc.id)?`<p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter(npc.id))}</p>`:''}
         <div class="awareness">${esc(npcAwareness(npc))}</div>
         <div class="passive-line"><b>PASSIVE</b><span><strong style="color:#e8dfc9">${esc(npc.passive.name)}</strong> — ${esc(npc.passive.desc)}</span></div>
         ${npc.lock?`<p class="modal-sub"><span class="tag gold">DECK TRIAL</span> This duel requires Ultima’s ${DECKS[npc.lock].name}.</p>`:''}
@@ -1403,14 +2295,14 @@
     if (tone === 'good') {
       state.reputation += 2; state.morality += 1;
       state.inventory.gifts.charm = (state.inventory.gifts.charm || 0) + 1;
-      outcome = 'Ultima chooses generosity. The harbor notices the kindness, and ${npc.name} presses a Starlight Charm into his hand.';
+      outcome = NPC_DIALOGUE[npcId]?.good || 'Ultima chooses generosity. The harbor notices the kindness, and ${npc.name} presses a Starlight Charm into his hand.';
     } else if (tone === 'neutral') {
       state.money += 65;
-      outcome = 'Ultima keeps the arrangement clear and fair. ${npc.name} pays 65 duel coins, and the exchange ends without resentment.';
+      outcome = NPC_DIALOGUE[npcId]?.neutral || 'Ultima keeps the arrangement clear and fair. ${npc.name} pays 65 duel coins, and the exchange ends without resentment.';
     } else {
       state.reputation -= 3; state.morality -= 1; state.money += 110;
       if (!state.cards.includes(38)) state.cards.push(38);
-      outcome = 'Ultima takes advantage of the moment: 110 duel coins and a forbidden copy of Sealed Apocrypha. ${npc.name} will not forget the sharp edge in his voice.';
+      outcome = NPC_DIALOGUE[npcId]?.bad || 'Ultima takes advantage of the moment: 110 duel coins and a forbidden copy of Sealed Apocrypha. ${npc.name} will not forget the sharp edge in his voice.';
     }
     save(); updateHud();
     openGenericNpc(npc, outcome.replace(/\$\{npc\.name\}/g, npc.name));
@@ -1419,7 +2311,7 @@
   function openYugi(note='') {
     if (!state.story.yugi) {
       openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • YUGI’S REQUEST • ORIGINAL-STORY ARC</div><h2>A Friend in Need</h2><p class="modal-sub">Yugi Muto is waiting by the harbor square. Overhead, gulls circle a dark tower on the far shore.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-        <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div><p>Yugi turns the Millennium Puzzle over in his hands. “Ultima... my grandfather is gone. Pegasus took him from the game shop.” His voice is steady, but his fingers tighten around the chain. “I can’t do this alone. I know what you carry in your deck. Will you help me bring him home?”</p><div class="awareness">This is the beginning of the original-arc story, told with Ultima at Yugi’s side as a friend and independent duelist. Your reply here is a <b>permanent major choice</b>.</div></div></div>
+        <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div><p>Yugi turns the Millennium Puzzle over in his hands. “Ultima... my grandfather is gone. Pegasus took him from the game shop.” His voice is steady, but his fingers tighten around the chain. “I can’t do this alone. I know what you carry in your deck. Will you help me bring him home?”</p><p>“Slow down,” Ultima says. “Start with the shop. What did Pegasus leave behind?”</p><p>“Nothing. That’s what scares me.” Yugi draws a breath. “Grandpa was closing up. I went to bring him dinner, and the lights were on, the cards were on the counter, and he was just... gone. No note. No struggle. Nothing but a sealed invitation with the old estate’s rose on it.”</p><p>A quieter voice murmurs from the Puzzle—older than the boy, softer than the gold. “He is asking as a friend, not as a king. Answer him as one.”</p><p>Yugi blinks at Ultima’s expression. “You heard him too, didn’t you? The Pharaoh says you can, sometimes. I believe him.” He tries to smile and almost manages it. “So. What do you say?”</p><div class="awareness">This is the beginning of the original-arc story, told with Ultima at Yugi’s side as a friend and independent duelist. Your reply here is a <b>permanent major choice</b>.</div></div></div>
         <h3>Ultima’s answer <span class="permanent-badge">MAJOR • PERMANENT</span></h3><div class="choice-grid">
           <button class="choice-button good" data-yugi-choice="good"><b>GOOD • “I’M WITH YOU. NO PRICE.”</b>Stand beside Yugi without asking for anything. Reward: +2 Reputation, Starlight Charm, the Millennium Puzzle, and Yugi’s trust.<small>The story remembers that Ultima chose friendship first.</small></button>
           <button class="choice-button neutral" data-yugi-choice="neutral"><b>PRAGMATIC • “I’LL HELP — SHARE THE COSTS.”</b>Agree, with expenses covered. Reward: +50 duel coins and the Millennium Puzzle.<small>The mission moves forward, though the bond starts on practical ground.</small></button>
@@ -1430,7 +2322,7 @@
     const ceremonialReady = relicCount() === 7 && !state.story.ceremonialDone && !!state.story.sevenRelics;
     const relicActions = relicActionsHtml(npcById('yugi'));
     openModal(`<div class="modal-head"><div><div class="modal-kicker">YUGI MUTO • FRIEND • ORIGINAL-STORY ARC</div><h2>${state.story.ceremonialDone?'The bond endures':'Stand with Yugi'}</h2><p class="modal-sub">${state.story.ceremonialDone?'The Ceremonial Duel is complete. Yugi still leaves the challenge open whenever Ultima wants a rematch.':'Yugi smiles. “You stayed. Whatever happens next, we face it together.”'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<div class="awareness">${esc(npcAwareness(npcById('yugi')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Heart of the Cards</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${state.won.pegasus?'Grandpa is home safe. “He asks about you, you know. He says any friend of mine is welcome at the game shop.”':'Pegasus’s estate remains closed until the Millennium Items answer you. The current puzzle may require tournaments, Shadow Games, and friends across the island.'}</p></div></div>
+      <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<p class="dialogue-copy">${esc(NPC_DIALOGUE.yugi.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('yugi'))}</p><div class="awareness">${esc(npcAwareness(npcById('yugi')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Heart of the Cards</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${state.won.pegasus?'Grandpa is home safe. “He asks about you, you know. He says any friend of mine is welcome at the game shop.”':'Pegasus’s estate remains closed until the Millennium Items answer you. The current puzzle may require tournaments, Shadow Games, and friends across the island.'}</p></div></div>
       ${storyCtaHtml('yugi')}
       ${relicActions}
       <div class="duel-actions"><button class="secondary-button" data-duel="yugi">${state.won.yugi?'REMATCH YUGI':'FRIENDLY DUEL WITH YUGI'} • ◈ ${npcById('yugi').rewardMoney}</button>${ceremonialReady?`<button class="primary-button" data-ceremonial-duel>THE CEREMONIAL DUEL • ALL 7 RELICS</button>`:''}${state.story.ceremonialDone?`<span class="tag teal">CEREMONIAL DUEL COMPLETE</span>`:`<span class="tag gold">RELICS ${relicCount()}/7 FOR FINALE${relicCount()===7 && !state.story.sevenRelics ? ' • LAY THEM OUT IN “SEVEN RELICS, ONE TABLE” FIRST' : ''}</span>`}</div>
@@ -1444,14 +2336,14 @@
     if (tone === 'good') {
       state.reputation += 2; state.morality += 1;
       state.inventory.gifts.charm = (state.inventory.gifts.charm || 0) + 1;
-      note = 'Ultima clasps Yugi’s shoulder. “I’m with you. No price.” Yugi exhales and gives him the Millennium Puzzle to carry while they search for Grandpa. Yugi’s trust is the first reward of this path.';
+      note = 'Ultima clasps Yugi’s shoulder. “I’m with you. No price.” Yugi lets out a breath he has been holding since the shop. “Thank you. I mean it—thank you.” He presses the Millennium Puzzle into Ultima’s hands. “Carry him with me while we search. And take this charm. Grandpa always said you should never leave for a hard road empty-handed.” The Pharaoh’s voice warms the gold: “Then let the road begin.”';
     } else if (tone === 'neutral') {
       state.money += 50;
-      note = 'Ultima agrees to help and asks that shared costs be covered. Yugi nods and hands over 50 duel coins along with the Millennium Puzzle. The mission is clear; trust will have to be built.';
+      note = 'Ultima agrees to help and asks that shared costs be covered. Yugi nods, a little disappointed but practical. “Fair enough. Costs are real.” He counts out 50 duel coins and hands over the Millennium Puzzle. “We’ll split what comes next too. Just... let’s bring him home.” The bond is grounded in clear terms, and trust will have to grow from there.';
     } else {
       state.money += 80; state.reputation -= 3; state.morality -= 1;
       if (!state.cards.includes(38)) state.cards.push(38);
-      note = 'Ultima names his price. Yugi pays 80 duel coins and gives him the Millennium Puzzle, hurt but determined. The harbor hears about the bargain, and a forbidden copy of Sealed Apocrypha appears in Ultima’s collection.';
+      note = 'Ultima names his price. Yugi’s face falls, then hardens with determination. “Fine. Eighty coins. Take them.” He pays and hands over the Millennium Puzzle. “I still need your help. That hasn’t changed.” The harbor hears about the bargain, and a forbidden copy of Sealed Apocrypha appears in Ultima’s collection. The Pharaoh says nothing, which is worse than a rebuke.';
     }
     acquireItem('puzzle', true);
     save(); updateHud();
@@ -1463,7 +2355,7 @@
     const relicActions = relicActionsHtml(npcById('pegasus'));
     const defeated = !!state.won.pegasus;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">THE OLD ESTATE • PEGASUS CRAWFORD • ${relicCount()} RELICS ANSWER</div><h2>${defeated ? 'Pegasus’s Game' : ready ? 'The Estate Opens' : 'A Gilded Gate'}</h2><p class="modal-sub">${defeated ? 'Pegasus keeps a careful eye on the Millennium Eye he lost to Ultima, but he honors the rescue of Yugi’s grandfather.' : ready ? 'The gates open for Ultima. Pegasus waits at the far end of a rose-lined table, two decks and a promise on the line.' : 'The estate gate remains sealed. It needs three Millennium Items to open for the rescue duel. A friendly spar is still possible if Ultima wants to test himself.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="npc-layout"><div class="portrait"><span>◉</span><small>PEGASUS</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<div class="awareness">${esc(npcAwareness(npcById('pegasus')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Toon Eye</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${defeated ? 'Grandpa is safe. Returning here after the rescue is a rematch and a chance to defend the Millennium Eye if Pegasus challenges for it.' : 'Defeat Pegasus with three Millennium Items to rescue Yugi’s grandfather and claim the Millennium Eye. Win or lose, every dialogue option with Pegasus is available below.'}</p></div></div>
+      <div class="npc-layout"><div class="portrait"><span>◉</span><small>PEGASUS</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<p class="dialogue-copy">${esc(NPC_DIALOGUE.pegasus.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(defeated ? '“I still think about that last turn,” Pegasus says, turning his cup slowly. “You played the person across the table, not just the cards. It was rude of you to be so good at it.”' : ready ? '“He is comfortable, I promise you,” Pegasus says quietly. “But I will not release him until we play the game. That is the rule I set, and I intend to honor it—even now.”' : '“The gate is not being cruel, Ultima. It simply answers three relics or nothing. Bring me a story with three lights in it.”')}</p><div class="awareness">${esc(npcAwareness(npcById('pegasus')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Toon Eye</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${defeated ? 'Grandpa is safe. Returning here after the rescue is a rematch and a chance to defend the Millennium Eye if Pegasus challenges for it.' : 'Defeat Pegasus with three Millennium Items to rescue Yugi’s grandfather and claim the Millennium Eye. Win or lose, every dialogue option with Pegasus is available below.'}</p></div></div>
       ${storyCtaHtml('pegasus')}
       ${relicActions}
       <div class="duel-actions">${defeated?`<button class="secondary-button" data-duel="pegasus">REMATCH PEGASUS • ◈ ${npcById('pegasus').rewardMoney}</button>`:`<button class="primary-button" data-duel="pegasus" data-friendly="${ready?'':'true'}">${ready?'FACE PEGASUS • RESCUE GRANDPA':'FRIENDLY SPAR WITH PEGASUS'}</button>`}</div>
@@ -1477,7 +2369,7 @@
       ? `If Ultima loses: ${Math.round(20*diff().penalty)}% of his duel coins are taken and one owned Millennium Item is carried off by Arcana (if he owns one). The item can be reclaimed by defeating Arcana later. If Ultima wins: duel coins, ${npc.rewardCard!==undefined?cardPool[npc.rewardCard].name:'a rare card'}, the Millennium Ring on the first victory, and any stolen item is recovered.`
       : `If Ultima loses: his advanced Gravekeeper and Toon decks are sealed, leaving only the Reserve Deck until he pays 200 coins to Ivy or wins this Shadow Game. If Ultima wins: duel coins, ${npc.rewardCard!==undefined?cardPool[npc.rewardCard].name:'a rare card'}, the Millennium Rod on the first victory, and any sealed deck is restored.`;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">SHADOW GAME • ${npc.name.toUpperCase()} • ${special?'HIGH STAKES':'DECK STAKES'}</div><h2>${special?'Arcana’s Shadow Game':'The Hooded Hunter’s Shadow Game'}</h2><p class="modal-sub">A Rare Hunter must always duel in a Shadow Game. The rules and penalties are shown before Ultima chooses. There is no shame in declining; the Hunter will wait.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div><div class="awareness">${esc(npcAwareness(npc))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(npc.passive.name)}</strong> — ${esc(npc.passive.desc)}</span></div><p class="modal-sub">${special?'Arcana smiles without warmth. “The best prizes carry the sharpest edge. Will you risk what you have built?”':'The Hunter taps a sealed deck case. “One match. Your deck against mine. The shadow keeps what it wins.”'}</p></div></div>
+      <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div><p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id]?.hello || '')}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter(npc.id))}</p><div class="awareness">${esc(npcAwareness(npc))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(npc.passive.name)}</strong> — ${esc(npc.passive.desc)}</span></div><p class="modal-sub">${special?'Arcana smiles without warmth. “The best prizes carry the sharpest edge. Will you risk what you have built?”':'The Hunter taps a sealed deck case. “One match. Your deck against mine. The shadow keeps what it wins.”'}</p></div></div>
       <div class="duel-stakes"><b>Stakes disclosed:</b> ${esc(stakes)}</div>
       ${special && relicActionFor(npc) ? `<div class="consent-note">The Millennium Ring is separate from this Shadow Game. After you hold it, Arcana may also challenge for it in a relic duel. Any item Arcana steals in a Shadow Game can be recovered by beating Arcana.</div>` : ''}
       ${npc.id==='hunter' && relicActionFor(npc) ? `<div class="consent-note">The Millennium Rod is separate from this Shadow Game. The Hooded Hunter can later challenge for it in a relic duel, and Ultima can challenge back if he loses it.</div>` : ''}
@@ -1485,14 +2377,50 @@
       <div class="duel-actions"><button class="secondary-button" data-close>DECLINE • NOT READY</button><button class="primary-button" data-shadow-accept="${npc.id}">I ACCEPT THE SHADOW GAME</button></div>`, 'wide');
   }
 
+  const RELIC_DUEL_LINES = {
+    eye: {
+      defend: '“You carry my Eye and call yourself its keeper,” Pegasus says, setting his cup down with a soft click. “Very well. Show me the eye still sees what matters.”',
+      reclaim: '“The Eye remembers its old owner,” Pegasus says, almost gently. “But it chose you once. Come and remind it why.”'
+    },
+    rod: {
+      defend: 'The Hunter’s grin is all shadow under the hood. “That Rod was mine before it was yours. I’ll take it back the old way—one duel, stakes clear.”',
+      reclaim: '“You lost the Rod, and the Rod lost you,” the Hunter says, rolling his shoulders. “Win it back, or stop pretending you can carry it.”'
+    },
+    ring: {
+      defend: 'Arcana turns the light through long fingers. “The Ring is such a fickle thing. Let’s see whether it stays where you’ve put it.”',
+      reclaim: 'Arcana spreads empty hands with theatrical sorrow. “You left my Ring in the cold. I’m simply offering it a warmer hand—if you can beat mine.”'
+    }
+  };
   function openRelicDuelConsent(itemId) {
     const item = relicById(itemId), holderId = RELIC_CLAIMANTS[itemId], holder = npcById(holderId);
     if (!item || !holder || !state.itemsEarned[itemId]) return;
     const owned = !!state.items[itemId];
+    const lines = RELIC_DUEL_LINES[itemId] || {};
+    const holderLine = owned ? lines.defend : lines.reclaim;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">RELIC DUEL • ${item.name.toUpperCase()} • ${owned?'DEFEND':'RECLAIM'}</div><h2>${holder.name} wants the ${item.name} back</h2><p class="modal-sub">${owned ? `${holder.name} has not given up on the ${item.name}. This duel is consent-based: Ultima may defend it or walk away. Losing returns the relic to ${holder.name}, but it can be reclaimed later.` : `${holder.name} is holding the ${item.name}. Win this duel to reclaim it; losing costs nothing beyond pride and duel time.`}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="npc-layout"><div class="portrait"><span>${holder.art}</span><small>${esc(holder.name.toUpperCase())}</small></div><div><div class="awareness">${esc(npcAwareness(holder))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(holder.passive.name)}</strong> — ${esc(holder.passive.desc)}</span></div></div></div>
+      <div class="npc-layout"><div class="portrait"><span>${holder.art}</span><small>${esc(holder.name.toUpperCase())}</small></div><div><p class="dialogue-copy">${esc(holderLine || NPC_DIALOGUE[holder.id]?.hello || '')}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter(holder.id))}</p><div class="awareness">${esc(npcAwareness(holder))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(holder.passive.name)}</strong> — ${esc(holder.passive.desc)}</span></div></div></div>
       <div class="duel-stakes"><b>Relic stakes:</b> ${owned?`If Ultima loses, ${item.name} returns to ${holder.name} and becomes the active recovery objective. Win to keep it.`:`If Ultima wins, ${item.name} returns to Ultima’s bond and the recovery objective clears. If he loses, the item stays with ${holder.name} and can be challenged for again.`}</div>
       <div class="duel-actions"><button class="secondary-button" data-close>WALK AWAY</button><button class="primary-button" data-confirm-relic-duel="${itemId}">${owned?'DEFEND THE RELIC':'CHALLENGE FOR THE RELIC'}</button></div>`, 'wide');
+  }
+
+  function openCeremonialPrompt() {
+    if (!(relicCount() === 7 && !state.story.ceremonialDone && state.story.sevenRelics)) return;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • CEREMONIAL DUEL • FINALE OF THE ORIGINAL ARC</div><h2>Seven Lights, One Table</h2><p class="modal-sub">All seven Millennium Items rest on the cloth between Ultima and Yugi. No Shadow Game, no wager, no crown—only the friend who began this road asking for one honest duel.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">♟</span><div><small>YUGI MUTO</small><b>The last turn before the next story</b></div></div>
+        <div class="dialogue-copy story-text">
+          <p>Yugi shuffles slowly, the way he does when he wants every card to feel welcome. Around the harbor square the lamps have been lit one by one, and the whole circle has gathered: Joey trying to look calm, Tea with her hands clasped, Tristan standing guard over the relic cloth, Mai pretending she isn’t holding her breath.</p>
+          <p>“When Grandpa was taken, I thought the only way forward was to win alone,” Yugi says. “Then you stayed. You carried the Puzzle when I couldn’t, and you never once asked the Pharaoh for a shortcut. So this duel isn’t a test of whether you deserve the relics. It’s a thank-you.”</p>
+          <p>The gold of the Puzzle warms with another voice, gentle and ancient. “He has practiced that speech for three days. He is nervous. Play well, both of you—and remember that the cards are listening to who you are.”</p>
+          <p>Yugi grins. “You heard him. Ready, Ultima?”</p>
+        </div>
+        <div class="story-exchanges"><div class="story-exchanges-label">SCENE DIALOGUE</div>
+          <div class="story-exchange"><b>Joey Wheeler</b><span>“I’m not crying. There’s salt in the air. We’re by the harbor, it’s allowed!”</span></div>
+          <div class="story-exchange"><b>Téa Gardner</b><span>“Whatever happens, you both already won the part that matters.”</span></div>
+          <div class="story-exchange"><b>The Nameless Pharaoh</b><span>“Let the last light on the table be the one you choose.”</span></div>
+        </div>
+      </div>
+      <div class="duel-stakes"><b>Stakes:</b> A friendly, ceremonial duel with no penalties. Losing costs nothing and can be retried whenever Ultima is ready; winning completes the original-arc finale and opens the second act, <b>Starfall Begins</b>.</div>
+      <div class="duel-actions"><button class="secondary-button" data-close>TAKE A MOMENT</button><button class="primary-button" data-ceremonial-start>BEGIN THE CEREMONIAL DUEL</button></div>`, 'wide story-modal');
   }
 
   const recoveryList = () => Array.isArray(state.recoveries) ? state.recoveries : (state.pendingRecovery ? [state.pendingRecovery] : []);
@@ -1535,7 +2463,9 @@
       const built = h.upgrades.includes(u.id);
       return `<article class="house-card ${built?'owned':''}"><b>${u.glyph} ${esc(u.name)}${built?' • BUILT':''}</b><small>${esc(u.desc)}</small><button class="buy-button" data-buy-upgrade="${u.id}" ${built || state.money<u.price ? 'disabled' : ''}>${built?'BUILT':`BUILD • ◈ ${u.price}`}</button></article>`;
     }).join('');
+    const marriedLines = PARTNER_IDS.filter(id => state.relationships[id].married && HOUSE_LINES[id]).map(id => HOUSE_LINES[id]);
     openModal(`<div class="modal-head"><div><div class="modal-kicker">SHARED HARBOR COTTAGE • ${h.upgrades.length}/4 ROOMS BUILT • DUEL COINS ${state.money}</div><h2>Ultima’s home</h2><p class="modal-sub">Marry a partner to share the cottage with them. The Family Room is required before you can plan an adoption or mentorship family.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <p class="dialogue-copy">${esc(marriedLines.length ? marriedLines.join(' ') : 'The harbor cottage smells of sea salt and fresh wood. For now it is Ultima’s quiet corner of the island—a place to return to between duels, and room enough for whatever life he chooses to build.')}</p>
       <div class="house-grid">${upgrades}</div>
       <div class="modal-footer"><span class="footer-note">HOME OWNED • ${partnerDisplay().length?`SHARED WITH ${partnerDisplay().join(' & ').toUpperCase()}`:'NO PARTNER MARRIED YET'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
@@ -1610,7 +2540,7 @@
       proposals = `${incarnation}<div class="action-row"><div class="action-copy"><b>Family planning</b><small>${esc(familyNote)}</small></div>${r.married && room && !r.children.length ? `<button class="primary-button" data-plan-family="${id}">PLAN A FAMILY WITH ${p.name.toUpperCase()}</button>` : ''}</div>`;
     }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • ${p.name.toUpperCase()} • ${p.ageLabel.toUpperCase()} • CONSENSUAL ROMANCE</div><h2>A moment with ${p.name}</h2><p class="modal-sub">Romance is independent for each partner, gradual, and always Ultima-led. Nothing here is graphic; stopping a private scene leaves it incomplete and revisitable.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p></div></div>
+      <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note).replace(/\n/g,'<br>')}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<p class="dialogue-copy" style="min-height:0">${esc(partnerBanter(id))}</p><div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p></div></div>
       ${storyCtaHtml(id)}
       <div class="action-list">
         <div class="action-row"><div class="action-copy"><b>Conversation</b><small>${choices.length?'Choose how Ultima responds. Each response is available once.':'All first conversations shared.'}</small></div>${choices.length?`<div class="romance-options row" style="margin:0">${choices.map(([key,label])=>`<button class="secondary-button" data-romance-choice="${id}" data-choice="${key}">${label}</button>`).join('')}</div>`:''}</div>
@@ -1660,7 +2590,9 @@
     const before = r.affection;
     if (first) r.affection = Math.min(5, r.affection + 1);
     save(); updateHud();
-    openRelationship(id, `${p.name} spends ${spot.name.toLowerCase().replace('moonlit pier','the moonlit pier').replace('lantern garden','the lantern garden').replace('ember café','the ember café').replace('tidepool terrace','the tidepool terrace')} with Ultima. ${spot.desc} ${first?`Affection ${before} → ${r.affection}/5.`:'The place feels familiar now, and neither of you hurries away.'}`);
+    const talk = (PARTNER_DATE_DIALOGUE[id]?.[spotId] || []).map(([who, line]) => `${who}: ${line}`).join('\n');
+    const place = spot.name.toLowerCase().replace('moonlit pier','the moonlit pier').replace('lantern garden','the lantern garden').replace('ember café','the ember café').replace('tidepool terrace','the tidepool terrace');
+    openRelationship(id, `${p.name} spends ${place} with Ultima. ${spot.desc} ${first?`Affection ${before} → ${r.affection}/5.`:'The place feels familiar now, and neither of you hurries away.'}${talk?`\n\n${talk}`:''}`);
   }
   function openDateSpot(spot) {
     const buttons = PARTNER_IDS.map(id => {
@@ -1685,9 +2617,11 @@
       {title:'The words you leave with', copy:prev==='slow'?`They settle side by side beneath the lanterns, trading a few more honest thoughts. ${p.name} rests her head against Ultima’s shoulder. “Thank you for making this feel like ours, at our pace.”`:`The two share another affectionate kiss and a lingering embrace, then talk softly about the little things that make them smile. ${p.name} squeezes Ultima’s hand. “I’m glad we chose this together.”`}
     ];
     const scene = beats[beat];
+    const voice = (PARTNER_SCENE_VOICE[p.id] || [])[beat] || '';
+    const sceneCopy = voice ? `${voice}\n\n${scene.copy}` : scene.copy;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CONSENSUAL ROMANCE • ${p.name.toUpperCase()} • ${beat+1}/4 • NON-GRAPHIC</div><h2>${esc(scene.title)}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <div class="romance-art large ${p.tone}"><span>${p.art}</span><small>${p.name.toUpperCase()} & ULTIMA • ADULTS</small></div>
-      <div class="scene-copy"><p>${esc(scene.copy)}</p>${beat<3?'<p class="consent-note">Choose Ultima’s reply. Either person can pause or stop at any time.</p>':'<p class="consent-note">The moment stays with them as a shared choice, with no pressure or expectation beyond it.</p>'}</div>
+      <div class="scene-copy">${storyParagraphs(sceneCopy)}${beat<3?'<p class="consent-note">Choose Ultima’s reply. Either person can pause or stop at any time.</p>':'<p class="consent-note">The moment stays with them as a shared choice, with no pressure or expectation beyond it.</p>'}</div>
       ${scene.buttons?`<div class="romance-options">${scene.buttons.map(([key,label])=>`<button class="${key==='stop'?'secondary-button':'primary-button'}" data-scene-choice="${id}" data-beat="${beat}" data-route="${route}" data-choice="${key}">${label}</button>`).join('')}</div>`:`<button class="primary-button romance-primary" data-scene-finish="${id}">RETURN TO ${p.name.toUpperCase()}</button>`}`, 'romance-modal');
   }
   function chooseSceneBeat(id, beat, choice, route='') {
@@ -1708,48 +2642,49 @@
     openRelationship(id, 'The private moment settles into a warm memory. You can still share dates, gifts, and quiet time together.');
   }
   function openProposal(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || r.engaged || r.married) return;
     if (r.affection < 5 || !r.sceneSeen) { openRelationship(id, 'A proposal needs 5 affection hearts and a completed private moment first.'); return; }
     if (state.inventory.ring < 1) { openRelationship(id, 'A wedding ring is required. Ivy sells one for 260 duel coins.'); return; }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">PROPOSAL • ${p.name.toUpperCase()} • MAJOR • PERMANENT</div><h2>Ask ${p.name} to marry you?</h2><p class="modal-sub">${p.name} is ${p.ageLabel === '25' ? '25 and Ultima is 25' : 'an adult spirit and Ultima is 25'}. The proposal uses your wedding ring. ${p.name} can freely accept or decline, and the answer becomes a permanent part of this story.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <p class="consent-note">Ultima takes out the ring. “${p.name}, I want a future where we choose each other openly—not because a card or relic says so, but because we both mean it. Will you marry me?” ${p.name} answers, “I want that too, if we keep choosing it every day.”</p>
+      <div class="consent-note">${storyParagraphs(st.proposal || `Ultima takes out the ring. “${p.name}, I want a future where we choose each other openly—not because a card or relic says so, but because we both mean it. Will you marry me?” ${p.name} answers, “I want that too, if we keep choosing it every day.”`)}</div>
       <div class="duel-actions"><button class="secondary-button" data-close>NOT YET</button><button class="primary-button" data-proposal-yes="${id}">ACCEPT THE PROPOSAL • PERMANENT</button></div>`, 'romance-modal');
   }
   function acceptProposal(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || r.engaged || r.married || state.inventory.ring < 1) return;
     state.inventory.ring--; r.engaged = true;
     state.majorChoices[`Proposal: ${p.name}`] = 'committed';
     save(); updateHud();
-    openRelationship(id, `Ultima and ${p.name} are engaged. The ring settles on her hand, and the promise belongs to both of them. The wedding can be planned whenever they are ready${p.id!=='mira'?', and her separate Incarnation Quest opens after the marriage':''}.`);
+    openRelationship(id, `Ultima and ${p.name} are engaged. The ring settles on her hand, and the promise belongs to both of them. ${st.accepted || ''} The wedding can be planned whenever they are ready${p.id!=='mira'?', and her separate Incarnation Quest opens after the marriage':''}.`);
   }
   function openWedding(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.engaged || r.married) return;
     const spirit = p.id !== 'mira';
     const story = spirit
       ? `${p.name} is an adult spirit bound to Ultima’s deck. This wedding unites them in a ceremony both choose freely, with Yugi and found family beside the harbor. After the marriage, if ${p.name} chooses, the two can undertake her Incarnation Quest with a Millennium Item and Yugi’s support to give her a corporeal form. She remains entirely herself, cannot be controlled by any relic, and her personhood is hers—never a prize.`
       : 'A small harbor wedding beside the water, with Yugi, the island friends, and anyone else who has become family. Ultima and Mira exchange vows they wrote themselves. No one is required to attend, and the day belongs to the two of them.';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">WEDDING • ${p.name.toUpperCase()} • MAJOR • PERMANENT</div><h2>Plan the wedding</h2><p class="modal-sub">${esc(story)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${st.vows?`<div class="story-beat"><div class="story-speaker"><span class="story-glyph">♥</span><div><small>THE VOWS</small><b>${esc(p.name)} & Ultima</b></div></div>${storyParagraphs(st.vows)}</div>`:''}
       <p class="consent-note">Both parties are adults and both choose this freely. Completing the ceremony marks the marriage permanently in this save.${spirit ? ` ${p.name} marries in her spirit form; a separate Incarnation Quest becomes available afterward if she chooses to take a corporeal form.` : ''}</p>
       <div class="duel-actions"><button class="secondary-button" data-close>NOT YET</button><button class="primary-button" data-wedding-yes="${id}">EXCHANGE VOWS & MARRY</button></div>`, 'romance-modal');
   }
   function completeWedding(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.engaged || r.married) return;
     r.married = true;
     state.majorChoices[`Wedding: ${p.name}`] = 'committed';
     save(); updateHud();
-    const note = p.id === 'mira'
+    const note = st.weddingScene || (p.id === 'mira'
       ? 'Ultima and Mira exchange vows beside the harbor as the evening lights come on. Friends cheer softly, and the two of them step into married life as equals.'
       : (p.id === 'whimsy'
         ? 'Ultima and Whimsy exchange vows beneath a swirl of warm ink-light. She laughs through her tears and remains wholly herself as a spirit for now. The Incarnation Quest is open to them whenever she freely chooses it.'
-        : 'Ultima and Necrova speak their vows beneath the old stone arch, her voice steady and her choice her own. She remains wholly herself as a spirit for now. The Incarnation Quest is open to them whenever she freely chooses it.');
+        : 'Ultima and Necrova speak their vows beneath the old stone arch, her voice steady and her choice her own. She remains wholly herself as a spirit for now. The Incarnation Quest is open to them whenever she freely chooses it.'));
     openRelationship(id, note);
   }
   function openIncarnationQuest(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.married || r.incarnated || p.id === 'mira') return;
     if (r.affection < 5 || !r.sceneSeen || !state.story.yugi || relicCount() < 1) {
       openRelationship(id, 'The Incarnation Quest requires 5♥, a completed private moment, Yugi’s support, and at least one Millennium Item.');
@@ -1757,40 +2692,42 @@
     }
     const carried = RELICS.filter(x => state.items[x.id]);
     openModal(`<div class="modal-head"><div><div class="modal-kicker">INCARNATION QUEST • ${p.name.toUpperCase()} • ADULT • CONSENSUAL • PERMANENT</div><h2>${p.name}’s corporeal incarnation</h2><p class="modal-sub">Trust and story support are in place. Ultima carries ${carried.length} Millennium Item${carried.length>1?'s':''} (${carried.map(x=>x.name).join(', ')}) and Yugi stands as witness. The relic’s power is offered, never imposed: it weaves a living, corporeal form for ${p.name} from her own will and the shape of her deck. She stays entirely herself, cannot be controlled by the Item, and chooses this freely as an adult.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${st.incarnationTalk?`<div class="story-beat">${storyParagraphs(st.incarnationTalk)}</div>`:''}
       <p class="consent-note">This is a non-graphic, consensual rite. ${p.name} may refuse or wait. Completing it marks her corporeal incarnation permanently in this save.</p>
       <div class="duel-actions"><button class="secondary-button" data-relationship="${id}">NOT YET • RETURN TO ${p.name.toUpperCase()}</button><button class="primary-button" data-incarnation-yes="${id}">COMPLETE THE RITE • PERMANENT</button></div>`, 'romance-modal');
   }
   function completeIncarnation(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.married || r.incarnated || p.id === 'mira') return;
     if (r.affection < 5 || !r.sceneSeen || !state.story.yugi || relicCount() < 1) return;
     r.incarnationQuest = true; r.incarnated = true;
     state.majorChoices[`Incarnation: ${p.name}`] = 'completed';
     save(); updateHud();
-    const note = p.id === 'whimsy'
+    const note = st.incarnationScene || (p.id === 'whimsy'
       ? 'The Bonded Incarnation Rite answers Whimsy’s choice. Light and ink gather into a warm, living form; she takes Ultima’s hands with a laugh of wonder, entirely herself. The Millennium Item witnesses her freedom rather than owning it.'
-      : 'The Bonded Incarnation Rite answers Necrova’s choice. Grave-mist and gold light fold into a steady, living form; she takes Ultima’s hands and smiles in the same familiar voice, entirely herself. The relic witnesses her freedom rather than owning it.';
+      : 'The Bonded Incarnation Rite answers Necrova’s choice. Grave-mist and gold light fold into a steady, living form; she takes Ultima’s hands and smiles in the same familiar voice, entirely herself. The relic witnesses her freedom rather than owning it.');
     toast(`${p.name} receives a corporeal form`);
     openRelationship(id, note);
   }
   function openFamilyPlan(id) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.married || r.children.length) return;
     if (!state.house.owned || !state.house.upgrades.includes('familyRoom')) { openRelationship(id, 'A shared home with a Family Room is needed before planning a family.'); return; }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">FAMILY PLANNING • ${p.name.toUpperCase()} • AGE-APPROPRIATE • NON-PREGNANCY</div><h2>Build a family your way</h2><p class="modal-sub">Ultima and ${p.name} talk through the future. Children are welcomed through adoption or mentorship, never through pregnancy content or combat. Every option is consensual and can wait.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${st.familyTalk?`<div class="story-beat">${storyParagraphs(st.familyTalk)}</div>`:''}
       <div class="choice-grid"><button class="choice-button good" data-family-choice="${id}" data-family="adopt"><b>ADOPT A CHILD TOGETHER</b>Begin a careful adoption with trusted adult guardians and the child’s dignity at the center. Reward: a family chapter saved permanently.</button><button class="choice-button good" data-family-choice="${id}" data-family="mentor"><b>ADOPT & MENTOR A YOUNG DUELIST</b>Welcome an adopted child and also mentor a young duelist through supervised, age-appropriate lessons. Reward: a two-child mentorship family.</button></div>
       <div class="duel-actions"><button class="secondary-button" data-close>WAIT UNTIL LATER</button></div>`, 'small');
   }
   function acceptFamily(id, kind) {
-    const p = partnerInfo(id), r = state.relationships[id];
+    const p = partnerInfo(id), r = state.relationships[id], st = PARTNER_STORY[id] || {};
     if (!p || !r || !r.married || r.children.length || !state.house.owned || !state.house.upgrades.includes('familyRoom')) return;
     r.children = kind === 'adopt' ? ['their adopted child'] : ['their adopted child', 'their mentored young duelist'];
     r.familyPlan = kind;
     state.majorChoices[`Family: ${p.name}`] = kind;
     save(); updateHud();
     openRelationship(id, kind === 'adopt'
-      ? `Ultima and ${p.name} begin the careful adoption process with trusted adult guardians, keeping the child’s dignity and pace at the center. The harbor cottage has a Family Room ready.`
-      : `Ultima and ${p.name} begin the adoption process and also welcome a young duelist into a supervised, age-appropriate mentorship. The Family Room is warm and ready.`);
+      ? (st.adoptNote || `Ultima and ${p.name} begin the careful adoption process with trusted adult guardians, keeping the child’s dignity and pace at the center. The harbor cottage has a Family Room ready.`)
+      : (st.mentorNote || `Ultima and ${p.name} begin the adoption process and also welcome a young duelist into a supervised, age-appropriate mentorship. The Family Room is warm and ready.`));
   }
   // ---------------------------------------------------------------------------
   // Shop helpers, deck selection, recovery
@@ -1853,6 +2790,7 @@
     }).join('');
     openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL CIRCUIT • THREE TOURNAMENTS • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>Tournament Circuit</h2><p class="modal-sub">Entry is paid in Star Chips from island shrines and previous tournament prizes. Rounds pay duel coins; champions earn coins, cards, Star Chips, and one of the Millennium Key, Scale, or Tauk. Every tournament can be re-entered after a run.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${note?`<p class="consent-note">${esc(note)}</p>`:''}
+      <p class="dialogue-copy">${esc(NPC_DIALOGUE.steward.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('steward'))}</p>
       <div class="tournament-grid">${cards}</div>
       <div class="modal-footer"><span class="footer-note">STAR CHIPS ${state.chips} • DUEL COINS ${state.money} • CHAMPIONSHIPS ${Object.values(state.tournaments).filter(t=>t.champion).length}/3</span><button class="secondary-button" data-duel="steward">DUEL THE STEWARD</button><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
@@ -1871,7 +2809,7 @@
     if (!def || !active || active.id !== id) { showTournamentHub(); return; }
     const r = def.rounds[active.round];
     if (!r) { state.activeTournament = null; save(); updateHud(); showTournamentHub(); return; }
-    const opp = {id:`${id}_${r.id}`, name:r.name, title:`${def.name} • Round ${active.round+1}/${def.rounds.length}`, theme:r.theme, passive:r.passive, art:'♛', color:'#caa96b', rewardMoney:r.rewardMoney};
+    const opp = {id:`${id}_${r.id}`, name:r.name, title:`${def.name} • Round ${active.round+1}/${def.rounds.length}`, theme:r.theme, passive:r.passive, art:'♛', color:'#caa96b', rewardMoney:r.rewardMoney, quote:r.duelLine || ''};
     beginDuel(opp, {context:{type:'tournament', tournamentId:id, round:active.round}});
   }
 
@@ -2126,7 +3064,8 @@
     const context = opts.context || {type:'normal', npcId:npc.id};
     const opponent = {
       id:npc.id, name:npc.name || 'Challenger', title:npc.title || 'Tournament Duelist', theme:npc.theme || 'rare',
-      passive:npc.passive || {name:'None', type:'none', value:0, desc:'No special passive.'}, art:npc.art || '♛', color:npc.color || '#caa96b'
+      passive:npc.passive || {name:'None', type:'none', value:0, desc:'No special passive.'}, art:npc.art || '♛', color:npc.color || '#caa96b',
+      quote: npc.quote || NPC_DIALOGUE[npc.id]?.duel || PARTNER_DUEL_LINES[npc.id] || ''
     };
     createDuel(opponent, context);
     renderDuel();
@@ -2167,7 +3106,7 @@
     }).join('');
     const logs = d.log.slice(-8).reverse().map(l=>`<div>${esc(l)}</div>`).join('');
     const pct = (lp,max) => Math.max(0, Math.min(100, lp/max*100));
-    openModal(`<div class="duel-top"><div><div class="modal-kicker">DUEL • ${esc(d.opponent.title || '').toUpperCase()}</div><h2>${esc(ai.name)}</h2><div class="duel-badge">${tags.join('')}<span class="tag">TURN ${d.round}</span><span class="tag gold">${d.turn==='player'?'ULTIMA’S TURN':'OPPONENT TURN'}</span>${p.shield?`<span class="tag teal">WARD ${p.shield}</span>`:''}${ai.shield?`<span class="tag danger">AI WARD ${ai.shield}</span>`:''}</div></div><div class="modal-actions" style="margin:0"><button class="secondary-button surrender" data-surrender>SURRENDER</button></div></div>
+    openModal(`<div class="duel-top"><div><div class="modal-kicker">DUEL • ${esc(d.opponent.title || '').toUpperCase()}</div><h2>${esc(ai.name)}</h2>${d.opponent.quote?`<p class="duel-quote">${esc(d.opponent.quote)}</p>`:''}<div class="duel-badge">${tags.join('')}<span class="tag">TURN ${d.round}</span><span class="tag gold">${d.turn==='player'?'ULTIMA’S TURN':'OPPONENT TURN'}</span>${p.shield?`<span class="tag teal">WARD ${p.shield}</span>`:''}${ai.shield?`<span class="tag danger">AI WARD ${ai.shield}</span>`:''}</div></div><div class="modal-actions" style="margin:0"><button class="secondary-button surrender" data-surrender>SURRENDER</button></div></div>
       ${stakes}
       <div class="board-zone"><div class="zone-head"><b>${esc(ai.name)}</b><span>LP ${Math.max(0,ai.lp)} / ${ai.maxLp} • HAND ${ai.hand.length} • DECK ${ai.deck.length}</span></div><div class="lp-track" style="margin-bottom:8px"><i style="width:${pct(ai.lp,ai.maxLp)}%;background:linear-gradient(90deg,#df9188,#c76f67)"></i></div>${ai.fieldSpell?`<div class="field-banner">FIELD: ${esc(ai.fieldSpell.name)} — ${ai.fieldSpell.theme} monsters +${ai.fieldSpell.bonus} ATK</div>`:''}<div class="field-line">${fieldHtml(ai,'ai',false)}</div><div class="passive-line" style="margin-bottom:0"><b>${esc(d.opponent.passive?.name?.toUpperCase() || 'PASSIVE')}</b><span>${esc(d.opponent.passive?.desc || '')}${ai.atkBonus ? ` • AI ATK bonus +${ai.atkBonus}` : ''}</span></div></div>
       <div class="board-zone"><div class="zone-head"><b>ULTIMA • ${state.deckSealed?'RESERVE DECK':DECKS[state.deck].name}</b><span>LP ${Math.max(0,p.lp)} / ${p.maxLp} • ENERGY ${p.energy} • DECK ${p.deck.length}</span></div><div class="lp-track" style="margin-bottom:8px"><i style="width:${pct(p.lp,p.maxLp)}%"></i></div>${p.fieldSpell?`<div class="field-banner">FIELD: ${esc(p.fieldSpell.name)} — ${p.fieldSpell.theme} monsters +${p.fieldSpell.bonus} ATK</div>`:''}<div class="field-line">${fieldHtml(p,'player',true)}</div></div>
@@ -2195,10 +3134,10 @@
         const coins = coinBonus(300); state.money += coins; state.duelCount++;
         if (!state.cards.includes(26)) state.cards.push(26);
         save(); updateHud();
-        showDuelResult(true, 'The Ceremonial Duel Complete', `Ultima bests Yugi in a duel full of trust rather than bitterness. +${coins} duel coins, Dark Magician added to the collection, +2 Reputation, and the original-arc finale is saved as complete.`, '<button class="primary-button" data-close>CONTINUE</button>');
+        showDuelResult(true, 'The Ceremonial Duel Complete', `The last card settles, and the harbor square is quiet for one held breath. Then Yugi laughs—relieved, delighted, entirely himself. “That was the best duel of my life,” he says, and means it. The Pharaoh’s voice joins his, warm as the Puzzle’s gold: “You played with your whole heart, Ultima. I could not ask for a better end to this chapter.” Ultima bests Yugi in a duel full of trust rather than bitterness. +${coins} duel coins, Dark Magician added to the collection, +2 Reputation, and the original-arc finale is saved as complete.`, '<button class="primary-button" data-close>CONTINUE</button>');
       } else {
         save(); updateHud();
-        showDuelResult(false, 'Yugi wins the ceremonial duel', 'No penalty. Yugi offers his hand and says the rematch is always open; the finale waits for Ultima whenever he is ready.', '<button class="primary-button" data-close>CONTINUE</button>');
+        showDuelResult(false, 'Yugi wins the ceremonial duel', 'Yugi sets his last card down, then reaches across the table before the crowd can even react. “You made me earn every turn,” he says. “That’s the best gift you could give me.” The Pharaoh adds softly, “A duel does not end in a single hand. Rest, and come back when you’re ready.” No penalty. The rematch is always open, and the finale waits for Ultima whenever he chooses.', '<button class="primary-button" data-close>CONTINUE</button>');
       }
       return;
     }
@@ -2207,14 +3146,15 @@
     // normal / friendly Pegasus
     if (!won) {
       save(); updateHud();
-      showDuelResult(false, `Duel lost to ${npc?.name || 'the opponent'}`, 'No coins or penalties for a friendly loss. Adjust your deck or try again whenever you choose.', `<button class="primary-button" data-close>CONTINUE</button>${npc && !npc.shadowTier ? `<button class="secondary-button" data-duel="${npc.id}">TRY AGAIN</button>` : ''}`);
+      const loseLine = NPC_DIALOGUE[npc?.id]?.lose || '';
+      showDuelResult(false, `Duel lost to ${npc?.name || 'the opponent'}`, `No coins or penalties for a friendly loss. Adjust your deck or try again whenever you choose.${loseLine ? ` ${loseLine}` : ''}`, `<button class="primary-button" data-close>CONTINUE</button>${npc && !npc.shadowTier ? `<button class="secondary-button" data-duel="${npc.id}">TRY AGAIN</button>` : ''}`);
       return;
     }
     if (ctx.friendlyPegasus && relicCount() < 3) {
       const coins = coinBonus(Math.round((npc.rewardMoney || 100) * .5));
       state.money += coins;
       save(); updateHud();
-      showDuelResult(true, 'Friendly spar won', `Pegasus inclines his head. +${coins} duel coins. No Millennium Item or rescue is possible yet—the estate still requires three Millennium Items for the real game.`, '<button class="primary-button" data-close>CONTINUE</button>');
+      showDuelResult(true, 'Friendly spar won', `Pegasus inclines his head. “A pleasant warm-up. You have a duelist’s instincts.” +${coins} duel coins. No Millennium Item or rescue is possible yet—the estate still requires three Millennium Items for the real game.`, '<button class="primary-button" data-close>CONTINUE</button>');
       return;
     }
     const first = !state.won[npc.id];
@@ -2227,11 +3167,12 @@
     if (npc.id === 'pegasus' && !state.story.grandfatherRescued) {
       if (relicCount() >= 3) {
         acquireItem('eye', true); state.story.grandfatherRescued = true;
-        notes.push('Yugi’s grandfather is freed and the Millennium Eye is claimed.');
+        notes.push('“A promise is a promise,” Pegasus says, removing the Millennium Eye and placing it in Ultima’s palm. From the far door, Solomon Muto hurries in, alive and indignant: “I told you I was fine! I was winning the conversation!” Yugi’s grandfather is freed and the Millennium Eye is claimed.');
       } else notes.push('Pegasus’s gate was not ready for the rescue—three Millennium Items are required.');
     }
+    const winLine = NPC_DIALOGUE[npc.id]?.win || '';
     save(); updateHud();
-    showDuelResult(true, `${npc.name} defeated`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-duel="${npc.id}">REMATCH</button>`);
+    showDuelResult(true, `${npc.name} defeated`, `${notes.join(' ')}${winLine ? ` ${winLine}` : ''}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-duel="${npc.id}">REMATCH</button>`);
   }
 
   function finishShadow(ctx, won, npc) {
@@ -2258,8 +3199,9 @@
       if (npc.id === 'special') {
         if (acquireItem('ring', true)) notes.push('Millennium Ring claimed — the Thief’s Echo can speak with Ultima.');
       }
+      const winLine = NPC_DIALOGUE[npc.id]?.win || '';
       save(); updateHud();
-      showDuelResult(true, `${npc.name} defeated in a Shadow Game`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-shadow-consent="${npc.id}">FACE AGAIN • STAKES SHOWN</button>`);
+      showDuelResult(true, `${npc.name} defeated in a Shadow Game`, `${notes.join(' ')}${winLine ? ` ${winLine}` : ''}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-shadow-consent="${npc.id}">FACE AGAIN • STAKES SHOWN</button>`);
     } else {
       if (special) {
         const pct = Math.min(.6, .2 * diff().penalty);
@@ -2281,8 +3223,9 @@
           notes.push(`Already sealed: ${loss} duel coins are lost to the shadow.`);
         }
       }
+      const loseLine = NPC_DIALOGUE[npc.id]?.lose || '';
       save(); updateHud();
-      showDuelResult(false, `Shadow Game lost to ${npc.name}`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-shadow-consent="${npc.id}">FACE AGAIN • STAKES SHOWN</button>`);
+      showDuelResult(false, `Shadow Game lost to ${npc.name}`, `${notes.join(' ')}${loseLine ? ` ${loseLine}` : ''}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-shadow-consent="${npc.id}">FACE AGAIN • STAKES SHOWN</button>`);
     }
   }
 
@@ -2295,8 +3238,9 @@
       else notes.push(`${item.name} defended.`);
       const coins = coinBonus(55); state.money += coins; notes.push(`+${coins} duel coins.`);
       if (!state.won[npc.id]) { state.won[npc.id] = true; } else state.rematchWins++;
+      const winLine = NPC_DIALOGUE[npc.id]?.win || `“The ${item.name.toLowerCase()} is yours again,” ${npc.name} concedes.`;
       save(); updateHud();
-      showDuelResult(true, `${npc.name} defeated in a relic duel`, notes.join(' '), '<button class="primary-button" data-close>CONTINUE</button>');
+      showDuelResult(true, `${npc.name} defeated in a relic duel`, `${notes.join(' ')} ${winLine}`, '<button class="primary-button" data-close>CONTINUE</button>');
     } else {
       if (state.items[item.id]) {
         state.items[item.id] = false;
@@ -2306,8 +3250,9 @@
         addRecovery(item.id, npc.id);
         notes.push(`${item.name} remains with ${npc.name}. Try again whenever you choose.`);
       }
+      const loseLine = NPC_DIALOGUE[npc.id]?.lose || `“I will keep the ${item.name.toLowerCase()} warm for you,” ${npc.name} says.`;
       save(); updateHud();
-      showDuelResult(false, `${npc.name} wins the relic duel`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-relic-duel="${item.id}">TRY AGAIN</button>`);
+      showDuelResult(false, `${npc.name} wins the relic duel`, `${notes.join(' ')} ${loseLine}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-relic-duel="${item.id}">TRY AGAIN</button>`);
     }
   }
 
@@ -2327,6 +3272,7 @@
         const prize = coinBonus(def.prizeMoney); state.money += prize; notes.push(`+${prize} duel coins (champion prize).`);
         if (def.prizeCard !== undefined && !state.cards.includes(def.prizeCard)) { state.cards.push(def.prizeCard); notes.push(`${cardPool[def.prizeCard].name} added to your collection.`); }
         if (acquireItem(def.item, true)) notes.push(`${relicById(def.item).name} claimed.`);
+        notes.push(`The Steward raises Ultima’s hand. “${def.name} has a new champion—and the circuit has a new standard to beat!”`);
         state.activeTournament = null;
         save(); updateHud();
         showDuelResult(true, `${def.name} Champion!`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button>`);
@@ -2336,7 +3282,7 @@
       }
     } else {
       state.activeTournament = null; save(); updateHud();
-      showDuelResult(false, 'Eliminated', 'No prize this attempt and the entry Star Chips are spent. No chapters are lost; you can re-enter the tournament whenever you have enough Star Chips.', `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button>`);
+      showDuelResult(false, 'Eliminated', `No prize this attempt and the entry Star Chips are spent. No chapters are lost; you can re-enter the tournament whenever you have enough Star Chips. The Steward says, ${NPC_DIALOGUE.steward.lose}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button>`);
     }
   }
   // ---------------------------------------------------------------------------
@@ -3092,6 +4038,12 @@
       return;
     }
     if (has('data-ceremonial-duel')) {
+      sfx('page');
+      openCeremonialPrompt();
+      return;
+    }
+    if (has('data-ceremonial-start')) {
+      closeModal();
       sfx('duel');
       beginDuel(npcById('yugi'), {context:{type:'ceremonial', npcId:'yugi'}});
       return;

@@ -208,6 +208,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .gift-chip:hover{border-color:rgba(237,201,118,.5);color:var(--gold)}
 .scene-copy p{font-size:13px;line-height:1.75;color:#e0e4dc}
 .dialogue-copy{font-size:13px;line-height:1.75;color:#e0e4dc;min-height:76px}
+.duel-quote{font-size:12px;line-height:1.55;color:#e7cf9a;font-style:italic;margin:4px 0 9px;max-width:680px}
 .choice-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 
 /* Extended story scenes */
@@ -219,10 +220,15 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .story-speaker b{display:block;font-size:14px;color:#f1ecdf;margin-top:2px}
 .story-text p{margin:0 0 10px}.story-text p:last-child{margin-bottom:0}
 .story-text{min-height:0}
+.story-exchanges{margin-top:13px;padding-top:11px;border-top:1px dashed rgba(237,201,118,.22);display:grid;gap:7px}
+.story-exchanges-label{font:700 8px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#c8a96d}
+.story-exchange{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:baseline;font-size:12.5px;line-height:1.6}
+.story-exchange b{font:700 10px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#ecd39a}
+.story-exchange span{color:#dce2db}
 .story-choice-picked{border:1px solid rgba(237,201,118,.24);border-radius:12px;padding:13px 15px;margin:12px 0;background:rgba(237,201,118,.04)}
 .story-choice-picked .dialogue-copy{min-height:0;margin-top:9px;font-size:12.5px}
 .choice-button em{display:block;font-style:italic;font-size:11px;line-height:1.5;color:#c8d1ca;margin:4px 0 2px}
-@media(max-width:760px){.story-beat{padding:12px 12px}.story-speaker b{font-size:12.5px}.story-text p{font-size:12px}}
+@media(max-width:760px){.story-beat{padding:12px 12px}.story-speaker b{font-size:12.5px}.story-text p{font-size:12px}.story-exchange{grid-template-columns:1fr;gap:1px}.story-exchange b{font-size:9.5px}}
 
 /* Relics */
 .relic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
