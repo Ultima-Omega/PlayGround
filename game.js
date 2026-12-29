@@ -109,12 +109,18 @@
     {id:'sol', name:'Sol', title:'Watchman of the Pines', x:1620, y:840, color:'#8b96a4', art:'♜', theme:'grave',
       passive:{name:'Old Watch', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:95, rewardCard:15,
       unique:'“I have watched many duelists cross the island. You leave a quieter kind of mark.”'},
-    {id:'mai', name:'Mai Valentine', title:'Harpie Duelist', x:470, y:760, color:'#d9909f', art:'♠', theme:'wind',
+    {id:'mai', name:'Mai Valentine', title:'Harpie Duelist • Adult', x:470, y:760, color:'#d9909f', art:'♠', theme:'wind', adult:true,
       passive:{name:'Harpie’s Wind', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:100, rewardCard:33,
       unique:'“You’re not the same duelist who stepped off the ferry. Good. Winning should change you.”'},
-    {id:'tea', name:'Tea Gardner', title:'Harbor Duelist', x:900, y:600, color:'#8bb9a1', art:'✧', theme:'magic',
+    {id:'tea', name:'Tea Gardner', title:'Harbor Duelist • Adult', x:900, y:600, color:'#8bb9a1', art:'✧', theme:'magic', adult:true,
       passive:{name:'Cheerful Heart', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:90, rewardCard:23,
       unique:'“I’m glad Yugi has another friend he can count on. And you duel pretty well too!”'},
+    {id:'serenity', name:'Serenity Wheeler', title:'Harbor City Support Duelist • Adult', x:560, y:690, color:'#e59ca9', art:'♡', theme:'magic', adult:true,
+      passive:{name:'Steady Courage', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:90, rewardCard:23,
+      unique:'“I spent so long thinking courage meant never being scared. Joey helped me see it can mean asking for a hand.”'},
+    {id:'ishizu', name:'Ishizu Ishtar', title:'Tomb Keeper • Adult', x:1770, y:700, color:'#90bcae', art:'☥', theme:'grave', adult:true,
+      passive:{name:'Tombkeeper’s Insight', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}, rewardMoney:105, rewardCard:16,
+      unique:'“A vision is not a command. The future changes when people choose to care for one another.”'},
     {id:'joey', name:'Joey Wheeler', title:'Lucky Duelist', x:760, y:880, color:'#e0b16e', art:'★', theme:'warrior',
       passive:{name:'Lucky Dice', type:'atk', value:100, desc:'All monsters gain +100 ATK.'}, rewardMoney:90, rewardCard:29,
       unique:'“Not bad at all! Next time I’ll bring an even better hand.”'},
@@ -158,6 +164,23 @@
       passive:{name:'Gale Force', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:110, rewardCard:33,
       unique:'“Wind doesn’t pick favorites. It just rewards whoever reads it first.”'}
   ];
+  // Adult heroine affinity stories are separate from tournament rewards and use
+  // the existing v4 save via deep-merged optional state.
+  const HEROINE_PROFILES = [
+    {id:'mira',name:'Mira',arc:'Crescent Harbor',struggle:'finishing a chart of safe routes for families displaced by the Rare Hunters',quest:'Help Mira compare her harbor chart with the survivors’ own memories. Let them choose which routes are shared.',scene:['Mira admits she is afraid a map can become another person’s set of orders.','She shares the story of the first route she drew alone and asks Ultima to listen before offering a fix.','Together, you mark safe paths in pencil, leaving every family free to redraw their own future.']},
+    {id:'ivy',name:'Ivy',arc:'Island Tournament',struggle:'keeping her shop open while Rare Hunters pressure duelists to sell treasured cards',quest:'Help Ivy catalogue cards surrendered under pressure and return each one to its owner without charging a fee.',scene:['Ivy confesses that keeping the shop cheerful is easier than admitting how worried she is.','She shows Ultima a stack of unpaid repair bills and asks for honest advice, not a rescue.','You make a fair plan together; Ivy keeps control of her shop and invites Ultima to stay close.']},
+    {id:'mai',name:'Mai Valentine',arc:'Island Tournament',struggle:'deciding whether independence means refusing every offer of help',quest:'Stand with Mai as she challenges a Rare Hunter who has been cornering new duelists; let her set the terms and take the lead.',scene:['Mai admits that being underestimated hurts more than she lets on.','She speaks plainly about the line between choosing independence and being left alone.','Mai asks Ultima to stand beside her—not in front of her—when the next challenge comes.']},
+    {id:'tea',name:'Tea Gardner',arc:'Island Tournament',struggle:'supporting Yugi and the team while hiding how frightened she is for them',quest:'Help Tea organize a safe harbor watch so friends can support the team without entering Shadow Games.',scene:['Tea lets the brave smile slip and admits she is scared for Yugi and Joey.','She asks Ultima to share the worry instead of telling her everything will be fine.','You agree to check in with each other before the next duel, with no one carrying the fear alone.']},
+    {id:'serenity',name:'Serenity Wheeler',arc:'Harbor City Finals',struggle:'building confidence and belonging after a long recovery, on her own terms',quest:'Help Serenity prepare a beginner-friendly practice table where she chooses the pace and the rules.',scene:['Serenity tells Ultima that people keep praising her bravery when she would rather be treated normally.','She asks to be heard without being protected from every difficult moment.','You promise support when invited; Serenity chooses the next step and asks Ultima to share it with her.']},
+    {id:'ishizu',name:'Ishizu Ishtar',arc:'Harbor City Finals',struggle:'carrying visions of danger while respecting everyone’s right to choose',quest:'Help Ishizu compare a troubling vision with evidence from the harbor before anyone acts on it.',scene:['Ishizu admits that being believed can feel almost as frightening as being doubted.','She explains why a possible future must never become an order.','You agree to face evidence and uncertainty together while leaving every choice with the people affected.']},
+    {id:'whimsy',name:'Whimsy',arc:'Crescent Harbor',struggle:'being seen as a person rather than a performance or a card spirit',quest:'Help Whimsy host a no-stage evening where guests can meet her without expecting a trick.',scene:['Whimsy admits she sometimes performs because silence makes her fear she will disappear.','She asks Ultima to stay through an awkward quiet without trying to fix it.','Whimsy chooses to be seen as herself and invites Ultima into a future built on mutual trust.']},
+    {id:'necrova',name:'Necrova',arc:'Crescent Harbor',struggle:'finding a place among the living without being defined by the valley',quest:'Help Necrova create a remembrance garden that welcomes living visitors and honors the dead by consent.',scene:['Necrova confesses that the living often speak to her as if she belongs only to the past.','She shares what she wants beyond her duty and asks Ultima to take that desire seriously.','You make room for her own future; any further bond remains her choice, freely renewed.']},
+    {id:'sienna',name:'Sienna Vale',arc:'Harbor City Finals',struggle:'recovering the route erased from the Drowned Archive without speaking for its people',quest:'Walk Sienna’s unfinished route and ask each resident what they want restored to the map.',scene:['Sienna admits she has been afraid to draw a route that might lead people into danger.','She asks Ultima to help her listen to the people who know the land best.','Together you finish a map that records choices and warnings, not commands.']},
+    {id:'maren',name:'Maren of the Pines',arc:'Harbor City Finals',struggle:'keeping the shrine watch while making space for a life beyond duty',quest:'Take one watch shift with Maren and help her invite the harbor circle to share responsibility.',scene:['Maren admits that duty has become an easy way to avoid asking for company.','She tells Ultima what she wants when no one is depending on her.','Maren chooses to share the watch and asks Ultima to share an ordinary morning with her.']},
+    {id:'vesper',name:'Vesper Gale',arc:'Harbor City Finals',struggle:'trusting a team after years of measuring herself only by wins',quest:'Help Vesper coach a novice team through a practice match where learning matters more than the result.',scene:['Vesper admits losing feels like proof that she should have done everything alone.','She shares the pressure she puts on herself and asks for an honest answer.','You agree to celebrate the team’s effort, and Vesper chooses to let Ultima see her without the champion’s mask.']}
+  ];
+  const heroineById = id => HEROINE_PROFILES.find(h => h.id === id);
+  const freshHeroineBond = () => ({affinity:0,questDone:false,scenes:[],choices:{}});
   const npcById = id => npcs.find(n => n.id === id);
 
   // Per-character voice: greetings, permanent-choice replies, and duel lines.
@@ -776,6 +799,7 @@
     itemsEarned:{puzzle:false,eye:false,rod:false,ring:false,scale:false,key:false,tauk:false},
     pendingRecovery:null, recoveries:[], relicTalks:{},
     relationships:{mira:relation(), whimsy:relation(), necrova:relation()},
+    heroineBonds:Object.fromEntries(HEROINE_PROFILES.map(h=>[h.id,freshHeroineBond()])),
     inventory:{gifts:{}, ring:0}, house:{owned:false, upgrades:[]},
     tournaments:{rookie:{wins:0,champion:false}, shrine:{wins:0,champion:false}, champions:{wins:0,champion:false}},
     activeTournament:null, collectedMoney:0
@@ -842,6 +866,45 @@
       r.sceneSeen ? 'A private memory shared' : r.dated ? 'A date together' :
       r.affection >= 2 ? 'A date is available' : r.affection ? 'Growing closer' : 'Getting to know each other';
   };
+  function openHeroineBond(id, note='') {
+    const h = heroineById(id), b = state.heroineBonds[id];
+    if (!h || !b) return;
+    const thresholds = [15, 35, 55];
+    const quest = b.questDone
+      ? `<div class="consent-note"><b>PERSONAL QUEST COMPLETE</b> • ${esc(h.quest)}</div>`
+      : `<div class="action-row"><div class="action-copy"><b>Personal side-quest • ${esc(h.arc)}</b><small>${esc(h.quest)}</small></div><button class="primary-button" data-heroine-quest="${id}">COMPLETE QUEST WITH ${esc(h.name.toUpperCase())}</button></div>`;
+    const scenes = h.scene.map((copy,i) => {
+      const done = b.scenes.includes(i), ready = b.affinity >= thresholds[i];
+      return `<div class="action-row"><div class="action-copy"><b>Heart-to-heart ${i+1} • ${['A first truth','What we carry','Choosing together'][i]}</b><small>${done ? 'Shared and saved: ' + esc(copy) : ready ? esc(copy) : `Unlocks at ${thresholds[i]} affinity • current affinity ${b.affinity}/100.`}</small></div>${!done && ready ? `<button class="secondary-button" data-heroine-scene="${id}" data-scene="${i}">SHARE THIS MOMENT</button>` : done ? '<span class="tag teal">SHARED</span>' : ''}</div>`;
+    }).join('');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">ADULT HEROINE • CONSENSUAL • ${esc(h.arc.toUpperCase())}</div><h2>${esc(h.name)} • Trust & affinity</h2><p class="modal-sub">${esc(h.name)} is an adult. Romance grows through support, honesty, and her own choices; every scene is non-graphic and can be left for later.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([h.name,'Ultima'],h.name,[[h.name,h.struggle],['Ultima',note || 'I’m here to listen, not decide for you.']],note || h.struggle)}
+      ${note ? `<p class="consent-note">${esc(note)}</p>` : `<p class="dialogue-copy">${esc(h.name)}: “${esc(h.struggle.charAt(0).toUpperCase()+h.struggle.slice(1))}. I want to face it honestly, and I want my choices to stay mine.”</p>`}
+      <div class="romance-status"><span class="tag gold">AFFINITY ${b.affinity}/100</span><span class="tag teal">${b.scenes.length}/3 HEART-TO-HEARTS</span><span class="tag">PERSONAL QUEST ${b.questDone?'COMPLETE':'AVAILABLE'}</span></div>
+      <div class="affinity-meter" role="progressbar" aria-label="${esc(h.name)} affinity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.affinity}"><span style="width:${b.affinity}%"></span></div>
+      ${quest}<div class="action-list">${scenes}</div>
+      <p class="consent-note">Response choices: ${[['honest','Be honest'],['supportive','Offer support'],['protective','Offer protection, only if wanted']].map(([key,label])=>b.choices[key]?`<span class="tag teal">${label} • TRUST SHARED</span>`:`<button class="secondary-button" data-heroine-response="${id}" data-response="${key}">${label}</button>`).join(' ')} Each first response adds 5 affinity.</p>
+      <div class="modal-footer"><span class="footer-note">${esc(h.name.toUpperCase())} • AFFINITY ${b.affinity}/100 • SAVED WITH YOUR JOURNEY</span><button class="secondary-button" data-close>BACK TO HARBOR</button></div>`, 'wide romance-modal');
+  }
+  function resolveHeroineQuest(id) {
+    const h = heroineById(id), b = state.heroineBonds[id];
+    if (!h || !b || b.questDone) return;
+    b.questDone = true; b.affinity = Math.min(100,b.affinity+20);
+    save(); openHeroineBond(id, `Quest complete: ${h.quest} ${h.name} thanks Ultima for supporting her choices instead of taking over.`);
+  }
+  function resolveHeroineResponse(id,response) {
+    const b = state.heroineBonds[id];
+    if (!b || !['honest','supportive','protective'].includes(response) || b.choices[response]) return;
+    b.choices[response] = true; b.affinity = Math.min(100,b.affinity+5);
+    const line = response==='honest' ? 'Ultima answers honestly and gives her room to answer in her own time.' : response==='supportive' ? 'Ultima offers support without making decisions for her.' : 'Ultima offers to protect her only on her terms, and accepts her answer.';
+    save(); openHeroineBond(id,line);
+  }
+  function resolveHeroineScene(id,index) {
+    const h = heroineById(id), b = state.heroineBonds[id], i = Number(index);
+    if (!h || !b || !Number.isInteger(i) || i<0 || i>2 || b.scenes.includes(i) || b.affinity < [15,35,55][i]) return;
+    b.scenes.push(i); b.affinity = Math.min(100,b.affinity+15);
+    save(); openHeroineBond(id,`${h.name} shares a heart-to-heart with Ultima. ${h.scene[i]}`);
+  }
   const ownedRelicCount = () => relicCount();
   // ---------------------------------------------------------------------------
   // Campaign, side activities, HUD, and modal helpers
@@ -2476,25 +2539,25 @@
   }
 
   const campaign = [
-    {chapter:'I', kind:'STORY', icon:'✧', title:'A Friend in Need', desc:'Find Yugi at the harbor square. He has news about his grandfather and needs Ultima’s help.', reward:'Millennium Puzzle', done:()=>state.story.yugi},
+    {chapter:'I', kind:'STORY', icon:'✧', title:'Starfall Island Tournament • A Friend in Need', desc:'Arc One begins: stand with Yugi, collect tournament-only Star Chips, and save his grandfather’s soul from the Rare Hunters’ Shadow Game.', reward:'Millennium Puzzle • Island Tournament arc', done:()=>state.story.yugi},
     {chapter:'II', kind:'STORY', icon:'✧', title:STORY_EVENTS.harborOath.title, desc:STORY_EVENTS.harborOath.objective, reward:'Harbor Oath • 40 ◈', done:()=>STORY_EVENTS.harborOath.isDone(), storyId:'harborOath'},
     {chapter:'III', kind:'TRIALS', icon:'⚔', title:'The Duelist Kingdom Gate', desc:'Prove both halves of your deck: defeat Jax in the Toon-only showcase and Rowan in the Gravekeeper-only trial.', reward:'Kingdom invitation', done:()=>!!state.won.jax && !!state.won.rowan},
     {chapter:'IV', kind:'SIDE', icon:'▤', title:'Ivy’s Cabinet', desc:'Spend duel coins at Ivy’s card shop to add a card, gift, or wedding ring to your inventory.', reward:'Shop unlocked', done:()=>state.shopBuys > 0},
-    {chapter:'V', kind:'TOURNAMENT', icon:'♛', title:'Harbor Rookie Cup', desc:'Enter the Rookie Cup with Star Chips and win all three rounds to claim the Millennium Key.', reward:'Millennium Key', done:()=>state.tournaments.rookie.champion},
+    {chapter:'V', kind:'TOURNAMENT', icon:'♛', title:'Starfall Island Tournament • Harbor Rookie Cup', desc:'Spend tournament-only Star Chips to enter the Rookie Cup. Win all three rounds, recover the Millennium Key, and keep Yugi’s grandfather’s soul within reach.', reward:'Millennium Key • Starfall Island Tournament', done:()=>state.tournaments.rookie.champion},
     {chapter:'VI', kind:'SHADOW', icon:'☠', title:'Shadow at the Docks', desc:'Accept the Hooded Rare Hunter’s Shadow Game. Win to claim the Millennium Rod and protect your deck.', reward:'Millennium Rod', done:()=>(state.shadowWins.hunter || 0) > 0},
     {chapter:'VII', kind:'STORY', icon:'♜', title:STORY_EVENTS.rodWhisper.title, desc:STORY_EVENTS.rodWhisper.objective, reward:'Rod’s memory • 70 ◈', done:()=>STORY_EVENTS.rodWhisper.isDone(), storyId:'rodWhisper'},
     {chapter:'VIII', kind:'TOURNAMENT', icon:'♛', title:'Shrine Invitational', desc:'Win the Shrine Invitational to earn the Millennium Scale.', reward:'Millennium Scale', done:()=>state.tournaments.shrine.champion},
     {chapter:'IX', kind:'STORY', icon:'♜', title:STORY_EVENTS.keeperWarning.title, desc:STORY_EVENTS.keeperWarning.objective, reward:'Lampkeeper’s map • 80 ◈', done:()=>STORY_EVENTS.keeperWarning.isDone(), storyId:'keeperWarning'},
     {chapter:'X', kind:'SHADOW', icon:'☠', title:'The Special Rare Hunter', desc:'Face Arcana in a high-stakes Shadow Game to win the Millennium Ring.', reward:'Millennium Ring', done:()=>(state.shadowWins.special || 0) > 0},
     {chapter:'XI', kind:'STORY', icon:'◎', title:STORY_EVENTS.ringWhisper.title, desc:STORY_EVENTS.ringWhisper.objective, reward:'Ring’s page • 60 ◈', done:()=>STORY_EVENTS.ringWhisper.isDone(), storyId:'ringWhisper'},
-    {chapter:'XII', kind:'STORY', icon:'◉', title:'Pegasus’s Game', desc:'With three Millennium Items, face Pegasus at the old estate and rescue Yugi’s grandfather.', reward:'Millennium Eye', done:()=>!!state.story.grandfatherRescued},
+    {chapter:'XII', kind:'STORY', icon:'◉', title:'Starfall Island Tournament • Pegasus’s Game', desc:'With three Millennium Items and the Star Chip circuit behind you, face Pegasus and free Yugi’s grandfather from the Shadow Game.', reward:'Millennium Eye • grandfather rescued', done:()=>!!state.story.grandfatherRescued},
     {chapter:'XIII', kind:'STORY', icon:'◉', title:STORY_EVENTS.estatePlan.title, desc:STORY_EVENTS.estatePlan.objective, reward:'Estate charter • 50 ◈', done:()=>STORY_EVENTS.estatePlan.isDone(), storyId:'estatePlan'},
     {chapter:'XIV', kind:'STORY', icon:'♟', title:STORY_EVENTS.grandpaHome.title, desc:STORY_EVENTS.grandpaHome.objective, reward:'Family meal • 90 ◈ + charm', done:()=>STORY_EVENTS.grandpaHome.isDone(), storyId:'grandpaHome'},
-    {chapter:'XV', kind:'TOURNAMENT', icon:'♛', title:'Champions Circuit', desc:'Win the Champions Circuit to earn the Millennium Tauk.', reward:'Millennium Tauk', done:()=>state.tournaments.champions.champion},
+    {chapter:'XV', kind:'TOURNAMENT', icon:'♛', title:'Harbor City Finals • Champions Circuit', desc:'Enter the Harbor City Finals and win the Champions Circuit to earn the Millennium Tauk while Rare-Card hunters close in.', reward:'Millennium Tauk • Finals berth', done:()=>state.tournaments.champions.champion},
     {chapter:'XVI', kind:'STORY', icon:'✵', title:STORY_EVENTS.sevenRelics.title, desc:STORY_EVENTS.sevenRelics.objective, reward:'Seven lights • 110 ◈', done:()=>STORY_EVENTS.sevenRelics.isDone(), storyId:'sevenRelics'},
     {chapter:'XVII', kind:'FINALE', icon:'✦', title:'The Ceremonial Duel', desc:'With all seven Millennium Items gathered at Yugi’s table, duel Yugi and honor the friendship that began this journey.', reward:'Ultima’s next chapter', done:()=>state.story.ceremonialDone},
     {chapter:'XVIII', kind:'STORY', icon:'✵', title:STORY_EVENTS.afterCeremony.title, desc:STORY_EVENTS.afterCeremony.objective, reward:'A new chapter • 110 ◈', done:()=>STORY_EVENTS.afterCeremony.isDone(), storyId:'afterCeremony'},
-    {chapter:'XIX', kind:'STORY', icon:'✷', title:STORY_EVENTS.starfallBegins.title, desc:STORY_EVENTS.starfallBegins.objective, reward:'Orin’s welcome • 100 ◈', done:()=>STORY_EVENTS.starfallBegins.isDone(), storyId:'starfallBegins'},
+    {chapter:'XIX', kind:'STORY', icon:'✷', title:`Harbor City Finals • ${STORY_EVENTS.starfallBegins.title}`, desc:`Arc Two begins: ${STORY_EVENTS.starfallBegins.objective} Join Yugi against Rare-Card hunters and uncover the ancient shadow magic behind the harbor’s trials.`, reward:'Orin’s welcome • Harbor City Finals arc • 100 ◈', done:()=>STORY_EVENTS.starfallBegins.isDone(), storyId:'starfallBegins'},
     {chapter:'XX', kind:'STORY', icon:'☽', title:STORY_EVENTS.archiveFound.title, desc:STORY_EVENTS.archiveFound.objective, reward:'Tidebound Oracle card • 180 ◈', done:()=>STORY_EVENTS.archiveFound.isDone(), storyId:'archiveFound'},
     {chapter:'XXI', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamplighterMet.title, desc:STORY_EVENTS.lamplighterMet.objective, reward:'Three lamps named • 90 ◈', done:()=>STORY_EVENTS.lamplighterMet.isDone(), storyId:'lamplighterMet'},
     {chapter:'XXII', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamp1.title, desc:STORY_EVENTS.lamp1.objective, reward:'Harbor Beacon lit • 140 ◈', done:()=>STORY_EVENTS.lamp1.isDone(), storyId:'lamp1'},
@@ -2619,16 +2682,20 @@
       const p = partnerInfo(id), r = state.relationships[id];
       return `<div class="relationship-row"><b>${p.name}</b><span>${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</span><small>${esc(partnerStatus(id))}</small><button class="secondary-button" data-relationship="${id}">OPEN HEART</button></div>`;
     }).join('');
+    const heroineRows = HEROINE_PROFILES.map(h => {
+      const b = state.heroineBonds[h.id];
+      return `<div class="relationship-row heroine-row"><b>${esc(h.name)}</b><span class="affinity-inline">${b.affinity}/100</span><small>${esc(h.arc)} • ${b.scenes.length}/3 heart-to-hearts • ${b.questDone?'quest complete':'quest available'}</small><div class="affinity-meter compact"><span style="width:${b.affinity}%"></span></div><button class="secondary-button" data-heroine-open="${h.id}">OPEN STORY</button></div>`;
+    }).join('');
     const permanent = Object.keys(state.majorChoices).length ?
       `<h3 class="journal-section-title">PERMANENT CHOICES</h3><div class="choice-summary">${Object.entries(state.majorChoices).map(([k,v])=>`<span class="tag ${v==='good'?'teal':v==='bad'?'danger':'gold'}">${esc(k)} • ${esc(v)}</span>`).join('')}</div>` : '';
     const chronicleEntries = (Array.isArray(state.storyLog) ? state.storyLog : []).filter(e => e && e.id && storyEventById(e.id));
     const chronicle = chronicleEntries.length
       ? `<h3 class="journal-section-title">STORY CHRONICLE • COMPLETED SCENES • REPLAY ANY</h3><div class="side-grid">${chronicleEntries.map(e => { const ev = storyEventById(e.id); return `<div class="side-item done"><span>✦</span><div><b>${esc(ev.title)}</b>${esc(e.log || ev.log)}<div style="margin-top:7px"><button class="secondary-button" data-story-replay="${esc(e.id)}">REVISIT SCENE</button></div></div></div>`; }).join('')}</div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">FIELD NOTES • ${campaignProgress()} / ${campaign.length} CHAPTERS • ${storyDoneCount()} STORY SCENES • ${championNames().length} TITLES</div><h2>Adventurer's journal</h2><p class="modal-sub">Ultima’s progress across Starfall Isles. Every chapter and side activity is available whenever you choose.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <h3 class="journal-section-title">MAIN STORY</h3><div class="journal-list">${items}</div>
+      <h3 class="journal-section-title">MAIN STORY • STARFALL ISLAND TOURNAMENT → HARBOR CITY FINALS</h3><div class="arc-summary"><b>ARC ONE • STARFALL ISLAND TOURNAMENT</b><span>Stand with Yugi, collect tournament-only Star Chips, and save his grandfather’s soul from Pegasus’s Shadow Game.</span><b>ARC TWO • HARBOR CITY FINALS</b><span>Face Rare-Card hunters with Yugi and uncover the ancient shadow magic beneath the harbor.</span></div><div class="journal-list">${items}</div>
       ${chronicle}
       <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div>
-      <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Mira, Whimsy, and Necrova each have independent romance arcs. Affection, dates, consent, rings, marriages, incarnations, homes, and family plans are chosen openly and can wait as long as you like.</p><div class="relationship-list" style="margin-top:10px">${rels}</div>${permanent}
+      <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Existing independent romance, home, and family systems remain available. Every adult heroine also has an individual 0–100 affinity, a personal side-quest, branching trust responses, and three escalating heart-to-heart scenes.</p><div class="relationship-list" style="margin-top:10px">${rels}</div><h3 class="journal-section-title">HEROINE AFFINITY • PERSONAL QUESTS & HEART-TO-HEARTS</h3><div class="relationship-list">${heroineRows}</div>${permanent}
       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
 
@@ -2846,6 +2913,7 @@
     const shopButton = npc.shop ? `<div class="duel-actions"><button class="primary-button" data-open-shop>OPEN IVY’S SHOP • CARDS, GIFTS, RINGS</button></div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(npc.title.toUpperCase())}</div><h2>${esc(npc.name)}</h2><p class="modal-sub">${npc.id==='ivy' ? 'Ivy runs the card shop and still finds time to duel anyone brave enough to ask. All shop purchases use duel coins; Star Chips are tournament-only.' : 'A world duelist on Starfall Isles. Ultima can talk, duel, or answer with a permanent moral choice.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${portraitHtml([npc.name, 'Ultima'], npc.name, [[npc.name, NPC_DIALOGUE[npc.id]?.hello || ''], ['Ultima', note || '']], note || NPC_DIALOGUE[npc.id]?.hello || '')}
+      ${heroineById(npc.id) ? `<div class="duel-actions"><button class="secondary-button" data-heroine-open="${npc.id}">TALK ABOUT TRUST & HER PERSONAL QUEST • AFFINITY ${state.heroineBonds[npc.id].affinity}/100</button></div>` : ''}
       <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div>
         ${note?`<p class="consent-note">${esc(note)}</p>`:''}
         ${NPC_DIALOGUE[npc.id]?.hello?`<p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id].hello)}</p>`:''}
@@ -2900,7 +2968,8 @@
     openModal(`<div class="modal-head"><div><div class="modal-kicker">YUGI MUTO • FRIEND • ORIGINAL-STORY ARC</div><h2>${state.story.ceremonialDone?'The bond endures':'Stand with Yugi'}</h2><p class="modal-sub">${state.story.ceremonialDone?'The Ceremonial Duel is complete. Yugi still leaves the challenge open whenever Ultima wants a rematch.':'Yugi smiles. “You stayed. Whatever happens next, we face it together.”'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${portraitHtml(['Yugi Muto', 'Ultima'], 'Yugi Muto', [['Yugi Muto', NPC_DIALOGUE.yugi.hello], ['Ultima', note || '']], note || NPC_DIALOGUE.yugi.hello)}
       <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<p class="dialogue-copy">${esc(NPC_DIALOGUE.yugi.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('yugi'))}</p><div class="awareness">${esc(npcAwareness(npcById('yugi')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Heart of the Cards</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${state.won.pegasus?'Grandpa is home safe. “He asks about you, you know. He says any friend of mine is welcome at the game shop.”':'Pegasus’s estate remains closed until the Millennium Items answer you. The current puzzle may require tournaments, Shadow Games, and friends across the island.'}</p></div></div>
-      ${storyCtaHtml('yugi')}
+       <div class="tactical-encouragement"><b>YUGI’S TACTICAL ENCOURAGEMENT</b><span>${!state.story.grandfatherRescued ? '“For the early rounds, protect your Life Points and read the field before you commit. We can save Grandpa without taking a Shadow Game lightly.”' : !state.story.ceremonialDone ? '“Keep your deck’s field spell in mind, and don’t spend every resource in one turn. I’ll be right here after the duel.”' : '“Watch the hunters’ patterns, trust the plan we made, and remember you can still change the field one careful play at a time.”'}</span></div>
+       ${storyCtaHtml('yugi')}
       ${relicActions}
       <div class="duel-actions"><button class="secondary-button" data-duel="yugi">${state.won.yugi?'REMATCH YUGI':'FRIENDLY DUEL WITH YUGI'} • ◈ ${npcById('yugi').rewardMoney}</button>${ceremonialReady?`<button class="primary-button" data-ceremonial-duel>THE CEREMONIAL DUEL • ALL 7 RELICS</button>`:''}${state.story.ceremonialDone?`<span class="tag teal">CEREMONIAL DUEL COMPLETE</span>`:`<span class="tag gold">RELICS ${relicCount()}/7 FOR FINALE${relicCount()===7 && !state.story.sevenRelics ? ' • LAY THEM OUT IN “SEVEN RELICS, ONE TABLE” FIRST' : ''}</span>`}</div>
       <div class="modal-footer"><span class="footer-note">COMPLETED CHAPTERS ${campaignProgress()}/${campaign.length} • GOLDEN PUZZLE ${state.items.puzzle?'HELD':'MISSING'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
@@ -3121,7 +3190,7 @@
     }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • ${p.name.toUpperCase()} • ${p.ageLabel.toUpperCase()} • CONSENSUAL ROMANCE</div><h2>A moment with ${p.name}</h2><p class="modal-sub">Romance is independent for each partner, gradual, and always Ultima-led. Nothing here is graphic; stopping a private scene leaves it incomplete and revisitable.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${portraitHtml([p.name, 'Ultima'], note ? 'Ultima' : p.name, [[p.name, p.intro], ['Ultima', note || '']], note || p.intro)}
-      <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note).replace(/\n/g,'<br>')}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<p class="dialogue-copy" style="min-height:0">${esc(partnerBanter(id))}</p><div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p></div></div>
+       <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note).replace(/\n/g,'<br>')}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<p class="dialogue-copy" style="min-height:0">${esc(partnerBanter(id))}</p><div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p>${heroineById(id)?`<button class="secondary-button" data-heroine-open="${id}">HER PERSONAL QUEST & HEART-TO-HEARTS • ${state.heroineBonds[id].affinity}/100</button>`:''}</div></div>
       ${storyCtaHtml(id)}
       <div class="action-list">
         <div class="action-row"><div class="action-copy"><b>Conversation</b><small>${choices.length?'Choose how Ultima responds. Each response is available once.':'All first conversations shared.'}</small></div>${choices.length?`<div class="romance-options row" style="margin:0">${choices.map(([key,label])=>`<button class="secondary-button" data-romance-choice="${id}" data-choice="${key}">${label}</button>`).join('')}</div>`:''}</div>
@@ -4638,6 +4707,10 @@
       return;
     }
     if (has('data-yugi-choice')) { sfx('page'); resolveYugiChoice(get('data-yugi-choice')); return; }
+    if (has('data-heroine-open')) { sfx('open'); openHeroineBond(get('data-heroine-open')); return; }
+    if (has('data-heroine-quest')) { sfx('page'); resolveHeroineQuest(get('data-heroine-quest')); return; }
+    if (has('data-heroine-response')) { sfx('page'); resolveHeroineResponse(get('data-heroine-response'),get('data-response')); return; }
+    if (has('data-heroine-scene')) { sfx('page'); resolveHeroineScene(get('data-heroine-scene'),get('data-scene')); return; }
     if (has('data-open-story')) { sfx('page'); openStoryEvent(get('data-open-story')); return; }
     if (has('data-story-choice')) {
       sfx('page');
