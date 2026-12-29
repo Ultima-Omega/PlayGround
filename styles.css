@@ -450,3 +450,28 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 
 .rumor-card.locked,.side-item.locked{opacity:.72;border-color:rgba(160,170,166,.2)}
 .rumor-card button:disabled,.side-item button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.45)}
+
+/* Compact HUD overlays: preserve an unobstructed view of the 3D scene. */
+.quest-label{min-height:18px}
+.quest-collapse{flex:none;width:23px;height:22px;margin:-3px -4px -3px 2px;border:1px solid rgba(237,201,118,.25);border-radius:6px;background:rgba(237,201,118,.08);color:var(--gold);font:700 15px/1 'DM Sans',sans-serif;cursor:pointer;touch-action:manipulation}
+.quest-card.collapsed{width:max-content;max-width:min(228px,58vw);padding:7px 9px}
+.quest-card.collapsed .quest-details{display:none}
+.zone-banner{top:6px;left:50%;max-width:min(62%,400px);min-height:32px;padding:5px 12px;gap:7px;border-radius:999px;transform:translate(-50%,-7px);background:rgba(8,17,20,.94);box-shadow:0 5px 16px rgba(0,0,0,.34);pointer-events:none;cursor:pointer}
+.zone-banner.show{pointer-events:auto;transform:translate(-50%,0)}
+.zone-glyph{font-size:17px}.zone-banner-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f4e3bc;font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.8px}
+@media(max-width:760px){
+  .quest-card{top:66px;left:9px;width:min(218px,58vw);padding:8px 9px}
+  .quest-card.collapsed{width:max-content;max-width:58vw}
+  .minimap-wrap{top:91px;right:9px;width:108px}
+  .minimap-head{height:18px}#minimap{height:68px}.map-footer{height:14px}
+  .zone-banner{top:5px;max-width:min(64%,300px);min-height:28px;padding:4px 10px}
+  .zone-glyph{font-size:15px}.zone-banner-label{font-size:10px}
+  .toast{bottom:262px;max-width:min(88vw,360px)}
+}
+@media(max-width:390px){
+  .quest-card{width:54vw}.quest-card.collapsed{max-width:54vw}
+  .minimap-wrap{width:98px}
+  .zone-banner{max-width:60%}
+}
+@media(pointer:coarse){.hint-pill kbd{display:none}.zone-banner{cursor:pointer}}
+@media(pointer:coarse) and (max-height:520px){.toast{bottom:102px}.quest-card{top:58px}.minimap-wrap{top:58px}}

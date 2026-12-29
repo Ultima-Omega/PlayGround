@@ -31,15 +31,14 @@
   let tagModel = null, tagDiskA = null, tagDiskB = null, tagZoomUntil = 0;
   const vec = (x, z, y = 0) => new THREE.Vector3(x, y, z);
 
-  function makeLabel(text, color = '#f5e5c6', width = 256) {
+  function makeLabel(text, color = '#f5e5c6', width = 256, roleIcon = '') {
     const canvas = document.createElement('canvas');
     canvas.width = width; canvas.height = 56;
     const c = canvas.getContext('2d');
-    c.fillStyle = 'rgba(7,16,18,.82)';
-    c.beginPath(); c.roundRect(5, 5, width - 10, 46, 14); c.fill();
-    c.strokeStyle = 'rgba(237,201,118,.32)'; c.lineWidth = 2; c.stroke();
-    c.fillStyle = color; c.font = '700 22px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(text, width / 2, 29, width - 26);
+    c.fillStyle = 'rgba(4,10,13,.78)'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = `700 ${roleIcon ? 21 : 23}px sans-serif`; c.shadowColor = 'rgba(0,0,0,.88)'; c.shadowBlur = 7; c.shadowOffsetY = 2;
+    c.fillText(roleIcon ? `${roleIcon}  ${text}` : text, width / 2, 29, width - 12);
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false }));
@@ -517,7 +516,8 @@
     }
     const ao = new THREE.Mesh(AO_GEO, AO_MAT);
     ao.position.set(0, .2, 0); ao.scale.set(17, 1, 13); ao.renderOrder = -1; ao.userData.keepAlpha = true; group.add(ao);
-    const label = makeLabel(npc ? npc.name.toUpperCase() : 'ULTIMA • 25', npc?.partner ? '#f0c7cf' : '#f5e5c6', npc ? 300 : 250);
+    const roleIcon = !npc ? '✦' : npc.shop ? '▤' : npc.steward ? '♛' : npc.shadowTier ? '⚔' : npc.partner ? '♥' : ['pegasus','kaiba','joey'].includes(npc.id) ? '⚔' : '✧';
+    const label = makeLabel(npc ? npc.name.toUpperCase() : 'ULTIMA • 25', npc?.partner ? '#f0c7cf' : '#f5e5c6', npc ? 300 : 250, roleIcon);
     label.position.set(0, 97, 0); group.add(label);
     group.userData.label = label;
     group.userData.rig = { bodyPivot, head, armL: arms[0], armR: arms[1], legL: legs[0], legR: legs[1], capePivot, phase: (h % 97) * .09, walk: 0, lastT: 0, prevX: npc?.x, prevZ: npc?.y };
