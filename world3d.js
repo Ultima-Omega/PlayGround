@@ -25,6 +25,10 @@
   let renderer, scene, camera, land, player, playerLabel, water, shoreline, signature = '', viewHeight = 700;
   const npcModels = new Map(), treeModels = [], chips = [], dateMarkers = [], structures = {};
   let sunsetUntil = 0, cutsceneT = 0, cutsceneCamera = null;
+  let zoneGroup = null, activeZoneId = '', hemiLight = null, sunLight = null;
+  const banners = [], crowd = [], gulls = [], embers = [];
+  let rainField = null, weatherMode = 'sunny', weatherUntil = 75;
+  let tagModel = null, tagDiskA = null, tagDiskB = null, tagZoomUntil = 0;
   const vec = (x, z, y = 0) => new THREE.Vector3(x, y, z);
 
   function makeLabel(text, color = '#f5e5c6', width = 256) {
@@ -398,7 +402,9 @@
     kestrel:{eye:0x8f70b4, expr:'smirk', hair:0x443652},
     maren:{eye:0x6d9d84, expr:'solemn', hair:0x5e5544, longHair:true, cape:true},
     orlo:{eye:0x6f7fa8, expr:'calm', hair:0x59535f},
-    vesper:{eye:0x4f9fb8, expr:'smirk', hair:0xd9c494, longHair:true, cape:true}
+    vesper:{eye:0x4f9fb8, expr:'smirk', hair:0xd9c494, longHair:true, cape:true},
+    kaiba:{eye:0x4e9be0, expr:'determined', hair:0x3a4e6b},
+    mokuba:{eye:0x62b3e6, expr:'playful', hair:0x4b5f7c}
   };
   const EYE_PALETTE = [0x4a7fa5, 0x5f9468, 0x8a6d4b, 0x6e5b9e, 0xa46f5b, 0x3f7f88];
   const EXPR_PALETTE = ['warm', 'smile', 'smirk', 'determined', 'calm', 'playful'];
@@ -607,7 +613,7 @@
     const dummy = new THREE.Object3D();
     const tufts = new THREE.InstancedMesh(TUFT_GEO, WIND_MAT, tuftSpots.length);
     tuftSpots.forEach(([x, z, s, r], i) => { dummy.position.set(x, .4, z); dummy.rotation.set(0, r, 0); dummy.scale.setScalar(s); dummy.updateMatrix(); tufts.setMatrixAt(i, dummy.matrix); });
-    tufts.receiveShadow = true; scene.add(tufts);
+    tufts.receiveShadow = true; (zoneGroup || scene).add(tufts);
     const stemGeo = new THREE.CylinderGeometry(.35, .45, 5, 5);
     const headGeo = new THREE.SphereGeometry(1.9, 7, 5);
     const stems = new THREE.InstancedMesh(stemGeo, mat(0x4c7a4f, .95), flowerSpots.length);
@@ -618,7 +624,7 @@
       dummy.position.set(x, 5.6, z); dummy.scale.set(1, .55, 1); dummy.updateMatrix(); heads.setMatrixAt(i, dummy.matrix);
       heads.setColorAt(i, new THREE.Color(flowerColors[Math.floor(c * flowerColors.length)]));
     });
-    scene.add(stems); scene.add(heads);
+    (zoneGroup || scene).add(stems); (zoneGroup || scene).add(heads);
   }
   const lanterns = [];
   function addHarborLantern(x, z, withLight = false) {
@@ -632,7 +638,7 @@
     glow.position.set(0, 39.5, 0); glow.scale.set(38, 38, 1); g.add(glow);
     let light = null;
     if (withLight) { light = new THREE.PointLight(0xffc978, 2.6, 260, 1.6); light.position.set(0, 40, 0); g.add(light); }
-    scene.add(g); lanterns.push({ glass, glow, light, phase: x * .01 + z * .02 });
+    (zoneGroup || scene).add(g); lanterns.push({ glass, glow, light, phase: x * .01 + z * .02 });
   }
   function addHarborDock(x, z, length = 130) {
     const g = new THREE.Group(); g.position.set(x, 0, z);
@@ -648,7 +654,245 @@
     }
     addHarborLantern(x - 26, z - length / 2 + 8, true);
     addHarborLantern(x + 26, z + length / 2 - 8, false);
-    scene.add(g);
+    (zoneGroup || scene).add(g);
+  }
+  function zoneOf(x, z) {
+    const zones = window.StarfallWorldData?.zones || [];
+    let best = zones[0]?.id || 'town', bd = Infinity;
+    for (const zn of zones) { const d = Math.hypot(x - zn.x, z - zn.y); if (d < bd) { bd = d; best = zn.id; } }
+    return best;
+  }
+  const ZONE_GROUND = {
+    town:{color:0xb8a376, top:'cobble'}, boardwalk:{color:0x8e704c, top:'wood'},
+    estate:{color:0x738c62, top:'grass'}, coliseum:{color:0xc8bda0, top:'cobble'},
+    forest:{color:0x4b6d4c, top:'grass'}, neon:{color:0x273541, top:'stone'},
+    skytower:{color:0x9fb6c8, top:'stone'}
+  };
+  function makeBanner(x, z, color, height = 52) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    addMesh(g, new THREE.CylinderGeometry(1.4, 1.8, height, 6), BARK_MAT, 0, height / 2, 0);
+    const cloth = addMesh(g, new THREE.PlaneGeometry(22, 34, 4, 4), new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: .8 }), 11, height - 20, 0);
+    (zoneGroup || scene).add(g);
+    banners.push({ cloth, phase: x * .02 + z * .01 });
+  }
+  function makeArch(x, z, color, label) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    for (const s of [-1, 1]) addMesh(g, new THREE.CylinderGeometry(3.2, 4.4, 62, 8), mat(0x424d56, .7), s * 24, 31, 0);
+    const ring = addMesh(g, new THREE.TorusGeometry(24, 2.2, 8, 28, Math.PI), mat(color, .35, { emissive: color, emissiveIntensity: 1.1 }), 0, 60, 0);
+    const glow = addMesh(g, new THREE.PlaneGeometry(44, 56), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .13, side: THREE.DoubleSide, depthWrite: false }), 0, 30, 0);
+    const tag = makeLabel(label, '#f5e5c6', 210); tag.position.set(0, 74, 0); tag.scale.set(42, 9, 1); g.add(tag);
+    g.userData.ring = ring; g.userData.glow = glow;
+    (zoneGroup || scene).add(g);
+    return g;
+  }
+  function makeFountain(x, z) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    addMesh(g, new THREE.CylinderGeometry(42, 46, 12, 24), mat(0xb9aa8b, .85), 0, 6, 0);
+    addMesh(g, new THREE.CylinderGeometry(36, 36, 3, 24), mat(0x2e8fa3, .18, { metalness: .25, emissive: 0x0d3c4a, emissiveIntensity: .25 }), 0, 12, 0);
+    addMesh(g, new THREE.CylinderGeometry(6, 10, 34, 12), mat(0xc9b896, .8), 0, 24, 0);
+    addMesh(g, new THREE.SphereGeometry(9, 12, 10), mat(0x64c9d8, .2, { emissive: 0x175a6b, emissiveIntensity: .5 }), 0, 44, 0);
+    (zoneGroup || scene).add(g);
+  }
+  function makeStall(x, z, color) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    addBox(g, 42, 16, 30, 0x8b6643, 0, 8, 0);
+    for (const s of [-1, 1]) addBox(g, 3, 28, 3, 0x6d4c31, s * 18, 26, -12);
+    const canopy = addBox(g, 48, 4, 36, color, 0, 40, 0); canopy.rotation.x = -.1;
+    for (let i = 0; i < 5; i++) addBox(g, 8, 3, 6, 0xd9b56a, -16 + i * 8, 20, 10);
+    (zoneGroup || scene).add(g);
+  }
+  function makeSailboat(x, z, rot = 0) {
+    const g = new THREE.Group(); g.position.set(x, -10, z); g.rotation.y = rot;
+    addMesh(g, new THREE.BoxGeometry(26, 9, 68), mat(0xd8c8a4, .7), 0, 4, 0);
+    addMesh(g, new THREE.CylinderGeometry(1.4, 1.8, 66, 6), BARK_MAT, 0, 36, 0);
+    const sail = addMesh(g, new THREE.PlaneGeometry(42, 52), mat(0xf3e8cf, .9, { side: THREE.DoubleSide }), 0, 44, -2);
+    sail.rotation.y = Math.PI / 2;
+    (zoneGroup || scene).add(g);
+    banners.push({ cloth: sail, phase: x * .03 });
+  }
+  function makeNeonSign(x, z, color, width = 46) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const panel = addMesh(g, new THREE.PlaneGeometry(width, 14), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }), 0, 56, 0);
+    addBox(g, width + 4, 2, 2, 0x1b2430, 0, 64, 0);
+    (zoneGroup || scene).add(g);
+    return panel;
+  }
+  function buildZone(id) {
+    const data = window.StarfallWorldData || {}, zn = (data.zones || []).find(z => z.id === id) || data.zones?.[0];
+    if (!zn) return;
+    const theme = ZONE_GROUND[id] || ZONE_GROUND.town;
+    // One themed ground disc per active zone; surrounding ocean stays visible.
+    const groundMat = new THREE.MeshStandardMaterial({
+      map: theme.top === 'grass' ? GRASS_TEX : theme.top === 'cobble' ? COBBLE_TEX : theme.top === 'wood' ? WOOD_TEX : COBBLE_TEX,
+      bumpMap: theme.top === 'grass' ? GRASS_BUMP : theme.top === 'cobble' ? COBBLE_BUMP : null,
+      bumpScale: .8, color: theme.color, roughness: .96, side: THREE.DoubleSide
+    });
+    const disc = addMesh(zoneGroup, new THREE.CylinderGeometry(1, .98, 1, 64), groundMat, zn.x, -17, zn.y, zn.r, 34, zn.r);
+    disc.receiveShadow = true;
+    addMesh(zoneGroup, new THREE.TorusGeometry(zn.r * .92, 4, 6, 64), mat(theme.color, .8), zn.x, 1, zn.y).rotation.x = Math.PI / 2;
+    // Cobblestone / dirt trails belonging to this zone.
+    const cobbleMat = new THREE.MeshStandardMaterial({ map: COBBLE_TEX, bumpMap: COBBLE_BUMP, bumpScale: .8, roughness: .95, side: THREE.DoubleSide });
+    for (const points of data.trails || []) {
+      if (zoneOf(points[0][0], points[0][1]) !== id) continue;
+      const path = new THREE.Mesh(makePathRibbon(points, 30), cobbleMat);
+      path.receiveShadow = true; zoneGroup.add(path);
+    }
+    // Glowing exit archways to linked zones.
+    for (const link of zn.links || []) {
+      const other = (data.zones || []).find(z => z.id === link); if (!other) continue;
+      const mx = (zn.x + other.x) / 2, mz = (zn.y + other.y) / 2;
+      makeArch(mx, mz, new THREE.Color(other.color), other.short);
+    }
+    // Zone-specific landmarks, props, and ambient life.
+    if (id === 'town') {
+      makeFountain(900, 1080);
+      for (const [x, z, c] of [[720, 1180, 0xc86b55], [1040, 1180, 0xe8cc7e], [760, 940, 0x5b9c89]]) makeStall(x, z, c);
+      zoneGroup.add(makeShop());
+      addHarborLantern(840, 1040, true); addHarborLantern(900, 1160, true); addHarborLantern(980, 1000, false);
+      makeBanner(790, 1020, 0xe8c779); makeBanner(1010, 1020, 0x5aa9a0);
+      addGroundFoliage();
+    } else if (id === 'boardwalk') {
+      addHarborDock(322, 452, 210);
+      for (const [x, z, r] of [[240, 560, .3], [430, 500, -.4], [300, 760, .9]]) makeSailboat(x, z, r);
+      for (let i = 0; i < 6; i++) addBox(zoneGroup, 18, 14, 18, i % 2 ? 0x9d7446 : 0x7c5b39, 280 + (i % 3) * 22, 10 + Math.floor(i / 3) * 14, 690);
+      // Tall stone lighthouse at the pier tip.
+      const lh = new THREE.Group(); lh.position.set(290, 0, 370);
+      addMesh(lh, new THREE.CylinderGeometry(14, 22, 118, 14), mat(0xdcd5c4, .85), 0, 59, 0);
+      addMesh(lh, new THREE.CylinderGeometry(18, 18, 16, 14), mat(0xb94f4c, .7), 0, 90, 0);
+      addMesh(lh, new THREE.CylinderGeometry(16, 16, 20, 12), mat(0xffe8a8, .2, { emissive: 0xffc46b, emissiveIntensity: 1.4 }), 0, 126, 0);
+      addMesh(lh, new THREE.ConeGeometry(22, 20, 12), mat(0x424f5c, .7), 0, 146, 0);
+      zoneGroup.add(lh);
+      addHarborLantern(450, 1160, true); addHarborLantern(520, 900, false);
+      addBox(zoneGroup, 34, 6, 12, 0x8a6442, 470, 12, 1100);
+      makeBanner(380, 620, 0x7dcbb0);
+    } else if (id === 'estate') {
+      for (let i = 0; i < 3; i++) {
+        const s = 1 - i * .16;
+        addMesh(zoneGroup, new THREE.CylinderGeometry(1, .98, 1, 32), mat(0xc3b494, .9), 1180, -12 + i * 5, 1020, 190 * s, 7, 150 * s);
+      }
+      zoneGroup.add(makeHouse(1180, 1020, false)); structures.house = zoneGroup.children[zoneGroup.children.length - 1];
+      for (let i = 0; i < 10; i++) addBox(zoneGroup, 22, 14, 22, 0x4f7b4e, 1000 + i * 40, 7, 1140);
+      addHarborDock(1300, 1140, 110);
+      addHarborLantern(1120, 960, true); addHarborLantern(1260, 960, true);
+      makeBanner(1080, 1060, 0x8ed3b3);
+      addGroundFoliage();
+    } else if (id === 'coliseum') {
+      zoneGroup.add(makeLandmark('arena', 1390, 1278));
+      for (let i = 0; i < 5; i++) {
+        addMesh(zoneGroup, new THREE.CylinderGeometry(150 + i * 18, 150 + i * 18, 8, 32), mat(i % 2 ? 0xc9bfa5 : 0xb3a78c, .9), 1390, 6 + i * 8, 1278);
+      }
+      for (const s of [-1, 1]) {
+        addMesh(zoneGroup, new THREE.CylinderGeometry(46, 46, 3, 28), mat(0x2e90b4, .3, { emissive: 0x1d7ca6, emissiveIntensity: .8 }), 1390 + s * 90, 22, 1278);
+        addMesh(zoneGroup, new THREE.TorusGeometry(48, 2, 8, 32), mat(0x8ce6ff, .3, { emissive: 0x3bc4ee, emissiveIntensity: 1.1 }), 1390 + s * 90, 24, 1278).rotation.x = Math.PI / 2;
+      }
+      makeBanner(1280, 1200, 0xeac779, 70); makeBanner(1500, 1200, 0xc86b55, 70);
+      addHarborLantern(1330, 1210, true);
+    } else if (id === 'forest') {
+      zoneGroup.add(makeLandmark('shrine', 1525, 385));
+      for (const t of data.trees || []) if (zoneOf(t.x, t.y) === id) { const m = makeTree(t); zoneGroup.add(m); treeModels.push(m); }
+      for (let i = 0; i < 8; i++) {
+        const a = i / 8 * Math.PI * 2;
+        addMesh(zoneGroup, new THREE.CylinderGeometry(8, 11, 34 + (i % 3) * 12, 7), mat(0x6b7464, .95), 1525 + Math.cos(a) * 150, 17, 440 + Math.sin(a) * 130);
+      }
+      addGroundFoliage();
+      // Golden spirit pyreflies.
+      const pos = []; for (let i = 0; i < 90; i++) pos.push(1300 + (i * 97 % 450), 12 + (i * 31 % 70), 250 + (i * 67 % 420));
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      embers.push(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xf3d277, size: 5, transparent: true, opacity: .8 })));
+      embers.forEach(e => zoneGroup.add(e));
+    } else if (id === 'neon') {
+      for (let i = 0; i < 8; i++) {
+        const x = 1600 + (i % 4) * 150, z = 820 + Math.floor(i / 4) * 190, h = 90 + (i % 3) * 45;
+        addBox(zoneGroup, 64, h, 56, 0x1f2b38, x, h / 2, z);
+        for (let w = 0; w < 4; w++) addBox(zoneGroup, 12, 5, 2, 0x6fd6ee, x - 20 + w * 14, 20 + w * 18, z + 29, { material: { emissive: 0x49c6e8, emissiveIntensity: .8 } });
+        makeNeonSign(x, z, [0xff6b9d, 0x6fe6ff, 0xf5d36b][i % 3]);
+      }
+      addBox(zoneGroup, 220, 6, 24, 0x344558, 1740, 60, 950);
+      zoneGroup.add(makeLandmark('ruins', 1860, 1030));
+      makeArch(1820, 980, 0xd26aff, 'RARE-HUNTER BACKROOM');
+      addHarborLantern(1780, 960, true);
+    } else if (id === 'skytower') {
+      // Glass-and-steel KaibaCorp towers, hologram helipad, and panoramic skybridge.
+      for (const [x, z, h] of [[700, 250, 190], [880, 260, 230], [760, 470, 140]]) {
+        addBox(zoneGroup, 84, h, 70, 0x8aa9c4, x, h / 2, z, { material: { metalness: .5, roughness: .3, emissive: 0x183d5c, emissiveIntensity: .35 } });
+        for (let r = 0; r < 5; r++) addBox(zoneGroup, 74, 3, 72, 0x7cd8ff, x, 30 + r * (h / 6), z, { material: { emissive: 0x3fb8f0, emissiveIntensity: .9 } });
+      }
+      addMesh(zoneGroup, new THREE.CylinderGeometry(64, 68, 4, 32), mat(0x3a5874, .35, { metalness: .6 }), 760, 8, 330);
+      addMesh(zoneGroup, new THREE.TorusGeometry(58, 2.5, 8, 40), mat(0x7ce5ff, .25, { emissive: 0x35c6ff, emissiveIntensity: 1.4 }), 760, 14, 330).rotation.x = Math.PI / 2;
+      addBox(zoneGroup, 200, 5, 18, 0x9fb8cc, 780, 76, 350, { material: { metalness: .5, roughness: .25 } });
+      for (const [x, z] of [[700, 380], [840, 300]]) addBox(zoneGroup, 14, 22, 8, 0x1f3a52, x, 11, z, { material: { emissive: 0x3fb8f0, emissiveIntensity: .6 } });
+      makeBanner(680, 330, 0x7cc4ff, 64); makeBanner(850, 330, 0xd8ebff, 64);
+      addHarborLantern(760, 360, true);
+    }
+    // Lightweight ambient crowd walkers tailored to the zone.
+    const crowdCount = id === 'coliseum' || id === 'town' ? 6 : 4;
+    for (let i = 0; i < crowdCount; i++) {
+      const a = (i / crowdCount) * Math.PI * 2;
+      const cx = zn.x + Math.cos(a) * 110, cz = zn.y + Math.sin(a) * 90;
+      const colors = [0x6c9c92, 0xc58b6b, 0x8c86b8, 0xd6b36e, 0x9c6f8c, 0x5e8ba8];
+      const model = makePerson({id:`crowd_${id}_${i}`, name:'', color:colors[i % colors.length], x:cx, y:cz});
+      model.userData.label.visible = false;
+      model.userData.walker = {cx, cz, phase:i * 1.4, radius:22 + (i % 3) * 10};
+      zoneGroup.add(model); crowd.push(model);
+    }
+  }
+  function clearZone() {
+    if (zoneGroup) {
+      scene.remove(zoneGroup);
+      zoneGroup.traverse(o => { if (o.geometry && o.geometry !== AO_GEO && o.geometry !== FOLIAGE_GEO && o.geometry !== TUFT_GEO) o.geometry.dispose?.(); });
+    }
+    zoneGroup = null; lanterns.length = 0; banners.length = 0; treeModels.length = 0; crowd.length = 0; gulls.length = 0; embers.length = 0;
+    structures.house = null; signature = '';
+  }
+  function setZone(id) {
+    if (id === activeZoneId && zoneGroup) return;
+    activeZoneId = id; signature = '';
+    clearZone();
+    zoneGroup = new THREE.Group(); scene.add(zoneGroup);
+    buildZone(id);
+  }
+  const WEATHER_MODES = [
+    {id:'sunny', label:'Sunny Day', bg:0x153c48, sun:0xffe3ad, intensity:3.2, hemi:2.05, fog:.00036},
+    {id:'sunset', label:'Golden Sunset', bg:0x3a263f, sun:0xff975e, intensity:2.9, hemi:1.55, fog:.00042},
+    {id:'night', label:'Starlit Night', bg:0x0c1830, sun:0x9ab7ff, intensity:1.15, hemi:.85, fog:.0005},
+    {id:'rain', label:'Light Harbor Rain', bg:0x1a313c, sun:0xc2d8dc, intensity:1.5, hemi:1.25, fog:.00065}
+  ];
+  function updateWeather(t) {
+    if (t > weatherUntil) { weatherUntil = t + 75; weatherMode = WEATHER_MODES[(WEATHER_MODES.findIndex(w => w.id === weatherMode) + 1) % WEATHER_MODES.length].id; }
+    const w = WEATHER_MODES.find(x => x.id === weatherMode) || WEATHER_MODES[0];
+    if (window.StarfallWorldData) window.StarfallWorldData.weather = w.label;
+    if (t >= sunsetUntil) {
+      scene.background.lerp(new THREE.Color(w.bg), .06);
+      if (scene.fog) { scene.fog.color.copy(scene.background); scene.fog.density += (w.fog - scene.fog.density) * .06; }
+      if (sunLight) { sunLight.color.lerp(new THREE.Color(w.sun), .06); sunLight.intensity += (w.intensity - sunLight.intensity) * .06; }
+      if (hemiLight) hemiLight.intensity += (w.hemi - hemiLight.intensity) * .06;
+    }
+    const nightFactor = weatherMode === 'night' || weatherMode === 'rain' || weatherMode === 'sunset' ? 1 : .25;
+    for (const l of lanterns) {
+      const flicker = .88 + Math.sin(t * 4.7 + l.phase) * .1 + Math.sin(t * 9.3 + l.phase) * .04;
+      if (l.light) l.light.intensity = 2.6 * flicker * nightFactor;
+      if (l.glow) l.glow.material.opacity = .85 * flicker * nightFactor;
+    }
+    if (rainField) rainField.visible = weatherMode === 'rain';
+  }
+  function updateAmbient(t, px, pz) {
+    windUniform.value = t;
+    for (const tree of treeModels) if (tree.userData.foliage) tree.userData.foliage.rotation.z = Math.sin(t * 1.1 + tree.userData.phase) * .018;
+    for (const b of banners) b.cloth.rotation.z = Math.sin(t * 2.1 + b.phase) * .09;
+    for (const e of embers) { e.rotation.y = t * .08; e.position.y = Math.sin(t * .8) * 3; }
+    if (water) water.position.y = -34 + Math.sin(t * 1.1) * 1.4;
+    const mood = window.StarfallWorldData?.crowdMood || 'curious';
+    for (const c of crowd) {
+      const w = c.userData.walker, rig = c.userData.rig; if (!w || !rig) continue;
+      c.position.set(w.cx + Math.cos(t * .35 + w.phase) * w.radius, 2, w.cz + Math.sin(t * .35 + w.phase) * w.radius);
+      const dist = Math.hypot(px - c.position.x, pz - c.position.z);
+      if (dist < 130) {
+        c.rotation.y = Math.atan2(px - c.position.x, pz - c.position.z);
+        c.position.y += mood === 'cheer' ? Math.abs(Math.sin(t * 5 + w.phase)) * 3 : 0;
+        if (mood === 'wary') { c.position.x += (c.position.x - px) / Math.max(20, dist) * 8; }
+      } else c.rotation.y = Math.sin(t * .35 + w.phase) * Math.PI;
+      animateRig(c, t, .35);
+    }
   }
   function init(stage) {
     const canvas = document.createElement('canvas');
@@ -663,46 +907,20 @@
 
     scene = new THREE.Scene(); scene.background = new THREE.Color(0x153c48); scene.fog = new THREE.FogExp2(0x153c48, .00036);
     camera = new THREE.PerspectiveCamera(49, 1, 1, 4800);
-    const hemi = new THREE.HemisphereLight(0xdcebd6, 0x344947, 2.05); scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xffe3ad, 3.2); sun.position.set(-420, 850, -300); sun.castShadow = true;
-    sun.shadow.mapSize.set(1536, 1536); sun.shadow.camera.left = -1250; sun.shadow.camera.right = 1250; sun.shadow.camera.top = 1000; sun.shadow.camera.bottom = -1000; sun.shadow.bias = -.0004;
-    scene.add(sun); scene.add(sun.target);
+    hemiLight = new THREE.HemisphereLight(0xdcebd6, 0x344947, 2.05); scene.add(hemiLight);
+    sunLight = new THREE.DirectionalLight(0xffe3ad, 3.2); sunLight.position.set(-420, 850, -300); sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(1024, 1024); sunLight.shadow.camera.left = -1250; sunLight.shadow.camera.right = 1250; sunLight.shadow.camera.top = 1000; sunLight.shadow.camera.bottom = -1000; sunLight.shadow.bias = -.0004;
+    scene.add(sunLight); scene.add(sunLight.target);
     water = addMesh(scene, new THREE.PlaneGeometry(7000, 7000), mat(palette.sea, .32, { metalness: .12 }), 1100, -34, 750);
     water.rotation.x = -Math.PI / 2;
-    // Raised sandy shore and bump-mapped grassy island (flat cap avoids UV pole seams).
-    shoreline = addMesh(scene, new THREE.CylinderGeometry(1, .97, 1, 96, 1, false), mat(palette.sand, .98), 1100, -27, 750, 1030, 22, 665);
-    land = addMesh(scene, new THREE.CylinderGeometry(1, .96, 1, 96, 1, false), new THREE.MeshStandardMaterial({
-      map: GRASS_TEX, bumpMap: GRASS_BUMP, bumpScale: 1.2, roughness: .99
-    }), 1100, -17, 750, 1000, 34, 645);
-
-    // Subtle meadow color patches add variation beneath the textured grass blades.
-    for (let i = 0; i < 38; i++) {
-      const x = 220 + (i * 173 % 1760), z = 220 + (i * 127 % 1060);
-      if (((x - 1100) / 960) ** 2 + ((z - 750) / 600) ** 2 > 1) continue;
-      addMesh(scene, new THREE.CircleGeometry(26 + (i % 5) * 9, 16), mat(i % 3 ? 0x57794f : 0x78925a, 1, { transparent: true, opacity: .16, depthWrite: false }), x, .25, z, 1, 1, .55).rotation.x = -Math.PI / 2;
-    }
-    // Flat cobblestone ribbons with bump maps follow the original traversal graph.
-    const cobbleMat = new THREE.MeshStandardMaterial({ map: COBBLE_TEX, bumpMap: COBBLE_BUMP, bumpScale: .95, roughness: .95, side: THREE.DoubleSide });
-    const pathEdgeMat = mat(palette.pathEdge, .96, { side: THREE.DoubleSide });
-    for (const points of window.StarfallWorldData?.trails || []) {
-      const border = new THREE.Mesh(makePathRibbon(points, 38), pathEdgeMat);
-      border.position.y = -.12; border.receiveShadow = true; scene.add(border);
-      const path = new THREE.Mesh(makePathRibbon(points, 30), cobbleMat);
-      path.receiveShadow = true; scene.add(path);
-    }
-    addGroundFoliage();
-    addHarborDock(322, 452, 140);
-    addHarborLantern(450, 1160, true);
-    addHarborLantern(840, 1040, true);
-    addHarborLantern(1525, 385, true);
-    addHarborLantern(1860, 1030, false);
-    for (const t of window.StarfallWorldData?.trees || []) { const model = makeTree(t); scene.add(model); treeModels.push(model); }
-    structures.shop = makeShop(); scene.add(structures.shop);
-    structures.house = makeHouse(1180, 1020, false); scene.add(structures.house);
-    for (const [id, x, z] of [['arena', 1390, 1278], ['shrine', 1525, 385], ['estate', 1880, 456], ['docks', 322, 452], ['ruins', 1860, 1030]]) {
-      structures[id] = makeLandmark(id, x, z); scene.add(structures[id]);
-    }
+    shoreline = addMesh(scene, new THREE.CylinderGeometry(1, .97, 1, 64, 1, false), mat(palette.sand, .98), 1100, -27, 750, 1030, 22, 665);
+    // Lightweight rain particle field shared across all zones.
+    const rpos = []; for (let i = 0; i < 140; i++) rpos.push(200 + (i * 137 % 1800), 10 + (i * 53 % 180), 200 + (i * 91 % 1100));
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rpos, 3));
+    rainField = new THREE.Points(rg, new THREE.PointsMaterial({ color: 0xb7dbe8, size: 3, transparent: true, opacity: .55 }));
+    rainField.visible = false; scene.add(rainField);
     player = makePerson(); scene.add(player); playerLabel = player.userData.label;
+    setZone(window.StarfallWorldData?.activeZone || 'town');
     for (let i = 0; i < (window.StarfallWorldData?.chips || []).length; i++) {
       const chip = window.StarfallWorldData.chips[i];
       const g = new THREE.Group(); g.position.set(chip.x, 42, chip.y);
@@ -720,12 +938,12 @@
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   function updateHouse(state) {
-    const next = `${state.house?.owned ? 1 : 0}:${(state.house?.upgrades || []).slice().sort().join(',')}`;
+    const next = `${activeZoneId}:${state.house?.owned ? 1 : 0}:${(state.house?.upgrades || []).slice().sort().join(',')}`;
     if (next === signature) return;
     signature = next;
-    if (structures.house) scene.remove(structures.house);
+    if (structures.house) (structures.house.parent || scene).remove(structures.house);
     structures.house = makeHouse(1180, 1020, !!state.house?.owned, state.house?.upgrades || []);
-    scene.add(structures.house);
+    (zoneGroup || scene).add(structures.house);
   }
   function animateRig(model, t, walk, bob = 0) {
     const rig = model.userData.rig;
@@ -746,16 +964,9 @@
   function render(t, state, npcs, trees) {
     if (!renderer || !scene) return;
     updateHouse(state);
-    windUniform.value = t;
-    for (const tree of treeModels) {
-      if (tree.userData.foliage) tree.userData.foliage.rotation.z = Math.sin(t * 1.1 + tree.userData.phase) * .018;
-    }
-    for (const l of lanterns) {
-      const flicker = .88 + Math.sin(t * 4.7 + l.phase) * .1 + Math.sin(t * 9.3 + l.phase) * .04;
-      if (l.light) l.light.intensity = 2.6 * flicker;
-      if (l.glow) l.glow.material.opacity = .85 * flicker;
-    }
+    updateWeather(t);
     const px = state.x, pz = state.y;
+    updateAmbient(t, px, pz);
     const targetWalk = window.StarfallWorldData?.moving ? 1 : 0;
     player.userData.walk = (player.userData.walk || 0) + (targetWalk - (player.userData.walk || 0)) * .22;
     const walk = player.userData.walk;
@@ -784,15 +995,18 @@
         }
       });
       const label = model.userData.label;
-      if (label) label.visible = npc.partner || Math.hypot(npc.x - px, npc.y - pz) < 570;
+      model.visible = zoneOf(npc.x, npc.y) === activeZoneId || Math.hypot(npc.x - px, npc.y - pz) < 140;
+      if (label) label.visible = model.visible && (npc.partner || Math.hypot(npc.x - px, npc.y - pz) < 570);
     }
     for (const chip of chips) {
       const found = (state.chipsFound || []).includes(chip.userData.index);
-      chip.visible = !found;
+      const data = window.StarfallWorldData?.chips?.[chip.userData.index];
+      chip.visible = !found && (!data || zoneOf(data.x, data.y) === activeZoneId);
       chip.position.y = 42 + Math.sin(t * 2 + chip.userData.index) * 4;
       chip.rotation.y = t * .7 + chip.userData.index;
     }
     for (const marker of dateMarkers) {
+      marker.visible = zoneOf(marker.userData.spot.x, marker.userData.spot.y) === activeZoneId;
       marker.position.y = 3 + Math.sin(t * 1.5 + marker.userData.spot.x) * 2;
       marker.rotation.y = t * .18;
     }
@@ -802,8 +1016,35 @@
     camera.position.set(px + 35, cameraDistance * .86, pz + cameraDistance * .82);
     camera.lookAt(target);
     camera.updateMatrixWorld();
-    const sun = scene.children.find(o => o.isDirectionalLight);
-    if (sun) { sun.position.set(px - 420, 850, pz - 300); sun.target.position.copy(target); }
+    // 2v2 Tag-Team: stand Ultima and his partner side-by-side with dual holographic Duel Disks.
+    const tagId = window.StarfallWorldData?.tagPartner || '';
+    if (tagId) {
+      if (!tagModel || tagModel.userData.tagId !== tagId) {
+        if (tagModel) scene.remove(tagModel);
+        const partnerNpc = (window.StarfallWorldData?.tagPartners || []).find(p => p.id === tagId) || {id:tagId, name:'', color:'#8fd4f2'};
+        tagModel = makePerson(partnerNpc); tagModel.userData.tagId = tagId; tagModel.userData.label.visible = false;
+        tagDiskB = addMesh(tagModel, new THREE.TorusGeometry(9, 1.1, 6, 18), mat(0x7ce5ff, .25, { emissive: 0x3bc4ee, emissiveIntensity: 1.4 }), -10, 28, 8);
+        tagDiskB.rotation.y = Math.PI / 2;
+        scene.add(tagModel);
+        if (!tagDiskA) {
+          tagDiskA = addMesh(player, new THREE.TorusGeometry(9, 1.1, 6, 18), mat(0xeac779, .25, { emissive: 0xd8a44e, emissiveIntensity: 1.3 }), -10, 28, 8);
+          tagDiskA.rotation.y = Math.PI / 2;
+        }
+      }
+      tagModel.visible = true; tagDiskA.visible = true;
+      tagModel.position.set(px - 34, 2, pz - 6);
+      tagModel.rotation.y = facing;
+      animateRig(tagModel, t, 0);
+      tagDiskA.rotation.z = t * 2.2; tagDiskB.rotation.z = -t * 2.2;
+    } else {
+      if (tagModel) tagModel.visible = false;
+      if (tagDiskA) tagDiskA.visible = false;
+    }
+    if (sunLight) { sunLight.position.set(px - 420, 850, pz - 300); sunLight.target.position.copy(target); }
+    if (t < tagZoomUntil) {
+      camera.position.lerp(vec(px + 30, 240, pz + 260), .12);
+      camera.lookAt(vec(px - 16, pz - 4, 44));
+    }
     if (t < sunsetUntil && cutsceneCamera) {
       const f = Math.max(0, Math.min(1, (sunsetUntil - t) / 6));
       if (cutsceneCamera.dawn) {
@@ -812,7 +1053,7 @@
       } else scene.background.setHex(0x3a263f).lerp(new THREE.Color(0x153c48), 1 - f);
       if (scene.fog) scene.fog.color.copy(scene.background);
       if (water) water.material.color.setHex(0x174451).lerp(new THREE.Color(cutsceneCamera.dawn ? 0x527d8a : 0x8a554c), cutsceneCamera.dawn ? Math.max(0,1-f)*.45 : f*.65);
-      if (sun) { sun.color.setHex(0xffe3ad).lerp(new THREE.Color(cutsceneCamera.dawn ? 0xffc47b : 0xff975e), cutsceneCamera.dawn ? Math.max(0,1-f) : f); sun.intensity = 2.8 + f * .9; }
+      if (sunLight) { sunLight.color.setHex(0xffe3ad).lerp(new THREE.Color(cutsceneCamera.dawn ? 0xffc47b : 0xff975e), cutsceneCamera.dawn ? Math.max(0,1-f) : f); sunLight.intensity = 2.8 + f * .9; }
       camera.position.lerp(cutsceneCamera.pos, .06);
       camera.lookAt(cutsceneCamera.target);
       const bride = cutsceneCamera.bride;
@@ -820,11 +1061,6 @@
       player.position.lerp(bpos.clone().add(vec(-10, 0, 0)), .04);
       player.rotation.y = Math.PI;
       animateRig(player, t, 0);
-    } else {
-      scene.background.setHex(0x153c48);
-      if (scene.fog) scene.fog.color.setHex(0x153c48);
-      if (water) water.material.color.setHex(0x174451);
-      if (sun) { sun.color.setHex(0xffe3ad); sun.intensity = 3.2; }
     }
     renderer.render(scene, camera);
   }
@@ -844,5 +1080,6 @@
     const partner = partnerId ? npcModels.get(partnerId) : null;
     if (partner) { partner.position.set(1192, 2, 954); partner.rotation.y = -Math.PI / 2; }
   }
-  window.Starfall3D = { init, resize, render, playSunsetCutscene, playDawnCutscene };
+  function playTagCutIn() { tagZoomUntil = performance.now() / 1000 + 1.3; }
+  window.Starfall3D = { init, resize, render, setZone, playTagCutIn, playSunsetCutscene, playDawnCutscene };
 })();
