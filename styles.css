@@ -91,7 +91,7 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .touch-action:active{transform:scale(.96)}
 
 /* Modals */
-.modal-backdrop{position:fixed;inset:0;background:rgba(3,8,10,.74);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:40}
+.modal-backdrop{position:fixed;inset:0;background:rgba(3,8,10,.74);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10000;pointer-events:auto}
 .modal-backdrop[hidden]{display:none}
 .modal{background:linear-gradient(155deg,#17272b,#0f1b1f 62%,#142025);border:1px solid rgba(237,201,118,.24);border-radius:17px;box-shadow:0 30px 90px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.06);width:min(880px,100%);max-height:min(88dvh,900px);overflow:auto;padding:26px 28px 22px;position:relative}
 .modal.small{width:min(560px,100%)}.modal.wide{width:min(1050px,100%)}.modal.duel-modal{width:min(980px,100%)}
@@ -305,8 +305,12 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .stat-box{border:1px solid var(--line);border-radius:9px;padding:10px;background:rgba(255,255,255,.025)}.stat-box small{display:block;font:700 8px 'Barlow Condensed',sans-serif;letter-spacing:1px;color:#92a199}.stat-box b{display:block;font:700 20px 'Barlow Condensed',sans-serif;color:var(--gold);margin-top:3px}
 
 /* Start & settings */
-.start-screen{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 20%,rgba(76,140,130,.25),transparent 56%),linear-gradient(155deg,#0d191c,#081114 70%);overflow:auto}
+.start-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 20%,rgba(76,140,130,.25),transparent 56%),linear-gradient(155deg,#0d191c,#081114 70%);overflow:auto;pointer-events:auto}
 .start-screen[hidden]{display:none}
+.start-panel,.start-actions,.start-actions button,.modal{pointer-events:auto}
+.start-screen button{z-index:9999;position:relative;pointer-events:auto;touch-action:manipulation}
+.modal-backdrop .modal,.modal-backdrop .modal button{z-index:10001;pointer-events:auto;touch-action:manipulation}
+.toast{position:fixed;z-index:10002}
 .start-panel{width:min(760px,100%);text-align:center;border:1px solid rgba(237,201,118,.24);border-radius:20px;padding:38px 38px 30px;background:linear-gradient(160deg,rgba(24,41,43,.92),rgba(11,21,24,.94));box-shadow:0 35px 100px rgba(0,0,0,.55);position:relative}
 .logo-glyph{width:64px;height:64px;margin:0 auto 14px;display:grid;place-items:center;border:1px solid rgba(237,201,118,.55);border-radius:50%;color:var(--gold);font-size:34px;background:rgba(237,201,118,.08);box-shadow:0 0 40px rgba(237,201,118,.12)}
 .start-panel h1{font:800 62px/.9 'Barlow Condensed',sans-serif;letter-spacing:2px;margin:0 0 12px;color:#f5eddc}
