@@ -138,7 +138,25 @@
       unique:'“The best prizes always carry the sharpest edge.”'},
     {id:'steward', name:'Tournament Steward', title:'Grand Circuit Arbiter', x:1330, y:1210, color:'#caa96b', art:'♜', theme:'rare', steward:true,
       passive:{name:'Cup Keeper', type:'energy', value:1, desc:'Gains +1 energy every turn.'}, rewardMoney:110, rewardCard:24,
-      unique:'“The circuit remembers every champion. It also remembers every duelist who earned the crowd.”'}
+      unique:'“The circuit remembers every champion. It also remembers every duelist who earned the crowd.”'},
+    {id:'bram', name:'Bram Tidewater', title:'Harbor Fisherman • Duelist', x:580, y:860, color:'#7fb2c4', art:'⚓', theme:'wind',
+      passive:{name:'Salt Squall', type:'atk', value:100, desc:'All monsters gain +100 ATK.'}, rewardMoney:85, rewardCard:36,
+      unique:'“The sea teaches timing. You wait for the swell, then you cast.”'},
+    {id:'sienna', name:'Sienna Vale', title:'Lantern Cartographer • Duelist', x:700, y:560, color:'#e8b07e', art:'✧', theme:'magic',
+      passive:{name:'Lantern Light', type:'lp', value:350, desc:'Starts with +350 LP.'}, rewardMoney:90, rewardCard:35,
+      unique:'“Every path I draw has a place to stop and duel along the way.”'},
+    {id:'kestrel', name:'Kestrel', title:'Circuit Challenger • Duelist', x:1220, y:690, color:'#b99ad6', art:'♞', theme:'warrior',
+      passive:{name:'Crowd Favor', type:'energy', value:1, desc:'Gains +1 energy every turn.'}, rewardMoney:100, rewardCard:29,
+      unique:'“I don’t need a trophy to play. I just need someone who won’t fold early.”'},
+    {id:'maren', name:'Maren of the Pines', title:'Shrine Keeper • Duelist', x:1150, y:520, color:'#9dc4a8', art:'☽', theme:'grave',
+      passive:{name:'Pine Vigil', type:'shield', value:1, desc:'Starts each duel with a damage shield.'}, rewardMoney:95, rewardCard:40,
+      unique:'“The shrine is quiet because nobody rushes the watch. Duel the same way.”'},
+    {id:'orlo', name:'Orlo Finch', title:'Ruin Archivist • Duelist', x:1500, y:960, color:'#b0a0c8', art:'▤', theme:'dragon',
+      passive:{name:'Old Ink', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}, rewardMoney:105, rewardCard:39,
+      unique:'“I catalog every duel I lose. Yours will need a whole new shelf.”'},
+    {id:'vesper', name:'Vesper Gale', title:'Sky Duelist', x:1680, y:660, color:'#89b8d0', art:'❖', theme:'wind',
+      passive:{name:'Gale Force', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:110, rewardCard:33,
+      unique:'“Wind doesn’t pick favorites. It just rewards whoever reads it first.”'}
   ];
   const npcById = id => npcs.find(n => n.id === id);
 
@@ -245,6 +263,60 @@
       duel: '“As Steward, I must remind you I’m not required to go easy.”',
       win: '“A fine exhibition. The crowd will remember it.”',
       lose: '“The circuit rewards preparation. Return when yours is complete.”'
+    },
+    bram: {
+      hello: '“The tide’s turning, Ultima. Want a duel before the nets come in?”',
+      duel: '“Read the swell like I read the water. First card sets the current.”',
+      good: 'Bram folds a small Starlight Charm into Ultima’s palm. “No charge for a friend who helps an old fisherman mend his nets. Take it—and stay dry out there.”',
+      neutral: 'Bram counts out 65 coins on the dock rail. “Fair split for a fair afternoon. I can respect that.”',
+      bad: 'Bram pockets the coins and eyes the forbidden card. “Sharp as a hook. I’ll remember who charged a struggling harbor for a hand.”',
+      win: 'Bram grins and taps his deck. “Well cast. You read the current better than I did.”',
+      lose: 'Bram laughs, wind in his coat. “The sea always gets one more cast. Come back when the tide’s right.”'
+    },
+    sienna: {
+      hello: '“I’m mapping the lamp roads. Hold still a moment—or better yet, give me a duel.”',
+      duel: '“Let’s see if your deck can keep up with a chart drawn in candlelight.”',
+      good: 'Sienna presses a Starlight Charm into Ultima’s hand. “A map is only useful if somebody’s willing to share the road. Thanks for walking mine.”',
+      neutral: 'Sienna marks a coin on her chart and slides 65 across. “Clear terms make clean maps. I like that.”',
+      bad: 'Sienna closes her notebook slowly. “I’ll pay. But I’m marking this stretch of road with a warning.”',
+      win: 'Sienna adds a gold star to her chart. “You beat the route and the duelist. I’ll draw you in.”',
+      lose: 'Sienna smiles with a pencil tapped to her lips. “Wrong turn at the third corner. I’ll redraw it for you.”'
+    },
+    kestrel: {
+      hello: '“I challenge everyone on the circuit road. Don’t take it personally—take it as a warm-up.”',
+      duel: '“Crowd’s watching. Let’s give them something to shout about!”',
+      good: 'Kestrel blinks, then laughs and hands over a Starlight Charm. “Free help? Nobody told me the harbor had duelists like you. Take it.”',
+      neutral: 'Kestrel flips 65 coins and catches them. “Clean terms. Now that’s a match worth putting on the card.”',
+      bad: 'Kestrel’s grin tightens. “You’ve got nerve, I’ll give you that. Here’s your payment—and I’ll be ready for a rematch.”',
+      win: 'Kestrel offers a fist bump. “Okay, that was good. You’ve got crowd-pleasing instincts.”',
+      lose: 'Kestrel shrugs with a grin. “First round jitters. I’ll be louder next time.”'
+    },
+    maren: {
+      hello: '“The pines keep the shrine quiet. A duel is the only noise I welcome.”',
+      duel: '“Steady hands, steady wicks. Show me you can keep a watch.”',
+      good: 'Maren lights a small charm-lantern and gives it to Ultima. “Kindness is its own watch. Keep it burning on the road.”',
+      neutral: 'Maren sets 65 coins on the stone rail. “A fair exchange leaves both hands clean. That is enough.”',
+      bad: 'Maren’s gaze cools like dusk under the trees. “I will pay what I owe. The shrine will remember the rest.”',
+      win: 'Maren inclines her head. “The watch passes cleanly today. Well fought.”',
+      lose: 'Maren touches the shrine lantern. “Every watch has a dark hour. Try again when the light returns.”'
+    },
+    orlo: {
+      hello: '“I keep the ruin ledgers. You’re the one everyone’s writing about, aren’t you?”',
+      duel: '“Let’s see whether your deck deserves a fresh page in my archive.”',
+      good: 'Orlo closes his ledger with a fond snap and slides a Starlight Charm across. “A kindness worth recording. Not every entry is a warning, it turns out.”',
+      neutral: 'Orlo writes a neat line and pushes 65 coins over. “Transaction logged. No footnotes required.”',
+      bad: 'Orlo’s pen scratches harder than necessary. “Payment recorded. So is the price you charged.”',
+      win: 'Orlo turns to a fresh page. “A remarkable match. I’ll need two inksticks for this one.”',
+      lose: 'Orlo adjusts his spectacles. “A useful defeat. I’ll file it under ‘promising’.”'
+    },
+    vesper: {
+      hello: '“Wind’s high over the east ridge. Perfect weather for a duel, if you can hold your ground.”',
+      duel: '“Catch the gust if you can. My cards don’t wait for anyone.”',
+      good: 'Vesper tucks a Starlight Charm into Ultima’s sleeve with a grin. “A friend who gives without an angle? Now that’s a rare wind.”',
+      neutral: 'Vesper lets 65 coins spin across her knuckles. “Fair weather, fair trade. No complaints from me.”',
+      bad: 'Vesper’s smile turns sharp as a crosswind. “You drive a hard bargain. I’ll pay—but the wind carries stories.”',
+      win: 'Vesper lets out a whoop. “You read the gusts! That was a hell of a duel.”',
+      lose: 'Vesper tilts her head into the breeze. “The wind shifts. So can you—come back for another round.”'
     }
   };
 
@@ -328,6 +400,42 @@
       mid: '“The crowd’s louder this week. Winning does that.”',
       lamps: '“Three lamps lit and a champion circuit running. The island hasn’t been this lively in years.”',
       covenant: '“Every champion gets a plaque. Yours will need a longer wall.”'
+    },
+    bram: {
+      start: '“I’ve been mending nets since dawn. A duel’s easier on the hands than saltwater.”',
+      mid: '“Heard you spoke the Harbor Oath. The fishing boats are talking about it like it’s weather.”',
+      lamps: '“The beacon came back on and the catch improved. Superstition? Maybe. I’m not complaining.”',
+      covenant: '“Whatever you signed down below, the tide still turns on time. Good to know some things hold.”'
+    },
+    sienna: {
+      start: '“I chart lantern roads and shortcut trails. Duelists make the best landmarks.”',
+      mid: '“Your name’s started appearing in the margins of my maps—usually near a duel table.”',
+      lamps: '“Three lamps burning gives me three new lines to draw. I’ll put your name at the crossroads.”',
+      covenant: '“The island’s changed hands in stories before. Yours is the first one I’ve wanted to keep drawing.”'
+    },
+    kestrel: {
+      start: '“No bracket, no badge, no problem. I’ll duel anyone who shows up with a deck.”',
+      mid: '“That Harbor Oath made the round roads crowded. More challengers for me—thanks, Ultima.”',
+      lamps: '“Three lamps lit and the circuit’s buzzing. This is the best season I’ve ever had.”',
+      covenant: '“You settled the Archive and came back to duel. That’s what I call a real champion.”'
+    },
+    maren: {
+      start: '“The shrine lantern has burned low for years. At least the duel road stays bright.”',
+      mid: '“They say you answer lamps like they’re people. Around here, that sounds like good sense.”',
+      lamps: '“All three lights are steady now. The pines have stopped holding their breath.”',
+      covenant: '“You kept a promise and left the watch freer than you found it. That is a rare thing.”'
+    },
+    orlo: {
+      start: '“Ruin ledgers list every challenger who passed through. Yours is the page I keep rereading.”',
+      mid: '“Rod, Ring, Archive—my notes are filling up faster than I can ink them.”',
+      lamps: '“I recorded the three lamps relighting. For once I ran out of adjectives before I ran out of pages.”',
+      covenant: '“The final page is written, and it isn’t a warning. My archive needed one of those.”'
+    },
+    vesper: {
+      start: '“East ridge wind’s been restless all week. Brings out the bold duelists.”',
+      mid: '“People say you make promises in public and keep them in private. That’s a strong hand.”',
+      lamps: '“The lights are burning from harbor to shrine. Even the gusts smell warmer.”',
+      covenant: '“You changed the weather over this island. I’m just glad I got to duel in it.”'
     }
   };
 
@@ -3317,7 +3425,7 @@
     for(let attempt=0; attempt<440 && list.length<62; attempt++){
       const x=200+rand()*1800, y=230+rand()*1040;
       if(((x-1100)/950)**2 + ((y-750)/600)**2 > .86) continue;
-      if(npcs.some(n=>Math.hypot(n.x-x,n.y-y)<95)) continue;
+      if(npcs.slice(0,16).some(n=>Math.hypot(n.x-x,n.y-y)<95)) continue;
       if(DATE_SPOTS.some(s=>Math.hypot(s.x-x,s.y-y)<78)) continue;
       if(Math.hypot(HOUSE_DEF.x-x,HOUSE_DEF.y-y)<130) continue;
       if(Math.hypot(620-x,950-y)<116) continue;
