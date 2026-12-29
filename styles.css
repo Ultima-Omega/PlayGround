@@ -209,6 +209,12 @@ kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 
 .gift-chip:hover{border-color:rgba(237,201,118,.5);color:var(--gold)}
 .scene-copy p{font-size:13px;line-height:1.75;color:#e0e4dc}
 .dialogue-copy{font-size:13px;line-height:1.75;color:#e0e4dc;min-height:76px}
+.portrait-panel{display:flex;gap:12px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+.portrait-frame{position:relative;width:134px;height:168px;border:1px solid rgba(237,201,118,.18);border-radius:12px;overflow:hidden;background:#0c181c;filter:brightness(.58) saturate(.78);transition:transform .3s ease,filter .3s ease,box-shadow .3s ease,border-color .3s ease}
+.portrait-frame.active{filter:none;transform:translateY(-4px) scale(1.05);border-color:rgba(237,201,118,.7);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(237,201,118,.14)}
+.portrait-frame canvas{width:100%;height:100%;display:block}
+.portrait-name{position:absolute;left:0;right:0;bottom:0;padding:5px 6px 4px;background:linear-gradient(transparent,rgba(7,16,18,.94));font:700 9px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#f2e6c8;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){.portrait-panel{gap:8px;margin:2px 0 10px}.portrait-frame{width:96px;height:122px}.portrait-frame.active{transform:translateY(-2px) scale(1.04)}}
 .duel-quote{font-size:12px;line-height:1.55;color:#e7cf9a;font-style:italic;margin:4px 0 9px;max-width:680px}
 .choice-summary{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 
