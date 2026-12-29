@@ -806,10 +806,13 @@
     if (sun) { sun.position.set(px - 420, 850, pz - 300); sun.target.position.copy(target); }
     if (t < sunsetUntil && cutsceneCamera) {
       const f = Math.max(0, Math.min(1, (sunsetUntil - t) / 6));
-      scene.background.setHex(0x3a263f).lerp(new THREE.Color(0x153c48), 1 - f);
+      if (cutsceneCamera.dawn) {
+        const sunrise = Math.max(0, Math.min(1, (1-f) * 1.35));
+        scene.background.setHex(0x101b32).lerp(new THREE.Color(0xf1a36d), sunrise).lerp(new THREE.Color(0x153c48), Math.max(0, sunrise - .55) * 2.2);
+      } else scene.background.setHex(0x3a263f).lerp(new THREE.Color(0x153c48), 1 - f);
       if (scene.fog) scene.fog.color.copy(scene.background);
-      if (water) water.material.color.setHex(0x174451).lerp(new THREE.Color(0x8a554c), f * .65);
-      if (sun) { sun.color.setHex(0xffe3ad).lerp(new THREE.Color(0xff975e), f); sun.intensity = 2.8 + f * .9; }
+      if (water) water.material.color.setHex(0x174451).lerp(new THREE.Color(cutsceneCamera.dawn ? 0x527d8a : 0x8a554c), cutsceneCamera.dawn ? Math.max(0,1-f)*.45 : f*.65);
+      if (sun) { sun.color.setHex(0xffe3ad).lerp(new THREE.Color(cutsceneCamera.dawn ? 0xffc47b : 0xff975e), cutsceneCamera.dawn ? Math.max(0,1-f) : f); sun.intensity = 2.8 + f * .9; }
       camera.position.lerp(cutsceneCamera.pos, .06);
       camera.lookAt(cutsceneCamera.target);
       const bride = cutsceneCamera.bride;
@@ -833,5 +836,13 @@
     const partner = npcModels.get(bride);
     if (partner) { partner.position.set(1192, 2, 954); partner.rotation.y = -Math.PI / 2; }
   }
-  window.Starfall3D = { init, resize, render, playSunsetCutscene };
+  function playDawnCutscene(partnerId) {
+    if (!renderer || !scene) return;
+    cutsceneT = performance.now() / 1000;
+    sunsetUntil = cutsceneT + 8;
+    cutsceneCamera = { pos: vec(1224, 780, 115), target: vec(1180, 1000, 42), bride: partnerId, dawn: true };
+    const partner = partnerId ? npcModels.get(partnerId) : null;
+    if (partner) { partner.position.set(1192, 2, 954); partner.rotation.y = -Math.PI / 2; }
+  }
+  window.Starfall3D = { init, resize, render, playSunsetCutscene, playDawnCutscene };
 })();

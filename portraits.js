@@ -47,7 +47,7 @@
     relics:    {skin:'#e6c9ac', hair:'#d4bd8a', eye:'#c7a463', coat:'#7a6a4e', trim:'#f2dd9f', style:'veil', collar:'cloak', glow:'#f0d89b'},
     rebecca:   {skin:'#ebc5a4', hair:'#7c4f3a', eye:'#5a8fa8', coat:'#4d6d80', trim:'#e8d6ae', style:'bob', collar:'high', accessory:'book'},
     vivian:    {skin:'#e9c39f', hair:'#2d2c3a', eye:'#9a6d88', coat:'#8b4f68', trim:'#f0d79a', style:'long', collar:'high', accessory:'rose'},
-    darkmagician girl: {skin:'#f2d5c0', hair:'#62bfb4', eye:'#4f9fb5', coat:'#c56a8f', trim:'#f2d68e', style:'long', collar:'wing', pendant:'puzzle', glow:'#9de2d6'}
+    darkmagician: {skin:'#f2d5c0', hair:'#62bfb4', eye:'#4f9fb5', coat:'#c56a8f', trim:'#f2d68e', style:'long', collar:'wing', pendant:'puzzle', glow:'#9de2d6'}
   };
   const ALIASES = [
     ['ultima','ultima'], ['yugi','yugi'], ['mira','mira'], ['ivy','ivy'], ['rowan','rowan'],
