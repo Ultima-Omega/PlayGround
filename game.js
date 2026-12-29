@@ -3336,6 +3336,7 @@
     vw=r.width; vh=r.height;
     canvas.width=Math.round(vw*dpr); canvas.height=Math.round(vh*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    window.Starfall3D?.resize(vw, vh);
   }
   function isWalkable(x,y) {
     if(((x-1100)/965)**2 + ((y-750)/610)**2 > .93) return false;
@@ -3529,6 +3530,11 @@
     ctx.restore();
   }
   function drawWorld(t) {
+    if (window.starfall3DEnabled) {
+      window.StarfallWorldData.moving = !!(held.ArrowLeft||held.ArrowRight||held.ArrowUp||held.ArrowDown||held.a||held.d||held.w||held.s||joy.active);
+      window.Starfall3D.render(t, state, npcs, TREES);
+      return;
+    }
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,vw,vh);
     const water = ctx.createLinearGradient(0,0,0,vh);
@@ -4219,6 +4225,14 @@
 
   function init() {
     resize();
+    window.StarfallWorldData = { trails: TRAILS, trees: TREES, chips: CHIPS, dates: DATE_SPOTS, moving: false };
+    try { window.starfall3DEnabled = window.Starfall3D?.init($('#stage')) === true; }
+    catch (error) {
+      window.starfall3DEnabled = false;
+      $('#world').style.visibility = '';
+      $('#world3d')?.remove();
+      console.warn('Three.js world renderer unavailable; using the classic world renderer.', error);
+    }
     setupKeyboard();
     setupJoystick();
     setupButtons();
