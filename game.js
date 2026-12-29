@@ -109,12 +109,18 @@
     {id:'sol', name:'Sol', title:'Watchman of the Pines', x:1620, y:840, color:'#8b96a4', art:'♜', theme:'grave',
       passive:{name:'Old Watch', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:95, rewardCard:15,
       unique:'“I have watched many duelists cross the island. You leave a quieter kind of mark.”'},
-    {id:'mai', name:'Mai Valentine', title:'Harpie Duelist', x:470, y:760, color:'#d9909f', art:'♠', theme:'wind',
+    {id:'mai', name:'Mai Valentine', title:'Harpie Duelist • Adult', x:470, y:760, color:'#d9909f', art:'♠', theme:'wind', adult:true,
       passive:{name:'Harpie’s Wind', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:100, rewardCard:33,
       unique:'“You’re not the same duelist who stepped off the ferry. Good. Winning should change you.”'},
-    {id:'tea', name:'Tea Gardner', title:'Harbor Duelist', x:900, y:600, color:'#8bb9a1', art:'✧', theme:'magic',
+    {id:'tea', name:'Tea Gardner', title:'Harbor Duelist • Adult', x:900, y:600, color:'#8bb9a1', art:'✧', theme:'magic', adult:true,
       passive:{name:'Cheerful Heart', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:90, rewardCard:23,
       unique:'“I’m glad Yugi has another friend he can count on. And you duel pretty well too!”'},
+    {id:'serenity', name:'Serenity Wheeler', title:'Harbor City Support Duelist • Adult', x:560, y:690, color:'#e59ca9', art:'♡', theme:'magic', adult:true,
+      passive:{name:'Steady Courage', type:'lp', value:300, desc:'Starts with +300 LP.'}, rewardMoney:90, rewardCard:23,
+      unique:'“I spent so long thinking courage meant never being scared. Joey helped me see it can mean asking for a hand.”'},
+    {id:'ishizu', name:'Ishizu Ishtar', title:'Tomb Keeper • Adult', x:1770, y:700, color:'#90bcae', art:'☥', theme:'grave', adult:true,
+      passive:{name:'Tombkeeper’s Insight', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}, rewardMoney:105, rewardCard:16,
+      unique:'“A vision is not a command. The future changes when people choose to care for one another.”'},
     {id:'joey', name:'Joey Wheeler', title:'Lucky Duelist', x:760, y:880, color:'#e0b16e', art:'★', theme:'warrior',
       passive:{name:'Lucky Dice', type:'atk', value:100, desc:'All monsters gain +100 ATK.'}, rewardMoney:90, rewardCard:29,
       unique:'“Not bad at all! Next time I’ll bring an even better hand.”'},
@@ -158,6 +164,23 @@
       passive:{name:'Gale Force', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:110, rewardCard:33,
       unique:'“Wind doesn’t pick favorites. It just rewards whoever reads it first.”'}
   ];
+  // Adult heroine affinity stories are separate from tournament rewards and use
+  // the existing v4 save via deep-merged optional state.
+  const HEROINE_PROFILES = [
+    {id:'mira',name:'Mira',arc:'Crescent Harbor',struggle:'finishing a chart of safe routes for families displaced by the Rare Hunters',quest:'Help Mira compare her harbor chart with the survivors’ own memories. Let them choose which routes are shared.',scene:['Mira admits she is afraid a map can become another person’s set of orders.','She shares the story of the first route she drew alone and asks Ultima to listen before offering a fix.','Together, you mark safe paths in pencil, leaving every family free to redraw their own future.']},
+    {id:'ivy',name:'Ivy',arc:'Island Tournament',struggle:'keeping her shop open while Rare Hunters pressure duelists to sell treasured cards',quest:'Help Ivy catalogue cards surrendered under pressure and return each one to its owner without charging a fee.',scene:['Ivy confesses that keeping the shop cheerful is easier than admitting how worried she is.','She shows Ultima a stack of unpaid repair bills and asks for honest advice, not a rescue.','You make a fair plan together; Ivy keeps control of her shop and invites Ultima to stay close.']},
+    {id:'mai',name:'Mai Valentine',arc:'Island Tournament',struggle:'deciding whether independence means refusing every offer of help',quest:'Stand with Mai as she challenges a Rare Hunter who has been cornering new duelists; let her set the terms and take the lead.',scene:['Mai admits that being underestimated hurts more than she lets on.','She speaks plainly about the line between choosing independence and being left alone.','Mai asks Ultima to stand beside her—not in front of her—when the next challenge comes.']},
+    {id:'tea',name:'Tea Gardner',arc:'Island Tournament',struggle:'supporting Yugi and the team while hiding how frightened she is for them',quest:'Help Tea organize a safe harbor watch so friends can support the team without entering Shadow Games.',scene:['Tea lets the brave smile slip and admits she is scared for Yugi and Joey.','She asks Ultima to share the worry instead of telling her everything will be fine.','You agree to check in with each other before the next duel, with no one carrying the fear alone.']},
+    {id:'serenity',name:'Serenity Wheeler',arc:'Harbor City Finals',struggle:'building confidence and belonging after a long recovery, on her own terms',quest:'Help Serenity prepare a beginner-friendly practice table where she chooses the pace and the rules.',scene:['Serenity tells Ultima that people keep praising her bravery when she would rather be treated normally.','She asks to be heard without being protected from every difficult moment.','You promise support when invited; Serenity chooses the next step and asks Ultima to share it with her.']},
+    {id:'ishizu',name:'Ishizu Ishtar',arc:'Harbor City Finals',struggle:'carrying visions of danger while respecting everyone’s right to choose',quest:'Help Ishizu compare a troubling vision with evidence from the harbor before anyone acts on it.',scene:['Ishizu admits that being believed can feel almost as frightening as being doubted.','She explains why a possible future must never become an order.','You agree to face evidence and uncertainty together while leaving every choice with the people affected.']},
+    {id:'whimsy',name:'Whimsy',arc:'Crescent Harbor',struggle:'being seen as a person rather than a performance or a card spirit',quest:'Help Whimsy host a no-stage evening where guests can meet her without expecting a trick.',scene:['Whimsy admits she sometimes performs because silence makes her fear she will disappear.','She asks Ultima to stay through an awkward quiet without trying to fix it.','Whimsy chooses to be seen as herself and invites Ultima into a future built on mutual trust.']},
+    {id:'necrova',name:'Necrova',arc:'Crescent Harbor',struggle:'finding a place among the living without being defined by the valley',quest:'Help Necrova create a remembrance garden that welcomes living visitors and honors the dead by consent.',scene:['Necrova confesses that the living often speak to her as if she belongs only to the past.','She shares what she wants beyond her duty and asks Ultima to take that desire seriously.','You make room for her own future; any further bond remains her choice, freely renewed.']},
+    {id:'sienna',name:'Sienna Vale',arc:'Harbor City Finals',struggle:'recovering the route erased from the Drowned Archive without speaking for its people',quest:'Walk Sienna’s unfinished route and ask each resident what they want restored to the map.',scene:['Sienna admits she has been afraid to draw a route that might lead people into danger.','She asks Ultima to help her listen to the people who know the land best.','Together you finish a map that records choices and warnings, not commands.']},
+    {id:'maren',name:'Maren of the Pines',arc:'Harbor City Finals',struggle:'keeping the shrine watch while making space for a life beyond duty',quest:'Take one watch shift with Maren and help her invite the harbor circle to share responsibility.',scene:['Maren admits that duty has become an easy way to avoid asking for company.','She tells Ultima what she wants when no one is depending on her.','Maren chooses to share the watch and asks Ultima to share an ordinary morning with her.']},
+    {id:'vesper',name:'Vesper Gale',arc:'Harbor City Finals',struggle:'trusting a team after years of measuring herself only by wins',quest:'Help Vesper coach a novice team through a practice match where learning matters more than the result.',scene:['Vesper admits losing feels like proof that she should have done everything alone.','She shares the pressure she puts on herself and asks for an honest answer.','You agree to celebrate the team’s effort, and Vesper chooses to let Ultima see her without the champion’s mask.']}
+  ];
+  const heroineById = id => HEROINE_PROFILES.find(h => h.id === id);
+  const freshHeroineBond = () => ({affinity:0,questDone:false,scenes:[],choices:{}});
   const npcById = id => npcs.find(n => n.id === id);
 
   // Per-character voice: greetings, permanent-choice replies, and duel lines.
@@ -439,6 +462,29 @@
     }
   };
 
+  // The third act's Book of Unkept Promises gives everyone a new reason to speak.
+  const NPC_THIRD_ACT_BANTER = {
+    ivy: '“A ledger washing up on the pier? I’ve sold stationery for thirty years and never once got a receipt for a promise. Bring it by the shop when you’re done.”',
+    rowan: '“Hallow kept a watch longer than most tombs stay quiet. You did the kindest thing a duelist can do—you gave him permission to stop.”',
+    jax: '“A book of unkept promises with spaces for witnesses? Honestly, Ultima, that’s the best stage prop I’ve ever seen. Let me ink the cover.”',
+    sol: '“Two wicks on the shrine hill. I never thought I’d live to see Hallow sit down. Come up sometime; the tea’s still warm.”',
+    mai: '“You read those names in public. Bold. And you let people decide what they mean afterward. Even bolder.”',
+    tea: '“Marrowmere has a road on Sienna’s chart now. That’s more than a memorial—it’s somewhere a person can still walk.”',
+    joey: '“I challenged a book once. Actually no, I challenged the guy holding it. Anyway, you did good, Ultima. Real good.”',
+    tristan: '“Three witnesses, one page, no shortcuts. That sounds like the kind of watch I can stand behind.”',
+    yugi: '“I keep thinking about what Grandpa would say about the Book. He’d probably ask if there’s room for another cup, and then he’d read every name aloud.”',
+    pegasus: '“I once believed a promise could be owned if the contract were beautiful enough. You have taught me, repeatedly and rudely, that it cannot.”',
+    hunter: '“Unkept promises. Hah. The shadow collects those too. Yours is the first book I’ve seen that didn’t try to charge interest.”',
+    special: '“A ledger with blank lines for witnesses. How deliciously theatrical. I almost regret never writing my name in it.”',
+    steward: '“The circuit has a new category: Witness of the Unwritten Page. No Star Chips required. Just nerve and a good memory.”',
+    bram: '“No checking the horizon at dawn. I still wake early, mind you—old habit—but now I bring bread to the beacon instead of looking past it.”',
+    sienna: '“Marrowmere is on the official harbor chart now, road and all. I even left a blank margin for the next name somebody needs to write.”',
+    kestrel: '“You beat a book, a tide, some ink, and a century-old watchman. I’m putting all four on my challenge card.”',
+    maren: '“Two wicks on the hill, and both of them trimmed by people who chose to be there. That is the first true watch I have kept.”',
+    orlo: '“I added a whole new volume to the ruin ledgers: Names Returned. It is the only one with no warnings in the margins.”',
+    vesper: '“The wind carried that ledger all the way to the pier, and I’m glad it did. Feels like the island finally exhaled.”'
+  };
+
   const PARTNER_BANTER = {
     mira: {
       start: '“The harbor’s old maps don’t show the Dark Ruins half so clearly as a lantern at night. Walk with me sometime.”',
@@ -465,6 +511,11 @@
       epilogue: '“The morning is yours, Ultima. I am simply glad to stand in it with you.”'
     }
   };
+  const PARTNER_THIRD_ACT_BANTER = {
+    mira: '“I’ve charted every harbor road, but the one that matters most is the short walk from your table to mine. I’m glad we keep taking it.”',
+    whimsy: '“I drew a little star beside every name in that book, and then a bigger one beside yours. Don’t tell the ink I got sentimental.”',
+    necrova: '“The valley has grown quieter, not emptier. Names remembered are lanterns too, Ultima. You lit more than one kind tonight.”'
+  };
 
   const PARTNER_DUEL_LINES = {
     mira: '“Let’s see if you can keep up with a cartographer’s eye.”',
@@ -473,6 +524,7 @@
   };
 
   function dialogueStage() {
+    if (state.story.bookOfNames) return 'thirdAct';
     if (state.story.epilogueDone) return 'epilogue';
     if (state.story.covenantDone) return 'covenant';
     if (state.story.starfallBegins || (state.story.lampsLit || 0) > 0) return 'lamps';
@@ -484,7 +536,9 @@
     const lines = NPC_BANTER[id];
     if (!lines) return '';
     const stage = dialogueStage();
+    if (stage === 'thirdAct' && NPC_THIRD_ACT_BANTER[id]) return NPC_THIRD_ACT_BANTER[id];
     if (lines[stage]) return lines[stage];
+    if (stage === 'thirdAct') return lines.epilogue || lines.covenant || lines.lamps || lines.mid || lines.start || '';
     if (stage === 'epilogue') return lines.covenant || lines.lamps || lines.mid || lines.start || '';
     if (stage === 'covenant') return lines.lamps || lines.mid || lines.start || '';
     if (stage === 'lamps') return lines.mid || lines.start || '';
@@ -492,9 +546,10 @@
     return lines.start || '';
   }
   function partnerBanter(id) {
+    const stage = dialogueStage();
+    if (stage === 'thirdAct' && PARTNER_THIRD_ACT_BANTER[id]) return PARTNER_THIRD_ACT_BANTER[id];
     const lines = PARTNER_BANTER[id];
     if (!lines) return '';
-    const stage = dialogueStage();
     return lines[stage] || (stage === 'epilogue' ? lines.covenant : stage === 'covenant' ? lines.lamps : stage === 'lamps' ? lines.mid : stage === 'mid' ? lines.early : stage === 'early' ? lines.start : '') || lines.start || '';
   }
 
@@ -734,7 +789,9 @@
       harborOath:false, rodWhisper:false, keeperWarning:false, ringWhisper:false, estatePlan:false,
       grandpaHome:false, sevenRelics:false, afterCeremony:false, starfallBegins:false,
       archiveFound:false, lamplighterMet:false, lampsLit:0, regentConfronted:false, covenantDone:false,
-      covenantChoice:null, epilogueDone:false
+      covenantChoice:null, epilogueDone:false,
+      bookOfNames:false, witnessTide:false, witnessInk:false, witnessWatch:false, bookSealed:false,
+      morningAfter:false, bookChoice:null
     },
     storyLog:[], storyTalks:{}, storyProgress:{},
     majorChoices:{}, morality:0, reputation:0,
@@ -742,6 +799,7 @@
     itemsEarned:{puzzle:false,eye:false,rod:false,ring:false,scale:false,key:false,tauk:false},
     pendingRecovery:null, recoveries:[], relicTalks:{},
     relationships:{mira:relation(), whimsy:relation(), necrova:relation()},
+    heroineBonds:Object.fromEntries(HEROINE_PROFILES.map(h=>[h.id,freshHeroineBond()])),
     inventory:{gifts:{}, ring:0}, house:{owned:false, upgrades:[]},
     tournaments:{rookie:{wins:0,champion:false}, shrine:{wins:0,champion:false}, champions:{wins:0,champion:false}},
     activeTournament:null, collectedMoney:0
@@ -808,6 +866,45 @@
       r.sceneSeen ? 'A private memory shared' : r.dated ? 'A date together' :
       r.affection >= 2 ? 'A date is available' : r.affection ? 'Growing closer' : 'Getting to know each other';
   };
+  function openHeroineBond(id, note='') {
+    const h = heroineById(id), b = state.heroineBonds[id];
+    if (!h || !b) return;
+    const thresholds = [15, 35, 55];
+    const quest = b.questDone
+      ? `<div class="consent-note"><b>PERSONAL QUEST COMPLETE</b> • ${esc(h.quest)}</div>`
+      : `<div class="action-row"><div class="action-copy"><b>Personal side-quest • ${esc(h.arc)}</b><small>${esc(h.quest)}</small></div><button class="primary-button" data-heroine-quest="${id}">COMPLETE QUEST WITH ${esc(h.name.toUpperCase())}</button></div>`;
+    const scenes = h.scene.map((copy,i) => {
+      const done = b.scenes.includes(i), ready = b.affinity >= thresholds[i];
+      return `<div class="action-row"><div class="action-copy"><b>Heart-to-heart ${i+1} • ${['A first truth','What we carry','Choosing together'][i]}</b><small>${done ? 'Shared and saved: ' + esc(copy) : ready ? esc(copy) : `Unlocks at ${thresholds[i]} affinity • current affinity ${b.affinity}/100.`}</small></div>${!done && ready ? `<button class="secondary-button" data-heroine-scene="${id}" data-scene="${i}">SHARE THIS MOMENT</button>` : done ? '<span class="tag teal">SHARED</span>' : ''}</div>`;
+    }).join('');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">ADULT HEROINE • CONSENSUAL • ${esc(h.arc.toUpperCase())}</div><h2>${esc(h.name)} • Trust & affinity</h2><p class="modal-sub">${esc(h.name)} is an adult. Romance grows through support, honesty, and her own choices; every scene is non-graphic and can be left for later.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([h.name,'Ultima'],h.name,[[h.name,h.struggle],['Ultima',note || 'I’m here to listen, not decide for you.']],note || h.struggle)}
+      ${note ? `<p class="consent-note">${esc(note)}</p>` : `<p class="dialogue-copy">${esc(h.name)}: “${esc(h.struggle.charAt(0).toUpperCase()+h.struggle.slice(1))}. I want to face it honestly, and I want my choices to stay mine.”</p>`}
+      <div class="romance-status"><span class="tag gold">AFFINITY ${b.affinity}/100</span><span class="tag teal">${b.scenes.length}/3 HEART-TO-HEARTS</span><span class="tag">PERSONAL QUEST ${b.questDone?'COMPLETE':'AVAILABLE'}</span></div>
+      <div class="affinity-meter" role="progressbar" aria-label="${esc(h.name)} affinity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.affinity}"><span style="width:${b.affinity}%"></span></div>
+      ${quest}<div class="action-list">${scenes}</div>
+      <p class="consent-note">Response choices: ${[['honest','Be honest'],['supportive','Offer support'],['protective','Offer protection, only if wanted']].map(([key,label])=>b.choices[key]?`<span class="tag teal">${label} • TRUST SHARED</span>`:`<button class="secondary-button" data-heroine-response="${id}" data-response="${key}">${label}</button>`).join(' ')} Each first response adds 5 affinity.</p>
+      <div class="modal-footer"><span class="footer-note">${esc(h.name.toUpperCase())} • AFFINITY ${b.affinity}/100 • SAVED WITH YOUR JOURNEY</span><button class="secondary-button" data-close>BACK TO HARBOR</button></div>`, 'wide romance-modal');
+  }
+  function resolveHeroineQuest(id) {
+    const h = heroineById(id), b = state.heroineBonds[id];
+    if (!h || !b || b.questDone) return;
+    b.questDone = true; b.affinity = Math.min(100,b.affinity+20);
+    save(); openHeroineBond(id, `Quest complete: ${h.quest} ${h.name} thanks Ultima for supporting her choices instead of taking over.`);
+  }
+  function resolveHeroineResponse(id,response) {
+    const b = state.heroineBonds[id];
+    if (!b || !['honest','supportive','protective'].includes(response) || b.choices[response]) return;
+    b.choices[response] = true; b.affinity = Math.min(100,b.affinity+5);
+    const line = response==='honest' ? 'Ultima answers honestly and gives her room to answer in her own time.' : response==='supportive' ? 'Ultima offers support without making decisions for her.' : 'Ultima offers to protect her only on her terms, and accepts her answer.';
+    save(); openHeroineBond(id,line);
+  }
+  function resolveHeroineScene(id,index) {
+    const h = heroineById(id), b = state.heroineBonds[id], i = Number(index);
+    if (!h || !b || !Number.isInteger(i) || i<0 || i>2 || b.scenes.includes(i) || b.affinity < [15,35,55][i]) return;
+    b.scenes.push(i); b.affinity = Math.min(100,b.affinity+15);
+    save(); openHeroineBond(id,`${h.name} shares a heart-to-heart with Ultima. ${h.scene[i]}`);
+  }
   const ownedRelicCount = () => relicCount();
   // ---------------------------------------------------------------------------
   // Campaign, side activities, HUD, and modal helpers
@@ -1333,6 +1430,224 @@
       ],
       end:{title:'The Last Light', text:`The harbor bells ring softly across the water. The story that began when Ultima answered a friend in need has become a home, a table, seven lamps, and a morning that belongs to no one but the people who wake into it. Starfall Isles remembers.`},
       log:'Ultima walked the harbor at the end of the long story, saw the shape of every choice, and chose what the next ordinary morning would hold.'
+    },
+    bookOfNames: {
+      id:'bookOfNames', kicker:'CRESCENT HARBOR • THE MORNING AFTER THE COVENANT', glyph:'☽', location:'Harbor Square',
+      title:'The Book of Unkept Promises',
+      objective:'Meet Yugi and Orin beside the harbor square, where a salt-darkened ledger from the Drowned Archive has washed ashore.',
+      unlockText:'Complete The Last Light first.',
+      unlock:()=>!!state.story.epilogueDone,
+      isDone:()=>!!state.story.bookOfNames,
+      complete:()=>{ state.story.bookOfNames = true; },
+      rewards:{coins:60, reputation:1},
+      beats:[
+        {speaker:'Orin Vale', glyph:'✦', title:'A ledger on the tide',
+          text:()=>bookReflection(0)},
+        {speaker:'Yugi Muto', glyph:'♟', title:'What a promise owes',
+          text:`Yugi turns a page with two fingers, careful with the damp paper. Half the names are strangers; three make Ultima stop—a fisherman’s brother, a cartographer’s lost village, a watchman who signed only an initial.\n\n“The Archive remembers every promise,” Yugi says quietly. “Does it also remember every one that couldn’t be kept?”\n\nThe Puzzle warms against his chest, and the Pharaoh’s voice is softer than usual: “A promise unkept is still a wound. Remembering it can be mercy, or it can be a chain. That is what the next choice will decide.”`},
+        {speaker:'Ultima', glyph:'✵', title:'How to open a book like this',
+          text:`The harbor square is filling with ordinary noise—gulls, cart wheels, someone arguing good-naturedly over the price of cinnamon. The ledger lies open on the table, waiting for Ultima to choose how its names are first met.`,
+          choices:[
+            {key:'read', label:'“Read every name aloud in the square.”',
+              reply:`Ultima reads until the gulls go quiet. By dusk, three people have claimed names they thought nobody remembered, and one old fisherman simply sits down and cries into his hands while his daughter holds his shoulder.`},
+            {key:'carry', label:'“Carry it quietly to the Archive first.”',
+              reply:`Yugi nods, relieved. “Nobody put on display before they’re ready.” Orin wraps the ledger in dry cloth. “Then we go where the water brought it from.”`},
+            {key:'ask', label:'“Ask who wrote it before we decide.”',
+              reply:`The ink warms under Ultima’s hand, and a voice answers from the margin: “One who kept the watch when everyone else slept, and wrote down what the dark took before it could be forgotten.”`}
+          ]},
+        {speaker:'The Ledger-Keeper', glyph:'☽', title:'Three names, three witnesses',
+          text:`The voice in the margins is neither Voss nor an echo of a battle. It sounds like a librarian who has worked too long by a single lamp.\n\n“Three promises in this book have no witness left,” it says. “A boat that was promised home. A village whose name was erased from a map. A watchman who stayed at his post past the hour he was relieved. Bring me three witnesses, Ultima, and I will answer what a promise still owes.”\n\nBram’s name is written first, in salt-stiff ink. Ultima closes the ledger and starts toward Moonlit Pier.`}
+      ],
+      end:{title:'The Names Begin to Speak', text:`The Book of Unkept Promises is open on the harbor table, and three unfinished names have asked for witnesses. Bram’s unfinished cast is the first.`},
+      log:'Ultima and Yugi received the Book of Unkept Promises from the tide and chose how to meet its names.'
+    },
+    witnessTide: {
+      id:'witnessTide', kicker:'MOONLIT PIER • THE FIRST WITNESS', glyph:'≈', location:'Moonlit Pier',
+      title:'Bram’s Unfinished Cast',
+      objective:'Speak with Bram at Moonlit Pier, carry his brother’s unfinished promise to the Harbor Beacon, and answer the Drowned Witness.',
+      unlockText:'Open the Book of Unkept Promises first.',
+      unlock:()=>!!state.story.bookOfNames,
+      isDone:()=>!!state.story.witnessTide,
+      complete:()=>{ state.story.witnessTide = true; },
+      rewards:{coins:90, gift:'charm'},
+      beats:[
+        {speaker:'Bram Tidewater', glyph:'⚓', title:'An oilskin in a drawer',
+          text:`Bram is mending a line beside the pier when Ultima arrives. He sees the ledger under Ultima’s arm and stops working before he asks what it is.\n\nFrom his coat he pulls a folded oilskin, soft with salt. Inside is a namesake scratched into a boat tag: “ELOWEN TIDEWATER — HOME BY THE SECOND LAMP.”\n\n“My brother,” Bram says. “We said the second lamp would be lit when he came in. The second lamp never lit in those years. I kept checking the horizon anyway.” He gives a short, embarrassed laugh. “Twenty years of checking. Nobody asked me to stop.”`,
+          choices:[
+            {key:'carry', label:'“I’ll carry Elowen’s name to the beacon with you.”',
+              reply:`Bram’s shoulders drop an inch. “I’d like that. I’ve carried it alone so long I forgot it was allowed to have two hands.”`},
+            {key:'listen', label:'“Tell me about him first.”',
+              reply:`Bram talks until the sun warms the planks—about a stubborn kid who could read a storm by the smell of the rope, and who always promised to come back for the second lamp. “He meant it,” Bram says. “That’s the part that never washed away.”`},
+            {key:'answer', label:'“Let’s find out what the promise still asks of you.”',
+              reply:`Bram looks toward the Harbor Beacon, its gold flame steady above the tide. “All right. Ask it. I’ll stand where you can see me.”`}
+          ]},
+        {speaker:'The Drowned Witness', glyph:'≈', title:'A figure in beacon light',
+          text:`At the base of the Harbor Beacon, the lantern light bends the wrong way for a heartbeat and gathers into the shape of a young fisherman with water in his coat seams. He does not look angry. He looks tired of waiting.\n\n“A promise to come home is the heaviest kind,” he says. “Do you know how long a lamp can burn for someone who never sees it?”\n\nOrin arrives quietly behind Ultima. “This isn’t Voss,” he murmurs. “This is the hour the sea kept.”`,
+          choices:[
+            {key:'witness', label:'“I’ll carry your name where the harbor can see it.”',
+              reply:`The figure studies Bram, then Ultima. “Then stand where the water can see you too. Witnesses are supposed to stay.”`},
+            {key:'release', label:'“The sea kept him. Let the promise rest.”',
+              reply:`“Rest is not the same as forgetting,” the echo says. “But it is a kinder word than debt. We will see which one you mean.”`},
+            {key:'honest', label:'“I can’t bring him back. I can help end the waiting.”',
+              reply:`The echo nods once, almost pleased. “Honesty. The sea respects that more than a plea.”`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'The current rises',
+          text:`The figure lifts a deck of salt-thin cards. Behind him, the tide pulls back from the pier as if making room for a table.\n\n“I have carried my brother’s hope for twenty years,” says the Drowned Witness. “Give me one honest duel, Ultima. If you can stand in the current without letting go of the name, I will let Bram step out of it.”`}
+      ],
+      duel:{name:'The Drowned Witness', title:'Keeper of Elowen’s Promise', theme:'tide', passive:{name:'Unkept Current', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}},
+      end:{title:'The First Name Returned', text:`The Drowned Witness folds back into silver spray and beacon light. Bram places Elowen’s oilskin in a niche beneath the lamp and rests his hand on it for a long moment. “For the first time in twenty years, I won’t check the horizon at dawn,” he says. “I’ll still come to the pier—just to say hello to the light.” The first witness is recorded.`},
+      log:'Ultima stood with Bram at the Harbor Beacon, faced the Drowned Witness, and returned Elowen Tidewater’s name to the light.'
+    },
+    witnessInk: {
+      id:'witnessInk', kicker:'LANTERN ROADS • THE SECOND WITNESS', glyph:'✧', location:'Harbor Archive',
+      title:'Sienna’s Unfinished Map',
+      objective:'Follow Sienna’s blank patch of map, confront the Ink That Forgot, and restore a name the Archive erased.',
+      unlockText:'Return Bram’s unfinished cast first.',
+      unlock:()=>!!state.story.witnessTide,
+      isDone:()=>!!state.story.witnessInk,
+      complete:()=>{ state.story.witnessInk = true; },
+      rewards:{coins:100, reputation:1},
+      beats:[
+        {speaker:'Sienna Vale', glyph:'✧', title:'A village made of blank paper',
+          text:`Sienna spreads a chart across the harbor table. At its center is a pale, rubbed-out space where a road should fork toward the hills. In the margin, in her mentor’s handwriting, is a single half-erased word: “MARROW...”\n\n“Marrowmere,” Sienna says. “My mentor mapped it before Voss’s long watch. He promised its people he’d bring them here, where the lamps were lit. Then the name disappeared from every chart in the estate, including mine.” She taps the blank spot. “I keep redrawing it. I thought I was missing the ink.”`,
+          choices:[
+            {key:'write', label:'“Draw the name back in with me.”',
+              reply:`Sienna laughs softly, the first real laugh she has had all morning. “Then hold the pen steady. I’ve forgotten how to do it without shaking.”`},
+            {key:'why', label:'“Why did you keep redrawing it?”',
+              reply:`“Because erasing it felt like agreeing,” she says. “And I never agreed.”`},
+            {key:'archive', label:'“Bring the blank page to the Archive.”',
+              reply:`“If the Archive remembers the name,” Sienna says, “maybe I can stop being afraid of my own ink.”`}
+          ]},
+        {speaker:'The Ink That Forgot', glyph:'▤', title:'A mercy with no witness',
+          text:`On the harbor table, the blank patch spreads—not across the paper, but across the memory of everyone leaning over it. For a moment even Yugi cannot recall the word.\n\nThen a voice like turning pages speaks from the stain: “A name written is a debt incurred. I erased it to save them from being counted, hunted, or traced back to the harbor. Was that not kindness?”\n\nTea sets down her cup with a firm click. “Saving someone by deleting them is still taking their choice away.”`,
+          choices:[
+            {key:'remember', label:'“Write the name down, even if it hurts.”',
+              reply:`“Then let the ink stain,” the voice says. “A name remembered is a door left unlocked. That is what you are asking for.”`},
+            {key:'ask', label:'“Ask what the villagers wanted.”',
+              reply:`The stain stills. After a long beat: “They wanted a road, not a monument. They wanted to arrive.”`},
+            {key:'share', label:'“Let the whole harbor write it together.”',
+              reply:`Yugi takes the pen first, then Tea, then Sienna. “Many hands,” the voice murmurs. “Then no single hand can erase it again.”`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'Ink against oblivion',
+          text:`The blank patch rises into a shape of folded paper and dark ink, a duelist made from every map that ever forgot a place.\n\n“I was made to protect what could not be defended,” it says. “Show me that remembering is braver than erasing, Ultima, and I will give the road back.”`}
+      ],
+      duel:{name:'The Ink That Forgot', title:'Guardian of the Erased Road', theme:'magic', passive:{name:'Fading Margins', type:'shield', value:1, desc:'Starts each duel with a damage shield.'}},
+      end:{title:'Marrowmere Returns', text:`The ink folds back into a clean line on Sienna’s chart. She writes “Marrowmere” in careful letters, then draws a small, stubborn road in gold leading out of the blank space. “Not a mystery,” she says at last. “A place someone chose to leave, and someone else promised to remember.” The second witness is recorded.`},
+      log:'Ultima helped Sienna restore the erased name of Marrowmere and answered the Ink That Forgot.'
+    },
+    witnessWatch: {
+      id:'witnessWatch', kicker:'SHRINE HEIGHTS • THE THIRD WITNESS', glyph:'♜', location:'Shrine Heights',
+      title:'The Watchman’s Last Name',
+      objective:'Ask Sol about the watchman who came before him, meet the First Watchman at Shrine Heights, and give his name back to the lamp.',
+      unlockText:'Restore Sienna’s unfinished map first.',
+      unlock:()=>!!state.story.witnessInk,
+      isDone:()=>!!state.story.witnessWatch,
+      complete:()=>{ state.story.witnessWatch = true; },
+      rewards:{coins:120, reputation:1},
+      beats:[
+        {speaker:'Sol', glyph:'♜', title:'The name under the lantern',
+          text:`Sol pours two cups of tea beside the pines and holds one in both hands without drinking. “Every watch has a name it tries not to say,” he says. “Mine was Hallow.”\n\nHe nods toward the shrine hill. “He kept the lamp through the first forty years of Voss’s rule. When the harbor grew quiet and nobody came to relieve him, he decided the promise meant he could never stop. He stayed until even his name went into the Archive’s missing column.”`,
+          choices:[
+            {key:'ask', label:'“What did Hallow promise?”',
+              reply:`“To keep the lamp until the harbor no longer needed it,” Sol says. “He mistook that for never being allowed to stop.”`},
+            {key:'sit', label:'“Sit. Tell me about him while the tea cools.”',
+              reply:`Sol smiles into his cup. “You’re the first person to ask in years. He had a terrible singing voice and the best lantern trim on the island.”`},
+            {key:'carry', label:'“I’ll give Hallow’s name back to the watch.”',
+              reply:`“Then don’t say it like a burden,” Sol says. “Say it like a name. He would have liked that.”`}
+          ]},
+        {speaker:'Orin Vale', glyph:'✦', title:'The one who was told to leave',
+          text:`Orin joins them on the path, carrying his lantern low. “Hallow was my mentor,” he says. “I thought I failed him when I walked away.”\n\nHe looks up at the shrine lamp, still burning though no one has climbed to trim it in weeks. “He didn’t order me to stay. He told me to go live, because he believed the watch would end in my lifetime. He stayed behind with a promise he could no longer bear to break alone.”\n\nSol rests a hand on Orin’s shoulder. “You carried the lamp anyway, boy. That is not failure.”`},
+        {speaker:'The First Watchman', glyph:'♜', title:'A watch kept past its welcome',
+          text:`At the shrine arch, a grave-cold figure in an old keeper’s coat tends a wick that never seems to shorten. His face is lined with a century of patient exhaustion.\n\n“A watch kept past its welcome becomes a cage with a very nice view,” Hallow says. “I was told to stay until the harbor was safe. Then I was told the harbor could never be safe enough. Who will relieve me, Ultima—and what will you do with a man who forgot how to ask?”`,
+          choices:[
+            {key:'relieve', label:'“I relieve you. Go rest.”',
+              reply:`Hallow’s fingers tremble against the lantern glass. “After all this time... those are the first words I have wanted to hear. Thank you.”`},
+            {key:'share', label:'“Share the watch. No one stands alone again.”',
+              reply:`“A watch with two shadows,” Hallow repeats, almost testing the shape of it. “I could learn that. I think I would like to.”`},
+            {key:'honest', label:'“I can’t take it from you unless you let go.”',
+              reply:`Hallow looks at Orin, then at Sol, then at Ultima. “Then ask me properly. I have waited a long time to be asked.”`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'A duel at the last wick',
+          text:`Hallow sets down his coal-dark deck beside the shrine lamp. “One last watch, then. Not for Voss, not for the Archive. For the three of us who kept lighting it anyway.”`}
+      ],
+      duel:{name:'The First Watchman', title:'Hallow of the Shrine Lamp', theme:'grave', passive:{name:'Century of Silence', type:'lp', value:500, desc:'Starts with +500 LP.'}},
+      end:{title:'Two Wicks on the Hill', text:`Hallow sets the lamp down and lets Orin trim the wick beside his own. For the first time in a century, two flames burn at Shrine Heights. “I had forgotten what it looks like to hand something over,” Hallow says, and walks down the path between Sol and Orin without looking back. The third witness is recorded.`},
+      log:'Ultima gave Hallow’s name back to the shrine watch and relieved the First Watchman.'
+    },
+    bookSealed: {
+      id:'bookSealed', kicker:'DROWNED ARCHIVE • THE UNWRITTEN PAGE', glyph:'✶', location:'Dark Ruins',
+      title:'The Book Closed Open',
+      objective:'Return beneath Dark Ruins with the three witnesses, answer the Ledger-Keeper’s final question, and decide the fate of the Book of Unkept Promises.',
+      unlockText:'Gather all three witnesses first.',
+      unlock:()=>!!state.story.witnessTide && !!state.story.witnessInk && !!state.story.witnessWatch,
+      isDone:()=>!!state.story.bookSealed,
+      complete:()=>{ state.story.bookSealed = true; },
+      rewards:{coins:250, reputation:1},
+      beats:[
+        {speaker:'The Ledger-Keeper', glyph:'☽', title:'Three names, one blank page',
+          text:()=>bookReflection(0) + `\n\nDown the silver stair, the Book of Unkept Promises lies open on the Archive’s stone table. Beside Elowen’s name is Bram’s oilskin. Beside Marrowmere is Sienna’s gold road. Beside Hallow is a second trimmed wick. The final page is still blank.`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'What we owe the unfinished',
+          text:`Yugi stands beside Orin, the Puzzle warm in his palm. “Voss built this place to make sure no family ever woke to a Rare Hunter at the door,” he says. “He was afraid of what happens when a promise breaks. But he made the fear into a lock, and the lock hurt the very people he meant to protect.”\n\nThe Pharaoh’s voice joins his: “The three witnesses have answered. Now the book asks what the living still owe to promises that can no longer be kept. There is no right answer written here, Ultima. Only the one you will have to live with.”`},
+        {speaker:'Ultima', glyph:'✵', title:'The last line of the Book',
+          text:`The blank page waits. The seven relics do not glow to pressure him; they simply bear witness, as they have from the beginning. This answer will be permanent and recorded in the chronicle.`,
+          choices:[
+            {key:'release', tone:'good', permanent:true, majorKey:'The Unwritten Page',
+              label:'GOOD • RELEASE THE UNKEPT PROMISES',
+              quote:'“Let the names rest. Remember them without chaining the living to what the dead could not finish.”',
+              detail:'Permanent choice: the Book becomes an open memorial beside the Harbor Beacon. +3 Reputation, +2 Morality.',
+              reply:`Ultima lays his palm flat on the blank page. “They were meant,” he says. “That is enough. No one alive should be made to pay a debt the sea or the dark decided.”\n\nThe ink lifts from the page like warm embers and settles into a wall of names beside the Harbor Beacon, where anyone can read them and no one is asked to carry them. Orin bows his head. Yugi squeezes Ultima’s shoulder. “That’s the Bram answer,” he says softly. “And the Sienna answer. And the Hallow answer.”`,
+              apply:()=>{ state.story.bookChoice = 'release'; state.reputation += 3; state.morality += 2; }},
+            {key:'entrust', tone:'neutral', permanent:true, majorKey:'The Unwritten Page',
+              label:'NEUTRAL • ENTRUST THEM TO A COUNCIL OF WITNESSES',
+              quote:'“Keep the names, and let those who knew them decide what each one still means.”',
+              detail:'Permanent choice: the Book is held in trust by a rotating council of island witnesses. +1 Reputation and +120 duel coins from the restored ferry funds.',
+              reply:`Ultima writes a single line beneath the blank space: “ASK BEFORE YOU CARRY.” “Not one hand,” he says. “And not a lock. People who knew them decide what each promise still asks, if anything.”\n\nThe Archive answers with seven quiet bells. Orin smiles. “Slower, messier, and ours,” he says. “That is how a harbor stays a harbor.” The restored ferry funds open for the council’s first year.`,
+              apply:()=>{ state.story.bookChoice = 'entrust'; state.reputation += 1; state.money += 120; }},
+            {key:'seal', tone:'bad', permanent:true, majorKey:'The Unwritten Page',
+              label:'BAD • KEEP THE BOOK UNDER ULTIMA’S SEAL',
+              quote:'“Some promises are better left where no one can use them against each other.”',
+              detail:'Permanent choice: the Book is sealed in the Archive’s inner vault under Ultima alone. +220 duel coins, −3 Reputation, −1 Morality.',
+              reply:`Ultima closes the cover and sets his hand on the clasp. “I decide what comes out of this room,” he says. “Not a committee. Not a crowd.”\n\nThe Archive folds quietly inward. The vault opens with old coin and older silence. Yugi does not argue; he only sets two cups down on the stone table. “I’ll still bring you tea,” he says. “I just wish you’d asked us to sit with you first.”`,
+              apply:()=>{ state.story.bookChoice = 'seal'; state.reputation -= 3; state.morality -= 1; state.money += 220; }}
+          ]},
+        {speaker:'The Ledger-Keeper', glyph:'☽', title:'One last account',
+          text:`The page settles into its chosen shape. The Ledger-Keeper closes the Book and, for the first time, steps out from behind the table—a tall figure of ink and tide-water with a deck held loosely at its side.\n\n“I have carried every unkept promise for a hundred years and never once played for myself,” it says. “Before I can rest, I would like one duel with the person who decided what happens next. No shadows. No stakes but the answer.”`},
+        {speaker:'Orin Vale', glyph:'✦', title:'The story continues',
+          text:()=>bookReflection(1)}
+      ],
+      duel:{name:'The Ledger-Keeper', title:'Witness of the Unwritten Page', theme:'crown', passive:{name:'Open Account', type:'energy', value:1, desc:'Gains +1 energy every turn.'}},
+      end:{title:'The Unwritten Page', text:`The Ledger-Keeper bows and fades into clear water. The Book of Unkept Promises has found its permanent place, and the three witnesses return to the harbor with lighter hands. The story of Starfall Isles is no longer about who holds the key—it is about who sits at the table.`},
+      log:'Ultima gathered the three witnesses, made a permanent choice for the Book of Unkept Promises, and settled the Ledger-Keeper’s final account.'
+    },
+    morningAfter: {
+      id:'morningAfter', kicker:'CRESCENT HARBOR • THE TABLE GROWS', glyph:'✵', location:'Harbor Square',
+      title:'The Table Grows',
+      objective:'Return to the harbor table with Yugi, see how every choice has shaped the island, and choose how the next ordinary morning begins.',
+      unlockText:'Close the Book of Unkept Promises first.',
+      unlock:()=>!!state.story.bookSealed,
+      isDone:()=>!!state.story.morningAfter,
+      complete:()=>{ state.story.morningAfter = true; },
+      rewards:{coins:300, reputation:1, gift:'charm'},
+      beats:[
+        {speaker:'Starfall Isles', glyph:'✵', title:'What the third act leaves behind',
+          text:()=>bookReflection(2)},
+        {speaker:'The Seven Relics', glyph:'✦', title:'What the witnesses say now',
+          text:`The seven Millennium Items lie beside the teapot, ordinary gold in ordinary light.\n\n“You did not try to make the past perfect,” says the Nameless Pharaoh. “You gave it witnesses. That is the harder mercy.”\n\n“I saw a fisherman stop looking at the horizon,” says the Watching Eye. “I count that among your finest victories.”\n\n“You asked an old watchman to sit down,” says the Serpent’s Will. “Oddly, that required more courage than any duel.”\n\n“You returned a road instead of building a monument,” says the Thief’s Echo. “I am beginning to understand why you keep inviting me to the table.”\n\n“The scale is level,” says the Justiciar. “Memory on one side, freedom on the other. Neither outweighs the other now.”\n\n“Every door you opened, you left open behind you,” says the Gatekeeper. “Even the one you chose to close. That was asked of you, at least.”\n\n“I kept the margins clear,” says the Silent Scribe. “The next pages are yours—and theirs.”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'One more place at the table',
+          text:`Yugi carries a chair out into the square. Joey is already arguing with Kestrel about a rematch. Tea is showing Sienna how to bandage a duelist’s bruised pride. Bram and Vesper are comparing wind readings, Maren and Sol are trimming lanterns together, and Orlo is frantically adding the morning’s events to his ruin ledger.\n\n“Everyone you dueled is here now,” Yugi says, smiling. “Even the ones who started out as strangers on a road. What should we do with a morning that belongs to all of us?”`,
+          choices:[
+            {key:'table', label:'“Set one more place. Nobody should have to knock twice.”',
+              reply:`Yugi sets down an extra chair, then another. Mai rolls her eyes and goes to fetch two more cups anyway. “Careful,” she says. “At this rate you’ll have to buy a longer table.”`},
+            {key:'lamp', label:'“Walk the three lamps together before breakfast.”',
+              reply:`Orin lights his lantern and falls in beside Ultima. “Beacon, gate, shrine,” he says. “Three promises, and a whole harbor walking under them. That’s a good way to start a day.”`},
+            {key:'teach', label:'“Teach someone the game from the very beginning.”',
+              reply:`A kid from the shop is already hovering by Ivy’s counter with a deck too big for his hands. Ultima kneels to help him shuffle. “First lesson,” Ultima says. “The cards are fun. The person across the table matters more.”`}
+          ]},
+        {speaker:'Ultima', glyph:'✵', title:'The unwritten morning',
+          text:()=>bookReflection(3)}
+      ],
+      end:{title:'The Unwritten Morning', text:`The Book is closed, the lamps are lit, and the harbor square is full of people who chose to stay. Ultima’s story began with one friend asking for help and grew into a table with room for everyone who answered the call. Starfall Isles will remember—and tomorrow is already on its way.`},
+      log:'Ultima gathered the harbor circle and all the island duelists for a new ordinary morning, and chose how to keep the table open.'
     }
   };
 
@@ -1784,6 +2099,145 @@
         ['Ultima', '“Same time tomorrow.”'],
         ['Orin Vale', '“Bring a lamp. Or just bring yourself. The light’s better with company.”']
       ]
+    },
+    bookOfNames: {
+      0: [
+        ['Orin Vale', '“It came in with the tide, right beneath the beacon. No seal, no wax, no court stamp. Just salt and a title.”'],
+        ['Yugi Muto', '“‘The Book of Unkept Promises.’ That’s not a title you write for fun.”'],
+        ['Orin Vale', '“No. And it isn’t finished. There are spaces beside the names—like it’s waiting for somebody to stand up.”']
+      ],
+      1: [
+        ['Yugi Muto', '“Grandpa used to say a promise is easy to make when the kettle’s hot and the sun’s out.”'],
+        ['Joey Wheeler', '“Yeah, and hard to keep when the deck’s against you. Don’t look at me like that—I’m being profound.”'],
+        ['Mai Valentine', '“Funny. Half the people who run from a promise are just afraid of being the one who has to say no.”'],
+        ['Téa Gardner', '“Or afraid of being the one left waiting. Both hurt.”'],
+        ['The Nameless Pharaoh', '“A wound is not cured by pretending it never happened. Nor by forcing the living to pay it forever.”']
+      ],
+      2: [
+        ['Yugi Muto', '“Whatever you pick, Ultima, I’m with you. Just... don’t pick it because you think it’s the only way to look strong.”'],
+        ['Orin Vale', '“Read it loud, carry it quietly, ask it questions. All three are honest answers. Only one of them is yours.”']
+      ],
+      3: [
+        ['The Ledger-Keeper', '“Three names have no witness. Not because no one loved them—because no one was left who could bear to speak them aloud.”'],
+        ['Ultima', '“Then we start with the one that’s still close enough to touch.”'],
+        ['Orin Vale', '“Bram Tidewater. Moonlit Pier. He has been checking that horizon longer than I have been keeping lamps.”'],
+        ['Yugi Muto', '“Let’s go with him.”']
+      ]
+    },
+    witnessTide: {
+      0: [
+        ['Bram Tidewater', '“You found his name in there, didn’t you? I didn’t even tell Sol.”'],
+        ['Ultima', '“Elowen. Home by the second lamp.”'],
+        ['Bram Tidewater', '“He had this ridiculous idea that if he came back after the second lamp was lit, it would mean he’d made it through the storm. Silly, right?”'],
+        ['Ultima', '“It was a promise. Those aren’t silly.”'],
+        ['Bram Tidewater', '“No. That’s why I kept it after I stopped believing in it.”']
+      ],
+      1: [
+        ['The Drowned Witness', '“Bram. You look older than the water.”'],
+        ['Bram Tidewater', '“You look exactly like the day you left. That’s not fair.”'],
+        ['The Drowned Witness', '“Fair had nothing to do with the storm. I meant to come home. I want you to know I meant it.”'],
+        ['Orin Vale', '“The beacon’s burning, Bram. It has been burning a long time.”'],
+        ['Bram Tidewater', '“I know. I just never let myself look at it without looking past it.”']
+      ],
+      2: [
+        ['The Drowned Witness', '“One duel, then. Not to win your grief back. To see if you can stand still while the tide says its name.”'],
+        ['Ultima', '“I’m ready.”'],
+        ['Bram Tidewater', '“I’ll be right here, Ultima. No checking the horizon this time.”']
+      ]
+    },
+    witnessInk: {
+      0: [
+        ['Sienna Vale', '“Everyone tells me to redraw the coast. Nobody tells me where the village went.”'],
+        ['Yugi Muto', '“Your mentor promised them a road to the harbor, didn’t he?”'],
+        ['Sienna Vale', '“He said a map without a name is just a warning with better handwriting. I kept leaving the blank because I couldn’t bear to make it official.”'],
+        ['Ultima', '“Then we write it together.”']
+      ],
+      1: [
+        ['The Ink That Forgot', '“A name is a handle. Someone can pick it up and use it against the people who carry it.”'],
+        ['Téa Gardner', '“And erasing it decides for them that they were never there. That’s not protection. That’s a second disappearance.”'],
+        ['Yugi Muto', '“If they wanted to be forgotten, they’d have had a say in it.”'],
+        ['Sienna Vale', '“Marrowmere. There. I said it. The paper didn’t bite.”']
+      ],
+      2: [
+        ['The Ink That Forgot', '“Then defend the name, cartographer. Defend the right of a place to be remembered on its own terms.”'],
+        ['Sienna Vale', '“With a road instead of a monument. Promise.”'],
+        ['Ultima', '“Let’s finish this.”']
+      ]
+    },
+    witnessWatch: {
+      0: [
+        ['Sol', '“Hallow never missed a trimming in forty years. Not one.”'],
+        ['Ultima', '“And when the harbor finally got quiet?”'],
+        ['Sol', '“He decided quiet meant the watch was more important than the watchman. That’s a mistake I’ve seen good people make.”'],
+        ['Orin Vale', '“He told me to go live my life. I thought he was pushing me away. He was giving me the only gift he still had.”']
+      ],
+      1: [
+        ['Orin Vale', '“Every time I lit a lamp after that, I thought I was doing it wrong because I wasn’t him.”'],
+        ['Sol', '“You lit them anyway, boy. That’s what he taught you, whether he meant to or not.”'],
+        ['Yugi Muto', '“Sometimes the person who stays and the person who leaves both carry the same promise. It just weighs differently.”']
+      ],
+      2: [
+        ['The First Watchman', '“Orin. You grew tall.”'],
+        ['Orin Vale', '“I came back as often as I could, Hallow. I’m sorry I thought leaving meant failing you.”'],
+        ['The First Watchman', '“It was the best lesson I ever gave. I was just too stubborn to enjoy it until now.”'],
+        ['Ultima', '“Nobody has to stand on this hill alone anymore.”']
+      ],
+      3: [
+        ['The First Watchman', '“One last watch. Then I will put down the deck and let somebody else hold the lantern.”'],
+        ['Orin Vale', '“I’ll hold it with you, Hallow. For as long as you want to stand.”'],
+        ['Hallow', '“And after that, I’ll sit. I have forgotten how.”']
+      ]
+    },
+    bookSealed: {
+      0: [
+        ['Orin Vale', '“Three witnesses. Three answers. I never thought I would see this page with my own eyes.”'],
+        ['Yugi Muto', '“Bram stopped checking the horizon. Sienna drew a road. Hallow sat down. Those are bigger than any duel we fought down here.”'],
+        ['The Ledger-Keeper', '“And yet the last page is still blank. A book like this cannot close itself.”']
+      ],
+      1: [
+        ['The Nameless Pharaoh', '“Voss feared the cost of a broken promise. You have learned that the cost of refusing to remember is just as high.”'],
+        ['The Serpent’s Will', '“And you did it without one order from me. How tiresomely admirable.”'],
+        ['The Thief’s Echo', '“Careful, Ultima. Whatever you choose here, someone will have to live inside it tomorrow. Make sure it is someone you can still look at in the mirror.”'],
+        ['Yugi Muto', '“Whatever you decide, I’ll help carry the mornings after it.”']
+      ],
+      2: [
+        ['Orin Vale', '“There is no decree waiting in the stone. Only the answer you choose to give.”'],
+        ['Yugi Muto', '“Take your time, Ultima. We’re not going anywhere.”']
+      ],
+      3: [
+        ['The Ledger-Keeper', '“I kept the accounts so no one else would have to. It turns out keeping them forever is its own kind of weight.”'],
+        ['Ultima', '“Then let me give you a duel—and an ending.”'],
+        ['The Ledger-Keeper', '“At last. I have been waiting a very long time to be played against someone who means it.”']
+      ],
+      4: [
+        ['Orin Vale', '“A promise does not have to last forever to be worth making. I think that was the whole lesson.”'],
+        ['Yugi Muto', '“And the harbor is still here to argue about it over breakfast. That’s my favorite part.”'],
+        ['The Seven Voices', '“We bear witness. We do not choose for him.”']
+      ]
+    },
+    morningAfter: {
+      0: [
+        ['Mira', '“I charted this harbor for years and never drew the table in the square. It turns out it’s the most important landmark on the island.”'],
+        ['Whimsy', '“If I drew it, I’d add confetti. And a little sign that says ‘no perfect endings required.’”'],
+        ['Necrova', '“Even the old cemetery seems quieter this morning. Not empty. Simply at peace with being remembered.”']
+      ],
+      1: [
+        ['The Nameless Pharaoh', '“You answered a friend. Everything else grew from that single choice.”'],
+        ['The Watching Eye', '“I see a table full of people who chose to stay. That is a rare and stubborn kind of magic.”'],
+        ['The Silent Scribe', '“The margins are clear. The story is yours to keep writing, together.”']
+      ],
+      2: [
+        ['Joey Wheeler', '“Hey! Kestrel just said my lucky deck was ‘statistically adorable.’ I’m dueling him after breakfast.”'],
+        ['Kestrel', '“I said it with respect!”'],
+        ['Bram Tidewater', '“I’ll be at the pier by noon. Not looking for a boat. Just bringing bread.”'],
+        ['Sienna Vale', '“And I’m drawing the table on my map. With the chairs. All of them.”'],
+        ['Yugi Muto', '“See? Same time tomorrow—and tomorrow, and tomorrow.”']
+      ],
+      3: [
+        ['Yugi Muto', '“Same time tomorrow, Ultima?”'],
+        ['Ultima', '“Same time tomorrow.”'],
+        ['Orin Vale', '“I’ll bring the tea. Somebody remind me to trim the shrine wick on the way.”']
+      ]
     }
   };
 
@@ -1837,6 +2291,50 @@
     return `Yugi finishes his tea and bumps his shoulder against Ultima’s. Down the pier, Orin is showing a group of children how to trim a lamp wick. Sol is pretending not to listen from his bench. Somewhere in the square, Tea laughs at something Joey said, and Ivy is opening the card shop shutters.\n\n“Same time tomorrow?” Yugi asks.\n\nUltima looks at the harbor—the lamps, the people, the open road beyond the water—and smiles. The story is not over. It is simply, at last, free to continue.`;
   }
 
+  // Reflections for the third act, shaped by the permanent choices made earlier.
+  function bookReflection(part) {
+    const covenant = state.story.covenantChoice || storyPicked('covenantDone') || 'open';
+    const book = state.story.bookChoice || storyPicked('bookSealed') || 'release';
+    const oath = storyPicked('harborOath') || 'shelter';
+    const married = PARTNER_IDS.filter(id => state.relationships[id]?.married).map(id => partnerInfo(id).name);
+    const incarnated = PARTNER_IDS.filter(id => state.relationships[id]?.incarnated).map(id => partnerInfo(id).name);
+    const children = PARTNER_IDS.flatMap(id => state.relationships[id]?.children || []);
+    if (part === 0) {
+      const archiveLine = covenant === 'sealed'
+        ? `The Archive still answers only to Ultima’s seal, so the ledger arrived on the pier instead of in its halls—as if the tide itself refused to keep a secret behind one door.`
+        : covenant === 'shared'
+          ? `The council of keepers had no warning. The ledger simply appeared on the harbor table between two teacups, its cover wet with water that smells of the Archive’s deep stair.`
+          : `The Archive stands open to all, and yet this book still washed ashore at dawn, as though some promises need a witness from the harbor before they can enter the light.`;
+      return `A second morning comes to Crescent Harbor, quieter than the first. The lamps are trimmed and burning. ${archiveLine}\n\nOrin turns the salt-darkened cover over. The title is stamped in faded gold: “The Book of Unkept Promises”. Inside are names—some old, some written in a hand still fresh—and beside each one, a space left for a witness.`;
+    }
+    if (part === 1) {
+      const bookLine = book === 'release'
+        ? `Ultima chose release. The names now rest in a memorial wall beside the Harbor Beacon, where anyone can read them and no one is asked to carry what another life left unfinished.`
+        : book === 'entrust'
+          ? `Ultima entrusted the Book to a council of witnesses. Its pages turn slowly, argued over and cared for by many hands, and each name is answered in its own time.`
+          : `Ultima sealed the Book beneath his own hand. It rests in the Archive’s inner vault, safe from misuse, and the harbor speaks of it only in low voices.`;
+      return `The Ledger-Keeper answers at last, its voice no longer a burden but a quiet account settled. ${bookLine}\n\nOrin sets his lantern beside the finished page. “A promise does not have to be kept forever to have mattered,” he says. “It only has to have been meant.”`;
+    }
+    if (part === 2) {
+      const homeLine = married.length
+        ? `At the harbor cottage, ${married.join(' and ')} ${married.length > 1 ? 'have' : 'has'} set out an extra cup${incarnated.length ? `—${incarnated.join(' and ')} ${incarnated.length > 1 ? 'carry' : 'carries'} it with hands entirely their own` : ''}. ${children.length ? `${children.join(' and ')} ${children.length > 1 ? 'have' : 'has'} left a crooked drawing of the three lamps on the table.` : 'The table has room for whoever knocks.'}`
+        : `Ultima’s cottage keeps a light above the door, and the harbor square keeps a table long enough for anyone who wants to sit.`;
+      const oathLine = oath === 'debt'
+        ? `The old ledger from the Harbor Oath is still in a drawer somewhere, but fewer people ask to see it each week.`
+        : oath === 'fair'
+          ? `The fair-trade charter is pinned beside the dockmaster’s window, its corners curling from salt air.`
+          : `The carved words above the harbor gate remain legible in the morning sun: NO ONE IN THIS HARBOR FACES THE DARK ALONE.`;
+      return `${homeLine}\n\n${oathLine}\n\nBram has stopped checking the dawn horizon and started teaching a younger fisherman how to read the swell. Sienna’s maps now include a small road to Marrowmere. Maren keeps two wicks trimmed at the shrine, and Kestrel claims every friendly duel on the circuit road is a rehearsal for the next one.`;
+    }
+    const morningChoice = storyPicked('morningAfter') || 'table';
+    const closing = morningChoice === 'lamp'
+      ? `Ultima walks the three lamps before breakfast. Beacon, gate, shrine—each flame steady, each answered by someone who chose to keep watch.`
+      : morningChoice === 'teach'
+        ? `Ultima spends the morning at Ivy’s counter, showing a new duelist how to hold a card without letting the deck hold them.`
+        : `Ultima pulls out one more chair at the harbor table. Nobody asks whose it is. There is always room for the next person who needs a place to belong.`;
+    return `The Book of Unkept Promises is closed, and the island is not smaller for it. The seven relics rest by the tea cups, no longer the center of the story—only witnesses to it.\n\n${closing}\n\nYugi catches Ultima’s eye across the square and raises his cup. “Same time tomorrow?”\n\nUltima raises his own. “Same time tomorrow.”`;
+  }
+
   // ---------------------------------------------------------------------------
   // Extended story runtime — beats, choices, story duels, and traversal targets
   // ---------------------------------------------------------------------------
@@ -1857,7 +2355,13 @@
     lamp3:{x:1525,y:385,label:'Relight the Star Shrine lamp'},
     regentConfronted:{x:1860,y:1030,label:'Enter the Regent’s Court beneath Dark Ruins'},
     covenantDone:{x:1860,y:1030,label:'Enter the heart of the Drowned Archive'},
-    epilogueDone:{x:900,y:1080,npc:'yugi',label:'Begin the next morning in Crescent Harbor'}
+    epilogueDone:{x:900,y:1080,npc:'yugi',label:'Begin the next morning in Crescent Harbor'},
+    bookOfNames:{x:840,y:1060,npc:'yugi',label:'Open the drowned ledger with Yugi'},
+    witnessTide:{x:580,y:860,npc:'bram',label:'Hear Bram’s unfinished cast'},
+    witnessInk:{x:700,y:560,npc:'sienna',label:'Follow Sienna’s unfinished map'},
+    witnessWatch:{x:1620,y:840,npc:'sol',label:'Ask Sol about the First Watchman'},
+    bookSealed:{x:1860,y:1030,label:'Answer the Ledger-Keeper in the Drowned Archive'},
+    morningAfter:{x:840,y:1060,npc:'yugi',label:'Gather at the harbor table with Yugi'}
   };
   const ensureStoryProgress = id => {
     if (!state.storyProgress || typeof state.storyProgress !== 'object') state.storyProgress = {};
@@ -1876,6 +2380,13 @@
     const lines = STORY_DIALOGUE[id]?.[beat] || [];
     if (!lines.length) return '';
     return `<div class="story-exchanges"><div class="story-exchanges-label">SCENE DIALOGUE</div>${lines.map(([who, line]) => `<div class="story-exchange"><b>${esc(who)}</b><span>${esc(line)}</span></div>`).join('')}</div>`;
+  }
+  function portraitHtml(speakers, active, lines=null, note='') {
+    if (!window.StarfallPortraits) return '';
+    const list = [...new Set(speakers.filter(Boolean))].slice(0, 3);
+    if (!list.length) return '';
+    const attrs = `data-portraits="1" data-speakers="${esc(list.join('|'))}" data-active="${esc(active || list[0])}"`;
+    return `<div class="portrait-panel" ${attrs}${lines ? ` data-lines="${esc(JSON.stringify(lines))}"` : ''}${note ? ` data-note="${esc(note)}"` : ''}></div>`;
   }
   function storyCtaHtml(npcId) {
     const ev = npcStoryEvent(npcId);
@@ -1919,7 +2430,7 @@
     let nextLabel = beat < last ? 'CONTINUE →' : (replay || done ? 'FINISH SCENE' : needsDuel ? 'CONTINUE TO THE DUEL' : 'COMPLETE CHAPTER');
     const nextHtml = gateOpen ? `<button class="primary-button" data-story-next="${id}" data-beat="${beat}" data-replay="${replay ? '1' : ''}">${nextLabel}</button>` : `<span class="footer-note">CHOOSE A REPLY TO CONTINUE</span>`;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(ev.kicker)} • BEAT ${beat+1}/${ev.beats.length}${replay ? ' • REPLAY' : ''}</div><h2>${esc(ev.title)}</h2><p class="modal-sub">${esc(ev.objective)}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">${b.glyph || '✦'}</span><div><small>${esc(b.speaker)}</small><b>${esc(b.title || '')}</b></div></div><div class="dialogue-copy story-text">${storyParagraphs(b.text)}</div>${storyDialogueHtml(id, beat)}</div>
+      <div class="story-beat">${portraitHtml([b.speaker, ...(STORY_DIALOGUE[id]?.[beat] || []).map(l => l[0]), 'Ultima'], b.speaker, (STORY_DIALOGUE[id]?.[beat]?.length ? STORY_DIALOGUE[id][beat] : null), b.text)}<div class="story-speaker"><span class="story-glyph">${b.glyph || '✦'}</span><div><small>${esc(b.speaker)}</small><b>${esc(b.title || '')}</b></div></div><div class="dialogue-copy story-text">${storyParagraphs(b.text)}</div>${storyDialogueHtml(id, beat)}</div>
       ${choiceHtml}
       <div class="modal-footer"><span class="footer-note">${esc(ev.location.toUpperCase())} • ${replay || done ? 'COMPLETED SCENE' : `CHAPTER ${id}`.toUpperCase()}${ev.duel && !prog.duelWon && !done ? ' • STORY DUEL AHEAD' : ''}</span><div class="duel-actions" style="margin:0"><button class="secondary-button" data-close>${replay || done ? 'CLOSE' : 'STEP AWAY'}</button>${nextHtml}</div></div>`, 'wide story-modal');
   }
@@ -2028,25 +2539,25 @@
   }
 
   const campaign = [
-    {chapter:'I', kind:'STORY', icon:'✧', title:'A Friend in Need', desc:'Find Yugi at the harbor square. He has news about his grandfather and needs Ultima’s help.', reward:'Millennium Puzzle', done:()=>state.story.yugi},
+    {chapter:'I', kind:'STORY', icon:'✧', title:'Starfall Island Tournament • A Friend in Need', desc:'Arc One begins: stand with Yugi, collect tournament-only Star Chips, and save his grandfather’s soul from the Rare Hunters’ Shadow Game.', reward:'Millennium Puzzle • Island Tournament arc', done:()=>state.story.yugi},
     {chapter:'II', kind:'STORY', icon:'✧', title:STORY_EVENTS.harborOath.title, desc:STORY_EVENTS.harborOath.objective, reward:'Harbor Oath • 40 ◈', done:()=>STORY_EVENTS.harborOath.isDone(), storyId:'harborOath'},
     {chapter:'III', kind:'TRIALS', icon:'⚔', title:'The Duelist Kingdom Gate', desc:'Prove both halves of your deck: defeat Jax in the Toon-only showcase and Rowan in the Gravekeeper-only trial.', reward:'Kingdom invitation', done:()=>!!state.won.jax && !!state.won.rowan},
     {chapter:'IV', kind:'SIDE', icon:'▤', title:'Ivy’s Cabinet', desc:'Spend duel coins at Ivy’s card shop to add a card, gift, or wedding ring to your inventory.', reward:'Shop unlocked', done:()=>state.shopBuys > 0},
-    {chapter:'V', kind:'TOURNAMENT', icon:'♛', title:'Harbor Rookie Cup', desc:'Enter the Rookie Cup with Star Chips and win all three rounds to claim the Millennium Key.', reward:'Millennium Key', done:()=>state.tournaments.rookie.champion},
+    {chapter:'V', kind:'TOURNAMENT', icon:'♛', title:'Starfall Island Tournament • Harbor Rookie Cup', desc:'Spend tournament-only Star Chips to enter the Rookie Cup. Win all three rounds, recover the Millennium Key, and keep Yugi’s grandfather’s soul within reach.', reward:'Millennium Key • Starfall Island Tournament', done:()=>state.tournaments.rookie.champion},
     {chapter:'VI', kind:'SHADOW', icon:'☠', title:'Shadow at the Docks', desc:'Accept the Hooded Rare Hunter’s Shadow Game. Win to claim the Millennium Rod and protect your deck.', reward:'Millennium Rod', done:()=>(state.shadowWins.hunter || 0) > 0},
     {chapter:'VII', kind:'STORY', icon:'♜', title:STORY_EVENTS.rodWhisper.title, desc:STORY_EVENTS.rodWhisper.objective, reward:'Rod’s memory • 70 ◈', done:()=>STORY_EVENTS.rodWhisper.isDone(), storyId:'rodWhisper'},
     {chapter:'VIII', kind:'TOURNAMENT', icon:'♛', title:'Shrine Invitational', desc:'Win the Shrine Invitational to earn the Millennium Scale.', reward:'Millennium Scale', done:()=>state.tournaments.shrine.champion},
     {chapter:'IX', kind:'STORY', icon:'♜', title:STORY_EVENTS.keeperWarning.title, desc:STORY_EVENTS.keeperWarning.objective, reward:'Lampkeeper’s map • 80 ◈', done:()=>STORY_EVENTS.keeperWarning.isDone(), storyId:'keeperWarning'},
     {chapter:'X', kind:'SHADOW', icon:'☠', title:'The Special Rare Hunter', desc:'Face Arcana in a high-stakes Shadow Game to win the Millennium Ring.', reward:'Millennium Ring', done:()=>(state.shadowWins.special || 0) > 0},
     {chapter:'XI', kind:'STORY', icon:'◎', title:STORY_EVENTS.ringWhisper.title, desc:STORY_EVENTS.ringWhisper.objective, reward:'Ring’s page • 60 ◈', done:()=>STORY_EVENTS.ringWhisper.isDone(), storyId:'ringWhisper'},
-    {chapter:'XII', kind:'STORY', icon:'◉', title:'Pegasus’s Game', desc:'With three Millennium Items, face Pegasus at the old estate and rescue Yugi’s grandfather.', reward:'Millennium Eye', done:()=>!!state.story.grandfatherRescued},
+    {chapter:'XII', kind:'STORY', icon:'◉', title:'Starfall Island Tournament • Pegasus’s Game', desc:'With three Millennium Items and the Star Chip circuit behind you, face Pegasus and free Yugi’s grandfather from the Shadow Game.', reward:'Millennium Eye • grandfather rescued', done:()=>!!state.story.grandfatherRescued},
     {chapter:'XIII', kind:'STORY', icon:'◉', title:STORY_EVENTS.estatePlan.title, desc:STORY_EVENTS.estatePlan.objective, reward:'Estate charter • 50 ◈', done:()=>STORY_EVENTS.estatePlan.isDone(), storyId:'estatePlan'},
     {chapter:'XIV', kind:'STORY', icon:'♟', title:STORY_EVENTS.grandpaHome.title, desc:STORY_EVENTS.grandpaHome.objective, reward:'Family meal • 90 ◈ + charm', done:()=>STORY_EVENTS.grandpaHome.isDone(), storyId:'grandpaHome'},
-    {chapter:'XV', kind:'TOURNAMENT', icon:'♛', title:'Champions Circuit', desc:'Win the Champions Circuit to earn the Millennium Tauk.', reward:'Millennium Tauk', done:()=>state.tournaments.champions.champion},
+    {chapter:'XV', kind:'TOURNAMENT', icon:'♛', title:'Harbor City Finals • Champions Circuit', desc:'Enter the Harbor City Finals and win the Champions Circuit to earn the Millennium Tauk while Rare-Card hunters close in.', reward:'Millennium Tauk • Finals berth', done:()=>state.tournaments.champions.champion},
     {chapter:'XVI', kind:'STORY', icon:'✵', title:STORY_EVENTS.sevenRelics.title, desc:STORY_EVENTS.sevenRelics.objective, reward:'Seven lights • 110 ◈', done:()=>STORY_EVENTS.sevenRelics.isDone(), storyId:'sevenRelics'},
     {chapter:'XVII', kind:'FINALE', icon:'✦', title:'The Ceremonial Duel', desc:'With all seven Millennium Items gathered at Yugi’s table, duel Yugi and honor the friendship that began this journey.', reward:'Ultima’s next chapter', done:()=>state.story.ceremonialDone},
     {chapter:'XVIII', kind:'STORY', icon:'✵', title:STORY_EVENTS.afterCeremony.title, desc:STORY_EVENTS.afterCeremony.objective, reward:'A new chapter • 110 ◈', done:()=>STORY_EVENTS.afterCeremony.isDone(), storyId:'afterCeremony'},
-    {chapter:'XIX', kind:'STORY', icon:'✷', title:STORY_EVENTS.starfallBegins.title, desc:STORY_EVENTS.starfallBegins.objective, reward:'Orin’s welcome • 100 ◈', done:()=>STORY_EVENTS.starfallBegins.isDone(), storyId:'starfallBegins'},
+    {chapter:'XIX', kind:'STORY', icon:'✷', title:`Harbor City Finals • ${STORY_EVENTS.starfallBegins.title}`, desc:`Arc Two begins: ${STORY_EVENTS.starfallBegins.objective} Join Yugi against Rare-Card hunters and uncover the ancient shadow magic behind the harbor’s trials.`, reward:'Orin’s welcome • Harbor City Finals arc • 100 ◈', done:()=>STORY_EVENTS.starfallBegins.isDone(), storyId:'starfallBegins'},
     {chapter:'XX', kind:'STORY', icon:'☽', title:STORY_EVENTS.archiveFound.title, desc:STORY_EVENTS.archiveFound.objective, reward:'Tidebound Oracle card • 180 ◈', done:()=>STORY_EVENTS.archiveFound.isDone(), storyId:'archiveFound'},
     {chapter:'XXI', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamplighterMet.title, desc:STORY_EVENTS.lamplighterMet.objective, reward:'Three lamps named • 90 ◈', done:()=>STORY_EVENTS.lamplighterMet.isDone(), storyId:'lamplighterMet'},
     {chapter:'XXII', kind:'STORY', icon:'✦', title:STORY_EVENTS.lamp1.title, desc:STORY_EVENTS.lamp1.objective, reward:'Harbor Beacon lit • 140 ◈', done:()=>STORY_EVENTS.lamp1.isDone(), storyId:'lamp1'},
@@ -2056,7 +2567,13 @@
     {chapter:'XXVI', kind:'STORY', icon:'✶', title:STORY_EVENTS.covenantDone.title, desc:STORY_EVENTS.covenantDone.objective, reward:'Starfall Covenant card • 100 ◈', done:()=>STORY_EVENTS.covenantDone.isDone(), storyId:'covenantDone'},
     {chapter:'XXVII', kind:'FINALE', icon:'✵', title:STORY_EVENTS.epilogueDone.title, desc:STORY_EVENTS.epilogueDone.objective, reward:'The next morning • 500 ◈ + charm', done:()=>STORY_EVENTS.epilogueDone.isDone(), storyId:'epilogueDone'},
     {chapter:'XXVIII', kind:'PARTNER', icon:'♥', title:'A Home Beside the Harbor', desc:'Marry someone you love and buy the shared harbor cottage.', reward:'Shared home', done:()=>PARTNER_IDS.some(id=>state.relationships[id].married) && state.house.owned},
-    {chapter:'XXIX', kind:'FAMILY', icon:'⌂', title:'A Future of Their Choosing', desc:'Prepare the Family Room and choose an age-appropriate adoption or mentorship family plan with your spouse.', reward:'Family chapter', done:()=>PARTNER_IDS.some(id=>state.relationships[id].children.length > 0)}
+    {chapter:'XXIX', kind:'FAMILY', icon:'⌂', title:'A Future of Their Choosing', desc:'Prepare the Family Room and choose an age-appropriate adoption or mentorship family plan with your spouse.', reward:'Family chapter', done:()=>PARTNER_IDS.some(id=>state.relationships[id].children.length > 0)},
+    {chapter:'XXX', kind:'STORY', icon:'☽', title:STORY_EVENTS.bookOfNames.title, desc:STORY_EVENTS.bookOfNames.objective, reward:'The ledger opened • 60 ◈', done:()=>STORY_EVENTS.bookOfNames.isDone(), storyId:'bookOfNames'},
+    {chapter:'XXXI', kind:'STORY', icon:'≈', title:STORY_EVENTS.witnessTide.title, desc:STORY_EVENTS.witnessTide.objective, reward:'Elowen’s name returned • 90 ◈ + charm', done:()=>STORY_EVENTS.witnessTide.isDone(), storyId:'witnessTide'},
+    {chapter:'XXXII', kind:'STORY', icon:'✧', title:STORY_EVENTS.witnessInk.title, desc:STORY_EVENTS.witnessInk.objective, reward:'Marrowmere restored • 100 ◈', done:()=>STORY_EVENTS.witnessInk.isDone(), storyId:'witnessInk'},
+    {chapter:'XXXIII', kind:'STORY', icon:'♜', title:STORY_EVENTS.witnessWatch.title, desc:STORY_EVENTS.witnessWatch.objective, reward:'Hallow relieved • 120 ◈', done:()=>STORY_EVENTS.witnessWatch.isDone(), storyId:'witnessWatch'},
+    {chapter:'XXXIV', kind:'FINALE', icon:'✶', title:STORY_EVENTS.bookSealed.title, desc:STORY_EVENTS.bookSealed.objective, reward:'The Unwritten Page • 250 ◈', done:()=>STORY_EVENTS.bookSealed.isDone(), storyId:'bookSealed'},
+    {chapter:'XXXV', kind:'FINALE', icon:'✵', title:STORY_EVENTS.morningAfter.title, desc:STORY_EVENTS.morningAfter.objective, reward:'The table grows • 300 ◈ + charm', done:()=>STORY_EVENTS.morningAfter.isDone(), storyId:'morningAfter'}
   ];
   const SIDE_QUESTS = [
     {id:'chips', title:'A Trail of Stars', desc:'Recover all eight Star Chips hidden around the isle.', done:()=>state.chipsFound.length >= CHIPS.length},
@@ -2107,8 +2624,9 @@
     modal.className = 'modal ' + cls;
     modal.innerHTML = html;
     backdrop.hidden = false;
+    window.StarfallPortraits?.mount(modal);
   }
-  function closeModal() { backdrop.hidden = true; if (state.started) save(); }
+  function closeModal() { window.StarfallPortraits?.unmount(); backdrop.hidden = true; if (state.started) save(); }
   const modalOpen = () => !backdrop.hidden;
 
   function updateHud() {
@@ -2164,16 +2682,20 @@
       const p = partnerInfo(id), r = state.relationships[id];
       return `<div class="relationship-row"><b>${p.name}</b><span>${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</span><small>${esc(partnerStatus(id))}</small><button class="secondary-button" data-relationship="${id}">OPEN HEART</button></div>`;
     }).join('');
+    const heroineRows = HEROINE_PROFILES.map(h => {
+      const b = state.heroineBonds[h.id];
+      return `<div class="relationship-row heroine-row"><b>${esc(h.name)}</b><span class="affinity-inline">${b.affinity}/100</span><small>${esc(h.arc)} • ${b.scenes.length}/3 heart-to-hearts • ${b.questDone?'quest complete':'quest available'}</small><div class="affinity-meter compact"><span style="width:${b.affinity}%"></span></div><button class="secondary-button" data-heroine-open="${h.id}">OPEN STORY</button></div>`;
+    }).join('');
     const permanent = Object.keys(state.majorChoices).length ?
       `<h3 class="journal-section-title">PERMANENT CHOICES</h3><div class="choice-summary">${Object.entries(state.majorChoices).map(([k,v])=>`<span class="tag ${v==='good'?'teal':v==='bad'?'danger':'gold'}">${esc(k)} • ${esc(v)}</span>`).join('')}</div>` : '';
     const chronicleEntries = (Array.isArray(state.storyLog) ? state.storyLog : []).filter(e => e && e.id && storyEventById(e.id));
     const chronicle = chronicleEntries.length
       ? `<h3 class="journal-section-title">STORY CHRONICLE • COMPLETED SCENES • REPLAY ANY</h3><div class="side-grid">${chronicleEntries.map(e => { const ev = storyEventById(e.id); return `<div class="side-item done"><span>✦</span><div><b>${esc(ev.title)}</b>${esc(e.log || ev.log)}<div style="margin-top:7px"><button class="secondary-button" data-story-replay="${esc(e.id)}">REVISIT SCENE</button></div></div></div>`; }).join('')}</div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">FIELD NOTES • ${campaignProgress()} / ${campaign.length} CHAPTERS • ${storyDoneCount()} STORY SCENES • ${championNames().length} TITLES</div><h2>Adventurer's journal</h2><p class="modal-sub">Ultima’s progress across Starfall Isles. Every chapter and side activity is available whenever you choose.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <h3 class="journal-section-title">MAIN STORY</h3><div class="journal-list">${items}</div>
+      <h3 class="journal-section-title">MAIN STORY • STARFALL ISLAND TOURNAMENT → HARBOR CITY FINALS</h3><div class="arc-summary"><b>ARC ONE • STARFALL ISLAND TOURNAMENT</b><span>Stand with Yugi, collect tournament-only Star Chips, and save his grandfather’s soul from Pegasus’s Shadow Game.</span><b>ARC TWO • HARBOR CITY FINALS</b><span>Face Rare-Card hunters with Yugi and uncover the ancient shadow magic beneath the harbor.</span></div><div class="journal-list">${items}</div>
       ${chronicle}
       <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div>
-      <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Mira, Whimsy, and Necrova each have independent romance arcs. Affection, dates, consent, rings, marriages, incarnations, homes, and family plans are chosen openly and can wait as long as you like.</p><div class="relationship-list" style="margin-top:10px">${rels}</div>${permanent}
+      <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Existing independent romance, home, and family systems remain available. Every adult heroine also has an individual 0–100 affinity, a personal side-quest, branching trust responses, and three escalating heart-to-heart scenes.</p><div class="relationship-list" style="margin-top:10px">${rels}</div><h3 class="journal-section-title">HEROINE AFFINITY • PERSONAL QUESTS & HEART-TO-HEARTS</h3><div class="relationship-list">${heroineRows}</div>${permanent}
       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
 
@@ -2250,10 +2772,20 @@
       late:'“You wrote a chapter others will read long after tonight. I only held the pen steady.”'
     }
   };
+  const RELIC_THIRD_ACT_CONTEXT = {
+    puzzle:'“You gave the past witnesses instead of chains. That is the Pharaoh’s answer as much as yours.”',
+    eye:'“I saw Bram put down his oilskin and Sienna draw a road. Neither act could be bought. That is why they matter.”',
+    rod:'“You asked an old watchman to rest. I would never have thought of that. Perhaps that is why I am only a voice and you are the one holding me.”',
+    ring:'“You left blank margins for other people to write in. For a thief, that is almost embarrassingly generous.”',
+    scale:'“Memory on one side, freedom on the other, and you let the scale settle without forcing it. Well balanced.”',
+    key:'“You closed the Book only when it was asked of you. Even a locked door deserves to be opened by consent.”',
+    tauk:'“I did not need to keep the margins clear this time. You wrote a chapter worth reading all on your own.”'
+  };
   function relicContextLine(id) {
     const lines = RELIC_CONTEXT[id];
     if (!lines) return '';
     const stage = dialogueStage();
+    if (stage === 'thirdAct') return RELIC_THIRD_ACT_CONTEXT[id] || lines.late;
     if (stage === 'start' || stage === 'early') return lines.early;
     if (stage === 'mid') return lines.mid;
     if (stage === 'lamps') return lines.lamps;
@@ -2327,6 +2859,7 @@
     }).join('');
     const ringOwned = state.inventory.ring > 0;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">IVY’S CARD SHOP • DUEL COINS ACCEPTED • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>The Duelist’s Cabinet</h2><p class="modal-sub">Coins come from duels, tournaments, and Shadow Game victories. Spend them on cards, gifts, a wedding ring, or your shared home.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml(['Ivy', 'Ultima'], 'Ivy', [['Ivy', NPC_DIALOGUE.ivy.hello], ['Ultima', '']], NPC_DIALOGUE.ivy.hello)}
       <p class="dialogue-copy">${esc(NPC_DIALOGUE.ivy.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('ivy'))}</p>
       ${state.deckSealed?`<p class="consent-note">The Hooded Rare Hunter sealed your advanced decks. Pay 200 duel coins to recover them now, or defeat the Hunter in a Shadow Game.</p><div class="duel-actions" style="margin:0 0 12px"><button class="primary-button" data-recover-deck>RECOVER DECK • ◈ 200</button></div>`:''}
       <div class="shop-grid">${cards}</div>
@@ -2379,6 +2912,8 @@
     const relicActions = relicActionsHtml(npc);
     const shopButton = npc.shop ? `<div class="duel-actions"><button class="primary-button" data-open-shop>OPEN IVY’S SHOP • CARDS, GIFTS, RINGS</button></div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(npc.title.toUpperCase())}</div><h2>${esc(npc.name)}</h2><p class="modal-sub">${npc.id==='ivy' ? 'Ivy runs the card shop and still finds time to duel anyone brave enough to ask. All shop purchases use duel coins; Star Chips are tournament-only.' : 'A world duelist on Starfall Isles. Ultima can talk, duel, or answer with a permanent moral choice.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([npc.name, 'Ultima'], npc.name, [[npc.name, NPC_DIALOGUE[npc.id]?.hello || ''], ['Ultima', note || '']], note || NPC_DIALOGUE[npc.id]?.hello || '')}
+      ${heroineById(npc.id) ? `<div class="duel-actions"><button class="secondary-button" data-heroine-open="${npc.id}">TALK ABOUT TRUST & HER PERSONAL QUEST • AFFINITY ${state.heroineBonds[npc.id].affinity}/100</button></div>` : ''}
       <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div>
         ${note?`<p class="consent-note">${esc(note)}</p>`:''}
         ${NPC_DIALOGUE[npc.id]?.hello?`<p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id].hello)}</p>`:''}
@@ -2419,6 +2954,7 @@
   function openYugi(note='') {
     if (!state.story.yugi) {
       openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • YUGI’S REQUEST • ORIGINAL-STORY ARC</div><h2>A Friend in Need</h2><p class="modal-sub">Yugi Muto is waiting by the harbor square. Overhead, gulls circle a dark tower on the far shore.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+        ${portraitHtml(['Yugi Muto', 'Ultima'], 'Yugi Muto', [['Yugi Muto', 'I can’t do this alone. Will you help me bring him home?'], ['Ultima', note || '']])}
         <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div><p>Yugi turns the Millennium Puzzle over in his hands. “Ultima... my grandfather is gone. Pegasus took him from the game shop.” His voice is steady, but his fingers tighten around the chain. “I can’t do this alone. I know what you carry in your deck. Will you help me bring him home?”</p><p>“Slow down,” Ultima says. “Start with the shop. What did Pegasus leave behind?”</p><p>“Nothing. That’s what scares me.” Yugi draws a breath. “Grandpa was closing up. I went to bring him dinner, and the lights were on, the cards were on the counter, and he was just... gone. No note. No struggle. Nothing but a sealed invitation with the old estate’s rose on it.”</p><p>A quieter voice murmurs from the Puzzle—older than the boy, softer than the gold. “He is asking as a friend, not as a king. Answer him as one.”</p><p>Yugi blinks at Ultima’s expression. “You heard him too, didn’t you? The Pharaoh says you can, sometimes. I believe him.” He tries to smile and almost manages it. “So. What do you say?”</p><div class="awareness">This is the beginning of the original-arc story, told with Ultima at Yugi’s side as a friend and independent duelist. Your reply here is a <b>permanent major choice</b>.</div></div></div>
         <h3>Ultima’s answer <span class="permanent-badge">MAJOR • PERMANENT</span></h3><div class="choice-grid">
           <button class="choice-button good" data-yugi-choice="good"><b>GOOD • “I’M WITH YOU. NO PRICE.”</b>Stand beside Yugi without asking for anything. Reward: +2 Reputation, Starlight Charm, the Millennium Puzzle, and Yugi’s trust.<small>The story remembers that Ultima chose friendship first.</small></button>
@@ -2430,8 +2966,10 @@
     const ceremonialReady = relicCount() === 7 && !state.story.ceremonialDone && !!state.story.sevenRelics;
     const relicActions = relicActionsHtml(npcById('yugi'));
     openModal(`<div class="modal-head"><div><div class="modal-kicker">YUGI MUTO • FRIEND • ORIGINAL-STORY ARC</div><h2>${state.story.ceremonialDone?'The bond endures':'Stand with Yugi'}</h2><p class="modal-sub">${state.story.ceremonialDone?'The Ceremonial Duel is complete. Yugi still leaves the challenge open whenever Ultima wants a rematch.':'Yugi smiles. “You stayed. Whatever happens next, we face it together.”'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml(['Yugi Muto', 'Ultima'], 'Yugi Muto', [['Yugi Muto', NPC_DIALOGUE.yugi.hello], ['Ultima', note || '']], note || NPC_DIALOGUE.yugi.hello)}
       <div class="npc-layout"><div class="portrait"><span>♟</span><small>YUGI MUTO</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<p class="dialogue-copy">${esc(NPC_DIALOGUE.yugi.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('yugi'))}</p><div class="awareness">${esc(npcAwareness(npcById('yugi')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Heart of the Cards</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${state.won.pegasus?'Grandpa is home safe. “He asks about you, you know. He says any friend of mine is welcome at the game shop.”':'Pegasus’s estate remains closed until the Millennium Items answer you. The current puzzle may require tournaments, Shadow Games, and friends across the island.'}</p></div></div>
-      ${storyCtaHtml('yugi')}
+       <div class="tactical-encouragement"><b>YUGI’S TACTICAL ENCOURAGEMENT</b><span>${!state.story.grandfatherRescued ? '“For the early rounds, protect your Life Points and read the field before you commit. We can save Grandpa without taking a Shadow Game lightly.”' : !state.story.ceremonialDone ? '“Keep your deck’s field spell in mind, and don’t spend every resource in one turn. I’ll be right here after the duel.”' : '“Watch the hunters’ patterns, trust the plan we made, and remember you can still change the field one careful play at a time.”'}</span></div>
+       ${storyCtaHtml('yugi')}
       ${relicActions}
       <div class="duel-actions"><button class="secondary-button" data-duel="yugi">${state.won.yugi?'REMATCH YUGI':'FRIENDLY DUEL WITH YUGI'} • ◈ ${npcById('yugi').rewardMoney}</button>${ceremonialReady?`<button class="primary-button" data-ceremonial-duel>THE CEREMONIAL DUEL • ALL 7 RELICS</button>`:''}${state.story.ceremonialDone?`<span class="tag teal">CEREMONIAL DUEL COMPLETE</span>`:`<span class="tag gold">RELICS ${relicCount()}/7 FOR FINALE${relicCount()===7 && !state.story.sevenRelics ? ' • LAY THEM OUT IN “SEVEN RELICS, ONE TABLE” FIRST' : ''}</span>`}</div>
       <div class="modal-footer"><span class="footer-note">COMPLETED CHAPTERS ${campaignProgress()}/${campaign.length} • GOLDEN PUZZLE ${state.items.puzzle?'HELD':'MISSING'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
@@ -2463,6 +3001,7 @@
     const relicActions = relicActionsHtml(npcById('pegasus'));
     const defeated = !!state.won.pegasus;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">THE OLD ESTATE • PEGASUS CRAWFORD • ${relicCount()} RELICS ANSWER</div><h2>${defeated ? 'Pegasus’s Game' : ready ? 'The Estate Opens' : 'A Gilded Gate'}</h2><p class="modal-sub">${defeated ? 'Pegasus keeps a careful eye on the Millennium Eye he lost to Ultima, but he honors the rescue of Yugi’s grandfather.' : ready ? 'The gates open for Ultima. Pegasus waits at the far end of a rose-lined table, two decks and a promise on the line.' : 'The estate gate remains sealed. It needs three Millennium Items to open for the rescue duel. A friendly spar is still possible if Ultima wants to test himself.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml(['Pegasus Crawford', 'Ultima'], 'Pegasus Crawford', [['Pegasus Crawford', NPC_DIALOGUE.pegasus.hello], ['Ultima', note || '']], note || NPC_DIALOGUE.pegasus.hello)}
       <div class="npc-layout"><div class="portrait"><span>◉</span><small>PEGASUS</small></div><div>${note?`<p class="consent-note">${esc(note)}</p>`:''}<p class="dialogue-copy">${esc(NPC_DIALOGUE.pegasus.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(defeated ? '“I still think about that last turn,” Pegasus says, turning his cup slowly. “You played the person across the table, not just the cards. It was rude of you to be so good at it.”' : ready ? '“He is comfortable, I promise you,” Pegasus says quietly. “But I will not release him until we play the game. That is the rule I set, and I intend to honor it—even now.”' : '“The gate is not being cruel, Ultima. It simply answers three relics or nothing. Bring me a story with three lights in it.”')}</p><div class="awareness">${esc(npcAwareness(npcById('pegasus')))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>Toon Eye</strong> — draws 1 extra card at duel start.</span></div><p class="modal-sub">${defeated ? 'Grandpa is safe. Returning here after the rescue is a rematch and a chance to defend the Millennium Eye if Pegasus challenges for it.' : 'Defeat Pegasus with three Millennium Items to rescue Yugi’s grandfather and claim the Millennium Eye. Win or lose, every dialogue option with Pegasus is available below.'}</p></div></div>
       ${storyCtaHtml('pegasus')}
       ${relicActions}
@@ -2477,6 +3016,7 @@
       ? `If Ultima loses: ${Math.round(20*diff().penalty)}% of his duel coins are taken and one owned Millennium Item is carried off by Arcana (if he owns one). The item can be reclaimed by defeating Arcana later. If Ultima wins: duel coins, ${npc.rewardCard!==undefined?cardPool[npc.rewardCard].name:'a rare card'}, the Millennium Ring on the first victory, and any stolen item is recovered.`
       : `If Ultima loses: his advanced Gravekeeper and Toon decks are sealed, leaving only the Reserve Deck until he pays 200 coins to Ivy or wins this Shadow Game. If Ultima wins: duel coins, ${npc.rewardCard!==undefined?cardPool[npc.rewardCard].name:'a rare card'}, the Millennium Rod on the first victory, and any sealed deck is restored.`;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">SHADOW GAME • ${npc.name.toUpperCase()} • ${special?'HIGH STAKES':'DECK STAKES'}</div><h2>${special?'Arcana’s Shadow Game':'The Hooded Hunter’s Shadow Game'}</h2><p class="modal-sub">A Rare Hunter must always duel in a Shadow Game. The rules and penalties are shown before Ultima chooses. There is no shame in declining; the Hunter will wait.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([npc.name, 'Ultima'], npc.name, [[npc.name, NPC_DIALOGUE[npc.id]?.hello || ''], ['Ultima', '']], NPC_DIALOGUE[npc.id]?.hello || '')}
       <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div><p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id]?.hello || '')}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter(npc.id))}</p><div class="awareness">${esc(npcAwareness(npc))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(npc.passive.name)}</strong> — ${esc(npc.passive.desc)}</span></div><p class="modal-sub">${special?'Arcana smiles without warmth. “The best prizes carry the sharpest edge. Will you risk what you have built?”':'The Hunter taps a sealed deck case. “One match. Your deck against mine. The shadow keeps what it wins.”'}</p></div></div>
       <div class="duel-stakes"><b>Stakes disclosed:</b> ${esc(stakes)}</div>
       ${special && relicActionFor(npc) ? `<div class="consent-note">The Millennium Ring is separate from this Shadow Game. After you hold it, Arcana may also challenge for it in a relic duel. Any item Arcana steals in a Shadow Game can be recovered by beating Arcana.</div>` : ''}
@@ -2506,6 +3046,7 @@
     const lines = RELIC_DUEL_LINES[itemId] || {};
     const holderLine = owned ? lines.defend : lines.reclaim;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">RELIC DUEL • ${item.name.toUpperCase()} • ${owned?'DEFEND':'RECLAIM'}</div><h2>${holder.name} wants the ${item.name} back</h2><p class="modal-sub">${owned ? `${holder.name} has not given up on the ${item.name}. This duel is consent-based: Ultima may defend it or walk away. Losing returns the relic to ${holder.name}, but it can be reclaimed later.` : `${holder.name} is holding the ${item.name}. Win this duel to reclaim it; losing costs nothing beyond pride and duel time.`}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([holder.name, 'Ultima'], holder.name, [[holder.name, RELIC_DUEL_LINES[itemId]?.[owned ? 'defend' : 'reclaim'] || NPC_DIALOGUE[holder.id]?.hello || '']], RELIC_DUEL_LINES[itemId]?.[owned ? 'defend' : 'reclaim'] || '')}
       <div class="npc-layout"><div class="portrait"><span>${holder.art}</span><small>${esc(holder.name.toUpperCase())}</small></div><div><p class="dialogue-copy">${esc(holderLine || NPC_DIALOGUE[holder.id]?.hello || '')}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter(holder.id))}</p><div class="awareness">${esc(npcAwareness(holder))}</div><div class="passive-line"><b>PASSIVE</b><span><strong>${esc(holder.passive.name)}</strong> — ${esc(holder.passive.desc)}</span></div></div></div>
       <div class="duel-stakes"><b>Relic stakes:</b> ${owned?`If Ultima loses, ${item.name} returns to ${holder.name} and becomes the active recovery objective. Win to keep it.`:`If Ultima wins, ${item.name} returns to Ultima’s bond and the recovery objective clears. If he loses, the item stays with ${holder.name} and can be challenged for again.`}</div>
       <div class="duel-actions"><button class="secondary-button" data-close>WALK AWAY</button><button class="primary-button" data-confirm-relic-duel="${itemId}">${owned?'DEFEND THE RELIC':'CHALLENGE FOR THE RELIC'}</button></div>`, 'wide');
@@ -2648,7 +3189,8 @@
       proposals = `${incarnation}<div class="action-row"><div class="action-copy"><b>Family planning</b><small>${esc(familyNote)}</small></div>${r.married && room && !r.children.length ? `<button class="primary-button" data-plan-family="${id}">PLAN A FAMILY WITH ${p.name.toUpperCase()}</button>` : ''}</div>`;
     }
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • ${p.name.toUpperCase()} • ${p.ageLabel.toUpperCase()} • CONSENSUAL ROMANCE</div><h2>A moment with ${p.name}</h2><p class="modal-sub">Romance is independent for each partner, gradual, and always Ultima-led. Nothing here is graphic; stopping a private scene leaves it incomplete and revisitable.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note).replace(/\n/g,'<br>')}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<p class="dialogue-copy" style="min-height:0">${esc(partnerBanter(id))}</p><div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p></div></div>
+      ${portraitHtml([p.name, 'Ultima'], note ? 'Ultima' : p.name, [[p.name, p.intro], ['Ultima', note || '']], note || p.intro)}
+       <div class="romance-layout"><div class="romance-art ${p.tone}"><span>${p.art}</span><small>${p.name} & ULTIMA</small></div><div>${note?`<p class="consent-note">${esc(note).replace(/\n/g,'<br>')}</p>`:`<p class="dialogue-copy">${esc(p.intro)}</p>`}<p class="dialogue-copy" style="min-height:0">${esc(partnerBanter(id))}</p><div class="romance-status">${statusTags}</div><div class="hearts">${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</div><p class="modal-sub">${esc(npcAwareness(npc))}</p>${heroineById(id)?`<button class="secondary-button" data-heroine-open="${id}">HER PERSONAL QUEST & HEART-TO-HEARTS • ${state.heroineBonds[id].affinity}/100</button>`:''}</div></div>
       ${storyCtaHtml(id)}
       <div class="action-list">
         <div class="action-row"><div class="action-copy"><b>Conversation</b><small>${choices.length?'Choose how Ultima responds. Each response is available once.':'All first conversations shared.'}</small></div>${choices.length?`<div class="romance-options row" style="margin:0">${choices.map(([key,label])=>`<button class="secondary-button" data-romance-choice="${id}" data-choice="${key}">${label}</button>`).join('')}</div>`:''}</div>
@@ -2728,6 +3270,7 @@
     const voice = (PARTNER_SCENE_VOICE[p.id] || [])[beat] || '';
     const sceneCopy = voice ? `${voice}\n\n${scene.copy}` : scene.copy;
     openModal(`<div class="modal-head"><div><div class="modal-kicker">CONSENSUAL ROMANCE • ${p.name.toUpperCase()} • ${beat+1}/4 • NON-GRAPHIC</div><h2>${esc(scene.title)}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([p.name, 'Ultima'], p.name, [[p.name, voice || scene.copy], ['Ultima', '']], voice || scene.copy)}
       <div class="romance-art large ${p.tone}"><span>${p.art}</span><small>${p.name.toUpperCase()} & ULTIMA • ADULTS</small></div>
       <div class="scene-copy">${storyParagraphs(sceneCopy)}${beat<3?'<p class="consent-note">Choose Ultima’s reply. Either person can pause or stop at any time.</p>':'<p class="consent-note">The moment stays with them as a shared choice, with no pressure or expectation beyond it.</p>'}</div>
       ${scene.buttons?`<div class="romance-options">${scene.buttons.map(([key,label])=>`<button class="${key==='stop'?'secondary-button':'primary-button'}" data-scene-choice="${id}" data-beat="${beat}" data-route="${route}" data-choice="${key}">${label}</button>`).join('')}</div>`:`<button class="primary-button romance-primary" data-scene-finish="${id}">RETURN TO ${p.name.toUpperCase()}</button>`}`, 'romance-modal');
@@ -2898,6 +3441,7 @@
     }).join('');
     openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL CIRCUIT • THREE TOURNAMENTS • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>Tournament Circuit</h2><p class="modal-sub">Entry is paid in Star Chips from island shrines and previous tournament prizes. Rounds pay duel coins; champions earn coins, cards, Star Chips, and one of the Millennium Key, Scale, or Tauk. Every tournament can be re-entered after a run.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${note?`<p class="consent-note">${esc(note)}</p>`:''}
+      ${portraitHtml(['Tournament Steward', 'Ultima'], 'Tournament Steward', [['Tournament Steward', NPC_DIALOGUE.steward.hello], ['Ultima', '']], NPC_DIALOGUE.steward.hello)}
       <p class="dialogue-copy">${esc(NPC_DIALOGUE.steward.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('steward'))}</p>
       <div class="tournament-grid">${cards}</div>
       <div class="modal-footer"><span class="footer-note">STAR CHIPS ${state.chips} • DUEL COINS ${state.money} • CHAMPIONSHIPS ${Object.values(state.tournaments).filter(t=>t.champion).length}/3</span><button class="secondary-button" data-duel="steward">DUEL THE STEWARD</button><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
@@ -4163,6 +4707,10 @@
       return;
     }
     if (has('data-yugi-choice')) { sfx('page'); resolveYugiChoice(get('data-yugi-choice')); return; }
+    if (has('data-heroine-open')) { sfx('open'); openHeroineBond(get('data-heroine-open')); return; }
+    if (has('data-heroine-quest')) { sfx('page'); resolveHeroineQuest(get('data-heroine-quest')); return; }
+    if (has('data-heroine-response')) { sfx('page'); resolveHeroineResponse(get('data-heroine-response'),get('data-response')); return; }
+    if (has('data-heroine-scene')) { sfx('page'); resolveHeroineScene(get('data-heroine-scene'),get('data-scene')); return; }
     if (has('data-open-story')) { sfx('page'); openStoryEvent(get('data-open-story')); return; }
     if (has('data-story-choice')) {
       sfx('page');
