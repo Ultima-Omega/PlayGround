@@ -3522,6 +3522,7 @@
     modal.innerHTML = html;
     backdrop.hidden = false;
     window.StarfallPortraits?.mount(modal);
+    bindNewJourneyActions();
   }
   function closeModal() { window.StarfallPortraits?.unmount(); backdrop.hidden = true; if (state.started) save(); }
   const modalOpen = () => !backdrop.hidden;
@@ -3724,7 +3725,7 @@
       <h3 class="journal-section-title">HOME & MARRIAGE • HARBOR COTTAGE / VILLA</h3><div class="arc-summary"><b>${esc(HOUSE_DEF.name.toUpperCase())} • ${state.house.owned?'OWNED':'NOT YET OWNED'}</b><span>${state.house.owned ? `${state.house.upgrades.length}/${HOUSE_DEF.upgrades.length} improvements • ${villaReady()?'Villa complete':'Add the Relic Gallery, Trophy Shelf, and Coastal Overlook Bench'} • ${state.inventory.promiseRing?'Promise Ring ready':'Promise Ring locked'} • ${spouseName()?`Married to ${spouseName()}`:'No spouse yet'}` : `Purchase with Duel Coins (◈ ${HOUSE_DEF.price.toLocaleString()}) to restore duel spirit, display trophies, invite heroines for private evenings, and unlock the Promise Ring.`}</span></div>
        <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div><div class="house-panel"><h3 class="journal-section-title">HARBOR RUMORS & SIDE QUESTS • ${HARBOR_SIDE_QUESTS.filter(q=>sideQuestState(q.id).done).length}/6</h3><p class="modal-sub">Track each current objective, its character cast, and permanent moral outcomes. A glowing notice-board marker waits in Crescent Harbor.</p><div class="side-grid">${rumorTracker}</div><button class="primary-button" data-rumor-board>OPEN HARBOR RUMOR BOARD</button></div>
       <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Existing independent romance, home, and family systems remain available. Every adult heroine also has an individual 0–100 affinity, a personal side-quest, branching trust responses, and three escalating heart-to-heart scenes.</p><div class="relationship-list" style="margin-top:10px">${rels}</div><h3 class="journal-section-title">HEROINE AFFINITY • PERSONAL QUESTS & HEART-TO-HEARTS</h3><div class="relationship-list">${heroineRows}</div>${permanent}
-       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • CARD SHARDS ${state.house.lounge?.cardShards||0} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
+       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • CARD SHARDS ${state.house.lounge?.cardShards||0} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><div class="duel-actions"><button class="secondary-button" data-reset-journey>RESET / START NEW JOURNEY</button><button class="secondary-button" data-close>BACK TO EXPLORE</button></div></div>`, 'wide');
   }
 
   function showCollection() {
@@ -3871,7 +3872,7 @@
 
   function showSettings() {
     const options = Object.entries(DIFFICULTIES).map(([id,d]) => `<button class="choice-button ${state.difficulty===id?'good':''}" data-difficulty-set="${id}"><b>${d.name.toUpperCase()} DIFFICULTY${state.difficulty===id?' • ACTIVE':''}</b>${esc(d.desc)}</button>`).join('');
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">SYSTEM • SAVE & DIFFICULTY</div><h2>Settings</h2><p class="modal-sub">Difficulty can be changed outside of duels. The save lives in this browser and records all permanent choices.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="choice-grid">${options}</div><p class="consent-note">Major story choices and permanent dialogue choices cannot be undone once confirmed. Your save stores the world state, relationships, home, relics, and tournament record.</p><div class="duel-actions"><button class="secondary-button" data-close>CLOSE</button><button class="danger-button" data-reset-save>ERASE SAVE & RESTART</button></div>`, 'small');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">SYSTEM • SAVE & DIFFICULTY</div><h2>Settings</h2><p class="modal-sub">Difficulty can be changed outside of duels. The save lives in this browser and records all permanent choices.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="choice-grid">${options}</div><p class="consent-note">Major story choices and permanent dialogue choices cannot be undone once confirmed. Your save stores the world state, relationships, home, relics, and tournament record.</p><div class="duel-actions"><button class="secondary-button" data-close>CLOSE</button><button class="primary-button" data-reset-journey>RESET / START NEW JOURNEY</button><button class="danger-button" data-reset-save>ERASE SAVE & RESTART</button></div>`, 'small');
   }
 
   function showShop() {
@@ -5921,7 +5922,8 @@
     camera.x = state.x; camera.y = state.y;
     running = true; duel = null; pendingDeckSwitch = null;
     lastZone = ''; lastHint = ''; saveTimer = 0;
-    $('#startScreen').hidden = true;
+    const start = $('#startScreen');
+    if (start) start.hidden = true;
     backdrop.hidden = true;
     ensureAudio();
     syncSoundButton();
@@ -5965,10 +5967,46 @@
       <div class="duel-actions"><button class="secondary-button" data-close>GOT IT</button></div>`, 'small');
   }
 
+  function newJourneyButtons(extra='') {
+    return `<div class="duel-actions"><button class="secondary-button" data-close>KEEP EXISTING SAVE</button><button class="primary-button" data-newgame-confirm data-fresh-start>FRESH START • BEGIN NEW JOURNEY</button>${state.crest?`<button class="secondary-button" data-newgame-plus>NEW GAME+ • KEEP TRUE CREST</button>`:''}${extra}</div>`;
+  }
   function openNewGameConfirm() {
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">NEW JOURNEY • EXISTING SAVE</div><h2>Begin a new journey?</h2><p class="modal-sub">A saved journey already exists in this browser. Starting a new one replaces that save, including all permanent choices and relationships.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <p class="consent-note">Selected difficulty for the new journey: <b>${esc(DIFFICULTIES[selectedDifficulty]?.name || 'Standard')}</b>.</p>
-      <div class="duel-actions"><button class="secondary-button" data-close>KEEP EXISTING SAVE</button><button class="primary-button" data-newgame-confirm>BEGIN NEW JOURNEY</button></div>`, 'small');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">NEW JOURNEY • FRESH START / NEW GAME+</div><h2>Begin a new journey?</h2><p class="modal-sub">A saved journey already exists in this browser. Starting a new one replaces that save, resets the active chapter to Chapter 1 (Starfall Island Tournament), and launches Ultima into Crescent Harbor.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      <p class="consent-note">Selected difficulty for the new journey: <b>${esc(DIFFICULTIES[selectedDifficulty]?.name || 'Standard')}</b>. ${state.crest?'New Game+ keeps the True Duelist’s Crest and increments your NG+ clear count.':''}</p>
+      ${newJourneyButtons()}`, 'small');
+  }
+  function openJournalNewJourney() {
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">SETTINGS / JOURNAL • BACKUP TRIGGER</div><h2>Reset / Start New Journey</h2><p class="modal-sub">Use this if the title screen was bypassed. Fresh Start begins Chapter 1 in Crescent Harbor and saves immediately.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${newJourneyButtons('<button class="danger-button" data-reset-save>ERASE SAVE & RETURN TO TITLE</button>')}`, 'small');
+  }
+  function startNewJourney(ngPlus=false) {
+    const keepCrest = ngPlus && !!state.crest;
+    const bonus = keepCrest ? (state.ngPlus || 0) + 1 : 0;
+    startGame(false);
+    if (keepCrest) { state.ngPlus = bonus; state.crest = true; save(); }
+  }
+
+  // Touchscreens sometimes suppress synthesized click events; bind both.
+  function bindStartAction(el, handler) {
+    if (!el || el.dataset.startBound === '1') return;
+    el.dataset.startBound = '1';
+    const fire = e => {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const now = Date.now();
+      if (now - (el.lastStartFire || 0) < 400) return;
+      el.lastStartFire = now;
+      handler();
+    };
+    el.addEventListener('click', fire);
+    el.addEventListener('touchend', fire, {passive:false});
+  }
+  function bindNewJourneyActions() {
+    const newBtn = $('#newGameButton');
+    if (newBtn) bindStartAction(newBtn, () => { sfx('click'); if (hasSave) openNewGameConfirm(); else startGame(false); });
+    $$('[data-newgame-confirm],[data-fresh-start],[data-newgame-plus]').forEach(el => {
+      bindStartAction(el, () => startNewJourney(el.hasAttribute('data-newgame-plus')));
+    });
+    $$('[data-reset-confirm]').forEach(el => bindStartAction(el, () => resetSave()));
   }
 
   // ---------------------------------------------------------------------------
@@ -5991,13 +6029,8 @@
     const chipHelp = $('#chipHelp');
     if (chipHelp) chipHelp.addEventListener('click', e => { e.stopPropagation(); sfx('open'); showChipHelp(); });
     const cont = $('#continueButton');
-    if (cont) cont.addEventListener('click', () => startGame(true));
-    const newBtn = $('#newGameButton');
-    if (newBtn) newBtn.addEventListener('click', () => {
-      sfx('click');
-      if (hasSave) openNewGameConfirm();
-      else startGame(false);
-    });
+    if (cont) bindStartAction(cont, () => startGame(true));
+    bindNewJourneyActions();
     const touchBtn = $('#touchAction');
     if (touchBtn) touchBtn.addEventListener('click', () => interact());
     const brand = document.querySelector('.brand');
@@ -6046,7 +6079,8 @@
       return;
     }
 
-    if (has('data-newgame-confirm')) { startGame(false); return; }
+    if (has('data-newgame-confirm')||has('data-fresh-start')||has('data-newgame-plus')) { startNewJourney(has('data-newgame-plus')); return; }
+    if (has('data-reset-journey')) { sfx('open'); openJournalNewJourney(); return; }
 
     if (has('data-difficulty-set')) {
       const id = get('data-difficulty-set');
