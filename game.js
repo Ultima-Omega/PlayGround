@@ -5682,11 +5682,12 @@
     if (!el) {
       el = document.createElement('div'); el.id = 'zoneBanner'; el.className = 'zone-banner';
       const stage = $('#stage'); if (stage) stage.appendChild(el);
+      el.addEventListener('click', () => { clearTimeout(showZoneBanner.timer); el.classList.remove('show'); });
     }
     if (!el) return;
-    el.innerHTML = `<span class="zone-glyph" style="color:${zone.color}">${zone.glyph}</span><div><small>ENTERING ZONE</small><b>${esc(zone.name)}</b>${esc(zone.desc)}</div>`;
+    el.innerHTML = `<span class="zone-glyph" style="color:${zone.color}">${zone.glyph}</span><span class="zone-banner-label">${esc(zone.name)}</span>`;
     el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-    clearTimeout(showZoneBanner.timer); showZoneBanner.timer = setTimeout(() => el.classList.remove('show'), 3400);
+    clearTimeout(showZoneBanner.timer); showZoneBanner.timer = setTimeout(() => el.classList.remove('show'), 2500);
   }
   function syncZone(force=false) {
     const id = zoneIdAt(state.x, state.y), zone = ZONE_BY_ID[id];
@@ -6157,7 +6158,8 @@
     pill.hidden = false;
     if (t.label !== lastHint) {
       lastHint = t.label;
-      pill.innerHTML = `<kbd>E</kbd><span>${esc(t.label)}</span>`;
+      const touch = window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
+      pill.innerHTML = `${touch?'':'<kbd>E</kbd>'}<span>${esc(t.label)}</span>`;
     }
     if (touchBtn) {
       touchBtn.textContent = t.type === 'story' ? 'STORY'
@@ -6432,6 +6434,14 @@
   // Event wiring
   // ---------------------------------------------------------------------------
   function setupButtons() {
+    const questCollapse = $('#questCollapse'), questCard = $('.quest-card');
+    if (questCollapse && questCard) questCollapse.addEventListener('click', e => {
+      e.stopPropagation();
+      const collapsed = questCard.classList.toggle('collapsed');
+      questCollapse.textContent = collapsed ? '+' : '−';
+      questCollapse.setAttribute('aria-expanded', String(!collapsed));
+      questCollapse.setAttribute('aria-label', collapsed ? 'Expand quest tracker' : 'Collapse quest tracker');
+    });
     const worldMapBtn = $('#worldMapButton');
     if (worldMapBtn) worldMapBtn.addEventListener('click', () => { sfx('open'); showMap(); });
     const mapBtn = $('#mapButton');
