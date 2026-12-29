@@ -75,7 +75,7 @@
     addBox(g, 24, 38, 4, 0xb96048, -28, 23, 41);
     addBox(g, 33, 24, 3, 0x9ccfc0, 23, 40, 41);
     for (let i = 0; i < 6; i++) addBox(g, 15, 10, 10, i % 2 ? 0xe8cc7e : 0xb35f4c, -50 + i * 17, 61, 42);
-    const sign = makeLabel('IVY’S CARD SHOP', '#362b21', 290); sign.material.color.set(0xf0dfbb); sign.position.set(0, 105, 4); sign.scale.set(55, 11, 1); g.add(sign);
+    const sign = makeLabel('IVY’S CARD SHOP', '#f0dfbb', 290); sign.position.set(0, 105, 4); sign.scale.set(55, 11, 1); g.add(sign);
     return g;
   }
   function makeLandmark(id, x, z) {
