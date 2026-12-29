@@ -162,7 +162,16 @@
       unique:'“I catalog every duel I lose. Yours will need a whole new shelf.”'},
     {id:'vesper', name:'Vesper Gale', title:'Sky Duelist', x:1680, y:660, color:'#89b8d0', art:'❖', theme:'wind',
       passive:{name:'Gale Force', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:110, rewardCard:33,
-      unique:'“Wind doesn’t pick favorites. It just rewards whoever reads it first.”'}
+      unique:'“Wind doesn’t pick favorites. It just rewards whoever reads it first.”'},
+    {id:'rebecca', name:'Rebecca Hawkins', title:'Harbor City Analyst • Adult', x:1450, y:900, color:'#a9c7d4', art:'▣', theme:'magic', adult:true,
+      passive:{name:'Circuit Calculus', type:'energy', value:1, desc:'Gains +1 energy every turn.'}, rewardMoney:150, rewardCard:36,
+      unique:'“I keep the numbers that keep people honest. A duel is a system, but the duelist is not.”'},
+    {id:'vivian', name:'Vivian Wong', title:'Grand Circuit Strategist • Adult', x:1260, y:760, color:'#d99aa8', art:'❖', theme:'wind', adult:true,
+      passive:{name:'Dragon Circuit', type:'atk', value:150, desc:'All monsters gain +150 ATK.'}, rewardMoney:170, rewardCard:33,
+      unique:'“I plan three turns ahead. What I cannot plan is why someone chooses to be cruel when mercy costs nothing.”'},
+    {id:'darkMagicianGirl', name:'Dark Magician Girl', title:'Manifested Spellcaster Spirit • Adult', x:960, y:470, color:'#7fc5c0', art:'✩', theme:'magic', spirit:true, adult:true,
+      passive:{name:'Magician’s Spark', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}, rewardMoney:190, rewardCard:27,
+      unique:'“I was born from a card, but my choices are my own. That is the real magic.”'}
   ];
   // Adult heroine affinity stories are separate from tournament rewards and use
   // the existing v4 save via deep-merged optional state.
@@ -177,7 +186,10 @@
     {id:'necrova',name:'Necrova',arc:'Crescent Harbor',struggle:'finding a place among the living without being defined by the valley',quest:'Help Necrova create a remembrance garden that welcomes living visitors and honors the dead by consent.',scene:['Necrova confesses that the living often speak to her as if she belongs only to the past.','She shares what she wants beyond her duty and asks Ultima to take that desire seriously.','You make room for her own future; any further bond remains her choice, freely renewed.']},
     {id:'sienna',name:'Sienna Vale',arc:'Harbor City Finals',struggle:'recovering the route erased from the Drowned Archive without speaking for its people',quest:'Walk Sienna’s unfinished route and ask each resident what they want restored to the map.',scene:['Sienna admits she has been afraid to draw a route that might lead people into danger.','She asks Ultima to help her listen to the people who know the land best.','Together you finish a map that records choices and warnings, not commands.']},
     {id:'maren',name:'Maren of the Pines',arc:'Harbor City Finals',struggle:'keeping the shrine watch while making space for a life beyond duty',quest:'Take one watch shift with Maren and help her invite the harbor circle to share responsibility.',scene:['Maren admits that duty has become an easy way to avoid asking for company.','She tells Ultima what she wants when no one is depending on her.','Maren chooses to share the watch and asks Ultima to share an ordinary morning with her.']},
-    {id:'vesper',name:'Vesper Gale',arc:'Harbor City Finals',struggle:'trusting a team after years of measuring herself only by wins',quest:'Help Vesper coach a novice team through a practice match where learning matters more than the result.',scene:['Vesper admits losing feels like proof that she should have done everything alone.','She shares the pressure she puts on herself and asks for an honest answer.','You agree to celebrate the team’s effort, and Vesper chooses to let Ultima see her without the champion’s mask.']}
+    {id:'vesper',name:'Vesper Gale',arc:'Harbor City Finals',struggle:'trusting a team after years of measuring herself only by wins',quest:'Help Vesper coach a novice team through a practice match where learning matters more than the result.',scene:['Vesper admits losing feels like proof that she should have done everything alone.','She shares the pressure she puts on herself and asks for an honest answer.','You agree to celebrate the team’s effort, and Vesper chooses to let Ultima see her without the champion’s mask.']},
+    {id:'rebecca',name:'Rebecca Hawkins',arc:'Virtual World Siege',struggle:'carrying the blame for a simulation that trapped people against their will',quest:'Help Rebecca audit the Big Five’s hidden ledger and return every captured duelist’s record to its owner.',scene:['Rebecca admits she calculated odds for the siege and still feels responsible for the people inside.','She asks Ultima to judge her by what she does next, not by the code she once wrote.','You review the ledger together; Rebecca chooses transparency over her own safety and asks Ultima to stand beside her.']},
+    {id:'vivian',name:'Vivian Wong',arc:'Grand Championship',struggle:'protecting her sister’s legacy while facing rivals who would sabotage the exhibition',quest:'Help Vivian trace the sabotage plot to its source without letting the championship become a weapon.',scene:['Vivian admits she has been treating every duel as a war she cannot afford to lose.','She speaks about the family name she carries and the fear of letting it be used for harm.','Together you expose the saboteurs; Vivian chooses to let the tournament belong to its duelists again.']},
+    {id:'darkMagicianGirl',name:'Dark Magician Girl',arc:'Waking the Dragons',struggle:'learning that being manifested from a card does not make her less real or less free',quest:'Help the manifested spirit rescue lost souls from the cursed Dark Seal and choose her own name and future.',scene:['She admits she once wondered whether anyone could love a spirit who began as ink and spellwork.','She asks Ultima to see her as a person with her own will, not an extension of Yugi’s deck.','Her magic brightens as she chooses her own path beside Ultima, freely and in her own voice.']}
   ];
   const heroineById = id => HEROINE_PROFILES.find(h => h.id === id);
   const freshHeroineBond = () => ({affinity:0,questDone:false,scenes:[],choices:{}});
@@ -340,6 +352,33 @@
       bad: 'Vesper’s smile turns sharp as a crosswind. “You drive a hard bargain. I’ll pay—but the wind carries stories.”',
       win: 'Vesper lets out a whoop. “You read the gusts! That was a hell of a duel.”',
       lose: 'Vesper tilts her head into the breeze. “The wind shifts. So can you—come back for another round.”'
+    },
+    rebecca: {
+      hello: '“I keep the ledgers that keep people honest. Tell me you’re not here to make my column go crooked.”',
+      duel: '“Every card is a variable. Let’s see how you handle an unexpected one.”',
+      good: 'Rebecca closes her ledger, visibly relieved. “You helped without writing a fee in the margin. I’ll remember that—and I’ll keep a Starlight Charm for you.”',
+      neutral: 'Rebecca ticks a clean line. “Clear terms, no hidden clauses. I can work with that.”',
+      bad: 'Rebecca’s pen stops. “You found a loophole in someone else’s need. I’m paying you, but I’m also writing this down.”',
+      win: 'Rebecca adjusts her glasses, smiling. “Your odds were terrible and you still won. I hate that. I admire it more.”',
+      lose: 'Rebecca gives a small nod. “Good match. The model has to account for you now.”'
+    },
+    vivian: {
+      hello: '“I plan three turns ahead and remember every slight. Don’t make me add you to the wrong column, Ultima.”',
+      duel: '“Show me whether your reputation is backed by actual play.”',
+      good: 'Vivian’s guard drops for a moment. “No price. No angle. You’re either very brave or very foolish—and I find it disarming.”',
+      neutral: 'Vivian counts out 65 coins precisely. “Fair exchange. I respect a duelist who names their terms.”',
+      bad: 'Vivian’s eyes sharpen. “You leverage people when they’re cornered. I know the type. I’ll pay, and I’ll be watching what you do next.”',
+      win: 'Vivian inclines her head. “A clean strategy. You earned the bracket.”',
+      lose: 'Vivian gathers her cards without gloating. “Next time, read the whole board—not just the person across from you.”'
+    },
+    darkMagicianGirl: {
+      hello: '“I know I began as a card, but I’m standing here because I choose to be. Want to duel, or just talk?”',
+      duel: '“My magic is my own today. Let’s see what yours says!”',
+      good: 'Dark Magician Girl’s glow turns warm. “You treated me like a person, not a prize. Thank you—here, take this charm from my own hand.”',
+      neutral: 'Dark Magician Girl tilts her head. “Fair terms. I’m still deciding what to make of you, but they’re honest terms.”',
+      bad: 'Her glow cools, bright and steady. “You can charge a price for almost anything, Ultima. Just don’t expect me to call a bargain kindness.”',
+      win: 'Dark Magician Girl laughs. “You beat my spellwork! That was fun—and a little terrifying.”',
+      lose: 'She offers a hand up. “Don’t be hard on yourself. Even legendary duelists lose a turn now and then.”'
     }
   };
 
@@ -723,35 +762,213 @@
 
   const TOURNAMENTS = {
     rookie:{id:'rookie', name:'Harbor Rookie Cup', short:'ROOKIE CUP', entryChips:2, prizeChips:3, prizeMoney:240, item:'key', prizeCard:19,
-      desc:'A three-round opener for new circuit duelists. Star Chips are required to enter and the winner earns tournament chips, coins, and the Millennium Key.',
+      desc:'Five rounds from open qualifiers through the championship final. Star Chips are required to enter; prizes scale with each stage.',
       rounds:[
         {id:'rookie1', name:'Dockhand Duelist', theme:'warrior', passive:{name:'Dockside Grit', type:'lp', value:300, desc:'+300 LP.'}, rewardMoney:45, duelLine:'“I load cargo all day. Carrying this match should be easy.”'},
         {id:'rookie2', name:'Harbor Regular', theme:'wind', passive:{name:'Salt Breeze', type:'atk', value:100, desc:'+100 ATK.'}, rewardMoney:55, duelLine:'“Wind’s off the water today. Hope your deck likes rough weather.”'},
-        {id:'rookie3', name:'Cup Finalist Mira', theme:'toon', passive:{name:'Harbor Resolve', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:70, duelLine:'“I charted every turn of this bracket. Let’s see if you can surprise me.”'}
+         {id:'rookie3', name:'Round of 16 • Harbor Scout', theme:'warrior', passive:{name:'Tidebreak', type:'energy', value:1, desc:'+1 energy each turn.'}, rewardMoney:90, duelLine:'“The open qualifier was warm-up. The real bracket starts here.”'},
+         {id:'rookie4', name:'Semifinal • Cup Finalist Mira', theme:'toon', passive:{name:'Harbor Resolve', type:'lp', value:650, desc:'+650 LP.'}, rewardMoney:125, duelLine:'“I charted every turn of this bracket. Let’s see if you can surprise me.”'},
+         {id:'rookie5', name:'Championship Final • Dockmaster Vale', theme:'crown', passive:{name:'Golden Tide', type:'atk', value:250, desc:'+250 ATK.'}, rewardMoney:180, duelLine:'“One final match. Let the harbor remember how we played it.”'}
       ]},
     shrine:{id:'shrine', name:'Shrine Invitational', short:'SHRINE INVITATIONAL', entryChips:3, prizeChips:4, prizeMoney:380, item:'scale', prizeCard:25,
-      desc:'Three veteran rounds at the old shrine. Entry costs Star Chips; victory awards the Millennium Scale and a rare card.',
+      desc:'Five veteran rounds at the old shrine: Open Qualifiers, Round of 16, Quarterfinal, Semifinal, and Championship Final.',
       rounds:[
         {id:'shrine1', name:'Shrine Acolyte', theme:'magic', passive:{name:'Candlelight', type:'lp', value:400, desc:'+400 LP.'}, rewardMoney:60, duelLine:'“I lit a candle for your deck. Then I decided to beat it anyway.”'},
         {id:'shrine2', name:'Gravekeeper Warden', theme:'grave', passive:{name:'Warden’s Oath', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:75, duelLine:'“The valley does not open for the impatient. Show me your patience.”'},
-        {id:'shrine3', name:'High Priestess Solenne', theme:'wind', passive:{name:'Sky Choir', type:'draw', value:1, desc:'Draw +1 at duel start.'}, rewardMoney:95, duelLine:'“The shrine has heard many champions. Let us hear what your story sounds like.”'}
+         {id:'shrine3', name:'Quarterfinal • Gravekeeper Warden', theme:'grave', passive:{name:'Warden’s Oath', type:'atk', value:220, desc:'+220 ATK.'}, rewardMoney:120, duelLine:'“The valley does not open for the impatient.”'},
+         {id:'shrine4', name:'Semifinal • High Priestess Solenne', theme:'wind', passive:{name:'Sky Choir', type:'draw', value:1, desc:'Draw +1 at duel start.'}, rewardMoney:175, duelLine:'“The shrine has heard many champions. Let us hear what your story sounds like.”'},
+         {id:'shrine5', name:'Championship Final • Keeper of the Seventh Bell', theme:'crown', passive:{name:'Sevenfold Ward', type:'shield', value:2, desc:'Starts with two damage shields.'}, rewardMoney:250, duelLine:'“Every round brought you closer. Now prove you can carry the title.”'}
       ]},
     champions:{id:'champions', name:'Champions Circuit', short:'CHAMPIONS CIRCUIT', entryChips:4, prizeChips:6, prizeMoney:650, item:'tauk', prizeCard:31,
-      desc:'The island’s toughest bracket. Entry costs Star Chips; the champion claims the Millennium Tauk and a Legendary card.',
+      desc:'Five elite rounds. Entry costs Star Chips; each stage raises the stakes and the champion claims the Millennium Tauk and a Legendary card.',
       rounds:[
         {id:'champ1', name:'Circuit Contender', theme:'dragon', passive:{name:'Dragon’s Roar', type:'atk', value:150, desc:'+150 ATK.'}, rewardMoney:85, duelLine:'“Every champion starts as a contender. Today I stop being one.”'},
         {id:'champ2', name:'Rare Hunter Ace', theme:'rare', passive:{name:'Hunter’s Edge', type:'energy', value:1, desc:'+1 energy each turn.'}, rewardMoney:100, duelLine:'“The circuit pays well. The shadow pays better. Let’s see which one you choose.”'},
-        {id:'champ3', name:'Grand Champion Orion', theme:'magic', passive:{name:'Crown Aura', type:'lp', value:600, desc:'+600 LP and +100 ATK.'}, rewardMoney:130, duelLine:'“I have held this title three years. Come and show me why you think you can hold it better.”'}
+         {id:'champ3', name:'Quarterfinal • Rare Hunter Ace', theme:'rare', passive:{name:'Hunter’s Edge', type:'energy', value:1, desc:'+1 energy each turn.'}, rewardMoney:160, duelLine:'“The circuit pays well. The shadow pays better.”'},
+         {id:'champ4', name:'Semifinal • Grand Champion Orion', theme:'magic', passive:{name:'Crown Aura', type:'lp', value:850, desc:'+850 LP and +100 ATK.'}, rewardMoney:230, duelLine:'“I have held this title three years. Show me why you can hold it better.”'},
+         {id:'champ5', name:'Championship Final • Kaiba Corporation Ace', theme:'dragon', passive:{name:'Blue-Eyes Ascendant', type:'atk', value:350, desc:'+350 ATK.'}, rewardMoney:320, duelLine:'“The world stage has no room for a lucky streak.”'}
+       ]},
+    virtual:{id:'virtual',name:'Virtual World Siege',short:'VIRTUAL WORLD',entryChips:3,prizeChips:5,prizeMoney:720,item:'ring',prizeCard:24,unlock:()=>!!state.story.virtualBreakout,
+      desc:'A five-round digital fortress gauntlet unlocked after the Siege. Yugi’s allies face the Big Five’s evolving simulation.',rounds:[
+        {id:'virtual1',name:'Open Qualifier • Data Scout',theme:'magic',passive:{name:'Packet Surge',type:'energy',value:1,desc:'+1 energy each turn.'},rewardMoney:90},
+        {id:'virtual2',name:'Round of 16 • Copy Duelist',theme:'rare',passive:{name:'Pattern Read',type:'draw',value:1,desc:'Draw +1 at duel start.'},rewardMoney:135},
+        {id:'virtual3',name:'Quarterfinal • Firewall Vanguard',theme:'warrior',passive:{name:'Firewall Plate',type:'shield',value:1,desc:'One starting shield.'},rewardMoney:190},
+        {id:'virtual4',name:'Semifinal • Big Five Executor',theme:'crown',passive:{name:'Boardroom Control',type:'lp',value:900,desc:'+900 LP.'},rewardMoney:260},
+        {id:'virtual5',name:'Championship Final • Firewall Sovereign',theme:'dragon',passive:{name:'Adaptive Logic',type:'atk',value:300,desc:'+300 ATK.'},rewardMoney:360}
+      ]},
+    grand:{id:'grand',name:'Grand Championship',short:'GRAND CHAMPIONSHIP',entryChips:5,prizeChips:6,prizeMoney:950,item:'eye',prizeCard:25,unlock:()=>!!state.story.breakShadowBarrier,
+      desc:'The post-Dragons international five-round championship at Crescent Harbor. Elite global decks, escalating prizes, and a trophy for the Harbor House.',rounds:[
+        {id:'grand1',name:'Open Qualifier • International Rookie',theme:'warrior',passive:{name:'Opening Bell',type:'lp',value:400,desc:'+400 LP.'},rewardMoney:120},
+        {id:'grand2',name:'Round of 16 • Circuit Champion',theme:'wind',passive:{name:'Gale Circuit',type:'energy',value:1,desc:'+1 energy each turn.'},rewardMoney:180},
+        {id:'grand3',name:'Quarterfinal • Vivian Wong',theme:'magic',passive:{name:'Dragon Circuit',type:'atk',value:250,desc:'+250 ATK.'},rewardMoney:250},
+        {id:'grand4',name:'Semifinal • Global Challenger',theme:'rare',passive:{name:'Pressure Read',type:'draw',value:1,desc:'Draw +1 at duel start.'},rewardMoney:330},
+        {id:'grand5',name:'Championship Final • Global Champion Kael',theme:'crown',passive:{name:'World Stage',type:'lp',value:1200,desc:'+1200 LP and +200 ATK.'},rewardMoney:450}
       ]}
   };
   const HOUSE_DEF = {
-    price:600, name:'Shared Harbor Cottage', x:1180, y:1020,
+    price:3500, name:'Harbor Cottage / Villa', x:1180, y:1020,
     upgrades:[
+      {id:'relics', name:'Relic Gallery', price:260, glyph:'✧', desc:'A secure alcove for the Millennium Items. Resting here restores duel spirit (+300 LP next duel) and reveals relic stories.'},
+      {id:'trophyShelf', name:'Card-Display Trophy Shelf', price:220, glyph:'♛', desc:'Frames cards and trophies from defeated Circuit rivals and champions.'},
+      {id:'overlook', name:'Coastal Overlook Bench', price:180, glyph:'☀', desc:'A sunset bench facing the sea. Unlocks the overlook proposal and wedding cutscene, and private evening conversations.'},
       {id:'library', name:'Harbor Library', price:260, glyph:'▤', desc:'A quiet room of books. Adds +10% coins to every duel victory.'},
       {id:'duelWing', name:'Duel Wing', price:320, glyph:'⚔', desc:'A private practice table. Ultima begins every duel turn with +1 energy.'},
       {id:'garden', name:'Lantern Garden', price:240, glyph:'✿', desc:'A lantern-lit garden. Shop gifts cost 15% less.'},
       {id:'familyRoom', name:'Family Room', price:300, glyph:'⌂', desc:'A warm room prepared in advance. Required before planning a family.'}
     ]
+  };
+  const ESTATE_TIERS = {
+    cliff:{id:'cliff',name:'Crescent Cliff Villa',price:1450,rooms:['rooftop','dock','vault']},
+    sovereign:{id:'sovereign',name:'Starfall Sovereign Estate',price:2800,rooms:['rooftop','dock','vault','greenhouse','workshop','lounge']}
+  };
+  const HOUSE_ROOM_DEFS = [
+    {id:'rooftop',name:'Private Rooftop Duel Arena',glyph:'⚔',price:620,desc:'An open-air cliffside arena with procedural holographic rings. Invite Yugi, Joey, Mai, or your partner for zero-risk practice duels.',duel:true},
+    {id:'dock',name:'Private Harbor Dock & Boat',glyph:'⚓',price:700,desc:'A timber pier and private cruiser for sunset dates, tournament trips, fishing, and a one-time hidden treasure find.',dock:true},
+    {id:'vault',name:'Vault & Secret Millennium Archive',glyph:'◈',price:780,desc:'A sealed stone chamber for forbidden cards and lore tablets. Requires progress in the Millennium Items questline.',vault:true,storyGate:true},
+    {id:'greenhouse',name:'Greenhouse & Moonlit Garden',glyph:'✿',price:680,desc:'Grow spirit herbs with your partner and craft single-use charms for tournament duels.',garden:true},
+    {id:'workshop',name:'Armory & Custom Workshop',glyph:'⛭',price:820,desc:'Display all 14 Duel Disks and 14 outfits. Upgrade your favorite Disk’s passive with Duel Coins.',workshop:true},
+    {id:'lounge',name:'Guest Lounge & Duelist Tavern Room',glyph:'♜',price:590,desc:'A fireplace, pool table, arcade cabinet, rumors, allies, and reactions shaped by Ultima’s remembered choices.',lounge:true}
+  ];
+  const DUEL_DISKS = [
+    {id:'crescentStandard',name:'Crescent Standard Disk',source:'Starter • already equipped',shape:'standard',primary:'#c5d5d6',accent:'#43d2c1',passive:{lp:100}},
+    {id:'battleCityClassic',name:'Battle City Classic Disk',source:'Found in the Crescent Harbor pier chest',shape:'wing',primary:'#b7c7d1',accent:'#73d8ed',passive:{atk:100}},
+    {id:'kaibaCorpPrototype',name:'KaibaCorp High-Tech Prototype',source:'Harbor Shop • 1,500 Duel Coins',shape:'sleek',primary:'#e3eef5',accent:'#34d9f1',price:1500,passive:{atk:150}},
+    {id:'academyRed',name:'Academy Red / Slifer Disk',source:'Found in the hidden cliffside chest',shape:'crimson',primary:'#aa293b',accent:'#ff6e59',passive:{atk:200}},
+    {id:'academyYellow',name:'Academy Yellow / Ra Disk',source:'Win an Open Qualifier round',shape:'gold',primary:'#d6aa3e',accent:'#ffeb87',passive:{coins:.05}},
+    {id:'academyBlue',name:'Academy Blue / Obelisk Disk',source:'Clear a Quarterfinal round',shape:'blue',primary:'#245bb0',accent:'#6bb5ff',passive:{shield:1}},
+    {id:'chaosShadow',name:'Chaos Shadow Disk',source:'Dark / ruthless choice remembered by NPCs',shape:'jagged',primary:'#241b38',accent:'#bf53ff',passive:{atk:250,energy:1}},
+    {id:'orichalcosSeal',name:'Orichalcos Seal Disk',source:'Waking the Dragons • break the Shadow Barrier',shape:'hex',primary:'#237b56',accent:'#79f6a8',passive:{shield:1}},
+    {id:'cyberneticPhoton',name:'Cybernetic Photon Disk',source:'Complete the Virtual World Siege',shape:'segments',primary:'#187cbb',accent:'#5cf3ff',passive:{energy:1}},
+    {id:'crimsonDragonWing',name:'Crimson Dragon Wing Disk',source:'Win the Grand Championship',shape:'dragon',primary:'#962b38',accent:'#ff9a48',passive:{atk:200,lp:100}},
+    {id:'darkMagicianArcane',name:'Dark Magician Arcane Disk',source:'Yugi friendship or Dark Magician Girl affinity 50+',shape:'rune',primary:'#57418c',accent:'#e2beff',passive:{draw:1}},
+    {id:'millenniumSovereign',name:'Millennium Sovereign Disk',source:'Complete the Seven Millennium Items questline',shape:'ancient',primary:'#b98d3e',accent:'#ffebad',passive:{lp:200,atk:100}},
+    {id:'partnerSoulbound',name:'Partner’s Soulbound Disk',source:'Marry a partner • matches her signature palette',shape:'heart',primary:'#dc758f',accent:'#ffd8e4',passive:{lp:200,draw:1},partnerPalette:true},
+    {id:'starfallEternalOmega',name:'Starfall Eternal Omega Disk',source:'Win the Starfall Legends Exhibition',shape:'prism',primary:'#74dbe0',accent:'#ffe68f',passive:{lp:200,atk:100,energy:1}}
+  ];
+  const OUTFIT_CATALOG = [
+    {id:'crescentInitiate',name:'Crescent Initiate Coat',source:'Starter • default',coat:'#275f68',trim:'#e5c777',style:'coat'},
+    {id:'harborCasual',name:'Harbor Casual Streetwear',source:'Harbor Shop • 800 Duel Coins',price:800,coat:'#35636d',trim:'#e8b965',style:'open'},
+    {id:'battleCityVest',name:'Battle City Sleeveless Vest',source:'Found in a Harbor alley chest',coat:'#21354b',trim:'#b8cbd7',style:'vest'},
+    {id:'academyRedBlazer',name:'Academy Red Blazer',source:'Harbor Shop • 1,200 Duel Coins',price:1200,coat:'#8d283c',trim:'#e4c878',style:'blazer'},
+    {id:'academyYellowBlazer',name:'Academy Yellow Blazer',source:'Win an Open Qualifier round',coat:'#bd9633',trim:'#fff0a0',style:'blazer'},
+    {id:'academyBlueCoat',name:'Academy Blue Obelisk Coat',source:'Clear a Semifinal round',coat:'#243d68',trim:'#dce8f1',style:'coat'},
+    {id:'harborChampionLongcoat',name:'Harbor City Champion Longcoat',source:'Win the Harbor City Finals',coat:'#d9e0df',trim:'#b5c3cb',style:'longcoat'},
+    {id:'virtualCyberArmor',name:'Virtual Cyber Armor',source:'Complete the Virtual World Siege',coat:'#182d3c',trim:'#47e7fa',style:'armor'},
+    {id:'dragonHunterLeather',name:'Dragon Hunter Leather Coat',source:'Complete Waking the Dragons',coat:'#592c32',trim:'#de634f',style:'scaled'},
+    {id:'shadowAbyssalCloak',name:'Shadow-Touched Abyssal Cloak',source:'Dark choice-memory milestones',coat:'#211b2d',trim:'#b65bea',style:'cloak'},
+    {id:'millenniumPriestRobes',name:'Millennium Priest Robes',source:'Complete the Seven Millennium Items questline',coat:'#eee6d2',trim:'#d3ad56',style:'robes'},
+    {id:'pharaohCeremonialRegalia',name:'Pharaoh’s Ceremonial Regalia',source:'Complete Dawn of the Duel',coat:'#594078',trim:'#e8c95c',style:'cape'},
+    {id:'harborWeddingTuxedo',name:'Harbor Wedding & Date Tuxedo',source:'Buy the Harbor House or marry',coat:'#20242b',trim:'#e6c775',style:'formal'},
+    {id:'starfallSovereignArmor',name:'Starfall Legend Sovereign Armor',source:'Post-Game Legends Exhibition or 6,000 Duel Coins',price:6000,coat:'#c2b675',trim:'#f7eece',style:'armor'}
+  ];
+  const villaReady = () => !!state.house.owned && ['relics','trophyShelf','overlook'].every(id => state.house.upgrades.includes(id));
+  const houseTrophies = () => {
+    const defs = [
+      ...Object.entries(TOURNAMENTS).filter(([,t]) => state.tournaments[t.id]?.champion).map(([id,t]) => ({id:`cup-${id}`, name:`${t.name} Trophy`, glyph:'♛', note:'Champion of the Starfall Circuit.'})),
+      ...Object.keys(state.won).filter(id => state.won[id] && npcById(id)).map(id => ({id:`rival-${id}`, name:`${npcById(id).name} Duel Plate`, glyph:'⚔', note:'Defeated rival on the harbor circuit.'}))
+    ];
+    return state.house.trophies.concat(defs.filter(d => !state.house.trophies.some(t => t.id === d.id)));
+  };
+  const WIFE_GREETINGS = {
+    mira: 'Mira sets her compass beside the tea. “The chart says we’re exactly where we chose to be. How was your morning, Ultima?”',
+    ivy: 'Ivy calls from the kitchen with a smile in her voice. “I saved the good cups for you. Don’t tell me you’ve been dueling again without eating.”',
+    mai: 'Mai leans against the doorframe, tossing a coin. “You’re home. Good. I was beginning to think the harbor had stolen you back.”',
+    tea: 'Tea has a fresh pot ready. “I kept this one warm for you. Tell me everything—even the parts where you almost lost.”',
+    serenity: 'Serenity greets you at the steps, steady and bright. “I practiced a little today. Want to sit for a while before the next round?”',
+    ishizu: 'Ishizu lifts her eyes from a worn tablet. “No vision told me you would return just now. It is good to see you with my own eyes.”',
+    whimsy: 'Whimsy drifts down from the rafters in a shower of warm ink. “Welcome home! I didn’t turn the whole house into a toon joke. Much.”',
+    necrova: 'Necrova keeps the silver lamp lit in the window. “The house is quiet, but not empty. I am glad you came back to it.”',
+    sienna: 'Sienna traces a fresh pencil line on the map table. “I added the lantern by our door. Come tell me what the road looked like today.”',
+    maren: 'Maren sets a cup beside your chair. “The watch can wait a moment. It is good to have someone come home to.”',
+    vesper: 'Vesper turns from the coastal window with a grin. “Wind’s favorable today. Stay a minute, then we’ll see what the circuit brings.”',
+    rebecca: 'Rebecca looks up from a careful ledger with a soft smile. “The numbers all balance today—mostly because you came home. Tea’s on the table.”',
+    vivian: 'Vivian sets aside her strategy notes. “No sabotage, no emergency meetings. Just us for a little while. I could get used to this.”',
+    darkMagicianGirl: 'Dark Magician Girl’s glow warms the room. “I made tea this time—no spell, just practice. Welcome home, Ultima.”'
+  };
+  const WIFE_CHEERS = {
+    mira: '“Look at you, Ultima! I knew you had that duel in you!”',
+    ivy: '“That play was pure shop-talk genius. I’m putting it in the ledger!”',
+    mai: '“Now that’s how you read a field. Don’t let the crowd go to your head.”',
+    tea: '“You did it! I knew you could—I never stopped believing!”',
+    serenity: '“That was amazing. I’m so glad I got to watch you play.”',
+    ishizu: '“The future shifted in your favor because you chose wisely.”',
+    whimsy: '“Encore! Though honestly, you had me at Turn 1.”',
+    necrova: '“Steady hands, steady heart. The valley could learn from that.”',
+    sienna: '“I’m drawing that winning play into the margin of my map.”',
+    maren: '“A clean, patient victory. The pines approve.”',
+    vesper: '“Now that was a duel worth the wind!”',
+    rebecca: '“The odds said that was close. You still made every number bend your way!”',
+    vivian: '“Clean play under pressure. That is how a championship is truly won.”',
+    darkMagicianGirl: '“Your heart led every turn—I could feel it in the cards!”'
+  };
+  const PARTNER_RELIC_PASSIVES = {
+    lp: {name:'Vow of the Harbor', type:'lp', value:300, desc:'Married partner grants +300 starting LP.'},
+    shield: {name:'Heart’s Ward', type:'shield', value:1, desc:'Married partner grants 1 starting damage shield.'},
+    draw: {name:'Shared Heart of the Cards', type:'draw', value:1, desc:'Married partner lets Ultima draw 1 extra card at duel start.'},
+    energy: {name:'Harbor Momentum', type:'energy', value:1, desc:'Married partner grants +1 energy every turn.'},
+    atk: {name:'Oath of the Duelist', type:'atk', value:150, desc:'Married partner grants +150 ATK to all monsters.'}
+  };
+  const HEROINE_PASSIVES = {
+    rebecca: {name:'Rebecca’s Firewall Ward', type:'shield', value:1, lp:200, desc:'Married partner grants 1 starting damage shield and +200 LP.'},
+    vivian: {name:'Vivian’s Dragon Circuit', type:'energy', value:1, atk:100, desc:'Married partner grants +1 energy every turn and +100 ATK.'},
+    darkMagicianGirl: {name:'Dark Magician Girl’s Arcane Spark', type:'draw', value:1, atk:150, desc:'Married partner grants 1 extra starting card and +150 ATK.'}
+  };
+  const wifePassive = () => {
+    const id = state.house.spouse;
+    if (!id) return null;
+    if (HEROINE_PASSIVES[id]) return HEROINE_PASSIVES[id];
+    const kind = ({mira:'shield', ivy:'energy', mai:'atk', tea:'lp', serenity:'lp', ishizu:'draw', whimsy:'draw', necrova:'shield', sienna:'draw', maren:'shield', vesper:'atk'})[id] || 'lp';
+    return {...PARTNER_RELIC_PASSIVES[kind], name:`${HEROINE_PROFILES.find(h=>h.id===id)?.name || 'Partner'}'s ${PARTNER_RELIC_PASSIVES[kind].name}`};
+  };
+  const spouseName = () => HEROINE_PROFILES.find(h => h.id === state.house.spouse)?.name || null;
+  const eveningGuestOptions = () => HEROINE_PROFILES.filter(h => (state.heroineBonds[h.id]?.affinity || 0) >= 30);
+  const EVENING_CONVERSATIONS = {
+    mira:'Mira spreads a hand-drawn coastline across the table. “I used to think home was somewhere you arrived. With you, it feels like somewhere we keep choosing.”',
+    ivy:'Ivy sets two cups down and laughs. “I spent years counting every coin. Tonight I’m counting the quiet moments instead. You’re bad for my ledger and good for my heart.”',
+    mai:'Mai watches the harbor lights, her voice softer than usual. “I don’t need anyone to fight my battles. I just... want you beside me when I choose which ones matter.”',
+    tea:'Tea curls her hands around a warm cup. “I used to think being brave meant never being scared. You make it easier to say when I am—and to stay anyway.”',
+    serenity:'Serenity smiles into the lamplight. “You never rush me. Some days I still need a slow step, and somehow you make that feel like the right pace for both of us.”',
+    ishizu:'Ishizu looks past the window to the dark water. “A vision can show a storm, but it cannot decide who stands beside you. That choice is mine, and I am glad it led here.”',
+    whimsy:'Whimsy dims her ink-glow until the room feels like an ordinary evening. “No audience, no trick, no performance. Just me, and you, and the sea. I could get used to this.”',
+    necrova:'Necrova sits where the lamp reaches the floor. “I kept watch over endings for so long. Tonight I am learning what it means to be expected at a beginning.”',
+    sienna:'Sienna shows Ultima a fresh pencil mark beside the cottage. “This is the first route I drew because I wanted to stay, not because I had to leave.”',
+    maren:'Maren rests her hands in her lap, unhurried. “For once I am not on duty. I am simply here, with you. I had forgotten how good ordinary company feels.”',
+    vesper:'Vesper leans toward the coastal breeze. “The wind can change in a heartbeat. I’m learning that some things don’t have to—not when we choose them every day.”',
+    rebecca:'Rebecca closes her ledger and meets Ultima’s eyes. “I spent so long trusting numbers because people were unpredictable. You are the first variable I’m glad I can’t calculate.”',
+    vivian:'Vivian sets two cups by the overlook rail. “I planned for every outcome except this one: an evening where nobody needs to be guarded. Stay a little longer.”',
+    darkMagicianGirl:'Dark Magician Girl sits beside Ultima, her glow soft as candlelight. “When I first manifested, I thought I had to be brave all the time. With you, I can just be here.”'
+  };
+  const PROPOSAL_CUTSCENES = {
+    mira:'The sunset lays gold across the coastal overlook. Mira turns from the water as Ultima takes out the Promise Ring. “Ultima... you charted every road back to me.” Her eyes shine. “Yes. I choose this harbor, and I choose you.”',
+    ivy:'The lantern by the bench flickers to life. Ivy covers her mouth, then laughs through the surprise. “You spent all those duel coins on a house, and still had one more promise for me? Yes. Yes, Ultima.”',
+    mai:'Mai holds the sea wind in her hair and looks at the ring for a long moment. “No price, no trick, no stage.” She takes his hand. “I’ll have you know this is the best gamble you ever made. Yes.”',
+    tea:'Tea’s eyes fill with tears before he even finishes speaking. “I hoped, but I didn’t want to presume.” She squeezes his hands. “Yes. Every ordinary morning with you is the prize.”',
+    serenity:'Serenity steps closer, steady and unhurried. “You asked me, instead of deciding for me. That is why I can say yes with all my heart.” The sun slips lower as their hands meet.',
+    ishizu:'Ishizu regards the Promise Ring as if reading a future written in gold. “No vision required this. We chose it.” She smiles. “Yes, Ultima. I will walk this life beside you.”',
+    whimsy:'Whimsy’s ink lights turn from rose to warm gold. “You promised me a stage where I could just be me... and now this?” She presses her forehead to his. “Yes. A thousand times yes.”',
+    necrova:'Necrova stands quietly in the sunset, her cloak moving in the salt air. “I have stood beside many endings. This is the first future I have chosen for myself. Yes.”',
+    sienna:'Sienna touches the ring, then the new line she drew toward the sea. “You made room for me in a map of your future. Yes—let’s draw the rest together.”',
+    maren:'Maren looks from the overlook to the lanterns of the cottage. “A watch shared is lighter than a watch borne alone. Yes, Ultima. I choose home with you.”',
+    vesper:'Vesper’s grin softens into something quieter. “I thought the best thing in the world was winning the Finals. Turns out it was someone waiting at the overlook. Yes.”',
+    rebecca:'Rebecca studies the Promise Ring as if checking a proof, then smiles. “Every calculation led here, and I still choose it freely. Yes, Ultima.”',
+    vivian:'Vivian looks past the championship banners to the sea. “I thought my sister’s legacy was the only thing worth protecting. Now I have a future of my own to choose. Yes.”',
+    darkMagicianGirl:'Dark Magician Girl’s eyes shine with unguarded wonder. “A real promise, not written by a spell? I choose you with my own heart. Yes!”'
+  };
+  const WEDDING_CUTSCENES = {
+    mira:'Ultima and Mira exchange vows at the coastal overlook with Yugi and the harbor friends watching. She laughs through her vows, slips the Promise Ring beside her wedding band, and whispers, “Every road home leads to you.”',
+    ivy:'Ivy closes the shop early for the first time in years. At the overlook she promises to keep one shelf in the cottage for whatever future they build together, and teases Ultima that the honeymoon is on the house.',
+    mai:'Mai stands tall in the sunset, holding Ultima’s hands without hesitation. “I’m still my own duelist,” she says with a smile. “I’m just choosing to share the table with you.”',
+    tea:'Tea’s vows are gentle and steady. She promises to keep the tea warm and the courage honest between them, while Yugi cheers loudest from the path above.',
+    serenity:'Serenity takes each vow at her own pace, and the harbor respects it. “Thank you for waiting for my yes,” she says, and the sunset seems to linger with her.',
+    ishizu:'Ishizu speaks her vows with the calm of someone who has read many possible futures and chosen this one freely. The relics at Ultima’s belt catch the last light like quiet witnesses.',
+    whimsy:'Warm ink-light curls around the overlook as Whimsy speaks her vows in her own clear voice. “No performance. No card. Just us, because we chose it.”',
+    necrova:'Beneath the rose-gold sky, Necrova’s voice is steady as stone. “I choose a beginning with you, freely, in this life and every choice after.”',
+    sienna:'Sienna marks the overlook on her map as the place two routes became one. “I promise to keep drawing with you,” she says, and kisses the Promise Ring before the vows.',
+    maren:'Maren lays down her watch lantern for one evening and takes Ultima’s hands. “I will share the vigil and the ordinary mornings, as equals.”',
+    vesper:'Vesper lifts her glass to the coastal wind. “Whatever bracket comes next, we play it together. That’s the only championship I want.”',
+    rebecca:'Rebecca signs the harbor ledger beside her wedding vows and laughs softly. “A record I never want corrected. I choose you, Ultima, in every chapter.”',
+    vivian:'Vivian promises to keep the championship banners for the whole harbor, not for her name alone. “We build a legacy together now—one choice at a time.”',
+    darkMagicianGirl:'Magical light curls around the overlook as Dark Magician Girl speaks her vows in her own voice. “No card, no summon, no command. Just me, choosing you.”'
   };
   const HOUSE_LINES = {
     mira: 'Mira has pinned a hand-drawn chart of the island over the mantel, with a tiny lantern in the corner marked “home.”',
@@ -775,6 +992,13 @@
     veteran:{name:'Veteran', desc:'Stronger decks, +15% opponent ATK, and harsher stakes.', oppLp:500, oppAtk:150, reward:.9, penalty:1.25},
     shadow:{name:'Shadow', desc:'Optimized opponents, high-risk penalties, and lower duel income.', oppLp:1000, oppAtk:300, reward:.75, penalty:1.5}
   };
+  // Progressive Arc 3–6 enemy scaling, Star Chip awards, and Duel Coin payouts.
+  const ARC_TIERS = {
+    3:{name:'Virtual World Siege', lp:500, atk:100, coinMult:1.25, chips:2, power:1},
+    4:{name:'Waking the Dragons', lp:900, atk:180, coinMult:1.4, chips:3, power:2},
+    5:{name:'Grand Championship', lp:1300, atk:250, coinMult:1.6, chips:4, power:3},
+    6:{name:'Dawn of the Duel', lp:1700, atk:320, coinMult:1.8, chips:5, power:4}
+  };
 
   // ---------------------------------------------------------------------------
   // State, save/load
@@ -791,7 +1015,13 @@
       archiveFound:false, lamplighterMet:false, lampsLit:0, regentConfronted:false, covenantDone:false,
       covenantChoice:null, epilogueDone:false,
       bookOfNames:false, witnessTide:false, witnessInk:false, witnessWatch:false, bookSealed:false,
-      morningAfter:false, bookChoice:null
+      morningAfter:false, bookChoice:null,
+      virtualSiegeBegins:false, virtualDuelists:false, bigFiveConspiracy:false, virtualBreakout:false,
+      dragonsAwaken:false, rescueFallenAllies:false, legendaryDragons:false, breakShadowBarrier:false,
+      grandChampionship:false, sabotagePlot:false, showcaseWithYugi:false,
+      millenniumMemoryWorld:false, shadowKingZorc:false, dawnOfTheDuel:false,
+      ringAndRodTest:false, scaleAndKeyTrial:false, eyeAndNecklace:false,
+      echoesWronged:false, unsealedRemnant:false, duelistLegacy:false
     },
     storyLog:[], storyTalks:{}, storyProgress:{},
     majorChoices:{}, morality:0, reputation:0,
@@ -800,8 +1030,11 @@
     pendingRecovery:null, recoveries:[], relicTalks:{},
     relationships:{mira:relation(), whimsy:relation(), necrova:relation()},
     heroineBonds:Object.fromEntries(HEROINE_PROFILES.map(h=>[h.id,freshHeroineBond()])),
-    inventory:{gifts:{}, ring:0}, house:{owned:false, upgrades:[]},
-    tournaments:{rookie:{wins:0,champion:false}, shrine:{wins:0,champion:false}, champions:{wins:0,champion:false}},
+    inventory:{gifts:{}, ring:0, promiseRing:false},
+    house:{owned:false, upgrades:[], estates:[], roomUnlocks:[], activeRoom:'rooftop', trophies:[], rested:false, spiritBonus:0, spouse:null, eveningGuests:[], proposalCutscene:false, weddingCutscene:false, weddingDate:null, dailyGreetings:{}, spouseMealReady:false, homeScenes:{}, reckoningPending:false, homeRedemptionActive:false, homeRedemptionProgress:0, homePeaceRestored:false, familyCrestSeen:false, maiSunsetUnlocked:false, dockTreasureClaimed:false, dockFishingTrips:0, boatDates:0, herbs:0, charms:0, cardShards:0, diskLevels:{}, favoriteDisk:'crescentStandard', equippedDisk:'crescentStandard', loungeGames:0, practiceRecord:{}, unlockedDisks:['crescentStandard'], unlockedOutfits:['crescentInitiate'], equippedOutfit:'crescentInitiate', companionStyle:'classic', companionOutfits:{yugi:'classic',wife:'classic'}, lounge:{companion:'yugi',poolWins:{},puzzleSolved:{},puzzleSelection:[],puzzleIndex:0,arcadeHighScore:0,arcadeScores:[]}},
+    crest:false, ngPlus:0, darkSurgeUses:0, soulChambers:{}, journalTab:'story', foilCards:[], sideQuestLog:{},
+    epilogue:{forgiven:{}, homeActivities:{}, dates:{}, mentorLesson:null, monument:false},
+    tournaments:{rookie:{wins:0,champion:false,roundsCleared:0,history:[]}, shrine:{wins:0,champion:false,roundsCleared:0,history:[]}, champions:{wins:0,champion:false,roundsCleared:0,history:[]},virtual:{wins:0,champion:false,roundsCleared:0,history:[]},grand:{wins:0,champion:false,roundsCleared:0,history:[]}},
     activeTournament:null, collectedMoney:0
   });
   const mergeDeep = (base, saved) => {
@@ -829,6 +1062,11 @@
   };
   const savedGame = loadGame();
   let state = savedGame || freshState();
+  const unlockPromiseRingIfEarned = () => {
+    const ready = HEROINE_PROFILES.some(h => (state.heroineBonds[h.id]?.affinity || 0) >= 100 && state.heroineBonds[h.id]?.questDone);
+    if (ready && villaReady() && !state.house.spouse) state.inventory.promiseRing = true;
+  };
+  unlockPromiseRingIfEarned();
   let hasSave = !!savedGame;
   let selectedDifficulty = savedGame ? savedGame.difficulty : 'standard';
   const save = () => {
@@ -867,7 +1105,7 @@
       r.affection >= 2 ? 'A date is available' : r.affection ? 'Growing closer' : 'Getting to know each other';
   };
   function openHeroineBond(id, note='') {
-    const h = heroineById(id), b = state.heroineBonds[id];
+    const h = heroineById(id), b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
     if (!h || !b) return;
     const thresholds = [15, 35, 55];
     const quest = b.questDone
@@ -883,27 +1121,30 @@
       <div class="romance-status"><span class="tag gold">AFFINITY ${b.affinity}/100</span><span class="tag teal">${b.scenes.length}/3 HEART-TO-HEARTS</span><span class="tag">PERSONAL QUEST ${b.questDone?'COMPLETE':'AVAILABLE'}</span></div>
       <div class="affinity-meter" role="progressbar" aria-label="${esc(h.name)} affinity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.affinity}"><span style="width:${b.affinity}%"></span></div>
       ${quest}<div class="action-list">${scenes}</div>
-      <p class="consent-note">Response choices: ${[['honest','Be honest'],['supportive','Offer support'],['protective','Offer protection, only if wanted']].map(([key,label])=>b.choices[key]?`<span class="tag teal">${label} • TRUST SHARED</span>`:`<button class="secondary-button" data-heroine-response="${id}" data-response="${key}">${label}</button>`).join(' ')} Each first response adds 5 affinity.</p>
+      <p class="consent-note">Response choices: ${[['honest','Be honest'],['supportive','Offer support'],['protective','Offer protection, only if wanted']].map(([key,label])=>b.choices[key]?`<span class="tag teal">${label} • TRUST SHARED</span>`:`<button class="secondary-button" data-heroine-response="${id}" data-response="${key}">${label}</button>`).join(' ')} Each first response adds 5 affinity. ${b.affinity>=100 && b.questDone ? villaReady() ? '<b style="color:var(--gold)">Promise Ring ready at the Harbor Villa overlook.</b>' : 'Finish upgrading the villa’s Relic Gallery, Trophy Shelf, and Overlook Bench to unlock the Promise Ring.' : ''}${state.house.spouse===id?' <b style="color:var(--rose)">Married • lives at the Harbor House.</b>':''}</p>
       <div class="modal-footer"><span class="footer-note">${esc(h.name.toUpperCase())} • AFFINITY ${b.affinity}/100 • SAVED WITH YOUR JOURNEY</span><button class="secondary-button" data-close>BACK TO HARBOR</button></div>`, 'wide romance-modal');
   }
   function resolveHeroineQuest(id) {
-    const h = heroineById(id), b = state.heroineBonds[id];
+    const h = heroineById(id), b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
     if (!h || !b || b.questDone) return;
     b.questDone = true; b.affinity = Math.min(100,b.affinity+20);
-    save(); openHeroineBond(id, `Quest complete: ${h.quest} ${h.name} thanks Ultima for supporting her choices instead of taking over.`);
+    save(); checkPromiseRing();
+    openHeroineBond(id, `Quest complete: ${h.quest} ${h.name} thanks Ultima for supporting her choices instead of taking over.`);
   }
   function resolveHeroineResponse(id,response) {
-    const b = state.heroineBonds[id];
+    const b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
     if (!b || !['honest','supportive','protective'].includes(response) || b.choices[response]) return;
     b.choices[response] = true; b.affinity = Math.min(100,b.affinity+5);
     const line = response==='honest' ? 'Ultima answers honestly and gives her room to answer in her own time.' : response==='supportive' ? 'Ultima offers support without making decisions for her.' : 'Ultima offers to protect her only on her terms, and accepts her answer.';
-    save(); openHeroineBond(id,line);
+    save(); checkPromiseRing();
+    openHeroineBond(id,line);
   }
   function resolveHeroineScene(id,index) {
     const h = heroineById(id), b = state.heroineBonds[id], i = Number(index);
     if (!h || !b || !Number.isInteger(i) || i<0 || i>2 || b.scenes.includes(i) || b.affinity < [15,35,55][i]) return;
     b.scenes.push(i); b.affinity = Math.min(100,b.affinity+15);
-    save(); openHeroineBond(id,`${h.name} shares a heart-to-heart with Ultima. ${h.scene[i]}`);
+    save(); checkPromiseRing();
+    openHeroineBond(id,`${h.name} shares a heart-to-heart with Ultima. ${h.scene[i]}`);
   }
   const ownedRelicCount = () => relicCount();
   // ---------------------------------------------------------------------------
@@ -2241,6 +2482,590 @@
     }
   };
 
+  // Spouse-tailored finale voices: travel, pre-battle vow, and harbor sunset.
+  const WIFE_FINALE_VOICE = {
+    travel:{
+      mira:'Mira folds her harbor chart into Ultima’s coat. “I charted a hundred routes, and the only one I want is the one that leads beside you—even into a memory world.”',
+      ivy:'Ivy locks the shop and slips a lucky charm into his pocket. “I’m coming with you. Somebody has to make sure you come back for the ledger.”',
+      mai:'Mai falls into step beside him, wind in her hair. “I’m not staying behind while you walk into a fortress or a shadow. I choose the road with you.”',
+      tea:'Téa takes his hand for one steady breath. “I know you’ll protect us, Ultima. Let me protect you back by being there when it gets hard.”',
+      serenity:'Serenity walks at his pace, calm and clear. “If this road asks you to carry more than one person can, remember I’m right here to share it.”',
+      ishizu:'Ishizu closes her tablet. “I have seen many futures with you absent from them. I am coming so I can witness this one with my own eyes.”',
+      whimsy:'Whimsy dims her glow to a warm steady light. “No stage, no audience—just me beside you when the world gets strange. Lead on.”',
+      necrova:'Necrova draws her cloak close. “I have kept watch at endings. Today I walk toward a beginning with you.”',
+      sienna:'Sienna marks a fresh line on her map. “I’m drawing this road ourselves. Wherever it ends, I want my hand in yours.”',
+      maren:'Maren sets down her watch lantern and takes his arm. “The vigil can wait. This is the path I choose to walk with you.”',
+      vesper:'Vesper smiles into the rising wind. “If the world is ending, I want to be in the front row beside you. Let’s go.”',
+      rebecca:'Rebecca closes her audit ledger. “The probability of surviving what comes next is much better with both of us in the room. I’m coming.”',
+      vivian:'Vivian sets her strategy notes aside. “I planned for every bracket except this one. Whatever the finale holds, we face it together.”',
+      darkMagicianGirl:'Dark Magician Girl’s glow brightens. “If a shadow wants to steal souls, it will have to get through both of us. I choose to stand with you.”'
+    },
+    vow:{
+      mira:'Mira presses her forehead to his. “Whatever name the darkness calls you, I will know the person who chose me. Come back to our table.”',
+      ivy:'Ivy squeezes his hand. “Win or lose, you still have a shop and a home waiting. Don’t trade yourself for one more victory.”',
+      mai:'Mai catches his gaze, unflinching. “Play the whole hand, Ultima—but don’t let the shadow play you. I’ll be right here when it ends.”',
+      tea:'Téa’s voice trembles only once. “Promise me you’ll come back to us as yourself. That is the only vow I need.”',
+      serenity:'Serenity smiles softly. “You don’t have to be fearless for me. You only have to come back, and tell me the truth afterward.”',
+      ishizu:'Ishizu lays her palm over his. “No vision binds your choice. I will hold you to the person you choose to be, not the power you carry.”',
+      whimsy:'Whimsy’s ink settles warm and still. “Even if the last card is dark, you are still you. I’ll say your name until you hear it.”',
+      necrova:'Necrova’s voice is steady as stone. “Return to the lamp at our window. I will keep it burning until you do.”',
+      sienna:'Sienna traces his palm once. “There is always another line on the map. Choose the one that brings you home to me.”',
+      maren:'Maren nods once. “Go with a steady heart. I will keep the harbor watch until you stand beside me again.”',
+      vesper:'Vesper grins, softer than usual. “The wind always turns. I’ll be waiting on the shore when it brings you back.”',
+      rebecca:'Rebecca meets his eyes without looking away. “No odds are worth losing you. Bring yourself back, and we will balance the rest together.”',
+      vivian:'Vivian’s composure softens. “You are not a strategy to be spent. Come back to me, whole and chosen.”',
+      darkMagicianGirl:'Dark Magician Girl holds his hand in a glow like sunrise. “Magic can protect a soul only when the soul wants to stay. I’ll remind you of that until the last turn.”'
+    },
+    sunset:{
+      mira:'Mira waits at the harbor rail with Yugi, watching the gold fade across the water. She slips her hand into Ultima’s. “Every road came back here. I’m so glad we chose each other.”',
+      ivy:'Ivy raises a cup beside Yugi and the harbor circle. “To the duelist who came home,” she says, then whispers, “and to the one who kept his heart.”',
+      mai:'Mai stands between Ultima and the railing, wind lifting her hair. “You made it,” she says with a small, fierce smile. “And you’re still you. That’s the real win.”',
+      tea:'Téa hugs Ultima with tears she does not bother hiding. “You kept your promise,” she says. “Yugi’s got his friend back, and I’ve got mine.”',
+      serenity:'Serenity rests a hand on Ultima’s shoulder beside Yugi. “I’m proud of you—not for the victory, but for the way you kept choosing kindness when it cost you.”',
+      ishizu:'Ishizu watches the sunset beside them. “No tablet foretold this exact evening,” she says. “I am glad we wrote it together.”',
+      whimsy:'Whimsy sits on the rail in a drift of warm ink-light. “Look at them all,” she murmurs. “No performance. Just friends, and home.”',
+      necrova:'Necrova stands quiet at the edge of the lantern light. “The valley is still, and you are here. That is enough,” she says, smiling.',
+      sienna:'Sienna draws one last line on her map at the harbor’s edge. “Home,” she says, and looks up at Ultima and Yugi beneath the fading sky.',
+      maren:'Maren sets her lantern down between them. “The watch is shared now,” she says. “It is a good evening to come home to.”',
+      vesper:'Vesper lifts her glass toward the harbor sunset. “Best championship I ever watched,” she says. “And I got to stand beside the winner.”',
+      rebecca:'Rebecca closes her ledger at the rail. “Final tally: you kept your soul, Yugi kept his friend, and I kept the person I love. That balances.”',
+      vivian:'Vivian watches the harbor lights come on beside Yugi. “No banners, no legacy to guard,” she says softly. “Just this. I could love this.”',
+      darkMagicianGirl:'Dark Magician Girl’s glow mingles with the last gold of sunset. “I was summoned from a card, but this moment is mine to keep,” she says, taking Ultima’s hand.'
+    }
+  };
+  const wifeFinaleVoice = kind => {
+    const id = state.house.spouse;
+    return id ? (WIFE_FINALE_VOICE[kind]?.[id] || '') : '';
+  };
+  const CROSSROADS_TITLE = 'MORAL CROSSROADS • EVERY OPTION CARRIES A COST';
+
+  Object.assign(STORY_EVENTS, {
+    // ---------------- ARC 3 • VIRTUAL WORLD SIEGE ----------------
+    virtualSiegeBegins: {
+      id:'virtualSiegeBegins', kicker:'ARC 3 • VIRTUAL WORLD SIEGE', glyph:'▣', location:'Crescent Harbor • Digital Fortress',
+      title:'The Firewall Closes', arcTier:3,
+      objective:'Stand with Yugi when the Big Five’s simulation seals Crescent Harbor, and choose how to protect Tea and Serenity.',
+      unlockText:'Complete the Book of Unkept Promises epilogue first.',
+      unlock:()=>!!state.story.morningAfter,
+      isDone:()=>!!state.story.virtualSiegeBegins,
+      complete:()=>{ state.story.virtualSiegeBegins = true; },
+      rewards:{coins:160, chips:2, reputation:1},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'A sky made of code',
+          text:`The harbor morning flickers once, like a card turned too quickly in the light. Then the gulls freeze mid-wing and the water turns to clean, silent geometry.\n\n“Ultima!” Yugi’s voice cuts through the stillness. He is already pulling the Puzzle free. “It’s the Big Five. They built a fortress around the island—some kind of simulation—and they locked Tea and Serenity in the inner wing.”`},
+        {speaker:'Rebecca Hawkins', glyph:'▣', title:'The analyst’s warning',
+          text:`Rebecca's tablet is the only thing still moving. “Their system feeds on duel energy. Every match inside the firewall gives it more of our memories to copy. If we slam the wrong gate, we seal Tea and Serenity in with the copies.”\n\nAcross the square, Tea's voice echoes from a sealed corridor: “Ultima! Don't let them make you choose between us and the tournament!”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Ultima', glyph:'✵', title:'Crossroads • the first gate',
+          crossroads:true,
+          text:`Two routes glow ahead. The safe route routes power away from the inner wing and buys time—but leaves the corporate archive untouched. The direct route cuts straight through the Big Five's main server, risking a backlash on Tea and Serenity if Ultima mistimes a single attack.`,
+          choices:[
+            {key:'shield', tone:'good', permanent:true, majorKey:'Virtual Firewall', label:'GOOD • DIVERT POWER TO THE INNER WING', quote:'“Tea and Serenity come first. The archive can wait.”',
+              detail:'Permanent choice: protect the trapped friends at the cost of 120 Duel Coins in emergency repairs and +2 Reputation.',
+              apply:()=>{ state.money = Math.max(0, state.money - 120); state.reputation += 2; state.morality += 1; },
+              reply:`Ultima throws his deck into the relief current. Tea and Serenity are pulled clear as the corridor dissolves behind them. The cost is immediate: 120 duel coins in burned-out harbor relays. Yugi grips his shoulder. “You could have gone straight for the server,” he says quietly. “You didn't. That's why I trust you.”`},
+            {key:'server', tone:'neutral', permanent:true, majorKey:'Virtual Firewall', label:'PRAGMATIC • CUT THE MAIN SERVER AND TRUST THE TIMING', quote:'“End the siege at its source. We move fast enough to keep them safe.”',
+              detail:'Permanent choice: damage the Big Five network immediately; Tea and Serenity take a scare, and Ultima gains 180 Duel Coins in salvaged circuit prizes but −1 Reputation.',
+              apply:()=>{ state.money += 180; state.reputation -= 1; },
+              reply:`The main server fractures in a shower of blue light. Tea and Serenity are shaken but alive when the dust clears. Rebecca stares at the salvaged credits in Ultima's hand. “Efficient,” she says. “I just wish you hadn't made them a variable in the equation.”`},
+            {key:'override', tone:'bad', permanent:true, majorKey:'Virtual Firewall', label:'DARK • SEIZE THE FIREWALL CODE FOR YOURSELF', quote:'“If they built a cage, I can own the keys.”',
+              detail:'Permanent choice: take control of the simulation’s master key. +250 Duel Coins and a forbidden card; −3 Reputation, −1 Morality, and Tea and Serenity are left in the inner wing until the next breach.',
+              apply:()=>{ state.money += 250; state.reputation -= 3; state.morality -= 1; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`Ultima copies the master key into his own deck before the firewall collapses. Tea's voice goes quiet on the other side of the glass. Yugi turns on him, and for the first time there is no warmth in his eyes. “That wasn't strategy, Ultima. That was leverage on people who trust you.”`}
+          ]}
+      ],
+      end:{title:'Inside the Digital Fortress', text:'The Big Five’s simulation has claimed Crescent Harbor. Tea and Serenity are still inside its geometry, and Ultima’s first crossroads has already been recorded in the Journal.'},
+      log:'Ultima entered the Big Five’s Virtual World Siege and chose how to answer the first firewall crossroads.'
+    },
+    virtualDuelists: {
+      id:'virtualDuelists', kicker:'ARC 3 • VIRTUAL WORLD SIEGE', glyph:'⚔', location:'The Data Causeway',
+      title:'Ghosts in the Circuit', arcTier:3,
+      objective:'Fight through the Big Five’s virtual duelists to reach the people trapped inside the fortress.',
+      unlockText:'Enter the Virtual World Siege first.',
+      unlock:()=>!!state.story.virtualSiegeBegins,
+      isDone:()=>!!state.story.virtualDuelists,
+      complete:()=>{ state.story.virtualDuelists = true; },
+      rewards:{coins:180, chips:2, card:24},
+      duel:{name:'Siege Vanguard', title:'Big Five Virtual Duelist', theme:'rare', passive:{name:'Packet Surge', type:'energy', value:1, desc:'Gains +1 energy every turn.'}},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'Fighting beside a friend',
+          text:`The causeway assembles itself out of card frames and half-remembered harbor streets. Virtual duelists step from the floor with the faces of people Ultima has beaten—except their eyes are empty, and every deck is tuned to exploit his habits.\n\n“Stay near me,” Yugi says, raising his own disk. “They're reading our patterns from the old matches. Let's give them something they've never seen.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Tea Gardner', glyph:'✧', title:'A voice through the static',
+          text:`“Ultima! Serenity's with me!” Tea's voice breaks through a wall of blue static. “They're offering to let us go if you forfeit the next bracket. Don't you dare—but don't get hurt either!”\n\nSerenity's steadier tone follows: “We can hold on. Make the choice you can live with, not the one that looks easiest.”`,
+          choices:[
+            {key:'hold', tone:'good', permanent:true, majorKey:'Causeway Sacrifice', label:'SACRIFICE THE BRACKET • KEEP THE WALL STANDING', quote:'“I forfeit the exhibition points rather than let the firewall collapse on them.”',
+              detail:'Permanent sacrifice: −60 Duel Coins in forfeited entry fees, +2 Reputation, and Tea and Serenity reach the safe node.',
+              apply:()=>{ state.money = Math.max(0,state.money-60); state.reputation += 2; state.morality += 1; },
+              reply:`Ultima folds his entry chip back across the table. The causeway holds. Tea and Serenity step onto the safe node together, and Yugi lets out a breath he had been holding. “You gave up a bracket for us,” Tea says. “I'll never forget it.”`},
+            {key:'force', tone:'bad', permanent:true, majorKey:'Causeway Sacrifice', label:'USE FORBIDDEN SHADOW POWER • BREAK THE WALL', quote:'“If they put innocents in the crossfire, I’ll use the dark to drag them out.”',
+              detail:'Permanent dark consequence: +220 Duel Coins and Sealed Apocrypha, −3 Reputation, −1 Morality. The rescued friends are shaken by what Ultima became for one turn.',
+              apply:()=>{ state.money += 220; state.reputation -= 3; state.morality -= 1; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`A card Ultima swore he would never play tears the wall open. Tea and Serenity are safe, but Tea does not cheer. She looks at the blackened edge of his sleeve and says, very softly, “Ultima... that wasn't a shadow trick. That was you choosing how far you'd go.”`}
+          ]},
+        {speaker:'Rebecca Hawkins', glyph:'▣', title:'The trail to the architects',
+          text:`“Their duelists are copies of real people,” Rebecca says, swiping through the code. “Every loss here is a real person's confidence fed into the Big Five's model. Beat this Vanguard and we get the archive coordinates.”`}
+      ],
+      end:{title:'The Causeway Broken', text:'Ultima and Yugi break the virtual vanguard. The Big Five’s corporate archive is now within reach, and the cost of the crossroads is remembered.'},
+      log:'Ultima fought the Virtual World Siege’s duelists alongside Yugi and made a costly choice to protect Tea and Serenity.'
+    },
+    bigFiveConspiracy: {
+      id:'bigFiveConspiracy', kicker:'ARC 3 • VIRTUAL WORLD SIEGE', glyph:'▤', location:'The Corporate Archive',
+      title:'The Men Behind the Firewall', arcTier:3,
+      objective:'Confront the Big Five’s director and expose the conspiracy that turned Crescent Harbor into a simulation.',
+      unlockText:'Break through the virtual duelists first.',
+      unlock:()=>!!state.story.virtualDuelists,
+      isDone:()=>!!state.story.bigFiveConspiracy,
+      complete:()=>{ state.story.bigFiveConspiracy = true; },
+      rewards:{coins:220, chips:2, card:36},
+      duel:{name:'Big Five Director', title:'Architect of the Siege', theme:'crown', passive:{name:'Boardroom Control', type:'lp', value:500, desc:'Starts with +500 LP.'}},
+      beats:[
+        {speaker:'Rebecca Hawkins', glyph:'▣', title:'Numbers with names',
+          text:`The archive is a glass room stacked with signed contracts. Rebecca pulls one free and reads the names aloud: shopkeepers, harbor duelists, children whose decks were copied without consent.\n\n“They didn't just build a tournament,” she says. “They monetized every promise anyone ever made on this island. I helped write the first model. I have to carry that.”\n\n${wifeFinaleVoice('vow')}`},
+        {speaker:'Big Five Director', glyph:'♛', title:'A polite threat',
+          text:`The Director does not rise. “Mr. Ultima, you are the first variable we could not predict. We offered safety through structure. You keep choosing people over systems, which is terribly expensive.” He lays a deck on the glass. “Duel me, and I will release the island. Or take the ledger and rule the firewall yourself.”`,
+          choices:[
+            {key:'expose', tone:'good', permanent:true, majorKey:'Big Five Ledger', label:'EXPOSE THE FULL LEDGER • NO SECRETS KEPT', quote:'“Every name goes back to its owner, including mine.”',
+              detail:'Permanent choice: publish the whole conspiracy. +2 Reputation, +1 Morality, −100 Duel Coins in legal costs; Rebecca trusts Ultima completely.',
+              apply:()=>{ state.money = Math.max(0,state.money-100); state.reputation += 2; state.morality += 1; },
+              reply:`Ultima transmits the entire ledger to every screen in the harbor. The Director's composure finally cracks. Rebecca takes a long breath and offers her hand. “You could have sold it,” she says. “You didn't. Thank you for letting the numbers tell the truth.”`},
+            {key:'bargain', tone:'neutral', permanent:true, majorKey:'Big Five Ledger', label:'TRADE THE NAMES FOR A CLEAN EXIT', quote:'“Release the island and I’ll bury the part that doesn’t concern me.”',
+              detail:'Permanent choice: secure the harbor’s release and +300 Duel Coins from a quiet settlement; −2 Reputation as the victims’ records remain sealed.',
+              apply:()=>{ state.money += 300; state.reputation -= 2; },
+              reply:`The firewall opens. The harbor is safe, and 300 duel coins land in Ultima's account with no receipt anyone will show him. Rebecca does not argue. She only copies the names she can before the files lock, and leaves the rest in the dark.`}
+          ]},
+        {speaker:'Yugi Muto', glyph:'♟', title:'The duel that decides the gate',
+          text:`The Director slides his deck forward. “Then let the old game decide who owns the keys.”\n\nYugi steps beside Ultima. “You take the first half,” he says. “I'll cover you when they try to rewrite the rules. Whatever you decide about that ledger, I'll stand by you—but I'll also ask you what kind of person you want to be when the screens go dark.”`}
+      ],
+      end:{title:'The Conspiracy Laid Bare', text:'The Big Five’s simulation is exposed and its director answered. Rebecca’s audit and Ultima’s choice are now permanent parts of the saga.'},
+      log:'Ultima confronted the Big Five Director, uncovered the corporate conspiracy, and chose what to do with the captured records.'
+    },
+    virtualBreakout: {
+      id:'virtualBreakout', kicker:'ARC 3 • VIRTUAL WORLD SIEGE', glyph:'✦', location:'The Firewall Core',
+      title:'Breaking the Signal', arcTier:3,
+      objective:'Shatter the last firewall and bring everyone home from the Virtual World Siege.',
+      unlockText:'Expose the Big Five conspiracy first.',
+      unlock:()=>!!state.story.bigFiveConspiracy,
+      isDone:()=>!!state.story.virtualBreakout,
+      complete:()=>{ state.story.virtualBreakout = true; },
+      rewards:{coins:260, chips:2, reputation:2, gift:'charm'},
+      duel:{name:'Firewall Sovereign', title:'The Last Gatekeeper', theme:'magic', passive:{name:'Adaptive Logic', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}},
+      beats:[
+        {speaker:'Serenity Wheeler', glyph:'♡', title:'The ones who waited',
+          text:`Serenity and Tea stand together at the core, both steady in the blue light. “We're not asking you to be invincible,” Serenity says. “We're asking you to come out with us. Whatever the last gate costs, don't pay more of yourself than you can carry home.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Ultima', glyph:'✵', title:'One last lock',
+          text:`The Firewall Sovereign draws a deck made of everyone's copied turns. Every card it plays is something Ultima has done before—including the choices he regrets.\n\n“It only knows who you were,” Yugi says. “Beat it with who you choose to be now.”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'Out of the screen',
+          text:`The last card falls. The harbor's sky returns in a rush of salt air and gull calls. Tea hugs Serenity first, then Yugi, then Ultima—holding on a moment longer than usual.\n\n“We're home,” Yugi says, smiling though his hands still shake. “And something else is waking under the water. I can feel it through the Puzzle.”`}
+      ],
+      end:{title:'Arc 3 Complete • Siege Broken', text:'Crescent Harbor is free of the Big Five’s simulation. Star Chip rewards and Duel Coin payouts scale into Arc 4 as ancient leviathans stir beneath the sea.'},
+      log:'Ultima shattered the final firewall and ended the Virtual World Siege alongside Yugi, Tea, Serenity, and Rebecca.'
+    },
+    // ---------------- ARC 4 • WAKING THE DRAGONS ----------------
+    dragonsAwaken: {
+      id:'dragonsAwaken', kicker:'ARC 4 • WAKING THE DRAGONS', glyph:'♨', location:'Crescent Harbor • Black Tide',
+      title:'The Cursed Dark Seal', arcTier:4,
+      objective:'Answer the awakening of ancient leviathans and investigate the cursed Dark Seal card stealing souls.',
+      unlockText:'End the Virtual World Siege first.',
+      unlock:()=>!!state.story.virtualBreakout,
+      isDone:()=>!!state.story.dragonsAwaken,
+      complete:()=>{ state.story.dragonsAwaken = true; },
+      rewards:{coins:240, chips:3, reputation:1},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'A seal under the sea',
+          text:`The tide draws back from Crescent Harbor without a sound. In the wet sand lies a black card edged in gold: the Dark Seal. Around it, three leviathan shadows rise, and the lanterns along the pier go out one by one.\n\n“Grandpa says that card was buried before the first game shop opened,” Yugi says. “It doesn't take lives. It takes the part of a person that still wants to play.”`},
+        {speaker:'Dark Magician Girl', glyph:'✩', title:'A spirit steps forward',
+          text:`A glow gathers beside Yugi's deck and takes the shape of a young spellcaster with bright eyes and a fearless smile.\n\n“I'm not just a card in your binder,” Dark Magician Girl says, looking straight at Ultima. “The seal is stealing souls—mine included, if I let it. I choose to fight beside you. Not because I was summoned. Because I want to.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Ishizu Ishtar', glyph:'☥', title:'A vision with a price',
+          text:`Ishizu holds a worn tablet against the wind. “I saw three ways this ends. In one, we break the seal and lose a relic to the sea. In another, we spare the seal and bargain with the leviathans. In the third, someone else pays the price while we pretend we didn't choose.”\n\nShe looks directly at Ultima. “Visions are warnings, not orders. Tell me which future you will own.”`}
+      ],
+      end:{title:'The Dark Seal Awakens', text:'The leviathans have surfaced and Dark Magician Girl has manifested as an independent ally. The next chapters determine what Ultima is willing to sacrifice.'},
+      log:'Ultima answered the awakening of the leviathans and met the manifested Dark Magician Girl beside Yugi and Ishizu.'
+    },
+    rescueFallenAllies: {
+      id:'rescueFallenAllies', kicker:'ARC 4 • WAKING THE DRAGONS', glyph:'⚔', location:'The Drowned Causeway',
+      title:'Souls Beneath the Seal', arcTier:4,
+      objective:'Rescue duelists whose souls were taken by the Dark Seal, and decide what to do with the cursed card.',
+      unlockText:'Witness the awakening of the leviathans first.',
+      unlock:()=>!!state.story.dragonsAwaken,
+      isDone:()=>!!state.story.rescueFallenAllies,
+      complete:()=>{ state.story.rescueFallenAllies = true; },
+      rewards:{coins:280, chips:3, card:30},
+      duel:{name:'Shadow Leviathan', title:'Beast of the Dark Seal', theme:'dragon', passive:{name:'Abyssal Hunger', type:'atk', value:200, desc:'All monsters gain +200 ATK.'}},
+      beats:[
+        {speaker:'Tea Gardner', glyph:'✧', title:'Names on the water',
+          text:`Faces appear in the black water: duelists who vanished from the docks, friends of shopkeepers, a child who once lost a match to Ultima at the pier. Their eyes are open, but they do not blink.\n\n“They're still in there,” Tea says, her voice tight. “Please, Ultima. Don't let the seal keep them.”\n\n${wifeFinaleVoice('vow')}`},
+        {speaker:'Ultima', glyph:'✵', title:'Moral Crossroads • the cursed card',
+          crossroads:true,
+          text:`The Shadow Leviathan coils around the Dark Seal. Ishizu's tablet shows the cost plainly: burning the seal frees every stolen soul, but the backlash will crack one of Ultima's Millennium relics and drain 200 Duel Coins in repairs. Keeping the seal intact gives Ultima a weapon against the coming shadow—and leaves the captured souls bound a little longer.`,
+          choices:[
+            {key:'burn', tone:'good', permanent:true, majorKey:'Dark Seal', label:'BURN THE DARK SEAL • FREE EVERY SOUL', quote:'“No victory is worth another person’s soul.”',
+              detail:'Permanent sacrifice: −200 Duel Coins in relic repairs, +2 Morality and +2 Reputation, and the Dark Seal is destroyed.',
+              apply:()=>{ state.money = Math.max(0,state.money-200); state.reputation += 2; state.morality += 2; },
+              reply:`Ultima drives the sealed card into the leviathan's heart. The water lights with a hundred returning faces. One of his relics dims for a day and 200 duel coins go to Sol's repair fund, but Tea takes his hand and says, “You gave up something real for strangers. That's who you are.”`},
+            {key:'keep', tone:'bad', permanent:true, majorKey:'Dark Seal', label:'KEEP THE DARK SEAL • USE ITS POWER FIRST', quote:'“I’ll free them when I know the thing that took them can’t rise again.”',
+              detail:'Permanent dark consequence: +350 Duel Coins and Sealed Apocrypha, −3 Reputation, −1 Morality; the rescued souls remain half-bound until the barrier falls.',
+              apply:()=>{ state.money += 350; state.reputation -= 3; state.morality -= 1; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`Ultima pockets the black card after the duel. The souls return, but dimly, as if standing behind glass. Ishizu does not plead. She only says, “Power taken in haste always writes a debt in someone else's hand.” Yugi goes quiet beside her.`}
+          ]},
+        {speaker:'Dark Magician Girl', glyph:'✩', title:'A spirit’s resolve',
+          text:`“I know what it is to be treated as something to be used,” Dark Magician Girl says. “Don't let the seal make you forget that people are not tools.” Her magic flares like dawn over the causeway.`}
+      ],
+      end:{title:'The Causeway Answered', text:'The fallen allies have been fought for, and Ultima’s choice regarding the Dark Seal is permanently recorded.'},
+      log:'Ultima battled the Shadow Leviathan to rescue souls stolen by the Dark Seal and chose whether to burn or keep the cursed card.'
+    },
+    legendaryDragons: {
+      id:'legendaryDragons', kicker:'ARC 4 • WAKING THE DRAGONS', glyph:'♛', location:'Star Shrine • Dragon Watch',
+      title:'The Legendary Dragons', arcTier:4,
+      objective:'Rally Yugi and the Legendary Dragons to break the leviathans’ hold before the shadow barrier rises.',
+      unlockText:'Answer the souls beneath the Dark Seal first.',
+      unlock:()=>!!state.story.rescueFallenAllies,
+      isDone:()=>!!state.story.legendaryDragons,
+      complete:()=>{ state.story.legendaryDragons = true; },
+      rewards:{coins:320, chips:3, reputation:1},
+      duel:{name:'Dark Seal Warden', title:'Keeper of the Abyssal Gate', theme:'tide', passive:{name:'Tidal Ward', type:'shield', value:1, desc:'Starts each duel with a damage shield.'}},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'Three dragons answer',
+          text:`At the Star Shrine, Yugi lays three legendary cards beside the seven relics. Blue-Eyes, Red-Eyes, and the ancient dragons of the tide answer with a light that turns the dark water silver.\n\n“They don't belong to me,” Yugi says. “They answer because we asked, not because we commanded. That's the difference between a duelist and a keeper of cages.”`},
+        {speaker:'Dark Magician Girl', glyph:'✩', title:'Beside the legendary ones',
+          text:`“I used to think I had to stand in someone's shadow to matter,” she says, stepping onto the shrine steps. “Today I stand beside them—and beside you—as myself.”\n\n${wifeFinaleVoice('vow')}`},
+        {speaker:'Ishizu Ishtar', glyph:'☥', title:'The barrier takes shape',
+          text:`“The gate is opening,” Ishizu says. “Beyond it is the shadow barrier that has held these beasts for centuries. If we break it carelessly, the sea will remember our names for the wrong reasons.”`}
+      ],
+      end:{title:'The Dragons Rise', text:'Yugi, Ultima, and the Legendary Dragons stand ready at the barrier. Arc 4’s final confrontation is open.'},
+      log:'Ultima rallied Yugi and the Legendary Dragons at the Star Shrine against the Dark Seal Warden.'
+    },
+    breakShadowBarrier: {
+      id:'breakShadowBarrier', kicker:'ARC 4 • WAKING THE DRAGONS', glyph:'✶', location:'Dark Ruins • Shadow Barrier',
+      title:'Break the Shadow Barrier', arcTier:4,
+      objective:'Defeat the barrier’s guardian and end the Waking the Dragons arc.',
+      unlockText:'Rally the Legendary Dragons first.',
+      unlock:()=>!!state.story.legendaryDragons,
+      isDone:()=>!!state.story.breakShadowBarrier,
+      complete:()=>{ state.story.breakShadowBarrier = true; },
+      rewards:{coins:360, chips:3, reputation:2, card:41},
+      duel:{name:'The Shadow Barrier', title:'Living Wall of the Abyss', theme:'crown', passive:{name:'Enduring Dark', type:'lp', value:700, desc:'Starts with +700 LP.'}},
+      beats:[
+        {speaker:'Ultima', glyph:'✵', title:'What the barrier remembers',
+          text:`The barrier is not a spell. It is a wall of every duel anyone ever played in fear and called “necessary.” It speaks in voices Ultima recognizes—including his own.\n\n“You have used the dark yourself,” it murmurs. “Why should the island trust the hand that held the seal?”`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'An answer from a friend',
+          text:`Yugi steps forward before Ultima can speak. “Because he put it down,” he says. “Because he keeps choosing to be someone we can look in the eye. That's not purity. That's friendship, and it's harder.”\n\nHe offers Ultima a fist bump. “Finish this with me?”`},
+        {speaker:'Starfall Isles', glyph:'✦', title:'The sea goes quiet',
+          text:`The last dragon cry splits the barrier. The leviathans sink back into deep water, and the harbor lanterns come on one by one. Far beyond the horizon, an unfamiliar fleet of championship banners appears on the tide—the international exhibition has arrived.`}
+      ],
+      end:{title:'Arc 4 Complete • The Barrier Broken', text:'The shadow barrier is broken and the souls are free. Crescent Harbor now prepares for the Grand Championship, with higher stakes and stronger opponents.'},
+      log:'Ultima broke the Shadow Barrier alongside Yugi and the Legendary Dragons, ending the Waking the Dragons arc.'
+    },
+    // ---------------- ARC 5 • GRAND CHAMPIONSHIP ----------------
+    grandChampionship: {
+      id:'grandChampionship', kicker:'ARC 5 • GRAND CHAMPIONSHIP', glyph:'♛', location:'Crescent Harbor • International Exhibition',
+      title:'The World Comes to Harbor', arcTier:5,
+      objective:'Compete in the international exhibition tournament in Crescent Harbor alongside Yugi against elite global duelists.',
+      unlockText:'Break the Shadow Barrier first.',
+      unlock:()=>!!state.story.breakShadowBarrier,
+      isDone:()=>!!state.story.grandChampionship,
+      complete:()=>{ state.story.grandChampionship = true; },
+      rewards:{coins:340, chips:4, reputation:1},
+      beats:[
+        {speaker:'Vivian Wong', glyph:'❖', title:'The exhibition table',
+          text:`Banners from a dozen countries snap above the harbor square. Vivian Wong checks the bracket with a steady hand and a shadow in her eyes.\n\n“My sister's name is on the founding plaque,” she says. “I spent years making sure nobody could tarnish it. Then somebody started moving matches off the official ledger. I need to know who.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'A showcase with old friends',
+          text:`Yugi grins at the crowd. “Remember when the biggest thing on this island was the Rookie Cup?” He taps his deck. “Now the whole world is watching Crescent Harbor. We play our game—the same one we played at that little table after Grandpa came home.”`},
+        {speaker:'Tournament Steward', glyph:'♜', title:'Higher stakes',
+          text:`“Elite decks, larger purses, and more Star Chips than any previous circuit,” the Steward announces. “But understand this: the exhibition has already drawn a saboteur. Every match is a test of character as much as cards.”`}
+      ],
+      end:{title:'The Grand Championship Opens', text:'The international exhibition is underway in Crescent Harbor. Star Chip rewards and Duel Coin payouts have scaled to Arc 5 levels.'},
+      log:'Ultima entered the international Grand Championship in Crescent Harbor alongside Yugi and Vivian Wong.'
+    },
+    sabotagePlot: {
+      id:'sabotagePlot', kicker:'ARC 5 • GRAND CHAMPIONSHIP', glyph:'☠', location:'Exhibition Service Tunnels',
+      title:'The Sabotage Plot', arcTier:5,
+      objective:'Uncover who is sabotaging the championship and choose between exposing the plot and protecting the harbor’s title.',
+      unlockText:'Open the Grand Championship first.',
+      unlock:()=>!!state.story.grandChampionship,
+      isDone:()=>!!state.story.sabotagePlot,
+      complete:()=>{ state.story.sabotagePlot = true; },
+      rewards:{coins:380, chips:4, card:25},
+      duel:{name:'The Saboteur', title:'Hired Hand of the Old Syndicate', theme:'rare', passive:{name:'Dirty Draw', type:'energy', value:1, desc:'Gains +1 energy every turn.'}},
+      beats:[
+        {speaker:'Vivian Wong', glyph:'❖', title:'A ledger with two columns',
+          text:`Vivian's notes show altered deck seals, bribed judges, and a memo naming the Harbor Oath as “an ideal target for destabilization.”\n\n“They want to prove that friendship makes duelists weak,” she says. “If I expose this publicly, my sister's name goes through the mud with theirs. If I stay quiet, they keep using the championship.”`},
+        {speaker:'Ultima', glyph:'✵', title:'Moral Crossroads • the public good',
+          crossroads:true,
+          text:`The saboteur is cornered with proof in hand. Vivian waits for Ultima's answer. Every path costs something: exposure costs her family's reputation and forfeits Ultima's showcase seed; silence buys a clean championship and a fat purse, but the syndicate walks away with its leverage intact.`,
+          choices:[
+            {key:'expose', tone:'good', permanent:true, majorKey:'Championship Sabotage', label:'EXPOSE EVERYTHING • FORFEIT THE SHOWCASE SEED', quote:'“A clean title isn’t worth a dirty harbor.”',
+              detail:'Permanent sacrifice: −150 Duel Coins in forfeited sponsorship, +2 Reputation, +1 Morality, and Vivian’s trust.',
+              apply:()=>{ state.money = Math.max(0,state.money-150); state.reputation += 2; state.morality += 1; },
+              reply:`Ultima hands the ledger to the Steward and steps down from the seeded bracket. The crowd boos, then falls quiet as the evidence appears on every screen. Vivian's family name takes a week of ugly headlines—and survives it. “You gave up your seat for the truth,” she says. “I won't forget that.”`},
+            {key:'silence', tone:'bad', permanent:true, majorKey:'Championship Sabotage', label:'BURY THE PROOF • KEEP THE TITLE AND THE PURSE', quote:'“One clean win buys us more leverage than a scandal.”',
+              detail:'Permanent dark consequence: +400 Duel Coins, −3 Reputation, −1 Morality; the syndicate keeps its hold over the exhibition.',
+              apply:()=>{ state.money += 400; state.reputation -= 3; state.morality -= 1; },
+              reply:`The papers print a tidy victory. Ultima's purse is generous. Vivian signs the settlement without looking at him, and Yugi asks the question that hangs in the air: “Was that the duelist you wanted them to remember?”`}
+          ]},
+        {speaker:'The Saboteur', glyph:'☠', title:'Cards under the table',
+          text:`“You think this is about cards?” the Saboteur spits. “It's about who gets to decide which friendships are worth protecting.” He draws a deck striped with old Rare Hunter marks. “Let's see what your friends think when you lose.”`}
+      ],
+      end:{title:'The Plot Uncovered', text:'The championship sabotage has been answered, and Ultima’s choice will shape how the harbor remembers the exhibition.'},
+      log:'Ultima uncovered the Grand Championship sabotage with Vivian Wong and chose truth or silence at a real cost.'
+    },
+    showcaseWithYugi: {
+      id:'showcaseWithYugi', kicker:'ARC 5 • GRAND CHAMPIONSHIP', glyph:'✦', location:'Harbor Arena • Final Showcase',
+      title:'Side by Side with Yugi', arcTier:5,
+      objective:'Face the elite global champion in the high-stakes showcase match beside Yugi and close the Grand Championship.',
+      unlockText:'Expose or bury the sabotage plot first.',
+      unlock:()=>!!state.story.sabotagePlot,
+      isDone:()=>!!state.story.showcaseWithYugi,
+      complete:()=>{ state.story.showcaseWithYugi = true; },
+      rewards:{coins:420, chips:4, reputation:2, gift:'charm'},
+      duel:{name:'Global Champion Kael', title:'Undefeated International Duelist', theme:'crown', passive:{name:'World Stage', type:'atk', value:250, desc:'All monsters gain +250 ATK.'}},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'One table, two friends',
+          text:`The arena is full. Kael's deck is flawless, ruthless, and tuned to punish every sentimental play.\n\n“They're waiting for us to make a mistake,” Yugi says, smiling at the noise. “Let's give them a match about trust instead.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Vivian Wong', glyph:'❖', title:'The championship belongs to everyone',
+          text:`Vivian watches from the rail with her notes finally closed. “Whatever happens in this match,” she says, “the exhibition is ours again—not the syndicate's, not my family's. Everyone's.”`},
+        {speaker:'Starfall Isles', glyph:'✵', title:'The last banner falls',
+          text:`When the final card settles, the harbor erupts—not for a trophy alone, but for the friends who stood through firewalls, leviathans, and sabotage. Yugi lifts Ultima's hand beside his own.\n\nThen the Puzzle warms between them. A doorway of golden light opens above the arena, and a much older voice speaks from inside it: “There is one memory left to walk, Yugi. The one where you learn my true name.”`}
+      ],
+      end:{title:'Arc 5 Complete • Grand Championship', text:'The international exhibition ends in Crescent Harbor. The Millennium Memory World now calls Yugi and Ultima into the final arc.'},
+      log:'Ultima dueled the Global Champion beside Yugi, closing the Grand Championship and opening the Millennium Memory World.'
+    },
+    // ---------------- ARC 6 • DAWN OF THE DUEL & CEREMONIAL BATTLE ----------------
+    millenniumMemoryWorld: {
+      id:'millenniumMemoryWorld', kicker:'ARC 6 • DAWN OF THE DUEL', glyph:'◈', location:'The Millennium Memory World',
+      title:'Where Yugi’s Name Was Written', arcTier:6,
+      objective:'Travel into the ancient Millennium Memory World with Yugi and help his spirit uncover his true name.',
+      unlockText:'Complete the Grand Championship showcase first.',
+      unlock:()=>!!state.story.showcaseWithYugi,
+      isDone:()=>!!state.story.millenniumMemoryWorld,
+      complete:()=>{ state.story.millenniumMemoryWorld = true; },
+      rewards:{coins:400, chips:5, reputation:2},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'A memory older than the harbor',
+          text:`The golden doorway opens onto a stone hall lit by seven ancient lamps. Yugi's steps echo twice—once for the boy, once for the spirit who has walked beside him for years.\n\n“I know I'm not just him anymore,” Yugi says quietly. “But I've never known what to call the part of me that remembers a name before Yugi Muto existed.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'The Nameless Pharaoh', glyph:'△', title:'The name behind the Puzzle',
+          text:`A figure in royal gold waits at the far end of the hall—not a stranger, and not quite separate from Yugi. “I guarded a name so long that I forgot it was meant to be shared,” the Pharaoh says. “Shadow King Zorc sealed it in the dark so that neither of us could choose who we became.”`},
+        {speaker:'Ultima', glyph:'✵', title:'A quiet vow before the last battle',
+          text:`Yugi looks at Ultima, steady for the first time in the whole journey. “Whatever my true name turns out to be, I'm still the friend who asked you for help at the harbor square.”\n\n${wifeFinaleVoice('vow')}\n\nBeyond the hall, a black crown rises from the floor. Zorc has come to keep the name buried forever.`}
+      ],
+      end:{title:'Inside the Memory World', text:'Yugi and Ultima stand before the sealed name and the Shadow King Zorc. The final confrontation awaits.'},
+      log:'Ultima entered the Millennium Memory World with Yugi and stood beside him as the Pharaoh’s sealed name was revealed.'
+    },
+    shadowKingZorc: {
+      id:'shadowKingZorc', kicker:'ARC 6 • DAWN OF THE DUEL', glyph:'☠', location:'The Sealed Name • Throne of Shadow',
+      title:'Shadow King Zorc', arcTier:6,
+      objective:'Battle Shadow King Zorc and decide what price Ultima will pay to free Yugi’s true name.',
+      unlockText:'Walk the Millennium Memory World first.',
+      unlock:()=>!!state.story.millenniumMemoryWorld,
+      isDone:()=>!!state.story.shadowKingZorc,
+      complete:()=>{ state.story.shadowKingZorc = true; },
+      rewards:{coins:480, chips:5, card:31},
+      duel:{name:'Shadow King Zorc', title:'The King Who Buried Names', theme:'crown', passive:{name:'Shadow Dominion', type:'lp', value:1000, desc:'Starts with +1000 LP and +200 ATK.'}},
+      beats:[
+        {speaker:'Shadow King Zorc', glyph:'☠', title:'A crown of stolen names',
+          text:`Zorc's voice is the sound of a thousand locked doors. “A name is a leash. Give me the boy's, and I will leave your little harbor breathing. Keep it, and I take the friend who walked beside you through every siege.”\n\nHis deck deals itself from the stone floor.`},
+        {speaker:'Ultima', glyph:'✵', title:'Moral Crossroads • the last dark offer',
+          crossroads:true,
+          text:`Zorc offers one final bargain: take the Power of the Seal into Ultima's own deck, win the duel effortlessly, and let Yugi's name stay hidden another day—or refuse the power and face Zorc with only the cards and the bond Ultima has earned. Refusing costs 250 Duel Coins in shattered relic casing when the shockwave hits, but keeps the harbor's trust.`,
+          choices:[
+            {key:'refuse', tone:'good', permanent:true, majorKey:'Zorc’s Bargain', label:'REFUSE THE SEAL • STAND WITH YUGI UNAIDED', quote:'“He is my friend. I don’t need dark power to prove it.”',
+              detail:'Permanent choice: −250 Duel Coins in relic repairs, +3 Reputation, +2 Morality, and Yugi’s name is freed.',
+              apply:()=>{ state.money = Math.max(0,state.money-250); state.reputation += 3; state.morality += 2; },
+              reply:`Ultima pushes the black card back across the stone. “Play the game,” he says. “We'll win it together.” The shockwave cracks the relic casing and costs 250 duel coins to repair, but Yugi's eyes shine through the dust. “You chose me over the easy answer,” he says. “That's the name I wanted to remember.”`},
+            {key:'accept', tone:'bad', permanent:true, majorKey:'Zorc’s Bargain', label:'TAKE THE POWER OF THE SEAL • WIN AT ANY COST', quote:'“If darkness is the only language it understands, I’ll speak it.”',
+              detail:'Permanent dark consequence: +600 Duel Coins and Sealed Apocrypha, −4 Reputation, −2 Morality. Yugi’s name is freed, but Yugi sees what Ultima became to win.',
+              apply:()=>{ state.money += 600; state.reputation -= 4; state.morality -= 2; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`Black power folds into Ultima's hand. Zorc falls in one turn, and the name is freed—but the hall is colder afterward. Yugi does not thank him. “I needed you beside me,” he says at last, “not above me with that thing in your deck.”`}
+          ]},
+        {speaker:'The Nameless Pharaoh', glyph:'△', title:'The name spoken aloud',
+          text:`Zorc's crown breaks. Light pours through the hall, and the ancient voice speaks its true name at last—not as a title to rule, but as a gift freely given to the boy who carried it.\n\nYugi's shoulders shake with relief. “So that's who I was,” he whispers. “And I still get to choose who I am now.”`}
+      ],
+      end:{title:'The Shadow King Falls', text:'Yugi’s true name is free. One final Ceremonial Duel remains between Yugi and the Pharaoh before the saga closes at the harbor sunset.'},
+      log:'Ultima faced Shadow King Zorc with Yugi and chose whether to refuse or take the Seal’s power.'
+    },
+    dawnOfTheDuel: {
+      id:'dawnOfTheDuel', kicker:'ARC 6 • DAWN OF THE DUEL', glyph:'✵', location:'Crescent Harbor • Sunset Overlook',
+      title:'Dawn of the Duel & Ceremonial Battle', arcTier:6,
+      objective:'Witness the final Ceremonial Duel between Yugi and the Pharaoh, and close the full saga at the harbor sunset.',
+      unlockText:'Defeat Shadow King Zorc first.',
+      unlock:()=>!!state.story.shadowKingZorc,
+      isDone:()=>!!state.story.dawnOfTheDuel,
+      complete:()=>{ state.story.dawnOfTheDuel = true; },
+      rewards:{coins:600, chips:5, reputation:3, crest:true},
+      duel:{name:'The Pharaoh’s Memory', title:'The Final Ceremonial Opponent', theme:'magic', passive:{name:'Eternal Heart', type:'draw', value:1, desc:'Draws 1 extra card at duel start.'}},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'One last duel, as equals',
+          text:`The Memory World folds back into Crescent Harbor's sunset. The entire harbor gathers at the overlook: Yugi, Grandpa, Tea, Mai, Joey, Tristan, Serenity, Ishizu, Rebecca, Vivian, Dark Magician Girl, and everyone Ultima has dueled or stood beside.\n\nYugi turns to the Pharaoh's glow and smiles. “One last Ceremonial Duel. Not to decide who owns the name. Just to say thank you.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'The Nameless Pharaoh', glyph:'△', title:'The vow before the first card',
+          text:`The Pharaoh lifts the Puzzle. “You asked me once what it means to be a friend,” he says to Ultima. “It means standing close enough to tell the truth when the dark offers an easier road. You did that, again and again.”\n\n${wifeFinaleVoice('vow')}`},
+        {speaker:'Ultima', glyph:'✵', title:'The final Ceremonial Duel',
+          text:`Yugi and the Pharaoh play the last duel of the saga with every card laid open and no shadow left between them. When the final monster falls, neither calls it a defeat. They simply clasp hands, the gold of the Puzzle warm between them.\n\n${wifeFinaleVoice('sunset')}`},
+        {speaker:'Yugi Muto', glyph:'♟', title:'Dawn of the Duel',
+          text:`The sun settles into the sea. Yugi raises a cup toward Ultima and the gathered harbor. “To the friend who never let me walk into the dark alone,” he says. “And to the next table, whatever road brings us there.”\n\nA gold-and-teal crest rises from the harbor lights and settles into Ultima's hand: the <b>True Duelist's Crest</b>, witness to every promise kept and every cost paid. The Journal now unlocks New Game+ and full Arc Replay while keeping every coin, card, home, marriage, and memory.`}
+      ],
+      end:{title:'The Full Saga Complete', text:'Arc 6 is complete. The True Duelist’s Crest is unlocked, along with New Game+ and the Arc Replay selector in the Journal.'},
+      log:'Ultima witnessed the final Ceremonial Duel between Yugi and the Pharaoh, closed the saga at the harbor sunset, and earned the True Duelist’s Crest.'
+    }
+  });
+
+  // ---------------- MILLENNIUM ITEMS DEEP QUESTLINE ----------------
+  Object.assign(STORY_EVENTS, {
+    ringAndRodTest: {
+      id:'ringAndRodTest', kicker:'MILLENNIUM ITEMS • THE RING & THE ROD', glyph:'◎', location:'Crescent Harbor • Shadow Possession',
+      title:'The Ring’s Whisper, the Rod’s Reach', arcTier:4,
+      objective:'Protect Yugi, Tea, Mai, Serenity, and your chosen partner from the Rod’s mind-control shadow and the Ring’s corrupting whisper.',
+      unlockText:'Break the Virtual World Siege first.',
+      unlock:()=>!!state.story.virtualBreakout,
+      isDone:()=>!!state.story.ringAndRodTest,
+      complete:()=>{ state.story.ringAndRodTest = true; },
+      rewards:{coins:340, chips:3, reputation:1},
+      duel:{name:'Rod’s Possessed Shadow', title:'Mind-Control Vessel of the Millennium Rod', theme:'grave', passive:{name:'Coiled Command', type:'energy', value:1, desc:'Gains +1 energy every turn.'}},
+      beats:[
+        {speaker:'Yugi Muto', glyph:'♟', title:'Friends behind glass',
+          text:`The Millennium Rod's shadow crawls along the harbor square and finds the people Ultima loves first. Tea, Mai, and Serenity stop mid-step, eyes blank, their duel disks turning toward Yugi.\n\nThe Millennium Ring laughs softly at Ultima's belt. “One command and they are yours to command, too. Or you could simply let me take the Rod's place.”\n\n${wifeFinaleVoice('vow')}`},
+        {speaker:'Mai Valentine', glyph:'♠', title:'A voice that is not hers',
+          crossroads:true,
+          text:`Mai's eyes clear for one terrible second. “Ultima... don't answer the Ring. Whatever it offers, don't let it decide who you are.”\n\nThe Rod offers three paths: break its vessel and risk the backlash on the possessed friends, seize the Ring's whisper to out-command it, or trap the shadow inside Ultima's own deck and carry the corruption quietly.`,
+          choices:[
+            {key:'shatter', tone:'good', permanent:true, majorKey:'Rod & Ring Trial', label:'SHATTER THE VESSEL • TAKE THE BACKLASH YOURSELF', quote:'“Nobody here is a pawn. Break it, and let the cost land on me.”',
+              detail:'Permanent sacrifice: −180 Duel Coins in ward repairs, +2 Reputation, +1 Morality; Tea, Mai, and Serenity wake fully free.',
+              apply:()=>{ state.money = Math.max(0,state.money-180); state.reputation += 2; state.morality += 1; },
+              reply:`Ultima drives the Rod's command back through his own relics. The backlash burns 180 duel coins in shattered wards, but Tea, Mai, and Serenity wake with their own wills intact. Mai grips his wrist. “You took the hit instead of using us. I'm not going to pretend I didn't see that.”`},
+            {key:'command', tone:'bad', permanent:true, majorKey:'Rod & Ring Trial', label:'LET THE RING OUT-COMMAND THE ROD', quote:'“If it wants a mind to bend, it can bend mine—not theirs.”',
+              detail:'Permanent dark consequence: +300 Duel Coins and Sealed Apocrypha, −3 Reputation, −1 Morality; the Ring’s whisper grows louder in Ultima’s deck.',
+              apply:()=>{ state.money += 300; state.reputation -= 3; state.morality -= 1; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`The Ring's shadow coils around the Rod and snaps it like a twig. The friends wake free—and Ultima hears the Ring's voice in every quiet moment afterward. Yugi steps between them. “You saved them,” he says, “and I'm frightened of what it cost you to enjoy it.”`},
+            {key:'contain', tone:'neutral', permanent:true, majorKey:'Rod & Ring Trial', label:'CONTAIN THE SHADOW INSIDE YOUR OWN DECK', quote:'“I’ll carry the corruption where no one else has to touch it.”',
+              detail:'Permanent choice: no coin gain, +1 Reputation; Ultima keeps the Rod’s sealed echo in his collection, and the Ring remembers his restraint.',
+              apply:()=>{ state.reputation += 1; },
+              reply:`Ultima seals the possession in a black sleeve and locks it away. His hands shake for a moment afterward, but Yugi does not flinch from him. “You didn't run from it,” Yugi says. “Just don't carry it forever without telling someone.”`}
+          ]},
+        {speaker:'Ishizu Ishtar', glyph:'☥', title:'The cost of a clean answer',
+          text:`Ishizu watches the last shadow dissolve. “The Ring never whispers lies about power,” she says. “It whispers true things about what people would do if no one stopped them. That is why it is dangerous.”`}
+      ],
+      end:{title:'Possession Answered', text:'The Rod’s mind-control shadow is broken. The Ring’s corrupting whisper remains a test of Ultima’s character across the later arcs.'},
+      log:'Ultima protected Yugi, Tea, Mai, Serenity, and his partner from the Rod’s possession and answered the Ring’s whisper.'
+    },
+    scaleAndKeyTrial: {
+      id:'scaleAndKeyTrial', kicker:'MILLENNIUM ITEMS • THE KEY & THE SCALE', glyph:'⚖', location:'Crescent Harbor • Inner Soul Chambers',
+      title:'Chambers of the Heart', arcTier:5,
+      objective:'Use the Millennium Key and Scale to enter troubled souls, uncover dark secrets, and choose between mercy, exposure, and manipulation.',
+      unlockText:'Answer the Rod and Ring trial first.',
+      unlock:()=>!!state.story.ringAndRodTest,
+      isDone:()=>!!state.story.scaleAndKeyTrial,
+      complete:()=>{ state.story.scaleAndKeyTrial = true; },
+      rewards:{coins:380, chips:4, reputation:2},
+      duel:{name:'The Weighed Heart', title:'Guardian of the Inner Chamber', theme:'crown', passive:{name:'Measured Burden', type:'shield', value:1, desc:'Starts each duel with a damage shield.'}},
+      beats:[
+        {speaker:'Sol', glyph:'♜', title:'A door no one knows is there',
+          text:`The Millennium Key turns in a door that has no frame until it opens. Inside, the Millennium Scale hangs above a quiet room where old grief stands in the shape of a person.\n\n“Most duelists use the Key to take what is locked away,” Sol says. “You're asking whether someone should be let in at all. That's a heavier thing.”`},
+        {speaker:'Ultima', glyph:'⚖', title:'Moral Crossroads • mercy, exposure, or leverage',
+          crossroads:true,
+          text:`The Scale shows three troubled hearts: a Rare Hunter who kept a stolen card to feed a sibling, a watchman who once let a friend drown rather than risk the lamp, and a champion who threw a match to protect her family name. Each secret can be met with mercy, exposed to the harbor, or held as leverage.`,
+          choices:[
+            {key:'mercy', tone:'good', permanent:true, majorKey:'Soul Chamber Verdict', label:'MERCY • RETURN WHAT WAS STOLEN AND LET THEM KEEP THEIR DIGNITY', quote:'“The Scale weighs what a person chooses next, not only what they once did.”',
+              detail:'Permanent choice: −150 Duel Coins in quiet restitution, +3 Reputation, +2 Morality; the harbor trusts Ultima with its locked doors.',
+              apply:()=>{ state.money = Math.max(0,state.money-150); state.reputation += 3; state.morality += 2; },
+              reply:`Ultima pays the restitution himself and leaves each name unspoken. Sol lowers the Scale. “Mercy without forgetting,” he says. “That's the only kind I've ever trusted.”`},
+            {key:'expose', tone:'neutral', permanent:true, majorKey:'Soul Chamber Verdict', label:'EXPOSURE • LET THE HARBOR WEIGH THE TRUTH', quote:'“They made choices in the dark. The people they hurt deserve the light.”',
+              detail:'Permanent choice: +1 Reputation, +1 Morality, +120 Duel Coins from the restored Circuit fund; three lives become harbor gossip.',
+              apply:()=>{ state.reputation += 1; state.morality += 1; state.money += 120; },
+              reply:`The names are read aloud at the square. Some find peace in the truth; others cannot meet anyone's eyes for a week. The Scale rests level, neither approving nor condemning.`},
+            {key:'leverage', tone:'bad', permanent:true, majorKey:'Soul Chamber Verdict', label:'MANIPULATION • KEEP THE SECRETS AS KEYS', quote:'“Everyone has a door. Knowing where the locks are is power.”',
+              detail:'Permanent dark consequence: +450 Duel Coins, −4 Reputation, −2 Morality; three neighbors now do Ultima’s bidding out of fear.',
+              apply:()=>{ state.money += 450; state.reputation -= 4; state.morality -= 2; },
+              reply:`Ultima closes the Key and pockets the knowledge. The coins are real. So is the silence that follows him through the square—and the way people stop finishing sentences when Yugi walks beside him.`}
+          ]},
+        {speaker:'Ishizu Ishtar', glyph:'☥', title:'What the Necklace foresaw',
+          text:`Ishizu's Necklace glows cold against her throat. “I saw this chamber in a vision years ago,” she says. “I saw you standing at the Scale with coins in one hand and a friend's secret in the other. I dreaded which hand you would choose.”\n\n${wifeFinaleVoice('vow')}`}
+      ],
+      end:{title:'The Hearts Weighed', text:'The Millennium Key and Scale have opened the inner chambers. Individual soul-chamber investigations remain available in the Millennium Relics tracker.'},
+      log:'Ultima entered the inner soul chambers with the Millennium Key and Scale and chose mercy, exposure, or manipulation.'
+    },
+    eyeAndNecklace: {
+      id:'eyeAndNecklace', kicker:'MILLENNIUM ITEMS • THE EYE & THE NECKLACE', glyph:'◉', location:'Crescent Harbor • Lantern Overlook',
+      title:'What the Eye Reads, What the Necklace Mourns', arcTier:6,
+      objective:'Face the Millennium Eye reading Ultima’s hidden doubts and Ishizu’s Necklace foreseeing tragedy, and choose what to share with your partner.',
+      unlockText:'Weigh the inner chambers first.',
+      unlock:()=>!!state.story.scaleAndKeyTrial,
+      isDone:()=>!!state.story.eyeAndNecklace,
+      complete:()=>{ state.story.eyeAndNecklace = true; },
+      rewards:{coins:420, chips:5, reputation:2, gift:'charm'},
+      beats:[
+        {speaker:'Pegasus Crawford', glyph:'◉', title:'The doubt beneath the deck',
+          text:`Pegasus lifts the Millennium Eye and does not even pretend to use it gently. “You think friendship means you are never tempted to take the easy, cruel road,” he says softly. “I see the doubt. It has been there since the first bargain at the square. That doubt is not a flaw, Ultima. It is the only thing that has kept you honest.”`},
+        {speaker:'Ishizu Ishtar', glyph:'☥', title:'A tragedy not yet written',
+          text:`The Millennium Necklace dims as Ishizu turns from the overlook. “It showed me an evening where you stood alone at the harbor rail with a shadow in your hand and no one willing to call your name,” she says. “Foresight is a warning, not a sentence. You are still free to reach for someone.”\n\n${wifeFinaleVoice('travel')}`},
+        {speaker:'Ultima', glyph:'◉', title:'Crossroads • the hidden doubt',
+          crossroads:true,
+          text:`The Eye has read what Ultima has never said aloud: that some part of him still wonders whether power would have been easier than patience. The Necklace shows how that silence could end. He can share the doubt with his partner and Yugi, bury it behind a cleaner story, or turn it into a weapon against the relics themselves.`,
+          choices:[
+            {key:'share', tone:'good', permanent:true, majorKey:'Eye & Necklace', label:'SHARE THE DOUBT • LET YOUR PARTNER HOLD IT WITH YOU', quote:'“I’m not spotless. That’s why I need you beside me.”',
+              detail:'Permanent choice: +2 Reputation, +2 Morality, +10 Affinity for every trusted heroine; the foreseen tragedy bends away.',
+              apply:()=>{ state.reputation += 2; state.morality += 2; for (const h of HEROINE_PROFILES) if (state.heroineBonds[h.id]) state.heroineBonds[h.id].affinity = Math.min(100, state.heroineBonds[h.id].affinity + 10); },
+              reply:`Ultima says the hard thing aloud at the overlook. Yugi listens without flinching, and whoever waits beside him takes his hand. “That's the person I chose,” she says. “Not the spotless one—the honest one.” The Necklace's dark future fades like mist off the water.`},
+            {key:'hide', tone:'bad', permanent:true, majorKey:'Eye & Necklace', label:'DENY IT • TELL THEM THE EYE LIED', quote:'“Some things are better left behind a closed door.”',
+              detail:'Permanent dark consequence: +250 Duel Coins, −2 Reputation, −1 Morality; trusted heroines sense the distance and lose 8 Affinity.',
+              apply:()=>{ state.money += 250; state.reputation -= 2; state.morality -= 1; for (const h of HEROINE_PROFILES) if (state.heroineBonds[h.id]) state.heroineBonds[h.id].affinity = Math.max(0, state.heroineBonds[h.id].affinity - 8); },
+              reply:`Ultima gives them a cleaner story. Pegasus says nothing; he simply covers the Eye. Yugi notices the closed expression and does not push. At home, the person who loves him hears the lie in the way he sets down his cup.`},
+            {key:'weapon', tone:'bad', permanent:true, majorKey:'Eye & Necklace', label:'TURN THE DOUBT INTO LEVERAGE OVER THE RELICS', quote:'“If they can read me, I can make them pay for what they see.”',
+              detail:'Permanent dark consequence: +400 Duel Coins and Sealed Apocrypha, −4 Reputation, −2 Morality; the relics grow cold toward Ultima.',
+              apply:()=>{ state.money += 400; state.reputation -= 4; state.morality -= 2; if (!state.cards.includes(38)) state.cards.push(38); },
+              reply:`Ultima twists his own doubt into a blade and presses it against the seven relics. The gold dims. Ishizu's Necklace turns to black glass. “You have learned to wound the things that warned you,” she says, and the harbor feels colder that evening.`}
+          ]}
+      ],
+      end:{title:'The Eye & the Necklace Answered', text:'Ultima has faced the doubts the Millennium Eye reads and the tragedy the Necklace foresees. The memory is recorded in every character dossier.'},
+      log:'Ultima answered the Millennium Eye’s reading of his hidden doubts and Ishizu’s Necklace vision beside his partner and Yugi.'
+    }
+  });
+
+  // ---------------- POST-GAME • THE ISLES REMEMBER ----------------
+  Object.assign(STORY_EVENTS, {
+    echoesWronged: {
+      id:'echoesWronged', kicker:'POST-GAME • THE ISLES REMEMBER', glyph:'↺', location:'Crescent Harbor • Old Duelists’ Walk',
+      title:'Echoes of the Wronged', objective:'Return to people affected by Ultima’s harsher choices. Offer heartfelt amends or hear their resentment without asking them to forgive.',
+      unlockText:'Complete Dawn of the Duel & the Ceremonial Battle.', unlock:()=>!!state.story.dawnOfTheDuel,
+      isDone:()=>!!state.story.echoesWronged, complete:()=>{ state.story.echoesWronged = true; }, rewards:{coins:160,reputation:1},
+      beats:[
+        {speaker:'Yugi Muto',glyph:'♟',title:'Names that stayed with them',text:`The harbor has quieted after the final duel, but not every old hurt disappeared with the banners. Yugi brings Ultima a short list of people whose lives were touched by his permanent choices. “You don’t owe anyone a perfect apology,” he says. “You owe them the truth, and the space to answer honestly.”`},
+        {speaker:'Ultima',glyph:'✵',title:'Choose how to face the memory',crossroads:true,text:`The memory log carries specific choices Ultima made. ${Object.entries(state.majorChoices||{}).some(([k,v])=>v==='bad')?'Among them are bargains that put coin or power ahead of someone else.':'Even choices made with good intentions left consequences and people who remember them.'} Ultima can make amends without demanding forgiveness, or meet the resentment directly and let the other person keep their anger.`,choices:[
+          {key:'amends',tone:'good',permanent:true,majorKey:'Echoes of the Wronged',label:'MAKE AMENDS • OFFER REPAIR WITHOUT ASKING FOR FORGIVENESS',quote:'“I remember what I chose. I’m sorry for the harm, and I’ll make it right whether or not you forgive me.”',detail:'Permanent choice: affected memory entries are marked “amends offered”; +2 Reputation and −100 Duel Coins in restitution.',apply:()=>{state.reputation+=2;state.money=Math.max(0,state.money-100);state.epilogue.amendsOffered=true;for(const [key,value] of Object.entries(state.majorChoices||{}))if(value==='bad')state.epilogue.forgiven[key]=true;},reply:`Ultima names the choices plainly and offers restitution without excuses. Some people accept the repair; others still need time. The Journal marks those entries as “amends offered”—the harm is remembered, but the door to forgiveness is no longer closed.`},
+          {key:'resentment',tone:'neutral',permanent:true,majorKey:'Echoes of the Wronged',label:'HEAR THE RESENTMENT • DO NOT DEFEND YOURSELF',quote:'“You don’t have to make this easier for me.”',detail:'Permanent choice: resentment remains honestly recorded; no reputation change, and no one is pressured to reconcile.',apply:()=>{state.epilogue.heardResentment=true;},reply:`Ultima listens through the whole answer without correcting a word. The person leaves still angry, but no longer unheard. Yugi nods. “That’s not closure,” he says. “It’s a start you didn’t get to control.”`}
+        ]},
+        {speaker:'Crescent Harbor',glyph:'✧',title:'A memory is not a verdict',text:`A few people accept the restitution. Others keep their distance. Their dossier entries now distinguish between harm, amends offered, and forgiveness freely given. No one’s memory is rewritten on Ultima’s behalf.`}
+      ],end:{title:'The Echoes Answered',text:'Ultima has returned to the people affected by his choices. Amends do not erase consequences; any forgiveness remains the other person’s choice.'},log:'Ultima revisited people affected by his choices and offered repair or listened to their resentment.'
+    },
+    unsealedRemnant: {
+      id:'unsealedRemnant', kicker:'POST-GAME • THE ISLES REMEMBER', glyph:'◈', location:'Crescent Harbor • Abandoned Relic Vault',
+      title:'The Unsealed Remnant', objective:'Join Yugi and Ishizu to stop a collector building a counterfeit Millennium Relic from stolen memories.',
+      unlockText:'Complete Dawn of the Duel & the Ceremonial Battle.', unlock:()=>!!state.story.dawnOfTheDuel,
+      isDone:()=>!!state.story.unsealedRemnant, complete:()=>{ state.story.unsealedRemnant = true; }, rewards:{coins:420,chips:2,reputation:2},
+      duel:{name:'The Remnant Collector',title:'Counterfeit Relic Duelist',theme:'crown',passive:{name:'False Millennium Aura',type:'energy',value:1,desc:'Gains +1 energy every turn.'}},
+      beats:[
+        {speaker:'Ishizu Ishtar',glyph:'☥',title:'A false relic with real victims',text:`Ishizu’s Necklace shivers over a map of the old vault. “Someone is stitching copied memories into a counterfeit Millennium Item. It cannot command a soul, but the people whose memories were stolen are waking with pieces missing.” Yugi’s jaw tightens. “Then we bring them back—and we don’t let the collector become another person we only call a monster.”`},
+        {speaker:'Yugi Muto',glyph:'♟',title:'The collector’s offer',text:`The collector is frightened, not defiant. They claim the counterfeit can restore a lost sibling’s memory, and offer to surrender it if Ultima promises secrecy. Ishizu warns the stolen fragments are already destabilizing. The chosen partner stands with Ultima, but the decision is his.`},
+        {speaker:'Ultima',glyph:'◈',title:'Moral Crossroads • the remnant',crossroads:true,text:`Ultima can preserve the fragile memory-copy long enough to return each stolen fragment, destroy the counterfeit immediately and risk losing the sibling’s last remaining memory, or seize the relic for himself and use its power to force the collector to cooperate.`,choices:[
+          {key:'restore',tone:'good',permanent:true,majorKey:'Unsealed Remnant',label:'RESTORE THE FRAGMENTS • TAKE THE SLOWER, SAFER WAY',quote:'“No one’s memories belong to us—not even for a good reason.”',detail:'Permanent choice: +2 Reputation and +1 Morality; Yugi and Ishizu help rebuild the stolen memories one by one.',apply:()=>{state.reputation+=2;state.morality+=1;state.epilogue.remnantChoice='restore';},reply:`Ultima refuses the collector’s shortcut. Ishizu stabilizes the fragments while Yugi speaks each person’s name back to them. The sibling’s memory returns imperfectly—some details are gone—but it is theirs again.`},
+          {key:'destroy',tone:'neutral',permanent:true,majorKey:'Unsealed Remnant',label:'DESTROY IT NOW • STOP FURTHER HARM',quote:'“I won’t gamble with another person’s mind.”',detail:'Permanent choice: the counterfeit is destroyed; the sibling loses a final memory, but no more fragments are taken.',apply:()=>{state.epilogue.remnantChoice='destroy';state.reputation+=1;},reply:`The counterfeit breaks. The stolen fragments stop spreading, but the sibling’s last memory of a shared childhood summer fades with it. Yugi looks stricken. “You made the safest choice for everyone else,” he says. “That doesn’t make this one painless.”`},
+          {key:'seize',tone:'bad',permanent:true,majorKey:'Unsealed Remnant',label:'SEIZE THE COUNTERFEIT • FORCE THE COLLECTOR TO COOPERATE',quote:'“I’ll use the relic against the person who made it.”',detail:'Permanent dark consequence: +300 Duel Coins, −3 Reputation, −1 Morality; every witness remembers Ultima taking control.',apply:()=>{state.money+=300;state.reputation-=3;state.morality-=1;state.epilogue.remnantChoice='seize';},reply:`Ultima takes the counterfeit and compels the collector to work. The fragments return, but the method leaves the room silent. Yugi says, “We stopped a theft by making another person afraid of us. Don’t tell yourself those are the same thing.”`}
+        ]},
+        {speaker:'Yugi Muto',glyph:'♟',title:'Tag-team • one field, shared trust',text:`Yugi joins Ultima for the vault’s final tag-team story duel. They call turns aloud and cover each other’s weak points; the remnant collector answers with a counterfeit relic deck that mimics the seven Items without carrying their true spirits. Ishizu keeps the stolen memories stable from the sidelines.`}
+      ],end:{title:'The Remnant Sealed',text:'The counterfeit Millennium Relic is contained and the stolen memory fragments are returned or protected according to Ultima’s choice.'},log:'Ultima, Yugi, and Ishizu tracked the counterfeit Millennium Relic and faced its collector in a tag-team story duel.'
+    },
+    duelistLegacy: {
+      id:'duelistLegacy', kicker:'POST-GAME • THE ISLES REMEMBER', glyph:'✦', location:'Crescent Harbor • Rookie Practice Court',
+      title:'A Duelist’s Legacy', objective:'Mentor a young rookie and decide whether the harbor monument remembers mercy and honor or victory at any cost.',
+      unlockText:'Complete Dawn of the Duel & the Ceremonial Battle.', unlock:()=>!!state.story.dawnOfTheDuel,
+      isDone:()=>!!state.story.duelistLegacy, complete:()=>{state.story.duelistLegacy=true;state.epilogue.monument=true;state.house.trophies.push({name:'The Isles Remember Monument',glyph:'✦',note:'A permanent monument honoring Ultima’s lesson to the next generation.'});}, rewards:{coins:300,reputation:1},
+      beats:[
+        {speaker:'Rookie Duelist',glyph:'♙',title:'A student with a borrowed deck',text:`A young duelist named Niko waits at the practice court, clutching a deck held together with blue thread. “Everybody says you’ve won every kind of duel,” they say. “I want to know what I should do when the only move that wins will hurt somebody.”`},
+        {speaker:'Ultima',glyph:'✵',title:'Teach what your choices remember',text:()=>{const tier=alignmentTier();return `The harbor’s memory follows Ultima into the lesson: ${tier.name}. Niko has already heard stories of the choices Ultima made, kind and cruel alike. The rookie asks for a rule they can carry into their first real tournament.`;},crossroads:true,choices:[
+          {key:'honor',tone:'good',permanent:true,majorKey:'Duelist’s Legacy',label:'TEACH MERCY AND HONOR • WINNING IS NEVER THE ONLY SCORE',quote:'“Protect people first. Then learn to win without making them pay for it.”',detail:'Permanent lesson: +2 Reputation and +1 Morality; the harbor monument honors mercy and honor.',apply:()=>{state.epilogue.mentorLesson='honor';state.reputation+=2;state.morality+=1;},reply:`Ultima teaches Niko to name the cost of a move before playing it. “You can still fight hard,” he says. “Just don’t confuse winning with being right.” Niko writes the words on the inside of the deck box.`},
+          {key:'victory',tone:'bad',permanent:true,majorKey:'Duelist’s Legacy',label:'TEACH VICTORY AT ANY COST • LET THE RECORD DECIDE',quote:'“If you want to be remembered, make sure the last card is yours.”',detail:'Permanent lesson: +250 Duel Coins, −2 Reputation, −1 Morality; the monument records the ruthless lesson honestly.',apply:()=>{state.epilogue.mentorLesson='victory';state.money+=250;state.reputation-=2;state.morality-=1;},reply:`Ultima teaches Niko how to take the opening and never look away from the score. The rookie wins the practice duel, then notices their opponent is crying. “Is this what being remembered feels like?” Niko asks. Ultima has no easy answer.`}
+        ]},
+        {speaker:'Yugi Muto',glyph:'♟',title:'A monument made by the next hand',text:`Niko chooses the inscription and helps the harbor workers raise a small permanent monument beside the practice court. It records Ultima’s lesson—not as an unquestionable truth, but as the words a young duelist heard and chose to carry forward.`}
+      ],end:{title:'A Duelist’s Legacy',text:'A permanent harbor monument now records the lesson Ultima chose to pass on. The Journal tracks the quest, home life, dates, and epilogue trophies.'},log:'Ultima mentored rookie Niko and helped raise the Isles Remember monument.'
+    }
+  });
+
   const STORY_EVENT_ORDER = Object.keys(STORY_EVENTS);
   const storyEventById = id => STORY_EVENTS[id] || null;
   const storyDoneCount = () => STORY_EVENT_ORDER.filter(id => STORY_EVENTS[id].isDone()).length;
@@ -2361,7 +3186,24 @@
     witnessInk:{x:700,y:560,npc:'sienna',label:'Follow Sienna’s unfinished map'},
     witnessWatch:{x:1620,y:840,npc:'sol',label:'Ask Sol about the First Watchman'},
     bookSealed:{x:1860,y:1030,label:'Answer the Ledger-Keeper in the Drowned Archive'},
-    morningAfter:{x:840,y:1060,npc:'yugi',label:'Gather at the harbor table with Yugi'}
+    morningAfter:{x:840,y:1060,npc:'yugi',label:'Gather at the harbor table with Yugi'},
+    virtualSiegeBegins:{x:1560,y:1100,label:'Enter the Big Five’s digital fortress'},
+    virtualDuelists:{x:1520,y:1240,label:'Hold the line on the Data Causeway'},
+    bigFiveConspiracy:{x:1960,y:640,label:'Read the Big Five corporate ledger'},
+    virtualBreakout:{x:1620,y:300,label:'Break the Firewall Core'},
+    dragonsAwaken:{x:640,y:740,label:'Answer the cursed Dark Seal at the black tide'},
+    rescueFallenAllies:{x:400,y:1260,label:'Face the Shadow Leviathan on the Drowned Causeway'},
+    legendaryDragons:{x:1640,y:440,label:'Rally the Legendary Dragons at the Star Shrine'},
+    breakShadowBarrier:{x:1980,y:1120,label:'Break the Shadow Barrier at Dark Ruins'},
+    grandChampionship:{x:1180,y:1320,label:'Enter the international Grand Championship'},
+    sabotagePlot:{x:1120,y:1220,label:'Investigate the Championship sabotage'},
+    showcaseWithYugi:{x:1480,y:1320,label:'Play the final Championship showcase'},
+    millenniumMemoryWorld:{x:1980,y:400,label:'Open the doorway to the Millennium Memory World'},
+    shadowKingZorc:{x:1660,y:1160,label:'Face Shadow King Zorc beneath the sealed name'},
+    dawnOfTheDuel:{x:1060,y:940,label:'Gather at the harbor overlook for the final Ceremonial Duel'},
+    ringAndRodTest:{x:1700,y:980,label:'Answer the Rod’s shadow possession'},
+    scaleAndKeyTrial:{x:1260,y:400,label:'Unlock the inner soul chambers'},
+    eyeAndNecklace:{x:880,y:940,label:'Face the Eye and the Necklace at the overlook'}
   };
   const ensureStoryProgress = id => {
     if (!state.storyProgress || typeof state.storyProgress !== 'object') state.storyProgress = {};
@@ -2422,7 +3264,7 @@
         choiceHtml = `<div class="story-choice-picked ${choice.tone || ''}"><span class="tag ${choice.tone==='good'?'teal':choice.tone==='bad'?'danger':'gold'}">${choice.permanent ? 'PERMANENT CHOICE' : 'CHOICE RECORDED'} • ${esc(choice.label)}</span><p class="dialogue-copy">${storyParagraphs(choice.reply)}</p>${choice.permanent && choice.detail ? `<p class="consent-note">${esc(choice.detail)}</p>` : ''}</div>`;
       } else {
         gateOpen = false;
-        choiceHtml = `<h3 style="margin-top:14px">Choose Ultima’s reply ${b.choices.some(c=>c.permanent) ? '<span class="permanent-badge">MAJOR • PERMANENT</span>' : ''}</h3><div class="choice-grid">${b.choices.map(c => `<button class="choice-button ${c.tone || ''}" data-story-choice="${id}" data-beat="${beat}" data-key="${esc(c.key)}"><b>${esc(c.label)}</b>${c.quote ? `<em>${esc(c.quote)}</em>` : ''}${c.detail ? `<small>${esc(c.detail)}</small>` : (c.permanent ? '' : '<small>This reply helps shape the scene. It is recorded in your chronicle.</small>')}</button>`).join('')}</div>`;
+        choiceHtml = `<h3 style="margin-top:14px">${b.crossroads ? CROSSROADS_TITLE : 'Choose Ultima’s reply'} ${b.choices.some(c=>c.permanent) ? '<span class="permanent-badge">MAJOR • PERMANENT</span>' : ''}</h3><div class="choice-grid">${b.choices.map(c => `<button class="choice-button ${c.tone || ''}" data-story-choice="${id}" data-beat="${beat}" data-key="${esc(c.key)}"><b>${esc(c.label)}</b>${c.quote ? `<em>${esc(c.quote)}</em>` : ''}${c.detail ? `<small>${esc(c.detail)}</small>` : (c.permanent ? '' : '<small>This reply helps shape the scene. It is recorded in your chronicle.</small>')}</button>`).join('')}</div>`;
       }
     }
     const isLast = beat === last;
@@ -2512,11 +3354,13 @@
     if (prog.done || (!alreadyWon && ev.isDone())) { showStoryEnd(id, [], true); return; }
     ev.complete();
     const got = [];
-    const r = ev.rewards || {};
-    if (r.coins) { const coins = coinBonus(r.coins); state.money += coins; got.push(`+${coins} duel coins`); }
+    const r = ev.rewards || {}, tier = ARC_TIERS[ev.arcTier] || null;
+    if (r.coins) { const coins = coinBonus(Math.round(r.coins * (tier?.coinMult || 1))); state.money += coins; got.push(`+${coins} duel coins`); }
+    if (r.chips) { state.chips += r.chips; got.push(`+${r.chips} Star Chips (tournament currency)`); }
     if (r.reputation) { state.reputation += r.reputation; got.push(`+${r.reputation} Reputation`); }
     if (r.card !== undefined && cardPool[r.card] && !state.cards.includes(r.card)) { state.cards.push(r.card); got.push(`${cardPool[r.card].name} added to the collection`); }
     if (r.gift && GIFTS[r.gift]) { state.inventory.gifts[r.gift] = (state.inventory.gifts[r.gift] || 0) + 1; got.push(`${GIFTS[r.gift].name} added to gifts`); }
+    if (r.crest) { state.crest = true; got.push('True Duelist’s Crest unlocked'); }
     prog.done = true; prog.beat = ev.beats.length - 1;
     if (!Array.isArray(state.storyLog)) state.storyLog = [];
     if (!state.storyLog.some(e => e.id === id)) state.storyLog.unshift({id, title:ev.title, log:ev.log});
@@ -2573,7 +3417,24 @@
     {chapter:'XXXII', kind:'STORY', icon:'✧', title:STORY_EVENTS.witnessInk.title, desc:STORY_EVENTS.witnessInk.objective, reward:'Marrowmere restored • 100 ◈', done:()=>STORY_EVENTS.witnessInk.isDone(), storyId:'witnessInk'},
     {chapter:'XXXIII', kind:'STORY', icon:'♜', title:STORY_EVENTS.witnessWatch.title, desc:STORY_EVENTS.witnessWatch.objective, reward:'Hallow relieved • 120 ◈', done:()=>STORY_EVENTS.witnessWatch.isDone(), storyId:'witnessWatch'},
     {chapter:'XXXIV', kind:'FINALE', icon:'✶', title:STORY_EVENTS.bookSealed.title, desc:STORY_EVENTS.bookSealed.objective, reward:'The Unwritten Page • 250 ◈', done:()=>STORY_EVENTS.bookSealed.isDone(), storyId:'bookSealed'},
-    {chapter:'XXXV', kind:'FINALE', icon:'✵', title:STORY_EVENTS.morningAfter.title, desc:STORY_EVENTS.morningAfter.objective, reward:'The table grows • 300 ◈ + charm', done:()=>STORY_EVENTS.morningAfter.isDone(), storyId:'morningAfter'}
+    {chapter:'XXXV', kind:'FINALE', icon:'✵', title:STORY_EVENTS.morningAfter.title, desc:STORY_EVENTS.morningAfter.objective, reward:'The table grows • 300 ◈ + charm', done:()=>STORY_EVENTS.morningAfter.isDone(), storyId:'morningAfter'},
+    {chapter:'XXXVI', kind:'STORY', icon:'▣', title:'Arc 3 • Virtual World Siege: The Firewall Closes', desc:STORY_EVENTS.virtualSiegeBegins.objective, reward:'+2 Star Chips • 160 ◈', done:()=>STORY_EVENTS.virtualSiegeBegins.isDone(), storyId:'virtualSiegeBegins'},
+    {chapter:'XXXVII', kind:'DUEL', icon:'⚔', title:'Arc 3 • Ghosts in the Circuit', desc:STORY_EVENTS.virtualDuelists.objective, reward:'+2 Star Chips • 180 ◈ • Harpie’s Feather Duster', done:()=>STORY_EVENTS.virtualDuelists.isDone(), storyId:'virtualDuelists'},
+    {chapter:'XXXVIII', kind:'STORY', icon:'▤', title:'Arc 3 • The Men Behind the Firewall', desc:STORY_EVENTS.bigFiveConspiracy.objective, reward:'+2 Star Chips • 220 ◈ • Dark Magical Circle', done:()=>STORY_EVENTS.bigFiveConspiracy.isDone(), storyId:'bigFiveConspiracy'},
+    {chapter:'XXXIX', kind:'FINALE', icon:'✦', title:'Arc 3 • Breaking the Signal', desc:STORY_EVENTS.virtualBreakout.objective, reward:'+2 Star Chips • 260 ◈ • charm', done:()=>STORY_EVENTS.virtualBreakout.isDone(), storyId:'virtualBreakout'},
+    {chapter:'XL', kind:'STORY', icon:'♨', title:'Arc 4 • Waking the Dragons: The Cursed Dark Seal', desc:STORY_EVENTS.dragonsAwaken.objective, reward:'+3 Star Chips • 240 ◈', done:()=>STORY_EVENTS.dragonsAwaken.isDone(), storyId:'dragonsAwaken'},
+    {chapter:'XLI', kind:'DUEL', icon:'⚔', title:'Arc 4 • Souls Beneath the Seal', desc:STORY_EVENTS.rescueFallenAllies.objective, reward:'+3 Star Chips • 280 ◈ • Blue-Eyes White Dragon', done:()=>STORY_EVENTS.rescueFallenAllies.isDone(), storyId:'rescueFallenAllies'},
+    {chapter:'XLII', kind:'STORY', icon:'♛', title:'Arc 4 • The Legendary Dragons', desc:STORY_EVENTS.legendaryDragons.objective, reward:'+3 Star Chips • 320 ◈', done:()=>STORY_EVENTS.legendaryDragons.isDone(), storyId:'legendaryDragons'},
+    {chapter:'XLIII', kind:'FINALE', icon:'✶', title:'Arc 4 • Break the Shadow Barrier', desc:STORY_EVENTS.breakShadowBarrier.objective, reward:'+3 Star Chips • 360 ◈ • Starfall Covenant', done:()=>STORY_EVENTS.breakShadowBarrier.isDone(), storyId:'breakShadowBarrier'},
+    {chapter:'XLIV', kind:'STORY', icon:'♛', title:'Arc 5 • Grand Championship: The World Comes to Harbor', desc:STORY_EVENTS.grandChampionship.objective, reward:'+4 Star Chips • 340 ◈', done:()=>STORY_EVENTS.grandChampionship.isDone(), storyId:'grandChampionship'},
+    {chapter:'XLV', kind:'DUEL', icon:'☠', title:'Arc 5 • The Sabotage Plot', desc:STORY_EVENTS.sabotagePlot.objective, reward:'+4 Star Chips • 380 ◈ • Mirror Force', done:()=>STORY_EVENTS.sabotagePlot.isDone(), storyId:'sabotagePlot'},
+    {chapter:'XLVI', kind:'FINALE', icon:'✦', title:'Arc 5 • Side by Side with Yugi', desc:STORY_EVENTS.showcaseWithYugi.objective, reward:'+4 Star Chips • 420 ◈ • charm', done:()=>STORY_EVENTS.showcaseWithYugi.isDone(), storyId:'showcaseWithYugi'},
+    {chapter:'XLVII', kind:'STORY', icon:'◈', title:'Arc 6 • Dawn of the Duel: The Millennium Memory World', desc:STORY_EVENTS.millenniumMemoryWorld.objective, reward:'+5 Star Chips • 400 ◈', done:()=>STORY_EVENTS.millenniumMemoryWorld.isDone(), storyId:'millenniumMemoryWorld'},
+    {chapter:'XLVIII', kind:'DUEL', icon:'☠', title:'Arc 6 • Shadow King Zorc', desc:STORY_EVENTS.shadowKingZorc.objective, reward:'+5 Star Chips • 480 ◈ • Red-Eyes Black Dragon', done:()=>STORY_EVENTS.shadowKingZorc.isDone(), storyId:'shadowKingZorc'},
+    {chapter:'XLIX', kind:'FINALE', icon:'✵', title:'Arc 6 • Dawn of the Duel & Ceremonial Battle', desc:STORY_EVENTS.dawnOfTheDuel.objective, reward:'+5 Star Chips • 600 ◈ • True Duelist’s Crest', done:()=>STORY_EVENTS.dawnOfTheDuel.isDone(), storyId:'dawnOfTheDuel'},
+    {chapter:'L', kind:'RELICS', icon:'◎', title:'Millennium Items • The Ring’s Whisper, the Rod’s Reach', desc:STORY_EVENTS.ringAndRodTest.objective, reward:'+3 Star Chips • 340 ◈', done:()=>STORY_EVENTS.ringAndRodTest.isDone(), storyId:'ringAndRodTest'},
+    {chapter:'LI', kind:'RELICS', icon:'⚖', title:'Millennium Items • Chambers of the Heart', desc:STORY_EVENTS.scaleAndKeyTrial.objective, reward:'+4 Star Chips • 380 ◈', done:()=>STORY_EVENTS.scaleAndKeyTrial.isDone(), storyId:'scaleAndKeyTrial'},
+    {chapter:'LII', kind:'RELICS', icon:'◉', title:'Millennium Items • What the Eye Reads, What the Necklace Mourns', desc:STORY_EVENTS.eyeAndNecklace.objective, reward:'+5 Star Chips • 420 ◈ • charm', done:()=>STORY_EVENTS.eyeAndNecklace.isDone(), storyId:'eyeAndNecklace'}
   ];
   const SIDE_QUESTS = [
     {id:'chips', title:'A Trail of Stars', desc:'Recover all eight Star Chips hidden around the isle.', done:()=>state.chipsFound.length >= CHIPS.length},
@@ -2584,6 +3445,42 @@
     {id:'duelists', title:'The Whole Circle', desc:'Defeat every world duelist at least once.', done:()=>npcs.every(n=>!!state.won[n.id])},
     {id:'rematch', title:'Harbor Regular', desc:'Win five rematches.', done:()=>state.rematchWins >= 5}
   ];
+  const HARBOR_SIDE_QUESTS = [
+    {id:'stolenAce',title:'The Stolen Ace',cast:'Yugi & Joey',steps:['Meet Yugi and Joey by the Crescent Harbor notice board. A street duelist named Niko took Joey’s family card to cover a debt.','Question the dockside card traders and find Niko near the warehouses.','Hear Niko’s story: a debt collector threatened his younger sibling, and he panicked. Choose how to settle the matter.'],coins:180,shards:1,choice:true},
+    {id:'wingsOfPride',title:'Wings of Pride',cast:'Mai Valentine',steps:['Meet Mai at the harbor docks; Rare Hunters took her tournament entry pass.','Follow the scuffed card sleeves from the pier to the east warehouse.','Recover the pass in a fair exhibition duel and return it to Mai.'],coins:220,shards:1,affinity:'mai'},
+    {id:'whispersPast',title:'Whispers of the Past',cast:'Ishizu & Millennium Necklace',steps:['Meet Ishizu by the old harbor foundations and learn what the Necklace foresaw.','Inspect the first glyph by the lighthouse path.','Inspect the second glyph beneath the market arch.','Inspect the final glyph at the Crescent Harbor seawall; together, avert the predicted ambush.'],coins:240,shards:2,affinity:'ishizu'},
+    {id:'undergroundAnte',title:'The Underground Ante Ring',cast:'Shadow & Moral Crossroads',steps:['Find the nighttime warehouse entrance and enter the underground ante ring.','Speak with the duelists who wagered their prized cards; learn who is being pressured.','Challenge the ring’s undefeated champion, then decide whether to dismantle the circuit or take it over.'],coins:260,shards:2,choice:true},
+    {id:'melodyTomorrow',title:'A Melody for Tomorrow',cast:'Tea & Serenity',steps:['Meet Tea and Serenity at the shore and gather three coastal acoustic crystals.','Escort them from the tide pools to the festival stage while rival ambushers close in.','Drive off the ambushers in a friendly exhibition and help the two friends finish their performance.'],coins:240,shards:2,affinity:'tea'},
+    {id:'disgracedChampion',title:'The Disgraced Champion',cast:'Redemption & Rivalry',steps:['Find former finalist Bram at the tournament backstage and hear why he stopped dueling.','Help Bram rebuild a deck from donated cards and practice one opening hand together.','Meet him at the public exhibition. Choose to rebuild his confidence with a fair duel or crush him before the crowd.'],coins:300,shards:2,choice:true}
+  ];
+  function sideQuestState(id){if(!state.sideQuestLog||typeof state.sideQuestLog!=='object')state.sideQuestLog={};return state.sideQuestLog[id]||(state.sideQuestLog[id]={started:false,step:0,done:false,choice:null});}
+  function openRumorBoard(focus=''){
+    const rows=HARBOR_SIDE_QUESTS.map(q=>{const r=sideQuestState(q.id),step=Math.min(r.step,q.steps.length-1);return `<article class="rumor-card ${r.done?'done':''}"><div class="rumor-head"><b>${r.done?'✓ ':''}${esc(q.title)}</b><span class="tag">${esc(q.cast)}</span></div><p>${esc(r.done?`Complete • ${q.coins} Duel Coins • ${q.shards} Card Shards`:r.started?`STEP ${step+1}/${q.steps.length} • ${q.steps[step]}`:q.steps[0])}</p><div class="rumor-progress"><i style="width:${r.done?100:r.started?Math.round(r.step/q.steps.length*100):0}%"></i></div><button class="${r.started&&!r.done?'primary-button':'secondary-button'}" data-sidequest-open="${q.id}">${r.done?'REVIEW MEMORY':r.started?'OPEN ACTIVE QUEST':'PIN QUEST'}</button></article>`;}).join('');
+    const selected=HARBOR_SIDE_QUESTS.find(q=>q.id===focus);
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR • RUMORS & SIDE QUESTS</div><h2>Notice board by the waterfront</h2><p class="modal-sub">Six character-led, multi-step stories. Pin one, follow its objective marker, and return here to advance. Your moral choices remain in the Journal.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>${selected?sideQuestModal(selected):''}<div class="rumor-grid">${rows}</div><div class="modal-footer"><span class="footer-note">${HARBOR_SIDE_QUESTS.filter(q=>sideQuestState(q.id).done).length}/6 SIDE QUESTS COMPLETE • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO HARBOR</button></div>`, 'wide');
+  }
+  function sideQuestModal(q){
+    const r=sideQuestState(q.id),step=Math.min(r.step,q.steps.length-1),line=state.reputation<0?'They have heard about the harsher choices Ultima made; the group watches his hands carefully.':state.reputation>0?'They remember Ultima choosing people over an easy win. Their welcome is warmer for it.':'The group waits to learn what kind of help Ultima will offer.';
+    let body='';
+    if(r.done)body=`<p class="dialogue-copy">Quest complete. ${r.choice?`Remembered choice: ${esc(r.choice)}.`:'The harbor remembers Ultima’s help.'}</p>`;
+    else if(!r.started)body=`<p class="dialogue-copy">${esc(line)}</p><button class="primary-button" data-sidequest-start="${q.id}">PIN & BEGIN QUEST</button>`;
+    else if(step<q.steps.length-1)body=`<p class="dialogue-copy"><b>Current objective ${step+1}/${q.steps.length}:</b> ${esc(q.steps[step])}</p><p class="consent-note">Complete this beat to record progress. Quest state saves between visits.</p><button class="primary-button" data-sidequest-step="${q.id}">COMPLETE OBJECTIVE ${step+1}</button>`;
+    else if(['wingsOfPride','undergroundAnte','melodyTomorrow','disgracedChampion'].includes(q.id)&&!r.duelWon)body=`<p class="dialogue-copy"><b>Final objective:</b> ${esc(q.steps[step])}</p><p class="consent-note">Settle the confrontation in a real, no-stakes exhibition duel. A loss keeps this objective open for another attempt.</p><button class="primary-button" data-sidequest-duel="${q.id}">START EXHIBITION DUEL</button>`;
+    else if(q.choice)body=`<p class="dialogue-copy"><b>Final objective:</b> ${esc(q.steps[step])}</p>${sideQuestChoiceButtons(q.id)}`;
+    else body=`<p class="dialogue-copy"><b>Final objective:</b> ${esc(q.steps[step])}</p><button class="primary-button" data-sidequest-step="${q.id}">COMPLETE FINAL OBJECTIVE</button>`;
+    return `<div class="house-panel rumor-focus"><div class="modal-kicker">${esc(q.cast.toUpperCase())} • ${r.started?`STEP ${Math.min(r.step+1,q.steps.length)}/${q.steps.length}`:'NEW QUEST'}</div><h3>${esc(q.title)}</h3>${body}<div class="prize-line"><span class="tag gold">+${q.coins} ◈</span><span class="tag teal">+${q.shards} CARD SHARD${q.shards===1?'':'S'}</span>${q.affinity?`<span class="tag violet">AFFINITY • ${esc(q.affinity)}</span>`:''}</div></div>`;
+  }
+  function sideQuestChoiceButtons(id){
+    if(id==='stolenAce')return `<div class="choice-grid"><button class="choice-button good" data-sidequest-choice="stolenAce" data-choice="mercy"><b>SHOW MERCY • PAY OFF NIKO’S DEBT</b><small>Good memory • Yugi and Tea affinity • restore the family card safely.</small></button><button class="choice-button bad" data-sidequest-choice="stolenAce" data-choice="takeDeck"><b>TAKE HIS ENTIRE DECK</b><small>Ruthless memory • gain a rare card, but Niko’s debt remains.</small></button></div>`;
+    if(id==='undergroundAnte')return `<div class="choice-grid"><button class="choice-button good" data-sidequest-choice="undergroundAnte" data-choice="dismantle"><b>DISMANTLE THE ANTE RING</b><small>Return the wagered cards and protect pressured duelists.</small></button><button class="choice-button bad" data-sidequest-choice="undergroundAnte" data-choice="takeOver"><b>TAKE OVER AS SHADOW CHAMPION</b><small>Gain a rare card and ruthless reputation; the circuit continues under Ultima.</small></button></div>`;
+    return `<div class="choice-grid"><button class="choice-button good" data-sidequest-choice="disgracedChampion" data-choice="rebuild"><b>REBUILD HIS CONFIDENCE</b><small>Play a respectful exhibition and give Bram room to return.</small></button><button class="choice-button bad" data-sidequest-choice="disgracedChampion" data-choice="crush"><b>CRUSH HIM IN PUBLIC</b><small>Win the crowd’s immediate attention; Bram and the townsfolk remember the cruelty.</small></button></div>`;
+  }
+  function startSideQuest(id){const q=HARBOR_SIDE_QUESTS.find(x=>x.id===id);if(!q)return;const r=sideQuestState(id);if(r.done)return openRumorBoard(id);r.started=true;r.step=0;save();openRumorBoard(id);}
+  function advanceSideQuest(id){const q=HARBOR_SIDE_QUESTS.find(x=>x.id===id),r=sideQuestState(id);if(!q||!r.started||r.done)return;if(r.step<q.steps.length-1)r.step++;else completeSideQuest(q,null);save();openRumorBoard(id);}
+  function startSideQuestDuel(id){const q=HARBOR_SIDE_QUESTS.find(x=>x.id===id),r=sideQuestState(id);if(!q||!r.started||r.done||r.step!==q.steps.length-1)return;const rival={id:`side_${id}`,name:id==='wingsOfPride'?'Rare Hunter Dock Ace':id==='undergroundAnte'?'Ante Ring Shadow Champion':id==='melodyTomorrow'?'Warehouse Ambush Captain':'Bram • Public Exhibition',title:q.title,theme:id==='wingsOfPride'?'wind':id==='melodyTomorrow'?'warrior':id==='disgracedChampion'?'dragon':'rare',passive:{name:'Side Quest Stakes',type:'atk',value:100,desc:'+100 ATK.'},art:'⚔',color:'#b88059',rewardMoney:0};launchDuel(rival,{context:{type:'sidequest',questId:id}});}
+  function finishSideQuestDuel(ctx,won){const q=HARBOR_SIDE_QUESTS.find(x=>x.id===ctx.questId),r=sideQuestState(ctx.questId);if(!q||!r.started||r.done)return;if(!won){save();showDuelResult(false,'Exhibition duel lost','No cards, coins, or quest progress are lost. The exhibition is ready to retry.',`<button class="primary-button" data-sidequest-duel="${q.id}">RETRY EXHIBITION</button><button class="secondary-button" data-rumor-board>RETURN TO RUMOR BOARD</button>`);return;}r.duelWon=true;if(q.id==='wingsOfPride'||q.id==='melodyTomorrow')completeSideQuest(q,null);save();openRumorBoard(q.id);}
+  function resolveSideQuestChoice(id,choice){const q=HARBOR_SIDE_QUESTS.find(x=>x.id===id),r=sideQuestState(id);if(!q||r.done)return;r.choice=choice;const good=['mercy','dismantle','rebuild'].includes(choice);const memoryKey=`Harbor Side Quest • ${q.title}`;state.majorChoices[memoryKey]=good?'good':'bad';state.dialogueChoices[memoryKey]=choice;if(good){state.reputation+=2;state.morality+=1;}else{state.reputation-=2;state.morality-=1;}completeSideQuest(q,choice);save();openRumorBoard(id);}
+  function completeSideQuest(q,choice){const r=sideQuestState(q.id);if(r.done)return;r.done=true;if(choice)r.choice=choice;state.money+=q.coins;const lounge=state.house.lounge||(state.house.lounge={});lounge.cardShards=(lounge.cardShards||0)+q.shards;const partner=q.affinity;if(partner&&state.heroineBonds[partner])state.heroineBonds[partner].affinity=Math.min(100,(state.heroineBonds[partner].affinity||0)+(q.id==='wingsOfPride'?18:10));if(q.id==='stolenAce'&&choice==='mercy'){state.heroineBonds.tea.affinity=Math.min(100,(state.heroineBonds.tea.affinity||0)+8);state.majorChoices['Yugi & Joey • Stolen Ace mercy']='good';}if(['takeDeck','takeOver'].includes(choice)){const card=q.id==='stolenAce'?35:24;if(!state.cards.includes(card))state.cards.push(card);}if(q.id==='wingsOfPride'){state.house.maiSunsetUnlocked=true;state.house.upgrades=state.house.upgrades||[];state.house.dailyGreetings=state.house.dailyGreetings||{};if(state.house.upgrades.includes('overlook'))state.house.dailyGreetings.mai='Mai invites Ultima to a private sunset conversation on the Harbor House balcony after he returns her pass. “You showed up without trying to claim credit. I appreciate that.”';}if(q.id==='melodyTomorrow'){state.heroineBonds.tea.affinity=Math.min(100,(state.heroineBonds.tea.affinity||0)+8);state.heroineBonds.serenity.affinity=Math.min(100,(state.heroineBonds.serenity.affinity||0)+8);}if(q.id==='disgracedChampion'&&choice==='crush')state.majorChoices['Harbor townsfolk • Bram exhibition']='bad';save();updateHud();toast(`${q.title} complete • +${q.coins} Duel Coins • +${q.shards} Card Shards`);}
   const campaignProgress = () => campaign.filter(q => q.done()).length;
   const championNames = () => Object.keys(TOURNAMENTS).filter(id=>state.tournaments[id].champion).map(id=>TOURNAMENTS[id].name);
   const shadowWinTotal = () => Object.values(state.shadowWins).reduce((a,b)=>a+b,0);
@@ -2672,31 +3569,162 @@
     if ((state.story.lampsLit || 0) > 0) known.push(`They know ${state.story.lampsLit} of the three story-lamps are burning.`);
     if (state.story.starfallBegins) known.push('They speak quietly about the silver seam that opened above Dark Ruins.');
     if (state.story.covenantDone) known.push('They know Ultima renewed the Starfall Covenant in the Drowned Archive.');
+    const reaction = matureReaction(npc);
+    if (reaction) known.push(reaction);
     return `${npc.unique || ''} ${known.join(' ')}`.trim();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reputation & Soul Alignment, Choice Memory Logs, mature reactions
+  // ---------------------------------------------------------------------------
+  const MEMORY_LABELS = {
+    'Yugi’s Plea':{good:'Answered Yugi’s plea as a friend, with no price.', neutral:'Agreed to help Yugi only on shared, practical terms.', bad:'Named a price before helping Yugi rescue his grandfather.'},
+    'Harbor Oath':{good:'Spoke an oath of mutual protection before the harbor circle.', neutral:'Promised a fair, shared watch rather than an open-ended oath.', bad:'Called the harbor promise leverage and counted the cost in coins.'},
+    'Rod’s Memory':{good:'Listened to the Rod’s warning and chose restraint.', neutral:'Treated the Rod’s memory as a tool to be weighed.', bad:'Used the Rod’s counsel as justification for a harder edge.'},
+    'Ring’s Revelation':{good:'Shared the Ring’s revelation with Yugi and the harbor.', neutral:'Copied the route and kept the original for himself.', bad:'Sold fragments of the ruin route for coin.'},
+    'Starfall Covenant':{open:'Opened the Drowned Archive to every islander.', shared:'Placed the Archive in a shared council of keepers.', sealed:'Sealed the Archive under Ultima’s sole authority.'},
+    'Harbor Cottage':'Bought the Harbor Cottage / Villa with duel winnings.',
+    'Virtual Firewall':{shield:'Diverted firewall power to save Tea and Serenity at a coin cost.', server:'Cut the main server and treated the trapped friends as a timing variable.', override:'Seized the firewall master key and left Tea and Serenity in the inner wing.'},
+    'Causeway Sacrifice':{hold:'Forfeited exhibition points rather than risk Tea and Serenity.', force:'Played forbidden shadow power to tear open the wall and rescue them.'},
+    'Big Five Ledger':{expose:'Published the Big Five ledger, including his own name.', bargain:'Traded the victims’ records for a clean exit and a settlement.'},
+    'Dark Seal':{burn:'Burned the Dark Seal and paid in relic repairs to free every soul.', keep:'Kept the cursed Dark Seal as leverage while the souls stayed half-bound.'},
+    'Championship Sabotage':{expose:'Exposed the sabotage and forfeited his showcase seed.', silence:'Buried the proof to keep the championship title and purse.'},
+    'Zorc’s Bargain':{refuse:'Refused Zorc’s dark power and paid in cracked relic casing.', accept:'Took the Power of the Seal to win at any cost.'}
+  };
+  const dialogueMemoryLabel = tone => tone === 'good'
+    ? 'helped without asking for a price'
+    : tone === 'neutral' ? 'kept the exchange strictly fair' : 'exploited someone’s need for coins and a forbidden card';
+  const alignmentScore = () => {
+    const tones = Object.values(state.dialogueChoices || {});
+    const good = tones.filter(t => t === 'good').length;
+    const bad = tones.filter(t => t === 'bad').length;
+    return Math.max(-100, Math.min(100, (state.morality || 0) * 13 + (state.reputation || 0) * 5 + (good - bad) * 7));
+  };
+  const alignmentTier = () => {
+    const s = alignmentScore();
+    if (s >= 45) return {name:'Noble Protector', tone:'teal', desc:'The harbor knows Ultima keeps his word even when mercy costs him coins, titles, or ease.'};
+    if (s >= 15) return {name:'Steadfast Ally', tone:'teal', desc:'Ultima can be sharp, but friends and strangers alike know where his heart stands.'};
+    if (s >= -14) return {name:'Measured Duelist', tone:'gold', desc:'Fair terms, clear accounts, and a soul still unclaimed by either side.'};
+    if (s >= -45) return {name:'Cunning Opportunist', tone:'danger', desc:'People have learned to read the fine print when Ultima offers help.'};
+    return {name:'Ruthless Pragmatist', tone:'danger', desc:'Fear travels faster than gossip now. Some rivals admire the edge; friends fear losing him to it.'};
+  };
+  function choiceMemoryLog(npcId) {
+    const npc = npcById(npcId);
+    if (!npc) return [];
+    const log = [], own = state.dialogueChoices?.[npcId];
+    if (own) log.push({tone:own, text:`Witnessed directly: Ultima ${dialogueMemoryLabel(own)} when ${npc.name} needed help.`});
+    for (const [key, val] of Object.entries(state.majorChoices || {})) {
+      if (key === npc.name) continue;
+      const tournamentMemory=/^(Tournament|Starfall Legends) •/.test(key)
+        ? (val==='bad'?`Used a Millennium Shadow Surge in ${key.replace(/^Tournament • |^Starfall Legends • /,'')}, taking a combat advantage at a cost to trust.`:`Won ${key.replace(/^Tournament • |^Starfall Legends • /,'')} cleanly and kept the match within the rules.`)
+        : null;
+      const desc = (typeof MEMORY_LABELS[key] === 'object' ? MEMORY_LABELS[key][val] : MEMORY_LABELS[key]) || tournamentMemory || (typeof val === 'string' ? `${key}: ${val}` : null);
+      if (!desc) continue;
+      const close = ['yugi','tea','joey','tristan','mai','serenity','ishizu','rebecca','darkMagicianGirl','mira','ivy','pegasus','sol','orin'].includes(npcId);
+      const darkWord = /seized|exploited|left|buried|took|sealed|price|dark|leverage/i.test(desc);
+      const rival = !!npc.shadowTier || ['kestrel','vivian','special','hunter','pegasus'].includes(npcId);
+      if (close || rival || (darkWord && state.reputation <= 0)) {
+        const forgiven = !!state.epilogue?.forgiven?.[key];
+        log.push({tone:forgiven?'good':(/good|open|shared|burn|expose|refuse|shield|hold/i.test(val||'') ? 'good' : /bad|sealed|keep|silence|accept|override|server|force/i.test(val||'') ? 'bad' : 'neutral'),
+          text:`${close ? 'Stood beside Ultima for' : rival ? 'Heard about' : 'Word reached ' + npc.name + ' of'} ${key}: ${desc}${forgiven?' • AMENDS OFFERED; forgiveness remains theirs to choose.':''}`});
+      }
+    }
+    const others = Object.entries(state.dialogueChoices || {}).filter(([id]) => id !== npcId && npcById(id));
+    if (others.length && (state.reputation <= -3 || state.reputation >= 4)) {
+      const sample = others.slice(-2).map(([id,tone]) => `${npcById(id).name} (${dialogueMemoryLabel(tone)})`).join('; ');
+      log.push({tone:state.reputation >= 4 ? 'good' : 'bad', text:`Harbor word of Ultima's other bargains: ${sample}.`});
+    }
+    if (state.house.spouse && npcId !== state.house.spouse) log.push({tone:'good', text:`Knows Ultima married ${spouseName()} at the Harbor House.`});
+    return log.slice(0, 6);
+  }
+  const HEROINE_ALIGNMENT_REACTIONS = {
+    tea:'“I know you carry more than you say, Ultima. Every dark shortcut leaves a mark on you, and I worry about your soul—not your winning record.”',
+    serenity:'“I’m not frightened of your strength. I’m frightened of you feeling like you have to become colder to protect us. You can tell me when it hurts.”',
+    mai:'“Don’t dress it up as necessity. When you take the ruthless answer, I want to know who you think you’re protecting—and who you’re really punishing.”',
+    ishizu:'“A vision can warn you of a storm, but it cannot make you cruel. Pull back from the edge, Ultima. The future is still yours to choose.”',
+    rebecca:'“I can account for every coin and every card. I cannot balance a soul. When the numbers say you paid too much of yourself, I will tell you.”',
+    vivian:'“I built my name on winning clean. If you keep choosing power over people, don’t expect me to call it strategy—or to stand quietly beside it.”',
+    darkMagicianGirl:'“Magic bends toward whoever holds it. I’ve seen kind hearts turn sharp when they thought they had no other choice. Please don’t make the dark your shortcut.”',
+    mira:'“You can chart a hard road without becoming the map’s coldest line. Tell me where you’re hurting, and let me walk beside you.”',
+    ivy:'“Coins I can count, Ultima. The look in your eyes after a ruthless bargain is the one thing in my shop I can’t price.”',
+    whimsy:'“You don’t have to turn the whole story into a tragedy to prove you’re strong. Come back to me as yourself, not as a shadow with a grin.”',
+    necrova:'“The valley knows the difference between a hard choice and a dark one. I will not flatter you for walking toward the dark.”',
+    sienna:'“I draw warnings on my maps so people can choose. You keep choosing the sharpest path—I only ask that you leave yourself a way home.”',
+    maren:'“A watch kept out of fear becomes a cage. Share the burden before it teaches you to lock the door.”',
+    vesper:'“Wind rewards boldness, not cruelty. You’re still the best duelist I know—don’t let the circuit be the thing that hardens you.”'
+  };
+  const RIVAL_ALIGNMENT_REACTIONS = {
+    hunter:'“Now you smell like the docks after a bad storm. Respect—and a healthy fear. The shadow recognizes its own.”',
+    special:'“Ah. There it is. The edge beneath the courtesy. Arcana respects a duelist who finally stops pretending.”',
+    kestrel:'“You got meaner. The crowd loves it, and I’m not sure whether to cheer or keep my distance.”',
+    pegasus:'“I once mistook power for elegance. You are learning the same lesson—let us hope you learn it faster than I did.”',
+    vivian:HEROINE_ALIGNMENT_REACTIONS.vivian,
+    rebecca:HEROINE_ALIGNMENT_REACTIONS.rebecca
+  };
+  function matureReaction(npc) {
+    const tier = alignmentTier();
+    if (npc.id === 'yugi') {
+      if (tier.name === 'Ruthless Pragmatist' || tier.name === 'Cunning Opportunist')
+        return 'Yugi watches Ultima for a long moment, the Puzzle heavy in his hand. “I’m not asking you to be spotless. I’m asking you not to disappear into the dark while I’m still standing next to you. Every time you take the colder answer, I lose a little more of the friend who came to the square for me. Tell me you’re still in there.”';
+      if (tier.name === 'Noble Protector')
+        return 'Yugi smiles, but it is an honest, tired smile. “I know what those choices cost you. I see the tab in the quiet moments. Just don’t carry it alone—that’s what friends are for.”';
+      return 'Yugi studies Ultima’s face, then nods once. “You’ve kept your footing. I’m glad. Whatever the next bracket throws at us, I want the same person beside me.”';
+    }
+    if (HEROINE_ALIGNMENT_REACTIONS[npc.id]) {
+      if (tier.name === 'Ruthless Pragmatist' || tier.name === 'Cunning Opportunist') return HEROINE_ALIGNMENT_REACTIONS[npc.id];
+      if (tier.name === 'Noble Protector') return `${npc.name} has noticed how often Ultima chooses the harder, kinder road. “You keep paying for people you barely know,” they say softly. “I hope someone remembers to look after you, too.”`;
+    }
+    if (RIVAL_ALIGNMENT_REACTIONS[npc.id] && (tier.name === 'Ruthless Pragmatist' || tier.name === 'Cunning Opportunist'))
+      return RIVAL_ALIGNMENT_REACTIONS[npc.id];
+    if (tier.name === 'Ruthless Pragmatist') return `${npc.name} has heard the sharper stories and keeps one eye on Ultima’s hands.`;
+    if (tier.name === 'Noble Protector') return `${npc.name} speaks of Ultima with the quiet respect of someone who has seen him keep a promise when it was expensive.`;
+    return '';
+  }
+  function memoryLogHtml(npcId) {
+    const npc = npcById(npcId);
+    if (!npc) return '';
+    const entries = choiceMemoryLog(npcId), tier = alignmentTier();
+    return `<div class="house-panel"><h3 class="journal-section-title">MEMORY LOG • ${esc(npc.name.toUpperCase())}</h3>
+      <p class="consent-note"><b>Soul Alignment observed:</b> ${esc(tier.name)} (${alignmentScore() >= 0 ? '+' : ''}${alignmentScore()}). ${esc(matureReaction(npc))}</p>
+      ${entries.length ? `<div class="memory-list">${entries.map(e=>`<div class="memory-entry ${e.tone}"><span>${e.tone==='good'?'✦':e.tone==='bad'?'☠':'◈'}</span><p>${esc(e.text)}</p></div>`).join('')}</div>` : '<p class="modal-sub">No specific bargains recorded yet. This character is still forming an opinion of Ultima.</p>'}
+      </div>`;
+  }
+  function openNpcDossier(id) {
+    const npc = npcById(id);
+    if (!npc) return;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">CHOICE MEMORY • DOSSIER • SOUL ALIGNMENT</div><h2>${esc(npc.name)} remembers</h2><p class="modal-sub">A character-specific log of the good and bad choices they witnessed or heard about. Nothing here changes what you earned or spent.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([npc.name,'Ultima'],npc.name,[[npc.name,matureReaction(npc) || npc.unique || '']],'')}
+      ${memoryLogHtml(id)}
+      <div class="modal-footer"><span class="footer-note">ALIGNMENT ${esc(alignmentTier().name.toUpperCase())} • ${alignmentScore()} • ${Object.keys(state.dialogueChoices||{}).length} PERMANENT NPC CHOICES</span><button class="secondary-button" data-close>BACK TO JOURNAL</button></div>`, 'wide');
   }
 
   function showJournal() {
     const items = campaign.map(q => `<div class="journal-item"><div class="journal-icon">${q.icon}</div><div><span class="journal-chapter">CHAPTER ${q.chapter} • ${q.kind}</span><b>${esc(q.title)}</b><p>${esc(q.desc)}</p></div><span class="journal-state ${q.done()?'done':''}">${q.done()?'COMPLETE':'IN PROGRESS'}</span></div>`).join('');
     const sides = SIDE_QUESTS.map(s => `<div class="side-item ${s.done()?'done':''}"><span>${s.done()?'✓':'○'}</span><div><b>${esc(s.title)}</b>${esc(s.desc)}</div></div>`).join('');
+    const rumorTracker=HARBOR_SIDE_QUESTS.map(q=>{const r=sideQuestState(q.id),step=Math.min(r.step,q.steps.length-1);return `<div class="side-item ${r.done?'done':''}"><span>${r.done?'✓':r.started?'▶':'○'}</span><div><b>${esc(q.title)} • ${esc(q.cast)}</b><small>${esc(r.done?`Complete${r.choice?` • choice: ${r.choice}`:''}`:r.started?`Objective ${step+1}/${q.steps.length}: ${q.steps[step]}`:'Unstarted • pin at the Crescent Harbor rumor board')}</small></div><button class="secondary-button" data-sidequest-open="${q.id}">${r.done?'REVIEW':'TRACK'}</button></div>`;}).join('');
     const rels = PARTNER_IDS.map(id => {
       const p = partnerInfo(id), r = state.relationships[id];
       return `<div class="relationship-row"><b>${p.name}</b><span>${'♥'.repeat(r.affection)}${'♡'.repeat(5-r.affection)}</span><small>${esc(partnerStatus(id))}</small><button class="secondary-button" data-relationship="${id}">OPEN HEART</button></div>`;
     }).join('');
     const heroineRows = HEROINE_PROFILES.map(h => {
       const b = state.heroineBonds[h.id];
-      return `<div class="relationship-row heroine-row"><b>${esc(h.name)}</b><span class="affinity-inline">${b.affinity}/100</span><small>${esc(h.arc)} • ${b.scenes.length}/3 heart-to-hearts • ${b.questDone?'quest complete':'quest available'}</small><div class="affinity-meter compact"><span style="width:${b.affinity}%"></span></div><button class="secondary-button" data-heroine-open="${h.id}">OPEN STORY</button></div>`;
+      return `<div class="relationship-row heroine-row"><b>${esc(h.name)}${state.house.spouse===h.id?' ♥':''}</b><span class="affinity-inline">${b.affinity}/100</span><small>${esc(h.arc)} • ${b.scenes.length}/3 heart-to-hearts • ${b.questDone?'quest complete':'quest available'}${state.house.spouse===h.id?' • SPOUSE AT HARBOR HOUSE':''}</small><div class="affinity-meter compact"><span style="width:${b.affinity}%"></span></div><button class="secondary-button" data-heroine-open="${h.id}">OPEN STORY</button></div>`;
     }).join('');
     const permanent = Object.keys(state.majorChoices).length ?
       `<h3 class="journal-section-title">PERMANENT CHOICES</h3><div class="choice-summary">${Object.entries(state.majorChoices).map(([k,v])=>`<span class="tag ${v==='good'?'teal':v==='bad'?'danger':'gold'}">${esc(k)} • ${esc(v)}</span>`).join('')}</div>` : '';
+    const postgameEvents=['echoesWronged','unsealedRemnant','duelistLegacy'].map(id=>STORY_EVENTS[id]);
+    const tournamentJournal=Object.values(TOURNAMENTS).map(t=>`<div class="side-item ${state.tournaments[t.id]?.champion?'done':''}"><span>${state.tournaments[t.id]?.champion?'🏆':'○'}</span><div><b>${esc(t.name)} • ${t.rounds.length} rounds</b>${esc(t.desc)}<div style="margin-top:7px"><button class="secondary-button" data-bracket-open="${t.id}" ${t.unlock&&!t.unlock()?'disabled':''}>VIEW BRACKET / REPLAY</button></div></div></div>`).join('');
+    const postgameTracker=`<h3 class="journal-section-title">POST-GAME • THE ISLES REMEMBER</h3><div class="arc-summary"><b>EPILOGUE PROGRESS • ${postgameEvents.filter(e=>e.isDone()).length}/3 QUESTS • ${Object.values(state.epilogue?.dates||{}).reduce((a,n)=>a+n,0)} DATES • ${state.epilogue?.monument?'MONUMENT RAISED':'MONUMENT AWAITING'} • ${state.epilogue?.legendsWon?'LEGENDS CHAMPION':'EXHIBITION OPEN'}</b><span>The harbor keeps living after the finale. Revisit your choices, join Yugi and Ishizu against the counterfeit relic, and teach the next generation what a duel should mean.</span></div><div class="side-grid">${postgameEvents.map(e=>`<div class="side-item ${e.isDone()?'done':''}"><span>${e.isDone()?'✓':'○'}</span><div><b>${esc(e.title)}</b>${esc(e.objective)}<div style="margin-top:7px"><button class="secondary-button" data-open-story="${e.id}" ${e.unlock()?'':'disabled'}>${e.isDone()?'REVISIT':'BEGIN QUEST'}</button></div></div></div>`).join('')}</div><div class="house-panel"><h3 class="journal-section-title">HOME LIFE & TROPHIES</h3><p class="modal-sub">${state.house.owned?`Harbor House owned • ${spouseName()?`married to ${esc(spouseName())}`:'unmarried'} • ${Object.values(state.epilogue?.homeActivities||{}).reduce((a,n)=>a+n,0)} shared home activities • ${houseTrophies().length} trophies`:'Buy the Harbor House to unlock morning coffee, yard sparring, and repeatable harbor dates.'}</p><button class="secondary-button" data-open-house>OPEN HARBOR HOUSE</button><div class="duel-actions">${['lanternWalk','moonlitPier','starlightOverlook'].map(id=>`<button class="secondary-button" data-postgame-date="${id}" ${state.house.owned&&state.house.spouse?'':'disabled'}>REPLAY ${id==='lanternWalk'?'LANTERN GARDEN':id==='moonlitPier'?'MOONLIT PIER':'STARLIGHT OVERLOOK'} DATE</button>`).join('')}${state.epilogue?.legendsWon?`<button class="primary-button" data-true-finale>REPLAY DAWN OVER STARFALL ISLES</button>`:''}</div></div><h3 class="journal-section-title">INTERACTIVE CHAMPIONSHIP BRACKETS • REPLAY ANY COMPLETED RUN</h3><div class="side-grid">${tournamentJournal}</div><div class="house-panel"><h3 class="journal-section-title">STARFALL LEGENDS EXHIBITION • SIX-ROUND ENDGAME</h3><p class="modal-sub">${state.epilogue?.legendsRound||0}/6 rounds cleared • ${state.epilogue?.legendsWon?'Champion':'progress saved between matches'} • golden trophies and rare foil prizes.</p><button class="primary-button" data-legends-start ${state.story.dawnOfTheDuel?'':'disabled'}>${state.epilogue?.legendsWon?'VIEW / REPLAY EXHIBITION':'CONTINUE STARFALL LEGENDS'}</button></div>`;
     const chronicleEntries = (Array.isArray(state.storyLog) ? state.storyLog : []).filter(e => e && e.id && storyEventById(e.id));
     const chronicle = chronicleEntries.length
       ? `<h3 class="journal-section-title">STORY CHRONICLE • COMPLETED SCENES • REPLAY ANY</h3><div class="side-grid">${chronicleEntries.map(e => { const ev = storyEventById(e.id); return `<div class="side-item done"><span>✦</span><div><b>${esc(ev.title)}</b>${esc(e.log || ev.log)}<div style="margin-top:7px"><button class="secondary-button" data-story-replay="${esc(e.id)}">REVISIT SCENE</button></div></div></div>`; }).join('')}</div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">FIELD NOTES • ${campaignProgress()} / ${campaign.length} CHAPTERS • ${storyDoneCount()} STORY SCENES • ${championNames().length} TITLES</div><h2>Adventurer's journal</h2><p class="modal-sub">Ultima’s progress across Starfall Isles. Every chapter and side activity is available whenever you choose.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       <h3 class="journal-section-title">MAIN STORY • STARFALL ISLAND TOURNAMENT → HARBOR CITY FINALS</h3><div class="arc-summary"><b>ARC ONE • STARFALL ISLAND TOURNAMENT</b><span>Stand with Yugi, collect tournament-only Star Chips, and save his grandfather’s soul from Pegasus’s Shadow Game.</span><b>ARC TWO • HARBOR CITY FINALS</b><span>Face Rare-Card hunters with Yugi and uncover the ancient shadow magic beneath the harbor.</span></div><div class="journal-list">${items}</div>
-      ${chronicle}
-      <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div>
+       ${chronicle}${postgameTracker}
+      <h3 class="journal-section-title">HOME & MARRIAGE • HARBOR COTTAGE / VILLA</h3><div class="arc-summary"><b>${esc(HOUSE_DEF.name.toUpperCase())} • ${state.house.owned?'OWNED':'NOT YET OWNED'}</b><span>${state.house.owned ? `${state.house.upgrades.length}/${HOUSE_DEF.upgrades.length} improvements • ${villaReady()?'Villa complete':'Add the Relic Gallery, Trophy Shelf, and Coastal Overlook Bench'} • ${state.inventory.promiseRing?'Promise Ring ready':'Promise Ring locked'} • ${spouseName()?`Married to ${spouseName()}`:'No spouse yet'}` : `Purchase with Duel Coins (◈ ${HOUSE_DEF.price.toLocaleString()}) to restore duel spirit, display trophies, invite heroines for private evenings, and unlock the Promise Ring.`}</span></div>
+       <h3 class="journal-section-title">SIDE ACTIVITIES</h3><div class="side-grid">${sides}</div><div class="house-panel"><h3 class="journal-section-title">HARBOR RUMORS & SIDE QUESTS • ${HARBOR_SIDE_QUESTS.filter(q=>sideQuestState(q.id).done).length}/6</h3><p class="modal-sub">Track each current objective, its character cast, and permanent moral outcomes. A glowing notice-board marker waits in Crescent Harbor.</p><div class="side-grid">${rumorTracker}</div><button class="primary-button" data-rumor-board>OPEN HARBOR RUMOR BOARD</button></div>
       <h3 class="journal-section-title">RELATIONSHIPS • ADULT CHARACTERS • NON-GRAPHIC</h3><p class="modal-sub">Existing independent romance, home, and family systems remain available. Every adult heroine also has an individual 0–100 affinity, a personal side-quest, branching trust responses, and three escalating heart-to-heart scenes.</p><div class="relationship-list" style="margin-top:10px">${rels}</div><h3 class="journal-section-title">HEROINE AFFINITY • PERSONAL QUESTS & HEART-TO-HEARTS</h3><div class="relationship-list">${heroineRows}</div>${permanent}
-      <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
+       <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • STAR CHIPS ${state.chips} • CARD SHARDS ${state.house.lounge?.cardShards||0} • RELICS ${relicCount()}/7 • REPUTATION ${state.reputation}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
 
   function showCollection() {
@@ -2707,8 +3735,8 @@
     }).join('');
     const reserveNote = state.deckSealed ? `<button class="deck-button ${theme==='reserve'?'active':''}" disabled><b>Reserve Deck</b><small>Advanced decks sealed • recover at Ivy’s for 200 coins or defeat the Hunter</small></button>` : '';
     const cards = [...state.cards].sort((a,b) => (cardPool[a].theme.localeCompare(cardPool[b].theme)) || cardPool[b].stars - cardPool[a].stars).map(id => {
-      const c = cardPool[id], inDeck = theme !== 'reserve' && (c.theme === theme || c.theme === 'generic');
-      return `<article class="collect-card ${inDeck?'in-deck':''}"><span class="card-rarity">${c.rarity}</span><div class="art ${c.theme}">${c.icon}</div><div class="stars">${'✦'.repeat(c.stars) || '✧'}</div><b>${esc(c.name)}</b><small>${c.type.toUpperCase()}${c.atk ? ` • ${c.atk} ATK` : ''} • ${c.cost} ENERGY</small>${inDeck?'<span class="in-deck-mark">IN ACTIVE DECK</span>':''}<p class="card-desc">${esc(c.desc)}</p></article>`;
+      const c = cardPool[id], inDeck = theme !== 'reserve' && (c.theme === theme || c.theme === 'generic'), foil=state.foilCards?.includes(id);
+      return `<article class="collect-card ${inDeck?'in-deck':''} ${foil?'foil-card':''}"><span class="card-rarity">${foil?'✦ FOIL • ':''}${c.rarity}</span><div class="art ${c.theme}">${c.icon}</div><div class="stars">${'✦'.repeat(c.stars) || '✧'}</div><b>${esc(c.name)}</b><small>${c.type.toUpperCase()}${c.atk ? ` • ${c.atk} ATK` : ''} • ${c.cost} ENERGY</small>${inDeck?'<span class="in-deck-mark">IN ACTIVE DECK</span>':''}<p class="card-desc">${esc(c.desc)}</p></article>`;
     }).join('');
     openModal(`<div class="modal-head"><div><div class="modal-kicker">ULTIMA’S FIELD GUIDE • ${state.cards.length} UNIQUE CARDS • DUEL COINS ${state.money}</div><h2>Gravekeeper & Toon Collection</h2><p class="modal-sub">Choose which archetype Ultima brings into the next duel. Both starting builds are tournament-ready; the Reserve Deck appears only if a Rare Hunter seals your advanced decks.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${state.deckSealed?`<p class="consent-note">Your advanced decks are sealed. Win against the Hooded Rare Hunter in a Shadow Game or pay 200 duel coins at Ivy’s shop to recover them.</p>`:''}
@@ -2913,7 +3941,7 @@
     const shopButton = npc.shop ? `<div class="duel-actions"><button class="primary-button" data-open-shop>OPEN IVY’S SHOP • CARDS, GIFTS, RINGS</button></div>` : '';
     openModal(`<div class="modal-head"><div><div class="modal-kicker">${esc(npc.title.toUpperCase())}</div><h2>${esc(npc.name)}</h2><p class="modal-sub">${npc.id==='ivy' ? 'Ivy runs the card shop and still finds time to duel anyone brave enough to ask. All shop purchases use duel coins; Star Chips are tournament-only.' : 'A world duelist on Starfall Isles. Ultima can talk, duel, or answer with a permanent moral choice.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${portraitHtml([npc.name, 'Ultima'], npc.name, [[npc.name, NPC_DIALOGUE[npc.id]?.hello || ''], ['Ultima', note || '']], note || NPC_DIALOGUE[npc.id]?.hello || '')}
-      ${heroineById(npc.id) ? `<div class="duel-actions"><button class="secondary-button" data-heroine-open="${npc.id}">TALK ABOUT TRUST & HER PERSONAL QUEST • AFFINITY ${state.heroineBonds[npc.id].affinity}/100</button></div>` : ''}
+      ${heroineById(npc.id) ? `<div class="duel-actions"><button class="secondary-button" data-heroine-open="${npc.id}">TALK ABOUT TRUST & HER PERSONAL QUEST • AFFINITY ${state.heroineBonds[npc.id].affinity}/100</button>${state.house.spouse === npc.id ? '<span class="tag rose">YOUR SPOUSE • LIVES AT THE HARBOR HOUSE</span>' : ''}</div>` : ''}
       <div class="npc-layout"><div class="portrait"><span>${npc.art}</span><small>${esc(npc.name.toUpperCase())}</small></div><div>
         ${note?`<p class="consent-note">${esc(note)}</p>`:''}
         ${NPC_DIALOGUE[npc.id]?.hello?`<p class="dialogue-copy">${esc(NPC_DIALOGUE[npc.id].hello)}</p>`:''}
@@ -3099,24 +4127,46 @@
   // ---------------------------------------------------------------------------
   // House
   // ---------------------------------------------------------------------------
-  function openHouse() {
+  function openHouse(note='') {
     const h = state.house;
     if (!h.owned) {
-      openModal(`<div class="modal-head"><div><div class="modal-kicker">SHARED HARBOR COTTAGE • HOME OWNERSHIP</div><h2>A place beside the harbor</h2><p class="modal-sub">A sunlit cottage with room for a duel table, a library, a garden, and whichever future Ultima and his partner choose. Ownership is optional until you want a shared home.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-        <p class="consent-note">Duel winnings pay for the home. Star Chips are tournament-only and cannot be spent here. Any partner can share the cottage after marriage; upgrades belong to the shared life you build.</p>
-        <div class="modal-actions"><button class="secondary-button" data-close>NOT YET</button><button class="primary-button" data-buy-house ${state.money<HOUSE_DEF.price?'disabled':''}>BUY ${HOUSE_DEF.name.toUpperCase()} • ◈ ${HOUSE_DEF.price}</button></div>
-        <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money} • NEED ◈ ${HOUSE_DEF.price}</span><span class="tag gold">LIFETIME SHARED HOME</span></div>`, 'small');
+      openModal(`<div class="modal-head"><div><div class="modal-kicker">HARBOR COTTAGE / VILLA • HOME OWNERSHIP</div><h2>A villa beside the harbor</h2><p class="modal-sub">A scenic coastal property with space for a relic gallery, a card-display trophy shelf, a sunset overlook bench, and a shared life. Duel Coins only; Star Chips remain tournament-only.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+        <p class="consent-note">Every duel, Circuit round, and Shadow Game can fund the house. Your existing coins and cards stay untouched until you choose to buy.</p>
+        <div class="modal-actions"><button class="secondary-button" data-close>NOT YET</button><button class="primary-button" data-buy-house ${state.money<HOUSE_DEF.price?'disabled':''}>BUY HARBOR COTTAGE / VILLA • ◈ ${HOUSE_DEF.price.toLocaleString()}</button></div>
+        <div class="modal-footer"><span class="footer-note">DUEL COINS ${state.money.toLocaleString()} • NEED ◈ ${HOUSE_DEF.price.toLocaleString()}</span><span class="tag gold">LIFETIME SHARED HOME</span></div>`, 'small');
       return;
     }
     const upgrades = HOUSE_DEF.upgrades.map(u => {
       const built = h.upgrades.includes(u.id);
       return `<article class="house-card ${built?'owned':''}"><b>${u.glyph} ${esc(u.name)}${built?' • BUILT':''}</b><small>${esc(u.desc)}</small><button class="buy-button" data-buy-upgrade="${u.id}" ${built || state.money<u.price ? 'disabled' : ''}>${built?'BUILT':`BUILD • ◈ ${u.price}`}</button></article>`;
     }).join('');
+    const trophies = h.upgrades.includes('trophyShelf')
+      ? `<div class="house-panel"><h3 class="journal-section-title">TROPHY SHELF • ${houseTrophies().length} DISPLAYED</h3><div class="choice-summary">${houseTrophies().slice(-12).map(t=>`<span class="tag gold" title="${esc(t.note)}">${t.glyph} ${esc(t.name)}</span>`).join('') || '<span class="tag">Win duels and Circuit titles to fill the shelf.</span>'}</div></div>`
+      : '';
+    const guests = eveningGuestOptions();
+    const guestButtons = h.upgrades.includes('overlook')
+      ? `<div class="house-panel"><h3 class="journal-section-title">PRIVATE EVENING CONVERSATIONS</h3><p class="modal-sub">Invite an adult heroine you trust (30+ affinity) for a quiet evening at the villa or coastal overlook.</p>${guests.length?`<div class="duel-actions">${guests.map(g=>`<button class="secondary-button" data-house-evening="${g.id}">INVITE ${esc(g.name.toUpperCase())}</button>`).join('')}</div>`:'<p class="consent-note">Build trust with a heroine through her personal story to unlock evening invitations.</p>'}</div>`
+      : '';
+    const spouse = spouseName();
+    const wifeLine = spouse && h.dailyGreetings[h.spouse] ? `<p class="dialogue-copy"><b>${esc(spouse)} greets you:</b> ${esc(h.dailyGreetings[h.spouse])}</p>` : '';
+    const passive = wifePassive();
     const marriedLines = PARTNER_IDS.filter(id => state.relationships[id].married && HOUSE_LINES[id]).map(id => HOUSE_LINES[id]);
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">SHARED HARBOR COTTAGE • ${h.upgrades.length}/4 ROOMS BUILT • DUEL COINS ${state.money}</div><h2>Ultima’s home</h2><p class="modal-sub">Marry a partner to share the cottage with them. The Family Room is required before you can plan an adoption or mentorship family.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
-      <p class="dialogue-copy">${esc(marriedLines.length ? marriedLines.join(' ') : 'The harbor cottage smells of sea salt and fresh wood. For now it is Ultima’s quiet corner of the island—a place to return to between duels, and room enough for whatever life he chooses to build.')}</p>
-      <div class="house-grid">${upgrades}</div>
-      <div class="modal-footer"><span class="footer-note">HOME OWNED • ${partnerDisplay().length?`SHARED WITH ${partnerDisplay().join(' & ').toUpperCase()}`:'NO PARTNER MARRIED YET'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
+    const promiseInfo = !state.inventory.promiseRing
+      ? `<div class="consent-note">Promise Ring: available when a heroine reaches 100 Affinity, completes her final personal quest, and the villa has its Relic Gallery, Trophy Shelf, and Coastal Overlook Bench. ${(() => { const ready = HEROINE_PROFILES.find(x => (state.heroineBonds[x.id]?.affinity||0) >= 100 && state.heroineBonds[x.id]?.questDone); return ready ? `${ready.name} is ready.` : 'No heroine has reached all three requirements yet.'; })()}</div>`
+      : `<div class="duel-actions"><button class="primary-button" data-overlook-proposal>PROPOSE AT THE SUNSET OVERLOOK • ${esc(spouseName() || 'CHOOSE YOUR ROUTE')}</button></div>`;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">HARBOR COTTAGE / VILLA • ${h.upgrades.length}/${HOUSE_DEF.upgrades.length} IMPROVEMENTS • DUEL COINS ${state.money.toLocaleString()}</div><h2>${esc(spouse ? `${spouse} & Ultima’s harbor home` : 'Ultima’s harbor villa')}</h2><p class="modal-sub">${note ? esc(note) : spouse ? `Married life at the villa. ${passive ? `${passive.name}: ${passive.desc} in every duel.` : ''}` : 'Rest here to restore duel spirit, display trophies, share quiet evenings, and build the Promise Ring future.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml(spouse ? [spouse,'Ultima'] : guests.slice(0,2).map(g=>g.name), spouse || guests[0]?.name || 'Ultima', spouse ? [[spouse,h.dailyGreetings[h.spouse] || WIFE_GREETINGS[h.spouse]],['Ultima','I’m home.']] : null, note || '')}
+      ${wifeLine}
+      ${marriedLines.length ? `<p class="dialogue-copy" style="min-height:0">${esc(marriedLines.join(' '))}</p>` : ''}
+      <div class="duel-actions"><button class="primary-button" data-house-rest>${h.rested?'REST AGAIN':'REST AT HOME • RESTORE DUEL SPIRIT'}</button>${villaReady()?'<span class="tag teal">VILLA COMPLETE</span>':'<span class="tag gold">ADD RELIC GALLERY, TROPHY SHELF & OVERLOOK TO COMPLETE THE VILLA</span>'}</div>
+       <div class="house-panel"><h3 class="journal-section-title">POST-GAME DAILY LIFE • NO CALENDAR LOCKS</h3><p class="modal-sub">Repeat any activity whenever you like. These scenes are saved as shared memories, not limited by real-world time.</p><div class="duel-actions"><button class="secondary-button" data-home-activity="coffee">☕ MORNING COFFEE ON THE BALCONY</button><button class="secondary-button" data-home-activity="sparring">⚔ SPAR IN THE YARD</button><button class="primary-button" data-open-lounge>♜ ENTER GUEST LOUNGE • 3 PLAYABLE MINI-GAMES</button>${h.maiSunsetUnlocked?'<button class="secondary-button" data-mai-sunset>MAI • PRIVATE SUNSET CONVERSATION</button>':''}</div>${spouse?`<h3 class="journal-section-title" style="margin-top:12px">REPEATABLE HARBOR DATES • ${esc(spouse.toUpperCase())}</h3><div class="duel-actions">${['lanternWalk','moonlitPier','starlightOverlook'].map(id=>`<button class="secondary-button" data-postgame-date="${id}">${id==='lanternWalk'?'LANTERN GARDEN WALK':id==='moonlitPier'?'MOONLIT PIER':'STARLIGHT OVERLOOK'}</button>`).join('')}</div>`:`<p class="consent-note">Unmarried? The house stays yours. Visit a romance route to confess your feelings and, when its trust and Promise Ring conditions are met, propose and hold the wedding cutscene here.</p>`}</div>
+      ${h.upgrades.includes('relics') ? `<p class="consent-note">Relic Gallery: ${relicCount()}/7 Millennium Items safely displayed. ${h.spiritBonus ? `Duel spirit restored: +${h.spiritBonus} LP on your next duel.` : 'Rest to restore duel spirit.'}</p>` : ''}
+       ${trophies}${guestButtons}${promiseInfo}${state.story.dawnOfTheDuel?`<div class="house-panel"><h3 class="journal-section-title">THE ISLES REMEMBER • ENDGAME</h3><p class="modal-sub">${state.epilogue?.legendsWon?`Starfall Legends Exhibition complete • ${state.epilogue?.trueFinaleSeen?'Dawn Over Starfall Isles witnessed':'sunrise finale '+(['echoesWronged','unsealedRemnant','duelistLegacy'].every(id=>state.story[id])?'ready':'awaiting epilogue quests')}`:`Six-round Starfall Legends Exhibition: Joey, Pegasus, Yugi, Kaiba, Mai, then a manifested Pharaoh spirit deck at full strength. Progress saves after each round.`}</p><div class="duel-actions">${state.epilogue?.legendsWon?`<button class="secondary-button" data-true-finale ${['echoesWronged','unsealedRemnant','duelistLegacy'].every(id=>state.story[id])?'':'disabled'}>${state.epilogue?.trueFinaleSeen?'REPLAY DAWN OVER STARFALL ISLES':'TRIGGER DAWN OVER STARFALL ISLES'}</button><button class="secondary-button" data-legends-replay>REPLAY LEGENDS BRACKET</button>`:`<button class="primary-button" data-legends-start>ENTER / CONTINUE STARFALL LEGENDS EXHIBITION • ${state.epilogue?.legendsRound||0}/6</button>`}</div></div>`:''}
+       <div class="house-panel"><h3 class="journal-section-title">ESTATE & ROOMS</h3><p class="modal-sub">${h.estates?.includes('sovereign')?'Starfall Sovereign Estate • all six new rooms unlocked.':h.estates?.includes('cliff')?'Crescent Cliff Villa • rooftop, dock, and Millennium Vault rooms available as story allows.':'Your current home is preserved. Renovate into Crescent Cliff Villa or Starfall Sovereign Estate, or fund rooms individually.'}</p><div class="duel-actions"><button class="primary-button" data-house-rooms>OPEN HOUSE ROOMS</button></div><div class="house-grid">${Object.values(ESTATE_TIERS).map(t=>`<article class="house-card ${h.estates?.includes(t.id)?'owned':''}"><b>${esc(t.name)}${h.estates?.includes(t.id)?' • BUILT':''}</b><small>Unlocks ${t.rooms.length} new interactive rooms. Individual room renovations are also available below.</small><button class="buy-button" data-buy-estate="${t.id}" ${h.estates?.includes(t.id)||state.money<t.price||(t.id==='sovereign'&&!h.estates?.includes('cliff'))?'disabled':''}>${h.estates?.includes(t.id)?'BUILT':`UPGRADE • ◈ ${t.price}`}</button></article>`).join('')}</div></div>
+       <div class="duel-actions"><button class="secondary-button" data-open-house>BACK TO HOUSE OVERVIEW</button></div>
+       <div class="house-grid">${upgrades}</div>
+      ${spouse ? `<div class="house-panel"><h3 class="journal-section-title">SPOUSE AT THE HARBOR HOUSE</h3><p class="dialogue-copy">${esc(h.dailyGreetings[h.spouse] || WIFE_GREETINGS[h.spouse] || '')}</p><p class="modal-sub">${esc(passive ? `Partner Relic passive: ${passive.name} — ${passive.desc}.` : '')} ${esc(WIFE_CHEERS[h.spouse] || '')}</p></div>` : ''}
+      <div class="modal-footer"><span class="footer-note">HOME OWNED • ${spouse ? `MARRIED TO ${spouse.toUpperCase()} • ${passive ? passive.name.toUpperCase() : ''}` : partnerDisplay().length?`SHARED WITH ${partnerDisplay().join(' & ').toUpperCase()}`:'NO SPOUSE YET'} • PROMISE RING ${state.inventory.promiseRing?'READY':'LOCKED'}</span><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
   function buyHouse() {
     if (state.house.owned) return;
@@ -3124,14 +4174,241 @@
     state.money -= HOUSE_DEF.price;
     state.house.owned = true;
     state.majorChoices['Harbor Cottage'] = 'good';
-    save(); updateHud(); toast('Shared harbor cottage purchased'); openHouse();
+    save(); updateHud(); toast('Harbor Cottage / Villa purchased'); openHouse();
   }
   function buyUpgrade(id) {
-    const u = HOUSE_DEF.upgrades.find(x => x.id === id);
+    const u = HOUSE_UPGRADE_BY_ID ? HOUSE_UPGRADE_BY_ID(id) : HOUSE_DEF.upgrades.find(x => x.id === id);
     if (!u || !state.house.owned || state.house.upgrades.includes(id)) return;
     if (state.money < u.price) { toast('Not enough duel coins for that room'); return; }
     state.money -= u.price; state.house.upgrades.push(id);
-    save(); updateHud(); toast(`${u.name} built`); openHouse();
+    save(); updateHud(); checkPromiseRing(); toast(`${u.name} built`); openHouse();
+  }
+  function restAtHome() {
+    if (!state.house.owned) return;
+    state.house.rested = true;
+    state.house.spiritBonus = state.house.upgrades.includes('relics') ? 300 : 150;
+    save(); updateHud();
+    openHouse(`Ultima rests beside the harbor windows and lets the noise of the Circuit fade. Duel spirit restored: +${state.house.spiritBonus} LP will carry into your next duel.${state.house.spouse ? ` ${spouseName()} sits nearby, smiling. “Rest when you need it. The sea will still be here tomorrow.”` : ''}`);
+  }
+  const LOUNGE_PUZZLES = [
+    {title:'Opening: Clear the Lane',field:'Celtic Guardian • 1400 ATK',hand:['Battle Chant','Direct Attack'],foe:'Harbor Guard • 1200 ATK',solution:['Battle Chant','Direct Attack']},
+    {title:'Equip Timing',field:'Stone Swordsman • 1600 ATK',hand:['Moonlit Edge','Direct Attack'],foe:'Dock Sentinel • 1900 ATK',solution:['Moonlit Edge','Direct Attack']},
+    {title:'Break the Ward',field:'Harbor Scout • 1300 ATK',hand:['Dispel Sigil','Direct Attack'],foe:'Ward Golem • 1500 ATK',solution:['Dispel Sigil','Direct Attack']},
+    {title:'Two-Step Finish',field:'Twinblade Adept • 1800 ATK',hand:['Rallying Cry','Direct Attack'],foe:'Crescent Knight • 2200 ATK',solution:['Rallying Cry','Direct Attack']},
+    {title:'The Baited Trap',field:'Gale Duelist • 1500 ATK',hand:['Feint','Piercing Strike','Direct Attack'],foe:'Mirror Guard • 2000 ATK',solution:['Feint','Piercing Strike','Direct Attack']},
+    {title:'Shatter the Seal',field:'Rune Breaker • 1700 ATK',hand:['Seal Break','Starfall Lance','Direct Attack'],foe:'Archive Warden • 2300 ATK',solution:['Seal Break','Starfall Lance','Direct Attack']},
+    {title:'A Friend’s Opening',field:'Yugi’s Apprentice • 1600 ATK',hand:['Team Signal','Dark Magician’s Echo','Direct Attack'],foe:'Iron Colossus • 2600 ATK',solution:['Team Signal','Dark Magician’s Echo','Direct Attack']},
+    {title:'No Wasted Energy',field:'Cyber Scout • 1900 ATK',hand:['Overclock','Photon Blade','Direct Attack'],foe:'Firewall Dragon • 2800 ATK',solution:['Overclock','Photon Blade','Direct Attack']},
+    {title:'Turn the Shadow',field:'Dawn Guardian • 2100 ATK',hand:['Lightseal','Reversal Strike','Direct Attack'],foe:'Abyssal Knight • 3000 ATK',solution:['Lightseal','Reversal Strike','Direct Attack']},
+    {title:'Final Puzzle: One Clear Line',field:'Ultima’s Vanguard • 2400 ATK',hand:['Unseal the Field','Starfall Oath','Omega Strike','Direct Attack'],foe:'Pharaoh’s Trial • 4000 LP',solution:['Unseal the Field','Starfall Oath','Omega Strike','Direct Attack']}
+  ];
+  function loungeCompanions(){
+    const list=[{id:'yugi',name:'Yugi Muto'},{id:'joey',name:'Joey Wheeler'},{id:'mai',name:'Mai Valentine'},{id:'tea',name:'Tea Gardner'}];
+    const partner=tournamentPartner();
+    if(partner&&!list.some(x=>x.id===partner))list.push({id:partner,name:tournamentPartnerName()});
+    for(const h of HEROINE_PROFILES)if((state.heroineBonds[h.id]?.affinity||0)>=10&&!list.some(x=>x.id===h.id))list.push({id:h.id,name:h.name});
+    return list;
+  }
+  function loungeMemoryLine(name){
+    const choices=Object.values(state.majorChoices||{});
+    const recent=choices.slice(-5);
+    if(recent.some(v=>v==='bad')||state.reputation<0)return `${name} lowers their voice. “I know some of your choices have been rough. I’m here to play, but I hope you’ll keep the people around you in mind.”`;
+    if(recent.some(v=>v==='good')||state.reputation>0)return `${name} grins. “People around the harbor still talk about the times you did the right thing when it mattered. That’s a pretty good way to show up for game night.”`;
+    return `${name} settles in beside the lounge table. “No stakes, no bracket. Let’s just have a good game.”`;
+  }
+  function openGuestLounge(){
+    if(!state.house.owned){toast('The Guest Lounge is inside Harbor House.');return;}
+    const l=state.house.lounge||(state.house.lounge={});
+    if(!l.companion)l.companion='yugi';if(!l.poolWins)l.poolWins={};if(!l.puzzleSolved)l.puzzleSolved={};if(!Array.isArray(l.puzzleSelection))l.puzzleSelection=[];if(!Array.isArray(l.arcadeScores))l.arcadeScores=[];if(!Number.isFinite(l.puzzleIndex))l.puzzleIndex=0;if(!Number.isFinite(l.arcadeHighScore))l.arcadeHighScore=0;if(!Number.isFinite(l.cardShards))l.cardShards=0;
+    const names=loungeCompanions();if(!names.some(x=>x.id===l.companion))l.companion='yugi';
+    const selected=names.find(x=>x.id===l.companion)||names[0];
+    const wins=Object.values(state.tournaments||{}).reduce((n,t)=>n+(t.wins||0),0);
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">HARBOR HOUSE • GUEST LOUNGE & DUELIST TAVERN</div><h2>Game night at the fireplace</h2><p class="modal-sub">A cozy lounge, a little friendly competition, and no risk to your deck or tournament record.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="house-panel"><label class="lounge-companion-label" for="loungeCompanion">PLAY WITH</label><select id="loungeCompanion" class="lounge-select">${names.map(n=>`<option value="${esc(n.id)}" ${n.id===l.companion?'selected':''}>${esc(n.name)}</option>`).join('')}</select><p class="dialogue-copy">${esc(loungeMemoryLine(selected.name))}</p><p class="consent-note">Championship wins remembered: ${wins} • Duel Coins: ◈ ${state.money} • Card Shards: ${l.cardShards||0}</p></div><div class="lounge-game-grid"><button class="lounge-game-card" data-lounge-game="pool"><span>🎱</span><b>Harbor Billiards</b><small>Touch drag-to-aim, pull back for power. First to sink 3 wins.</small><em>${Object.values(l.poolWins||{}).reduce((a,n)=>a+n,0)} matches won</em></button><button class="lounge-game-card" data-lounge-game="puzzle"><span>✦</span><b>Millennium Duel Puzzles</b><small>10 one-turn lethal boards. Find the exact card-and-attack sequence.</small><em>${Object.keys(l.puzzleSolved||{}).length}/10 solved • ${l.cardShards||0} Card Shards</em></button><button class="lounge-game-card" data-lounge-game="arcade"><span>🚀</span><b>Retro Starfall Arcade</b><small>Tap the cabinet screen to fire and clear the incoming wave.</small><em>Personal best: ${l.arcadeHighScore||0}</em></button></div><div class="modal-footer"><span class="footer-note">YOUR CHOICES AND COMPANIONS ARE REMEMBERED • SAVED LOCALLY</span><button class="secondary-button" data-open-house>BACK TO HARBOR HOUSE</button></div>`, 'wide');
+    const select=$('#loungeCompanion');if(select)select.addEventListener('change',()=>{l.companion=select.value;save();openGuestLounge();});
+  }
+  function openLoungeGame(kind){
+    const l=state.house.lounge, companion=loungeCompanions().find(x=>x.id===l.companion)||{id:'yugi',name:'Yugi Muto'};
+    if(kind==='pool')return openPoolGame(companion);
+    if(kind==='puzzle')return openDuelPuzzle(companion);
+    if(kind==='arcade')return openArcadeGame(companion);
+  }
+  function openPoolGame(companion){
+    const l=state.house.lounge;let sunk=0,shots=0,drag=null,finished=false,balls=[{x:.34,y:.34},{x:.66,y:.32},{x:.55,y:.64}],cue={x:.5,y:.78};
+    const banter=companion.id==='joey'?'“Corner pocket, baby! Okay, your shot.”':companion.id==='mai'?'“That angle was better than I expected. Don’t get smug.”':companion.id==='yugi'?'“Nice control. I can see you thinking through the table.”':'“A little friendly competition is exactly what I needed.”';
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">GUEST LOUNGE • HARBOR BILLIARDS • ${esc(companion.name.toUpperCase())}</div><h2>Quick 8-Ball • trick-shot table</h2><p class="modal-sub">Drag from the white cue ball away from your intended shot; release to strike. Sink three striped balls before taking five shots.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><canvas id="poolCanvas" class="lounge-canvas" width="720" height="420" aria-label="Touch pool table: drag from the cue ball to aim and shoot"></canvas><div class="lounge-scoreline" id="poolStatus">Balls sunk: 0/3 • Shots: 0/5</div><p class="consent-note">${esc(loungeMemoryLine(companion.name))}</p><div class="duel-actions"><button class="secondary-button" data-open-lounge>LEAVE TABLE</button></div>`, 'wide');
+    const canvas=$('#poolCanvas'),ctx=canvas?.getContext('2d'),status=$('#poolStatus');if(!canvas||!ctx)return;
+    const pockets=[[.04,.06],[.5,.035],[.96,.06],[.04,.94],[.5,.965],[.96,.94]];
+    function draw(){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#533923';ctx.fillRect(0,0,w,h);ctx.fillStyle='#17664d';ctx.fillRect(22,22,w-44,h-44);ctx.strokeStyle='#bd925a';ctx.lineWidth=5;ctx.strokeRect(22,22,w-44,h-44);for(const [x,y]of pockets){ctx.beginPath();ctx.fillStyle='#10151a';ctx.arc(x*w,y*h,13,0,Math.PI*2);ctx.fill();}balls.forEach((b,i)=>{if(!b.potted){ctx.beginPath();ctx.fillStyle=['#e5ad45','#4d84bc','#b94e53'][i];ctx.arc(b.x*w,b.y*h,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();}});ctx.beginPath();ctx.fillStyle='#f3f1e5';ctx.arc(cue.x*w,cue.y*h,12,0,Math.PI*2);ctx.fill();if(drag){ctx.strokeStyle='rgba(255,245,190,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cue.x*w,cue.y*h);ctx.lineTo(drag.x,drag.y);ctx.stroke();}}
+    function pocketNear(b){return pockets.some(([x,y])=>Math.hypot((b.x-x)*canvas.width,(b.y-y)*canvas.height)<35);}
+    canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;if(Math.hypot(x-cue.x*canvas.width,y-cue.y*canvas.height)<42){drag={x,y};canvas.setPointerCapture(e.pointerId);draw();}});
+    canvas.addEventListener('pointermove',e=>{if(!drag)return;const r=canvas.getBoundingClientRect();drag={x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};draw();});
+    canvas.addEventListener('pointerup',()=>{if(!drag||finished)return;shots++;const dx=cue.x*canvas.width-drag.x,dy=cue.y*canvas.height-drag.y,mag=Math.hypot(dx,dy)||1,ux=dx/mag,uy=dy/mag,power=Math.min(1,mag/220);const hit=balls.find(b=>!b.potted&&Math.abs((b.x-cue.x)*uy-(b.y-cue.y)*ux)<.045&&((b.x-cue.x)*ux+(b.y-cue.y)*uy)>0);if(hit&&power>.18){hit.x+=ux*.3*power;hit.y+=uy*.3*power;if(pocketNear(hit)){hit.potted=true;sunk++;}else{hit.x=Math.max(.09,Math.min(.91,hit.x));hit.y=Math.max(.09,Math.min(.91,hit.y));}}cue.x=.5+(Math.random()-.5)*.06;cue.y=.78;drag=null;status.textContent=`Balls sunk: ${sunk}/3 • Shots: ${shots}/5${sunk>=3?' • TABLE WON!':shots>=5?' • Match over':''}`;draw();if(sunk>=3){finished=true;l.poolWins[companion.id]=(l.poolWins[companion.id]||0)+1;l.loungeGames++;state.money+=90;if(state.heroineBonds[companion.id])state.heroineBonds[companion.id].affinity=Math.min(100,(state.heroineBonds[companion.id].affinity||0)+2);if(state.relationships[companion.id])state.relationships[companion.id].affection=Math.min(5,(state.relationships[companion.id].affection||0)+1);state.majorChoices[`Guest Lounge • Harbor Billiards with ${companion.name}`]='good';save();status.textContent=`You win! +90 Duel Coins • affinity +2 • ${banter}`;sfx('win');}else if(shots>=5){finished=true;l.loungeGames++;save();status.textContent=`${companion.name} wins this friendly round. ${banter}`;}});
+    draw();
+  }
+  function openDuelPuzzle(companion){
+    const l=state.house.lounge;l.puzzleIndex=Math.max(0,Math.min(9,Number(l.puzzleIndex)||0));const idx=l.puzzleIndex,p=LOUNGE_PUZZLES[idx];l.puzzleSelection=[];
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">GUEST LOUNGE • MILLENNIUM DUEL PUZZLE ${idx+1}/10</div><h2>${esc(p.title)}</h2><p class="modal-sub">One turn. Lethal is guaranteed if you play the exact sequence. Solve rewards are once per puzzle.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="puzzle-board"><div class="puzzle-side"><b>YOUR FIELD</b><span>${esc(p.field)}</span><small>Energy: ${p.solution.length} • Main phase</small></div><div class="puzzle-side enemy"><b>OPPONENT FIELD</b><span>${esc(p.foe)}</span><small>Opponent LP: 1000 • Cannot respond</small></div></div><h3 class="journal-section-title">YOUR HAND • SELECT ACTIONS IN ORDER</h3><div class="puzzle-actions">${p.hand.map((a,i)=>`<button class="choice-button" data-puzzle-action="${i}"><b>${esc(a)}</b><small>${i===p.hand.length-1?'Declare the final attack':'Play or activate this card'}</small></button>`).join('')}</div><p class="lounge-scoreline" id="puzzleStatus">Sequence: empty</p><div class="duel-actions"><button class="secondary-button" data-puzzle-reset>RESET SEQUENCE</button><button class="primary-button" data-puzzle-check>RESOLVE TURN</button><button class="secondary-button" data-open-lounge>BACK TO LOUNGE</button></div><div class="modal-footer"><span class="footer-note">${Object.keys(l.puzzleSolved||{}).length}/10 SOLVED • ${l.cardShards||0} CARD SHARDS</span><button class="secondary-button" data-puzzle-next ${idx>=9?'disabled':''}>NEXT PUZZLE →</button></div>`, 'wide');
+  }
+  function puzzleAction(index){const l=state.house.lounge,p=LOUNGE_PUZZLES[l.puzzleIndex],btn=$(`[data-puzzle-action="${index}"]`);if(!p||!btn)return;l.puzzleSelection.push(p.hand[index]);const status=$('#puzzleStatus');if(status)status.textContent=`Sequence: ${l.puzzleSelection.map(esc).join(' → ')}`;}
+  function checkPuzzle(){const l=state.house.lounge,p=LOUNGE_PUZZLES[l.puzzleIndex],solution=p.solution;if(l.puzzleSelection.length!==solution.length||l.puzzleSelection.some((a,i)=>a!==solution[i])){toast('Not lethal yet. Reset and reconsider the card order.');return;}const key=String(l.puzzleIndex),fresh=!l.puzzleSolved[key];if(fresh){l.puzzleSolved[key]=true;l.cardShards=(l.cardShards||0)+1;if(l.puzzleIndex===2||l.puzzleIndex===5||l.puzzleIndex===8||l.puzzleIndex===9){const foil=[24,25,35,41][[2,5,8,9].indexOf(l.puzzleIndex)];state.cards=state.cards||[];if(!state.cards.includes(foil))state.cards.push(foil);state.foilCards=state.foilCards||[];if(!state.foilCards.includes(foil))state.foilCards.push(foil);}l.loungeGames++;state.majorChoices[`Guest Lounge • Millennium Puzzle ${l.puzzleIndex+1}`]='good';save();}openModal(`<div class="modal-head"><div><div class="modal-kicker">MILLENNIUM DUEL PUZZLE • ${fresh?'SOLVED':'ALREADY CLEARED'}</div><h2>One-turn victory!</h2><p class="modal-sub">${fresh?'+1 Card Shard'+([2,5,8,9].includes(l.puzzleIndex)?' • rare foil added to your collection':''):'Your reward was already claimed; replay freely.'}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml([loungeCompanions().find(x=>x.id===l.companion)?.name||'Yugi Muto','Ultima'],loungeCompanions().find(x=>x.id===l.companion)?.name||'Yugi Muto',[[loungeCompanions().find(x=>x.id===l.companion)?.name||'Yugi Muto','That was the exact line! The board looked impossible until you found the opening.']], 'Puzzle solved.') }<div class="duel-actions"><button class="primary-button" data-puzzle-next>${l.puzzleIndex<9?'NEXT PUZZLE':'RETURN TO LOUNGE'}</button><button class="secondary-button" data-open-lounge>LOUNGE MENU</button></div>`, 'small');}
+  function openArcadeGame(companion){
+    const l=state.house.lounge;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">GUEST LOUNGE • RETRO STARFALL ARCADE</div><h2>Harbor Star Blaster</h2><p class="modal-sub">Tap the playfield to fire at incoming monsters. Clear as many as you can in 20 seconds; Yugi and friends’ scores are on the board.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><canvas id="arcadeCanvas" class="lounge-canvas arcade-canvas" width="720" height="420" aria-label="Tap to fire at arcade monsters"></canvas><div class="lounge-scoreline" id="arcadeStatus">Ready • Touch the screen to fire • Personal best ${l.arcadeHighScore||0}</div><div class="duel-actions"><button class="primary-button" id="arcadeStart" data-arcade-start>START 20-SECOND RUN</button><button class="secondary-button" data-open-lounge>BACK TO LOUNGE</button></div><div class="house-panel"><b>HIGH SCORES</b><div id="arcadeBoard">${arcadeBoardHtml(l)}</div></div>`, 'wide');
+    const c=$('#arcadeCanvas'),ctx=c?.getContext('2d'),status=$('#arcadeStatus');if(!c||!ctx)return;let running=false,score=0,until=0,last=0,targets=[],shots=[];
+    function draw(t=0){if(!c.isConnected)return;const w=c.width,h=c.height;ctx.fillStyle='#101c33';ctx.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=(i*97)%w,y=(i*53)%h;ctx.fillStyle='rgba(220,235,255,.55)';ctx.fillRect(x,y,2,2);}ctx.fillStyle='#66d6d0';ctx.fillRect(w/2-22,h-40,44,22);targets.forEach(o=>{ctx.fillStyle=o.color;ctx.beginPath();ctx.arc(o.x,o.y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#161824';ctx.fillRect(o.x-7,o.y-3,4,4);ctx.fillRect(o.x+4,o.y-3,4,4);});shots.forEach(s=>{ctx.fillStyle='#ffe68f';ctx.fillRect(s.x-2,s.y-8,4,12);});if(running){const now=performance.now();if(now-last>650){targets.push({x:30+Math.random()*(w-60),y:-15,vy:1.2+Math.random()*1.5,color:['#dd6780','#83c978','#77b6ed'][Math.floor(Math.random()*3)]});last=now;}targets.forEach(o=>o.y+=o.vy);shots.forEach(s=>s.y-=7);for(let i=targets.length-1;i>=0;i--){const j=shots.findIndex(s=>Math.hypot(s.x-targets[i].x,s.y-targets[i].y)<20);if(j>=0){targets.splice(i,1);shots.splice(j,1);score+=10;}else if(targets[i].y>h-50)targets.splice(i,1);}shots=shots.filter(s=>s.y>0);const remaining=Math.max(0,Math.ceil((until-now)/1000));status.textContent=`${remaining}s remaining • Score ${score} • Best ${l.arcadeHighScore||0}`;if(now>=until){running=false;l.arcadeScores.push({name:companion.name,score});l.arcadeScores=l.arcadeScores.slice(-10);if(score>l.arcadeHighScore)l.arcadeHighScore=score;l.loungeGames++;save();status.textContent=`Run over • ${score} points • ${score>=l.arcadeHighScore?'NEW PERSONAL BEST!':'Personal best '+l.arcadeHighScore}`;const board=$('#arcadeBoard');if(board)board.innerHTML=arcadeBoardHtml(l);}requestAnimationFrame(draw);}}
+    c.addEventListener('pointerdown',e=>{if(!running)return;const r=c.getBoundingClientRect();shots.push({x:(e.clientX-r.left)*c.width/r.width,y:c.height-48});sfx('click');});
+    $('#arcadeStart')?.addEventListener('click',()=>{if(running)return;running=true;score=0;targets=[];shots=[];last=0;until=performance.now()+20000;status.textContent='20s remaining • Score 0';requestAnimationFrame(draw);});draw();
+  }
+  function arcadeBoardHtml(l){const defaults=[{name:'Yugi',score:120},{name:'Joey',score:90},{name:'Mai',score:80}];return [...defaults,...(l.arcadeScores||[]),{name:'Ultima • Best',score:l.arcadeHighScore||0}].sort((a,b)=>b.score-a.score).slice(0,5).map((x,i)=>`<span class="tag ${i===0?'gold':''}">${i+1}. ${esc(x.name)} • ${x.score}</span>`).join('');}
+  function checkPromiseRing() {
+    const ready = HEROINE_PROFILES.filter(h => (state.heroineBonds[h.id]?.affinity || 0) >= 100 && state.heroineBonds[h.id]?.questDone);
+    if (state.inventory.promiseRing || !villaReady() || !ready.length || state.house.spouse) return;
+    state.inventory.promiseRing = true;
+    save(); updateHud();
+    toast('Promise Ring unlocked at the Harbor Villa');
+  }
+  function openEvening(id) {
+    const h = heroineById(id), b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
+    if (!state.house.owned || !state.house.upgrades.includes('overlook') || !h || !b || b.affinity < 30) return;
+    const line = EVENING_CONVERSATIONS[id] || `${h.name} shares a quiet evening with Ultima beside the harbor lights.`;
+    openHouse(`Private evening with ${h.name}: ${line}`);
+  }
+  const POSTGAME_DATE_LINES = {
+    tea:{lanternWalk:'Tea walks slowly beneath the lanterns. “I spent so long worrying about whether you would come back from the dark. Tonight I just want to be here—with you, without needing to be brave for anyone.”',moonlitPier:'Tea rests her elbows on the pier rail. “We don’t have to solve the whole future tonight. Tell me one small thing you’re looking forward to, and I’ll tell you mine.”',starlightOverlook:'Tea takes Ultima’s hand as the harbor lights come on. “You kept choosing to let people matter. I love that about you—not because it made you perfect, but because it kept you human.”'},
+    mai:{lanternWalk:'Mai keeps pace without looking away from the path. “I used to think standing alone was the only way not to be disappointed. I still like my space. I just like choosing to share it with you, too.”',moonlitPier:'Mai leans against the rail. “No audience, no bracket. You can stop performing for one evening, Ultima. I already know what you look like when you’re trying.”',starlightOverlook:'Mai smiles into the wind. “You don’t need to win every night. Just keep being honest with me when the stakes are real. That’s harder—and worth more.”'},
+    serenity:{lanternWalk:'Serenity links her arm through Ultima’s. “I feel safe when you let me see the tired parts, too. You don’t have to turn every worry into something you can defeat.”',moonlitPier:'Serenity listens to the waves. “I used to think courage meant never being afraid. Now I think it means telling someone you’re scared and letting them stay.”',starlightOverlook:'Serenity rests her head against his shoulder. “We made a home out of small, kind choices. I want to keep making them with you.”'},
+    ishizu:{lanternWalk:'Ishizu lets the Necklace rest beneath her collar. “For once, I am not searching the future. I am grateful to stand in one quiet evening that belongs to us.”',moonlitPier:'Ishizu watches the tide without consulting the Necklace. “I have seen many possible endings. None of them can tell me what this moment means. Only we can.”',starlightOverlook:'Ishizu turns toward Ultima. “The future is not a verdict. It is a question we answer together, one ordinary evening at a time.”'},
+    rebecca:{lanternWalk:'Rebecca tucks her ledger away. “I promised myself I’d stop measuring every moment. I’m trying. So—no data, no predictions. Just tell me what made you smile today.”',moonlitPier:'Rebecca admits the numbers still run through her head, then laughs. “I can’t calculate how much I love this quiet. I’m choosing not to try.”',starlightOverlook:'Rebecca watches the harbor lights appear. “The best result wasn’t on any model. It was building a life where neither of us has to be the answer to everything.”'},
+    vivian:{lanternWalk:'Vivian lets the strategy notes stay at home. “I know how to protect a name. I’m learning how to enjoy the life behind it. This walk feels like practice.”',moonlitPier:'Vivian speaks about her sister, then about herself. “I can honor where I came from without letting it decide every step. Thank you for making room for both.”',starlightOverlook:'Vivian takes Ultima’s hand. “No trophy, no family legacy, no perfect plan. Just a future I chose. That feels like the bravest thing I’ve done.”'},
+    darkMagicianGirl:{lanternWalk:'Dark Magician Girl’s glow softens beneath the lanterns. “I used to think I had to sparkle so everyone knew I belonged. With you, quiet feels like proof enough.”',moonlitPier:'She swings her feet over the pier edge. “I began as an image in someone else’s mind. Every evening I choose for myself makes me feel more real.”',starlightOverlook:'Dark Magician Girl looks toward the stars. “No spell wrote this moment for me. I chose it, I chose you, and I want to keep choosing what comes next.”'}
+  };
+  function openHomeActivity(kind) {
+    if (!state.house.owned || !['coffee','sparring'].includes(kind)) return;
+    const epi=state.epilogue||(state.epilogue={forgiven:{},homeActivities:{},dates:{},mentorLesson:null,monument:false});
+    epi.homeActivities[kind]=(epi.homeActivities[kind]||0)+1;
+    const id=state.house.spouse, name=spouseName();
+    const lines=kind==='coffee'?{
+      tea:'Tea pours coffee and asks what Ultima wants the next ordinary morning to feel like.',mai:'Mai takes her coffee to the balcony rail. “No tournament talk until the cups are empty.”',serenity:'Serenity warms both hands around her mug. “I like mornings where nobody needs rescuing.”',ishizu:'Ishizu leaves the Necklace covered and asks Ultima what he hopes for today.',rebecca:'Rebecca has made a small chart for the coffee beans, then agrees to ignore it for the morning.',vivian:'Vivian sets aside the bracket notes and shares the balcony’s first quiet light.',darkMagicianGirl:'Dark Magician Girl admits she practiced making coffee without magic and asks Ultima to try it.'
+    }:{
+      tea:'Tea spars lightly, then reminds Ultima that stopping before either gets hurt is part of trusting each other.',mai:'Mai turns the yard sparring into a sharp, playful contest. “Good footwork. Don’t expect me to go easy next time.”',serenity:'Serenity practices a careful guard and laughs when Ultima praises her progress. “I’m stronger when I get to learn at my own pace.”',ishizu:'Ishizu practices reading feints without consulting the Necklace. “My own judgment deserves a turn, too.”',rebecca:'Rebecca calls the sparring session a controlled experiment, then promptly forgets to keep score.',vivian:'Vivian treats the practice like a championship until she catches herself and asks for one round just for fun.',darkMagicianGirl:'Dark Magician Girl’s harmless sparks light the practice yard. She asks Ultima to teach her a move that needs no spell.'
+    };
+    const line=id?(lines[id]||`${name} shares a quiet ${kind==='coffee'?'coffee on the balcony':'sparring session in the yard'} with Ultima.`):`Ultima ${kind==='coffee'?'shares a quiet morning coffee on the balcony':'practices a few careful rounds in the yard'} and enjoys the Harbor House in the calm after the saga.`;
+    save(); updateHud();
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">THE ISLES REMEMBER • HARBOR HOUSE • REPEATABLE</div><h2>${kind==='coffee'?'Morning Coffee':'Yard Sparring'}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(name?[name,'Ultima']:['Ultima'],name||'Ultima',name?[[name,line],['Ultima','I’m glad we have time for this.']]:null,line)}<div class="story-beat"><p class="dialogue-copy">${esc(line)}</p></div><div class="modal-footer"><span class="footer-note">SHARED HOME ACTIVITIES • ${Object.values(epi.homeActivities).reduce((a,n)=>a+n,0)} • THIS ACTIVITY ${epi.homeActivities[kind]} TIMES</span><button class="primary-button" data-open-house>BACK TO HARBOR HOUSE</button></div>`, 'wide');
+  }
+  function openPostgameDate(spot) {
+    const id=state.house.spouse, lines=POSTGAME_DATE_LINES[id];
+    if (!state.house.owned || !id || !lines?.[spot]) return;
+    const epi=state.epilogue||(state.epilogue={forgiven:{},homeActivities:{},dates:{},mentorLesson:null,monument:false});
+    const count=(epi.dates[spot]||0)+1; epi.dates[spot]=count; save(); updateHud();
+    const name=spouseName(), line=lines[spot];
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">THE ISLES REMEMBER • REPEATABLE DATE • CRESCENT HARBOR</div><h2>${spot==='lanternWalk'?'Lantern Garden':spot==='moonlitPier'?'Moonlit Pier':'Starlight Overlook'}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml([name,'Ultima'],name,[[name,line],['Ultima','I want to remember this ordinary evening.']],line)}<div class="story-beat"><p class="dialogue-copy">${esc(line)}</p></div><div class="modal-footer"><span class="footer-note">${name.toUpperCase()} • DATE ${count} AT THIS LOCATION • SAVED TO EPILOGUE</span><button class="primary-button" data-open-house>BACK TO HARBOR HOUSE</button></div>`, 'wide romance-modal');
+  }
+  const LEGENDS_ROUNDS = [
+    {id:'joey',name:'Joey Wheeler',title:'Open Qualifier • Joey Wheeler',theme:'warrior',passive:{name:'Brooklyn Grit',type:'atk',value:100,desc:'All monsters gain +100 ATK.'}},
+    {id:'pegasus',name:'Maximillion Pegasus',title:'Round of 16 • The Toon Creator',theme:'toon',passive:{name:'Toon World',type:'draw',value:1,desc:'Draws 1 extra card at duel start.'}},
+    {id:'yugi',name:'Yugi Muto',title:'Quarterfinal • The Friend Who Started It All',theme:'magic',passive:{name:'Heart of the Cards',type:'draw',value:1,desc:'Draws 1 extra card at duel start.'}},
+    {id:'kaiba',name:'Seto Kaiba',title:'Semifinal • The World Champion',theme:'dragon',passive:{name:'Blue-Eyes Command',type:'atk',value:350,desc:'All monsters gain +350 ATK.'}},
+    {id:'mai',name:'Mai Valentine',title:'Championship Final • The Independent Duelist',theme:'wind',passive:{name:'Harpie Tempest',type:'energy',value:1,desc:'Gains +1 energy every turn.'}},
+    {id:'pharaoh',name:'The Manifested Pharaoh',title:'Grand Final • Memory at Full Strength',theme:'crown',passive:{name:'Millennium Heart',type:'lp',value:1800,desc:'Starts with +1800 LP and +300 ATK.'}}
+  ];
+  function openLegendsExhibition(replay=false) {
+    const ep=state.epilogue||(state.epilogue={forgiven:{},homeActivities:{},dates:{},mentorLesson:null,monument:false});
+    if (!state.story.dawnOfTheDuel) {toast('The Starfall Legends Exhibition unlocks after the saga finale.');return;}
+    if(ep.legendsWon&&!replay){openLegendsExhibition(true);return;}
+    if(replay&&ep.legendsReplayRound===undefined)ep.legendsReplayRound=0;
+    const round=Math.max(0,Math.min(5,Number(replay?ep.legendsReplayRound:ep.legendsRound)||0));
+    const opponent=LEGENDS_ROUNDS[round];
+    const path=LEGENDS_ROUNDS.map((r,i)=>`<div class="side-item ${i<round?'done':i===round?'current':''}"><span>${i<round?'✓':i===round?'▶':'○'}</span><div><b>${esc(TOURNAMENT_STAGES[i]||'Grand Final')} • ${esc(r.name)}</b><small>${i===round?'Upcoming opponent • '+esc(r.passive.desc):i<round?'Defeated • prize saved':'Upcoming round'}</small></div></div>`).join('');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">POST-GAME • STARFALL LEGENDS EXHIBITION • ${replay?'REPLAY • ':''}ROUND ${round+1}/6</div><h2>${esc(opponent.title)}</h2><p class="modal-sub">Six-round saved gauntlet: Joey, Pegasus, Yugi, Kaiba, Mai, and a manifested Pharaoh spirit deck at full strength.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="side-grid">${path}</div><div class="story-beat"><p class="dialogue-copy">${round===0?'Joey opens the arena gauntlet with his usual grin. “No way I’m letting you skip the qualifiers, pal!”':round===1?'Pegasus watches from the Round of 16. “A champion must first prove that the road itself cannot surprise him.”':round===2?'Yugi meets Ultima in the quarterfinal. “Whatever happens, I’m glad we get one more duel as friends.”':round===3?'Kaiba’s helicopter settles beyond the arena. “You survived the Pharaoh. Let’s see whether you can handle the future.”':round===4?'Mai steps into the championship lights. “I’m not here to be anyone’s warm-up. Make me earn this round.”':'The Millennium keepsakes glow. A manifested Pharaoh spirit takes form, carrying the memory deck at full strength. This is a duel, not a Shadow Game: no soul or story is at stake.'}</p></div><div class="duel-stakes"><b>Round reward:</b> escalating Duel Coins, rare foil cards from quarterfinal onward, and a golden Harbor House trophy. <b>Progress:</b> ${round}/6 wins saved. A loss leaves the current round ready to retry.</div><div class="choice-grid"><button class="choice-button good" data-legends-round="${round}" data-tactic="clean" data-replay="${replay?'1':'0'}"><b>DUEL CLEAN • ${esc(opponent.name.toUpperCase())}</b><small>Honor the rules; the crowd and character memory logs remember it.</small></button><button class="choice-button bad" data-legends-round="${round}" data-tactic="shadow" data-replay="${replay?'1':'0'}"><b>USE MILLENNIUM SHADOW SURGE</b><small>${replay?'Replay only; no new memory or reputation changes.':'+450 ATK and +1 energy; −2 Reputation and −1 Morality. The choice stays in the Journal.'}</small></button></div>`, 'wide');
+  }
+  function startLegendsRound(round,tactic='clean',replay=false) {
+    const ep=state.epilogue;
+    if (!ep || (ep.legendsWon&&!replay) || Number(replay?ep.legendsReplayRound||0:ep.legendsRound||0)!==round) return;
+    const r=LEGENDS_ROUNDS[round]; if(!r)return;
+    ep.legendsShadowRounds=ep.legendsShadowRounds||[];
+    if(tactic==='shadow'&&!replay&&!ep.legendsShadowRounds.includes(round)){ep.legendsShadowRounds.push(round);state.reputation-=2;state.morality-=1;state.darkSurgeUses=(state.darkSurgeUses||0)+1;state.majorChoices[`Starfall Legends • ${TOURNAMENT_STAGES[round]||'Grand Final'}`]='bad';}
+    save();updateHud();
+    const npc={...r,art:['♟','♛','♟','♜','♠','△'][round],color:'#edc976',quote:`${r.title} • Starfall Legends Exhibition`};
+    launchDuel(npc,{context:{type:'legends',round,tactic,replay}});
+  }
+  function showLegendsIntermission(round,notes,clean,replay=false){
+    const next=LEGENDS_ROUNDS[round+1],partner=tournamentPartnerName();
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">INTERMISSION • STARFALL LEGENDS • ROUND ${round+1}/6 CLEARED${replay?' • REPLAY':''}</div><h2>The Harbor Between Legends</h2><p class="modal-sub">Progress and prizes are saved. The next round waits at the arena whenever Ultima is ready.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="story-beat"><p class="dialogue-copy">${clean?'The Crescent Harbor crowd applauds a match played without shadow power.':'The arena crowd is divided: some admire Ultima’s force; others are uneasy about what the Shadow Surge cost.'}</p>${notes?`<p class="consent-note">${esc(notes)}</p>`:''}</div><div class="duel-actions">${state.house.owned?'<button class="secondary-button" data-open-house>REST AT HARBOR HOUSE</button>':''}<button class="secondary-button" data-legends-advice>ASK YUGI FOR TACTICAL ADVICE</button>${partner?`<button class="secondary-button" data-legends-partner>${esc(partner.toUpperCase())} • PRE-MATCH MOMENT</button>`:''}</div><div class="house-panel"><b>NEXT UP:</b> ${esc(TOURNAMENT_STAGES[round+1]||'Grand Final')} • ${esc(next?.name||'Manifested Pharaoh')} • progressively scaled deck and Life Points.<div class="duel-actions"><button class="primary-button" ${replay?'data-legends-continue-replay':'data-legends-start'}>VIEW BRACKET & CONTINUE</button></div></div><div class="modal-footer"><span class="footer-note">${round+1}/6 WINS • SAVE COMPLETE</span><button class="secondary-button" data-close>COME BACK LATER</button></div>`, 'wide');
+  }
+  function showLegendsAdvice(){
+    const round=state.epilogue?.legendsReplayRound!==undefined&&state.epilogue?.legendsWon?state.epilogue.legendsReplayRound:state.epilogue?.legendsRound||0;
+    const next=LEGENDS_ROUNDS[Math.min(5,round)];
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL LEGENDS • YUGI’S ADVICE</div><h2>One match at a time</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(['Yugi Muto','Ultima'],'Yugi Muto',[['Yugi Muto',`“${next?.name||'The next rival'} has a ${next?.passive?.name||'steady'} strategy. Stay patient, keep a response for their strongest turn, and remember why we’re here: to enjoy a duel, not become its cost.”`]],'A quiet word before the next match.') }<div class="duel-actions"><button class="primary-button" ${state.epilogue?.legendsWon?'data-legends-continue-replay':'data-legends-start'}>BACK TO THE EXHIBITION</button></div>`, 'small');
+  }
+  function finishLegendsRound(ctx,won) {
+    const ep=state.epilogue;
+    const round=ctx.round;
+    if(!ep || Number(ctx.replay?ep.legendsReplayRound||0:ep.legendsRound||0)!==round || (ep.legendsWon&&!ctx.replay))return;
+    if(!won){save();updateHud();showDuelResult(false,'Exhibition round remains open','No entry fee is charged. Earlier wins, prizes, and the current round are saved. The arena is ready when Ultima wants another attempt.',`<button class="primary-button" ${ctx.replay?'data-legends-replay':'data-legends-start'}>REVIEW BRACKET & RETRY</button><button class="secondary-button" data-close>LATER</button>`);return;}
+    if(ctx.replay){ep.legendsReplayRound=round===5?0:round+1;save();updateHud();showDuelResult(true,`${LEGENDS_ROUNDS[round].name} • Replay`, 'Completed bracket replay. Original rewards and memory choices are unchanged.', `<button class="primary-button" ${round===5?'data-open-house':'data-legends-continue-replay'}>${round===5?'RETURN HOME':'CONTINUE REPLAY'}</button>`);return;}
+    const cards=[undefined,undefined,24,25,35,31], coins=[180,260,360,480,620,900];
+    state.money+=coins[round];
+    const card=cards[round]; if(card!==undefined&&cardPool[card]){if(!state.cards.includes(card))state.cards.push(card);state.foilCards=state.foilCards||[];if(!state.foilCards.includes(card))state.foilCards.push(card);}
+    if(round>=2)state.chips+=1;
+    const trophy={name:`Legends Exhibition • ${LEGENDS_ROUNDS[round].name}`,glyph:'🏆',note:`Golden trophy earned in Starfall Legends Exhibition round ${round+1}.`};
+    state.house.trophies.push(trophy);
+    if(ctx.tactic==='clean')state.majorChoices[`Starfall Legends • ${TOURNAMENT_STAGES[round]||'Grand Final'}`]='good';
+    ep.legendsRound=round+1;
+    if(round===5){ep.legendsWon=true;ep.legendsWonAt=Date.now();}
+    save();updateHud();
+    const awarded=card===undefined?'':` • ${cardPool[card]?.name||'Rare foil'} (foil)`;
+    const prizeText=`+${coins[round]} Duel Coins${awarded} • Golden trophy added to the Harbor House display.${round>=2?' • +1 Star Chip':''}`;
+    if(round<5)showLegendsIntermission(round,prizeText,ctx.tactic==='clean');
+    else showDuelResult(true,`${LEGENDS_ROUNDS[round].name} defeated`, `${prizeText} The Dawn Over Starfall Isles finale is ready once all three epilogue quests are complete.`, `<button class="primary-button" data-open-house>GO TO HARBOR HOUSE</button>`);
+  }
+  function openTrueFinale(replay=false) {
+    const ep=state.epilogue;
+    if(!ep?.legendsWon || !['echoesWronged','unsealedRemnant','duelistLegacy'].every(id=>state.story[id])) {toast('Complete all three epilogue quests and win the Legends Exhibition first.');return;}
+    const wife=state.house.spouse;
+    const candidates=[...HEROINE_PROFILES.map(h=>({id:h.id,score:state.heroineBonds[h.id]?.affinity||0})),...PARTNER_IDS.map(id=>({id,score:(state.relationships[id]?.affection||0)*20}))].sort((a,b)=>b.score-a.score);
+    const partnerId=wife||(candidates[0]?.score>0?candidates[0].id:null);
+    const name=partnerId?(partnerInfo(partnerId)?.name||heroineById(partnerId)?.name):null;
+    const partnerLine=partnerId?(wife?wifeFinaleVoice('sunset'):`${name} joins Ultima and Yugi at sunrise. “I’m glad you chose to share this morning with me,” ${name} says. “Whatever the horizon holds, we’ll meet it as ourselves.”`):'No partner is chosen yet. Yugi stands beside Ultima at the capsule. “Family can be the people who kept showing up,” he says. “You never have to face the horizon alone.”';
+    ep.trueFinaleSeen=true;ep.trueFinaleReplays=(ep.trueFinaleReplays||0)+(replay?1:0);save();updateHud();
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">SECRET TRUE FINALE • ${replay?'REPLAY • ':''}POST-CREDITS</div><h2>Dawn Over Starfall Isles</h2><p class="modal-sub">Crescent Harbor balcony • first light</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(['Ultima','Yugi Muto',...(name?[name]:[])],name||'Yugi Muto',[['Yugi Muto','“We brought a lot home. Not all of it was easy to carry.”'],...(name?[[name,partnerLine]]:[]),['Ultima','“The scars stay. So do the people who helped us live with them.”']], 'A quiet, post-credits morning after the last exhibition.')}
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">☀</span><div><small>THE ISLES REMEMBER</small><b>Trophies and sealed keepsakes</b></div></div><div class="dialogue-copy story-text"><p>At sunrise, Ultima, Yugi, and ${esc(name||'the friends who became family')} gather on the Harbor House balcony. The Starfall Legends trophies catch the first gold light. Beside them lie sealed Millennium keepsakes: safely wrapped, powerless, and no longer asked to carry anyone’s future.</p><p>Yugi turns one trophy in his hands. “We kept winning, but that wasn’t what brought us through. We lost things. We made choices we still have to answer for.”</p><p>${esc(name?partnerLine:'Ultima looks toward the harbor. Yugi stays beside him, quiet and unafraid.')}</p><p>Ultima places the final keepsake in the time capsule. “The scars are part of the story. They don’t get to write the rest of it for us.” Together, they close the capsule and set it into the balcony’s small harbor stone, where it will be opened by someone who has not been born yet.</p><p>Far beyond the sea, a line of unfamiliar lights glimmers across a new horizon. Yugi notices it and smiles. “Not today,” he says. “Today, we watch the sun come up.” The lights remain—just long enough to promise another story.</p></div></div><div class="modal-footer"><span class="footer-note">THE ISLES REMEMBER • ${state.epilogue?.monument?'MONUMENT RAISED':'EPILOGUE IN PROGRESS'} • ${esc(name||'YUGI MUTO')} AT YOUR SIDE</span><button class="secondary-button" data-close>KEEP THE MORNING</button></div>`, 'wide story-modal');
+  }
+  function openOverlookProposal() {
+    const eligible = HEROINE_PROFILES.filter(h => (state.heroineBonds[h.id]?.affinity || 0) >= 100 && state.heroineBonds[h.id]?.questDone);
+    if (!state.inventory.promiseRing || !villaReady() || !eligible.length || state.house.spouse) {
+      openHouse('The Promise Ring is not ready yet. A heroine needs 100 Affinity and her completed personal quest, and the villa needs its Relic Gallery, Trophy Shelf, and Coastal Overlook Bench.');
+      return;
+    }
+    const cards = eligible.map(h => `<button class="choice-button good" data-overlook-vows="${h.id}"><b>PROPOSE TO ${esc(h.name.toUpperCase())}</b>A sunset proposal and wedding at the Crescent Harbor overlook. Locks in this marriage route.<small>100 Affinity • personal quest complete • consensual.</small></button>`).join('');
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">CRESCENT HARBOR OVERLOOK • 3D SUNSET CUTSCENE • PERMANENT CHOICE</div><h2>The Promise Ring</h2><p class="modal-sub">The sea turns gold at the overlook. Choose whose hand Ultima will take; this marriage route will be remembered permanently.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([eligible[0].name,'Ultima'],eligible[0].name,eligible.map(h=>[h.name,PROPOSAL_CUTSCENES[h.id]]),'')}
+      <div class="choice-grid">${cards}</div>`, 'wide romance-modal');
+  }
+  function beginOverlookCutscene(id) {
+    const h = heroineById(id), b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
+    if (!h || !b || b.affinity < 100 || !b.questDone || !state.inventory.promiseRing || state.house.spouse) return;
+    window.Starfall3D?.playSunsetCutscene?.(id);
+    state.house.proposalCutscene = true;
+    save();
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">SUNSET PROPOSAL • CRESCENT HARBOR OVERLOOK</div><h2>${esc(h.name)} says yes</h2><p class="modal-sub">The 3D harbor has turned to sunset at the coastal overlook.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+      ${portraitHtml([h.name,'Ultima'],h.name,[[h.name,PROPOSAL_CUTSCENES[h.id] || ''],['Ultima','I choose you, freely and for the whole road ahead.']],PROPOSAL_CUTSCENES[h.id])}
+      <div class="story-beat"><div class="story-speaker"><span class="story-glyph">☀</span><div><small>${esc(h.name.toUpperCase())} & ULTIMA</small><b>The Promise Ring</b></div></div><p class="dialogue-copy">${esc(PROPOSAL_CUTSCENES[h.id] || '')}</p></div>
+      <div class="duel-actions"><button class="primary-button" data-overlook-wedding="${id}">CONTINUE TO THE WEDDING VOWS</button></div>`, 'wide story-modal');
+  }
+  function completeOverlookWedding(id) {
+    const h = heroineById(id), b = state.heroineBonds[id] || (state.heroineBonds[id] = freshHeroineBond());
+    if (!h || !b || b.affinity < 100 || !b.questDone || !state.inventory.promiseRing || state.house.spouse) return;
+    state.house.spouse = id;
+    state.house.weddingCutscene = true;
+    state.house.dailyGreetings[id] = WIFE_GREETINGS[id] || '';
+    if (!state.relationships[id]) state.relationships[id] = relation();
+    state.relationships[id].married = true;
+    state.relationships[id].engaged = false;
+    state.majorChoices[`Marriage • ${h.name}`] = 'promise-ring';
+    save(); updateHud();
+    const p = wifePassive();
+    openHouse(`Wedding at the Crescent Harbor overlook: ${WEDDING_CUTSCENES[id] || ''} ${h.name} now lives at the Harbor House. ${p ? `Partner Relic passive unlocked: ${p.name} — ${p.desc}` : ''} She will greet Ultima at home and cheer during Circuit tournaments.`);
   }
 
   // ---------------------------------------------------------------------------
@@ -3218,6 +4495,8 @@
     r.affection = Math.min(5, r.affection + gain);
     save(); updateHud();
     const note = `${g.name} ${loved ? 'means a great deal to '+p.name : 'brings a warm smile from '+p.name}. Affection ${before} → ${r.affection}/5.`;
+    if (state.heroineBonds[id]) state.heroineBonds[id].affinity = Math.min(100, state.heroineBonds[id].affinity + 2);
+    save(); checkPromiseRing();
     openRelationship(id, note);
   }
   function openDatePicker(id) {
@@ -3421,48 +4700,97 @@
   // ---------------------------------------------------------------------------
   // Tournaments
   // ---------------------------------------------------------------------------
+  const TOURNAMENT_STAGES=['Open Qualifier','Round of 16','Quarterfinal','Semifinal','Championship Final','Grand Final'];
+  function tournamentPartner(){
+    if(state.house.spouse)return state.house.spouse;
+    const heroine=HEROINE_PROFILES.reduce((best,h)=>(state.heroineBonds[h.id]?.affinity||0)>(state.heroineBonds[best?.id]?.affinity||0)?h:best,null);
+    if(heroine&&(state.heroineBonds[heroine.id]?.affinity||0)>0)return heroine.id;
+    return PARTNER_IDS.reduce((best,id)=>(state.relationships[id]?.affection||0)>(state.relationships[best] ?.affection||0)?id:best,null);
+  }
+  function tournamentPartnerName(){const id=tournamentPartner();return id?(partnerInfo(id)?.name||heroineById(id)?.name||id):'';}
+  function ensureTournamentRecords(){
+    if(!state.tournaments||typeof state.tournaments!=='object')state.tournaments={};
+    for(const id of Object.keys(TOURNAMENTS)){
+      const old=state.tournaments[id]||{};
+      state.tournaments[id]={wins:0,champion:false,roundsCleared:0,history:[],...old};
+      if(!Array.isArray(state.tournaments[id].history))state.tournaments[id].history=[];
+    }
+  }
+  function roundOpponentName(def,index){return def.rounds[index]?.name||'Unknown Duelist';}
+  function showTournamentBracket(id){
+    ensureTournamentRecords();
+    const def=TOURNAMENTS[id], active=state.activeTournament?.id===id?state.activeTournament:null;
+    if(!def)return showTournamentHub();
+    const current=active?active.round:0, cleared=active?.defeated||[];
+    const path=def.rounds.map((r,i)=>`<div class="side-item ${i<current?'done':i===current&&active?'current':''}"><span>${i<current?'✓':i===current?'▶':'○'}</span><div><b>${TOURNAMENT_STAGES[i]||`Round ${i+1}`} • ${esc(r.name)}</b>${i<current?'Defeated and recorded in the bracket.':i===current?'Next opponent • '+esc(r.passive?.name||'standard strategy'):'Upcoming opponent • progressively stronger deck and stakes.'}<small>Potential round purse ◈ ${coinBonus(r.rewardMoney||50)}${i===def.rounds.length-1?` • championship prize ${coinBonus(def.prizeMoney)}◈ +${def.prizeChips}✦`:''}</small></div></div>`).join('');
+    const record=state.tournaments[id];
+    const memoryNote=state.reputation<0?'The crowd remembers Ultima’s colder bargains; finalists are wary, while ruthless rivals show respect.':state.reputation>0?'The crowd remembers the times Ultima paid a real cost to protect people.':'The crowd is waiting to see what kind of champion Ultima will be.';
+    const actions=active
+      ? `<div class="duel-actions"><button class="secondary-button" data-tournament-advice="${id}">ASK YUGI FOR TACTICAL ADVICE</button>${state.house.owned?'<button class="secondary-button" data-tournament-rest>REST AT HARBOR HOUSE</button>':''}${tournamentPartner()?`<button class="secondary-button" data-tournament-partner>${esc(tournamentPartnerName().toUpperCase())} • PRE-MATCH MOMENT</button>`:''}</div><div class="choice-grid"><button class="choice-button good" data-tournament-play="${id}" data-tactic="clean"><b>DUEL CLEAN • ${TOURNAMENT_STAGES[current]||'ROUND'}</b><small>No shadow advantage. Memory logs record an honorable match.</small></button><button class="choice-button bad" data-tournament-play="${id}" data-tactic="shadow"><b>USE MILLENNIUM SHADOW SURGE</b><small>Gain a strong combat advantage this round, but take a permanent dark reputation hit; rivals and friends will remember it.</small></button></div>`
+      : `<div class="duel-actions"><button class="primary-button" data-tournament-enter="${id}" ${active?'disabled':''}>${record.champion?'REPLAY BRACKET • '+def.entryChips+' ✦':'ENTER • '+def.entryChips+' ✦'}</button><button class="secondary-button" data-open-tournaments>BACK TO TOURNAMENTS</button></div>`;
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">INTERACTIVE BRACKET • ${esc(def.short)} • ${active?`ROUND ${current+1}/${def.rounds.length}`:record.champion?`CHAMPION ×${record.wins}`:'NOT ENTERED'}</div><h2>${esc(def.name)} • Tournament Path</h2><p class="modal-sub">${esc(memoryNote)} Progress is saved after every match. ${active?'You can leave this screen and return without losing your current round.':''}</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="side-grid">${path}</div><div class="house-panel"><h3 class="journal-section-title">YOUR BRACKET RECORD</h3><p class="modal-sub">${active?`${cleared.length} opponent${cleared.length===1?'':'s'} defeated: ${cleared.length?cleared.map(esc).join(' • '):'none yet'} • Current: ${esc(roundOpponentName(def,current))}`:`${record.roundsCleared||0} recorded round wins • ${record.history.length} completed run${record.history.length===1?'':'s'}`}</p><div class="prize-line"><span class="tag gold">ENTRY ${def.entryChips} ✦</span><span class="tag teal">CHAMPION +${def.prizeChips} ✦</span><span class="tag">◈ ${def.prizeMoney}+ escalating round purses</span><span class="tag violet">${esc(cardPool[def.prizeCard]?.name||'Rare foil')}</span></div></div>${actions}<div class="modal-footer"><span class="footer-note">${active?'SAVED BETWEEN ROUNDS':'DEFEATED RIVALS AND STAKES SHOWN BEFORE EVERY MATCH'} • STAR CHIPS ${state.chips}</span><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button></div>`, 'wide');
+  }
+  function tournamentIntermission(id,prizeNotes=[]){
+    const def=TOURNAMENTS[id],active=state.activeTournament;
+    if(!def||!active||active.id!==id)return;
+    const next=def.rounds[active.round];
+    const clean=active.lastTactic!=='shadow';
+    const pName=tournamentPartnerName();
+    const spouseLine=pName?(clean?`${pName} smiles from the rail: “That was hard, honest play. Take a breath. I’m proud of you.”`:`${pName} touches Ultima’s arm. “I saw the power you reached for. I’m still here, but don’t pretend it cost nothing.”`):'';
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">INTERMISSION • ${esc(def.short)} • ROUND ${active.round}/${def.rounds.length}</div><h2>The Harbor Between Rounds</h2><p class="modal-sub">Your win is saved. Rest, ask Yugi for advice, or take a moment with your partner before the next match.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div><div class="story-beat"><p class="dialogue-copy">${clean?'The crowd applauds the way Ultima kept the match within the rules.':'The crowd is quieter after the shadow surge. Some rivals look impressed; others keep their distance.'} ${esc(spouseLine)}</p>${prizeNotes.length?`<p class="consent-note">${esc(prizeNotes.join(' '))}</p>`:''}</div><div class="duel-actions"><button class="secondary-button" data-tournament-advice="${id}">YUGI • TACTICAL ADVICE</button>${state.house.owned?'<button class="secondary-button" data-tournament-rest>REST AT HARBOR HOUSE</button>':''}${tournamentPartner()?`<button class="secondary-button" data-tournament-partner>${esc(pName.toUpperCase())} • ENCOURAGEMENT</button>`:''}</div><div class="house-panel"><b>NEXT UP:</b> ${esc(TOURNAMENT_STAGES[active.round]||'Final Round')} • ${esc(next?.name||'Champion')} • ${esc(next?.passive?.desc||'No passive')}<div class="duel-actions"><button class="primary-button" data-bracket-open="${id}">VIEW BRACKET & CHOOSE NEXT MATCH</button></div></div><div class="modal-footer"><span class="footer-note">ROUND ${active.round}/${def.rounds.length} CLEARED • SAVE COMPLETE</span><button class="secondary-button" data-close>REST HERE FOR NOW</button></div>`, 'wide');
+  }
   function showTournamentHub(note='') {
+    ensureTournamentRecords();
     const active = state.activeTournament;
-    const cards = Object.values(TOURNAMENTS).map(def => {
+    const cards = Object.values(TOURNAMENTS).filter(def=>!def.unlock||def.unlock()).map(def => {
       const record = state.tournaments[def.id];
       const isActive = active && active.id === def.id;
       const bracket = def.rounds.map((r,i) => {
         const cls = record.champion || (isActive && i < active.round) ? 'done' : (isActive && i === active.round ? 'current' : '');
-        return `<span class="${cls}">${i+1}. ${esc(r.name)}</span>${i<def.rounds.length-1?'<em>›</em>':''}`;
+        return `<span class="${cls}">${esc(TOURNAMENT_STAGES[i]||`ROUND ${i+1}`)} • ${esc(r.name)}</span>${i<def.rounds.length-1?'<em>›</em>':''}`;
       }).join('');
       const action = isActive
-        ? `<button class="primary-button" data-tournament-next="${def.id}">CONTINUE ROUND ${active.round+1} • ${esc(def.rounds[active.round].name.toUpperCase())}</button>`
-        : `<button class="primary-button" data-tournament-enter="${def.id}" ${active?'disabled':''}>${active?'FINISH CURRENT BRACKET FIRST':`ENTER • ${def.entryChips} ✦`}</button>`;
+        ? `<button class="primary-button" data-bracket-open="${def.id}">OPEN BRACKET • ROUND ${active.round+1}</button>`
+        : `<button class="primary-button" data-bracket-open="${def.id}">VIEW INTERACTIVE BRACKET</button>${active?'':`<button class="secondary-button" data-tournament-enter="${def.id}">${record.champion?'REPLAY':'ENTER'} • ${def.entryChips} ✦</button>`}`;
       return `<article class="tournament-card ${record.champion?'champion':''}"><div class="tournament-top"><div><h3>${esc(def.name)}</h3><p>${esc(def.desc)}</p></div><div>${record.champion?`<span class="tag gold">CHAMPION ×${record.wins}</span>`:isActive?`<span class="tag teal">RUNNING</span>`:'<span class="tag">OPEN</span>'}</div></div>
         <div class="bracket">${bracket}</div>
         <div class="prize-line"><span class="tag gold">ENTRY ${def.entryChips} ✦</span><span class="tag teal">PRIZE ${def.prizeChips} ✦</span><span class="tag">◈ ${def.prizeMoney}</span><span class="tag violet">${esc(relicById(def.item).name)}</span><span class="tag">${esc(cardPool[def.prizeCard].name)}</span></div>
-        <div class="duel-actions" style="margin-top:10px">${action}</div>
+         <div class="duel-actions" style="margin-top:10px">${action}</div>
       </article>`;
     }).join('');
-    openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL CIRCUIT • THREE TOURNAMENTS • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>Tournament Circuit</h2><p class="modal-sub">Entry is paid in Star Chips from island shrines and previous tournament prizes. Rounds pay duel coins; champions earn coins, cards, Star Chips, and one of the Millennium Key, Scale, or Tauk. Every tournament can be re-entered after a run.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
+    openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL CIRCUIT • FULL CHAMPIONSHIP BRACKETS • STAR CHIPS ARE TOURNAMENT-ONLY</div><h2>Tournament Circuit</h2><p class="modal-sub">Every tournament runs five saved rounds: Open Qualifiers, Round of 16, Quarterfinals, Semifinals, and Championship Finals. Opponents and rewards scale each round. Completed brackets can be replayed from the Journal.</p></div><button class="close-modal" data-close aria-label="Close">×</button></div>
       ${note?`<p class="consent-note">${esc(note)}</p>`:''}
       ${portraitHtml(['Tournament Steward', 'Ultima'], 'Tournament Steward', [['Tournament Steward', NPC_DIALOGUE.steward.hello], ['Ultima', '']], NPC_DIALOGUE.steward.hello)}
       <p class="dialogue-copy">${esc(NPC_DIALOGUE.steward.hello)}</p><p class="dialogue-copy" style="min-height:0;margin-top:-4px">${esc(npcBanter('steward'))}</p>
+      ${state.house.spouse && WIFE_CHEERS[state.house.spouse] ? `<div class="tactical-encouragement"><b>${esc(spouseName().toUpperCase())} • CHEERING AT THE CIRCUIT</b><span>${esc(WIFE_CHEERS[state.house.spouse])}</span></div>` : ''}
       <div class="tournament-grid">${cards}</div>
       <div class="modal-footer"><span class="footer-note">STAR CHIPS ${state.chips} • DUEL COINS ${state.money} • CHAMPIONSHIPS ${Object.values(state.tournaments).filter(t=>t.champion).length}/3</span><button class="secondary-button" data-duel="steward">DUEL THE STEWARD</button><button class="secondary-button" data-close>BACK TO EXPLORE</button></div>`, 'wide');
   }
   function enterTournament(id) {
+    ensureTournamentRecords();
     const def = TOURNAMENTS[id];
     if (!def) return;
+    if(def.unlock&&!def.unlock()){showTournamentHub(`${def.name} unlocks after its story arc.`);return;}
     if (state.activeTournament) { showTournamentHub(state.activeTournament.id === id ? '' : 'Finish or exit your current tournament bracket before starting another.'); return; }
     if (state.chips < def.entryChips) { showTournamentHub(`You need ${def.entryChips} Star Chips to enter the ${def.name}. You currently have ${state.chips}. Star Chips are found on the isle and awarded by tournaments.`); return; }
     state.chips -= def.entryChips;
-    state.activeTournament = {id, round:0};
+    state.activeTournament = {id, round:0,defeated:[],shadowRounds:[],lastTactic:'clean',startedAt:Date.now()};
     save(); updateHud();
-    startTournamentMatch(id);
+    showTournamentBracket(id);
   }
-  function startTournamentMatch(id) {
+  function startTournamentMatch(id,tactic='clean') {
     const def = TOURNAMENTS[id], active = state.activeTournament;
     if (!def || !active || active.id !== id) { showTournamentHub(); return; }
     const r = def.rounds[active.round];
     if (!r) { state.activeTournament = null; save(); updateHud(); showTournamentHub(); return; }
+    if(tactic==='shadow'){
+      active.lastTactic='shadow';active.shadowRounds=active.shadowRounds||[];
+      if(!active.shadowRounds.includes(active.round)){active.shadowRounds.push(active.round);state.reputation-=2;state.morality-=1;state.darkSurgeUses=(state.darkSurgeUses||0)+1;}
+      state.majorChoices[`Tournament • ${def.name} • ${TOURNAMENT_STAGES[active.round]||`Round ${active.round+1}`}`]='bad';
+      save();updateHud();
+    }else active.lastTactic='clean';
     const opp = {id:`${id}_${r.id}`, name:r.name, title:`${def.name} • Round ${active.round+1}/${def.rounds.length}`, theme:r.theme, passive:r.passive, art:'♛', color:'#caa96b', rewardMoney:r.rewardMoney, quote:r.duelLine || ''};
-    beginDuel(opp, {context:{type:'tournament', tournamentId:id, round:active.round}});
+    beginDuel(opp, {context:{type:'tournament', tournamentId:id, round:active.round,tactic:active.lastTactic}});
   }
 
   // ---------------------------------------------------------------------------
@@ -3471,8 +4799,10 @@
   let duel = null;
   let pendingDeckSwitch = null;
 
-  function buildNpcDeck(theme) {
-    const base = THEME_DECKS[theme] || THEME_DECKS.rare;
+  function buildNpcDeck(theme, tier=0) {
+    let base = [...(THEME_DECKS[theme] || THEME_DECKS.rare)];
+    if (tier >= 1) base.push(30, 31, 26, 24, 25, 35);
+    if (tier >= 3) base.push(31, 30, 25, 24, 35, 41);
     const pool = [];
     while (pool.length < 20) pool.push(...base);
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [pool[i],pool[j]] = [pool[j],pool[i]]; }
@@ -3610,24 +4940,43 @@
     const theme = activeTheme();
     const dm = diff();
     const passive = opponent.passive || {name:'None', type:'none', value:0, desc:'No passive.'};
-    let oppMax = 4000 + dm.oppLp;
+    const arcTier = context.type === 'story' ? (ARC_TIERS[storyEventById(context.storyId)?.arcTier] || null) : null;
+    const tournamentRound = context.type==='tournament'?Number(context.round||0):context.type==='legends'?Number(context.round||0):0;
+    const tournamentScale = (context.type==='tournament'||context.type==='legends')?{lp:250*tournamentRound,atk:70*tournamentRound,power:Math.min(4,tournamentRound)}:{lp:0,atk:0,power:0};
+    let oppMax = 4000 + dm.oppLp + (arcTier?.lp || 0) + tournamentScale.lp;
     if (passive.type === 'lp') oppMax += passive.value || 0;
-    let oppAtkBonus = dm.oppAtk;
+    let oppAtkBonus = dm.oppAtk + (arcTier?.atk || 0) + tournamentScale.atk;
     if (passive.type === 'atk') oppAtkBonus += passive.value || 0;
     if (passive.name === 'Crown Aura') oppAtkBonus += 100;
     const oppEnergyBonus = passive.type === 'energy' ? (passive.value || 0) : 0;
     const oppDrawBonus = passive.type === 'draw' ? (passive.value || 0) : 0;
     const oppShield = passive.type === 'shield' ? (passive.value || 0) : 0;
-    const player = {name:'Ultima', isAI:false, lp:4000, maxLp:4000, deck:buildBattleDeck(theme), hand:[], field:[], energy:0, shield:0, fieldSpell:null, buffs:{}, energyBonus:state.house.upgrades.includes('duelWing')?1:0, atkBonus:0};
-    const opponentSide = {name:opponent.name, isAI:true, lp:oppMax, maxLp:oppMax, deck:buildNpcDeck(opponent.theme), hand:[], field:[], energy:0, shield:oppShield, fieldSpell:null, buffs:{}, energyBonus:oppEnergyBonus, drawBonus:oppDrawBonus, atkBonus:oppAtkBonus};
+    const wp = wifePassive();
+    const spirit = state.house.spiritBonus || 0;
+    const crestLp = state.crest ? 300 : 0;
+    const wifeLp = (wp?.type==='lp'?wp.value:0) + (wp?.lp || 0);
+    const shadowSurge=context.tactic==='shadow';
+    const tagTeamSupport=context.type==='story'&&context.storyId==='unsealedRemnant';
+    const player = {name:'Ultima', isAI:false, lp:4000 + spirit + crestLp + wifeLp, maxLp:4000 + spirit + crestLp + wifeLp, deck:buildBattleDeck(theme), hand:[], field:[], energy:0,
+      shield:(wp?.type==='shield'?wp.value:0) + (wp?.shield || 0) + (tagTeamSupport?1:0), fieldSpell:null, buffs:{},
+      energyBonus:(state.house.upgrades.includes('duelWing')?1:0) + (wp?.type==='energy'?wp.value:0) + (wp?.energy || 0) + (shadowSurge?1:0),
+      drawBonus:(wp?.type==='draw'?wp.value:0) + (wp?.draw || 0) + (tagTeamSupport?1:0),
+      atkBonus:(wp?.type==='atk'?wp.value:0) + (wp?.atk || 0) + (state.crest ? 100 : 0) + (shadowSurge?450:0) + (tagTeamSupport?150:0)};
+    const opponentSide = {name:opponent.name, isAI:true, lp:oppMax, maxLp:oppMax, deck:buildNpcDeck(opponent.theme, Math.max(arcTier?.power||0,tournamentScale.power)), hand:[], field:[], energy:0, shield:oppShield, fieldSpell:null, buffs:{}, energyBonus:oppEnergyBonus, drawBonus:oppDrawBonus, atkBonus:oppAtkBonus};
     duel = {opponent, context, player, opponentSide, round:1, turn:'player', over:false, log:[], uid:1};
+    if (spirit) { state.house.spiritBonus = 0; duelLog(`Duel spirit restored at home: +${spirit} starting LP.`); }
+    if (arcTier) duelLog(`${arcTier.name} tier: +${arcTier.lp} opponent LP, +${arcTier.atk} opponent ATK, reinforced deck.`);
+    if(context.type==='tournament'||context.type==='legends')duelLog(`${TOURNAMENT_STAGES[tournamentRound]||'Final round'} scaling: +${tournamentScale.lp} opponent LP, +${tournamentScale.atk} opponent ATK, synergy tier ${tournamentScale.power+1}.`);
+    if(shadowSurge)duelLog('Millennium Shadow Surge: +450 ATK and +1 energy. The crowd and rivals will remember this choice.');
+    if(tagTeamSupport)duelLog('Yugi joins the tag-team duel: +150 ATK, +1 starting draw, and 1 shared shield.');
     if (theme === 'grave' || theme === 'toon') {
       const fs = theme === 'grave' ? {name:'Necrovalley', theme:'grave', bonus:400} : {name:'Toon World', theme:'toon', bonus:400};
       player.fieldSpell = fs;
       duelLog(`Threshold Dominion: ${fs.name} activates automatically on Turn 1.`);
     }
     if (state.house.upgrades.includes('duelWing')) duelLog('Duel Wing passive: +1 energy every turn.');
-    drawCards(player, 4 + 1, true);
+    if (wp) duelLog(`${wp.name}: ${wp.desc}`);
+    drawCards(player, 4 + 1 + (player.drawBonus || 0), true);
     drawCards(opponentSide, 4 + oppDrawBonus, true);
     duelLog(`${opponent.name} brings ${opponentSide.maxLp} LP and ${passive.name}: ${passive.desc}`);
     startPlayerTurn();
@@ -3745,7 +5094,8 @@
     const d = duel, p = d.player, ai = d.opponentSide, ctx = d.context;
     const tags = [];
     if (ctx.type === 'shadow') tags.push('<span class="tag danger">SHADOW GAME</span>');
-    if (ctx.type === 'tournament') tags.push(`<span class="tag gold">${esc(TOURNAMENTS[ctx.tournamentId].short)} • ROUND ${d.round}</span>`);
+    if (ctx.type === 'tournament') tags.push(`<span class="tag gold">${esc(TOURNAMENTS[ctx.tournamentId].short)} • ${esc(TOURNAMENT_STAGES[ctx.round]||'ROUND')} ${ctx.round+1}/${TOURNAMENTS[ctx.tournamentId].rounds.length}</span>`);
+    if (ctx.type === 'legends') tags.push(`<span class="tag gold">STARFALL LEGENDS • ${esc(TOURNAMENT_STAGES[ctx.round]||'ROUND')} ${ctx.round+1}/6</span>`);
     if (ctx.type === 'relic') tags.push(`<span class="tag violet">RELIC DUEL • ${esc(relicById(ctx.relic).name.toUpperCase())}</span>`);
     if (ctx.type === 'ceremonial') tags.push('<span class="tag gold">CEREMONIAL DUEL</span>');
     if (ctx.type === 'story') tags.push('<span class="tag gold">STORY DUEL</span>');
@@ -3778,6 +5128,8 @@
     const ctx = d.context, npc = ctx.npcId ? npcById(ctx.npcId) : null;
     if (ctx.type === 'story') return finishStoryDuel(ctx, won);
     if (ctx.type === 'tournament') return finishTournament(ctx, won);
+    if (ctx.type === 'legends') return finishLegendsRound(ctx, won);
+    if (ctx.type === 'sidequest') return finishSideQuestDuel(ctx, won);
     if (ctx.type === 'ceremonial') {
       if (won) {
         state.story.ceremonialDone = true;
@@ -3911,10 +5263,24 @@
   function finishTournament(ctx, won) {
     const def = TOURNAMENTS[ctx.tournamentId], active = state.activeTournament;
     if (!def || !active) { showTournamentHub(); return; }
+    ensureTournamentRecords();
+    active.defeated=active.defeated||[];
+    const record=state.tournaments[def.id];
     if (won) {
-      const r = def.rounds[active.round];
-      const coins = coinBonus(r.rewardMoney || 50); state.money += coins;
-      const notes = [`Round ${active.round+1} won: +${coins} duel coins.`];
+      const roundIndex=active.round, r = def.rounds[roundIndex];
+      const coins = coinBonus((r.rewardMoney || 50)*(1+roundIndex*.12)); state.money += coins;
+      const notes = [`${TOURNAMENT_STAGES[roundIndex]||`Round ${roundIndex+1}`} won: +${coins} duel coins.`];
+      active.defeated.push(r.name);active.lastTactic=ctx.tactic||'clean';
+      const memoryKey=`Tournament • ${def.name} • ${TOURNAMENT_STAGES[roundIndex]||`Round ${roundIndex+1}`}`;
+      if(ctx.tactic==='shadow') notes.push('Rivals respect the force of the Shadow Surge; friends and the crowd remember its cost.');
+      else {if(!(active.shadowRounds||[]).includes(roundIndex))state.majorChoices[memoryKey]='good';notes.push('The crowd remembers Ultima keeping this match clean.');}
+      record.history.push({round:roundIndex,opponent:r.name,tactic:ctx.tactic||'clean',won:true,at:Date.now()});
+      record.roundsCleared=Math.max(record.roundsCleared,active.defeated.length);
+      const stageCards=[undefined,undefined,25,24,35,41];
+      const foil=stageCards[roundIndex];
+      if(foil!==undefined&&cardPool[foil]){if(!state.cards.includes(foil))state.cards.push(foil);state.foilCards=state.foilCards||[];if(!state.foilCards.includes(foil))state.foilCards.push(foil);notes.push(`${cardPool[foil].name} added as a rare foil round prize.`);}
+      if(roundIndex>=2){state.chips+=1;notes.push('+1 Star Chip (tournament-only prize).');}
+      if(roundIndex>=3){const trophy={name:`${def.name} • ${TOURNAMENT_STAGES[roundIndex]} Trophy`,glyph:'🏆',note:`Golden trophy for clearing ${TOURNAMENT_STAGES[roundIndex]} in ${def.name}.`};state.house.trophies.push(trophy);notes.push('Golden trophy added to the Harbor House display shelf.');}
       active.round++;
       if (active.round >= def.rounds.length) {
         const firstTitle = !state.tournaments[def.id].champion;
@@ -3924,17 +5290,22 @@
         const prize = coinBonus(def.prizeMoney); state.money += prize; notes.push(`+${prize} duel coins (champion prize).`);
         if (def.prizeCard !== undefined && !state.cards.includes(def.prizeCard)) { state.cards.push(def.prizeCard); notes.push(`${cardPool[def.prizeCard].name} added to your collection.`); }
         if (acquireItem(def.item, true)) notes.push(`${relicById(def.item).name} claimed.`);
-        notes.push(`The Steward raises Ultima’s hand. “${def.name} has a new champion—and the circuit has a new standard to beat!”`);
+        const cheer = state.house.spouse && WIFE_CHEERS[state.house.spouse] ? `${spouseName()} cheers from the front row: ${WIFE_CHEERS[state.house.spouse]}` : '';
+        const finalAddress=state.reputation<0?'The finalist lowers their voice: “The shadow follows you. I respect the strength. I’m watching what it asks you to become.”':'The finalist nods: “You earned this without making the people around you pay for the win.”';
+        notes.push(`${finalAddress} The Steward raises Ultima’s hand. “${def.name} has a new champion—and the circuit has a new standard to beat!”${cheer ? ` ${cheer}` : ''}`);
+        record.history.push({completed:true,at:Date.now(),defeated:[...active.defeated],shadowRounds:[...(active.shadowRounds||[])]});
         state.activeTournament = null;
         save(); updateHud();
         showDuelResult(true, `${def.name} Champion!`, notes.join(' '), `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button>`);
       } else {
         save(); updateHud();
-        showDuelResult(true, `Round ${active.round} won`, notes.join(' '), `<button class="primary-button" data-tournament-next="${def.id}">NEXT MATCH →</button><button class="secondary-button" data-close>LATER</button>`);
+        const cheer = state.house.spouse && WIFE_CHEERS[state.house.spouse] ? `${spouseName()} calls from the stands: ${WIFE_CHEERS[state.house.spouse]}` : '';
+        tournamentIntermission(def.id,notes);
       }
     } else {
-      state.activeTournament = null; save(); updateHud();
-      showDuelResult(false, 'Eliminated', `No prize this attempt and the entry Star Chips are spent. No chapters are lost; you can re-enter the tournament whenever you have enough Star Chips. The Steward says, ${NPC_DIALOGUE.steward.lose}`, `<button class="primary-button" data-close>CONTINUE</button><button class="secondary-button" data-open-tournaments>TOURNAMENT HUB</button>`);
+      const r=def.rounds[active.round];record.history.push({round:active.round,opponent:r?.name||'Unknown',tactic:ctx.tactic||'clean',won:false,at:Date.now()});
+      active.lastLoss=r?.name||'';save();updateHud();
+      showDuelResult(false, 'Round held • retry whenever ready', `The entry is already paid and your ${active.defeated.length} earlier win${active.defeated.length===1?'':'s'} remain saved. The current round is unchanged. Yugi says, “We’ll study what happened, then try again.”`, `<button class="primary-button" data-bracket-open="${def.id}">VIEW BRACKET & RETRY</button><button class="secondary-button" data-close>REST HERE</button>`);
     }
   }
   // ---------------------------------------------------------------------------
@@ -4120,6 +5491,7 @@
     }
     ctx.restore();
   }
+  function drawRumorBoard(x,y){ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(4,14,16,.35)';ctx.beginPath();ctx.ellipse(0,13,25,8,0,0,TAU);ctx.fill();ctx.fillStyle='#67472e';ctx.fillRect(-3,-6,6,25);ctx.fillStyle='#8d663e';ctx.beginPath();ctx.roundRect(-21,-31,42,29,4);ctx.fill();ctx.strokeStyle='#edc976';ctx.lineWidth=2;ctx.strokeRect(-17,-27,34,21);ctx.fillStyle='#f5e6bc';ctx.font='700 8px sans-serif';ctx.textAlign='center';ctx.fillText('RUMORS',0,-15);ctx.fillStyle='#d6a64e';ctx.beginPath();ctx.arc(0,-35,4+Math.sin(performance.now()/300)*1.2,0,TAU);ctx.fill();ctx.restore();}
   function drawArena() {
     ctx.save(); ctx.translate(1390, 1278);
     ctx.fillStyle = 'rgba(4,14,13,.33)'; ctx.beginPath(); ctx.ellipse(8, 14, 122, 42, 0, 0, TAU); ctx.fill();
@@ -4210,7 +5582,7 @@
     // scattered flowers/stones
     for(let i=0;i<74;i++){ const x=170+(i*137%1860), y=210+(i*83%1110); if(((x-1100)/950)**2+((y-750)/595)**2>1) continue; if(TRAILS.some(p=>p.some((q,j)=>j<p.length-1&&distToSegment(x,y,q[0],q[1],p[j+1][0],p[j+1][1])<25))) continue; if(i%2===0){ ctx.fillStyle=i%4===0?'#ead38e':'#da9d86'; ctx.beginPath(); ctx.arc(x,y,2.2,0,TAU); ctx.fill(); } else { ctx.fillStyle='rgba(205,199,158,.4)'; ctx.beginPath(); ctx.ellipse(x,y,5,3,.4,0,TAU); ctx.fill(); } }
     // buildings
-    drawShopBuilding(620,950); drawHouseBuilding(HOUSE_DEF.x,HOUSE_DEF.y); drawArena(); drawShrine(); drawEstate(); drawDocks(); drawRuins();
+    drawShopBuilding(620,950); drawRumorBoard(760,1010); drawHouseBuilding(HOUSE_DEF.x,HOUSE_DEF.y); drawArena(); drawShrine(); drawEstate(); drawDocks(); drawRuins();
     // markers
     for(let i=0;i<CHIPS.length;i++) drawStarChip(CHIPS[i], i, t);
     for(const s of DATE_SPOTS){ drawDateMarker(s, t); if(Math.hypot(s.x-state.x,s.y-state.y)<190) drawNameTag(s.x, s.y+32, s.name, '#f3c6ce'); }
@@ -4253,6 +5625,7 @@
     miniCtx.fillStyle = '#577a53'; miniCtx.beginPath(); miniCtx.ellipse(88,60,75,48,-.04,0,TAU); miniCtx.fill();
     const px = x => x / WORLD_W * 176, py = y => y / WORLD_H * 120;
     miniCtx.fillStyle = '#94d1b9'; miniCtx.beginPath(); miniCtx.arc(px(1180),py(1020),3,0,TAU); miniCtx.fill();
+    miniCtx.fillStyle = '#f3d277';miniCtx.beginPath();miniCtx.arc(px(760),py(1010),3,0,TAU);miniCtx.fill();
     miniCtx.fillStyle = '#e6a0ad'; for(const s of DATE_SPOTS){ miniCtx.beginPath(); miniCtx.arc(px(s.x),py(s.y),2,0,TAU); miniCtx.fill(); }
     for(const n of npcs){ miniCtx.fillStyle = n.shadowTier ? '#b8a5d0' : n.partner ? '#f0bfca' : '#f1a98b'; miniCtx.beginPath(); miniCtx.arc(px(n.x),py(n.y),2.2,0,TAU); miniCtx.fill(); }
     for(let i=0;i<CHIPS.length;i++) if(!state.chipsFound.includes(i)){ miniCtx.fillStyle = '#f3d277'; miniCtx.beginPath(); miniCtx.arc(px(CHIPS[i].x),py(CHIPS[i].y),1.8,0,TAU); miniCtx.fill(); }
@@ -4320,6 +5693,7 @@
       consider(dist, 84, {type:'npc', id:n.id, label});
     }
     consider(Math.hypot(620 - state.x, 964 - state.y), 96, {type:'shop', label:'Browse Ivy’s Card Shop'});
+    consider(Math.hypot(760 - state.x, 1010 - state.y), 98, {type:'rumor', label:'Read Harbor Rumors & Side Quests', priority:true});
     consider(Math.hypot(HOUSE_DEF.x - state.x, HOUSE_DEF.y + 20 - state.y), 106, {type:'house', label: state.house.owned ? 'Enter your cottage' : 'Inspect the cottage for sale'});
     consider(Math.hypot(1390 - state.x, 1278 - state.y), 92, {type:'tournament', label:'Enter the Tournament Grounds'});
     for (const s of DATE_SPOTS) {
@@ -4340,6 +5714,7 @@
     if (t.type === 'story') { sfx('page'); openStoryEvent(t.id); }
     else if (t.type === 'npc') openNpc(npcById(t.id));
     else if (t.type === 'shop') showShop();
+    else if (t.type === 'rumor') openRumorBoard();
     else if (t.type === 'house') openHouse();
     else if (t.type === 'tournament') showTournamentHub();
     else if (t.type === 'date') openDateSpot(DATE_SPOTS.find(s => s.id === t.id));
@@ -4777,6 +6152,11 @@
     if (has('data-buy-ring')) { sfx('buy'); buyRing(Number(get('data-price'))); return; }
     if (has('data-recover-deck')) { sfx('buy'); recoverDeck(); return; }
     if (has('data-buy-house')) { sfx('buy'); buyHouse(); return; }
+    if (has('data-house-rest')) { sfx('open'); restAtHome(); return; }
+    if (has('data-house-evening')) { sfx('open'); openEvening(get('data-house-evening')); return; }
+    if (has('data-overlook-proposal')) { sfx('page'); openOverlookProposal(); return; }
+    if (has('data-overlook-vows')) { sfx('page'); beginOverlookCutscene(get('data-overlook-vows')); return; }
+    if (has('data-overlook-wedding')) { sfx('page'); completeOverlookWedding(get('data-overlook-wedding')); return; }
     if (has('data-buy-upgrade')) { sfx('buy'); buyUpgrade(get('data-buy-upgrade')); return; }
 
     if (has('data-relationship')) { sfx('open'); openRelationship(get('data-relationship')); return; }
@@ -4813,8 +6193,39 @@
       acceptFamily(get('data-family-choice'), get('data-family'));
       return;
     }
+    if (has('data-open-house')) { sfx('open'); openHouse(); return; }
+    if (has('data-open-lounge')) { sfx('open'); openGuestLounge(); return; }
+    if (has('data-mai-sunset')) { const line='Mai leans on the balcony rail as the last tournament lights fade. “You didn’t treat my pass like a prize to win. You helped me take back something that was mine. That kind of respect matters to me.”';openModal(`<div class="modal-head"><div><div class="modal-kicker">HARBOR HOUSE • WINGS OF PRIDE • PRIVATE SUNSET</div><h2>Mai’s quiet thanks</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(['Mai Valentine','Ultima'],'Mai Valentine',[['Mai Valentine',line]],line)}<p class="dialogue-copy">${esc(line)}</p><div class="duel-actions"><button class="primary-button" data-open-house>BACK TO HARBOR HOUSE</button></div>`, 'small');return; }
+    if (has('data-lounge-game')) { sfx('page'); openLoungeGame(get('data-lounge-game')); return; }
+    if (has('data-puzzle-action')) { puzzleAction(Number(get('data-puzzle-action'))); return; }
+    if (has('data-puzzle-reset')) { state.house.lounge.puzzleSelection=[];const s=$('#puzzleStatus');if(s)s.textContent='Sequence: empty';return; }
+    if (has('data-puzzle-check')) { checkPuzzle(); return; }
+    if (has('data-puzzle-next')) { const l=state.house.lounge;if(l.puzzleIndex>=9){openGuestLounge();return;}l.puzzleIndex++;save();openDuelPuzzle(loungeCompanions().find(x=>x.id===l.companion)||{name:'Yugi Muto',id:'yugi'});return; }
+    if (has('data-rumor-board')||has('data-sidequest-open')) { sfx('open'); openRumorBoard(get('data-sidequest-open')||''); return; }
+    if (has('data-sidequest-start')) { startSideQuest(get('data-sidequest-start')); return; }
+    if (has('data-sidequest-step')) { advanceSideQuest(get('data-sidequest-step')); return; }
+    if (has('data-sidequest-duel')) { startSideQuestDuel(get('data-sidequest-duel')); return; }
+    if (has('data-sidequest-choice')) { resolveSideQuestChoice(get('data-sidequest-choice'),get('data-choice')); return; }
+    if (has('data-home-activity')) { sfx('page'); openHomeActivity(get('data-home-activity')); return; }
+    if (has('data-postgame-date')) { sfx('open'); openPostgameDate(get('data-postgame-date')); return; }
+    if (has('data-legends-start')) { sfx('open'); openLegendsExhibition(); return; }
+    if (has('data-legends-round')) { sfx('duel'); startLegendsRound(Number(get('data-legends-round')),get('data-tactic')||'clean',get('data-replay')==='1'); return; }
+    if (has('data-legends-replay')) { if(!state.epilogue)state.epilogue={};state.epilogue.legendsReplayRound=0;save();openLegendsExhibition(true);return; }
+    if (has('data-legends-continue-replay')) { openLegendsExhibition(true); return; }
+    if (has('data-legends-advice')) { showLegendsAdvice(); return; }
+    if (has('data-legends-partner')) { const id=tournamentPartner(),name=tournamentPartnerName();const line=id?(WIFE_CHEERS[id]||`${name} reminds Ultima that a single match does not define the life they chose together.`):'No partner is waiting at the rail, but Yugi is beside Ultima.';openModal(`<div class="modal-head"><div><div class="modal-kicker">STARFALL LEGENDS • PRE-MATCH MOMENT</div><h2>${esc(name||'A friend')}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(name?[name,'Ultima']:['Yugi Muto','Ultima'],name||'Yugi Muto',[[name||'Yugi Muto',line]],line)}<p class="dialogue-copy">${esc(line)}</p><div class="duel-actions"><button class="primary-button" ${state.epilogue?.legendsWon?'data-legends-continue-replay':'data-legends-start'}>BACK TO THE BRACKET</button></div>`, 'small');return; }
+    if (has('data-true-finale')) { sfx('page'); openTrueFinale(!!state.epilogue?.trueFinaleSeen); return; }
 
     if (has('data-deck')) { sfx('click'); selectDeck(get('data-deck')); return; }
+    if (has('data-bracket-open')) { sfx('open'); showTournamentBracket(get('data-bracket-open')); return; }
+    if (has('data-tournament-play')) { sfx('duel'); startTournamentMatch(get('data-tournament-play'),get('data-tactic')||'clean'); return; }
+    if (has('data-tournament-rest')) { sfx('open'); openHouse('The round is saved. Rest before returning to the bracket.'); return; }
+    if (has('data-tournament-advice')) {
+      const id=get('data-tournament-advice'), def=TOURNAMENTS[id], active=state.activeTournament;
+      if(def&&active){const round=def.rounds[active.round];openModal(`<div class="modal-head"><div><div class="modal-kicker">INTERMISSION • YUGI’S TACTICAL ADVICE</div><h2>Read the next opponent</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(['Yugi Muto','Ultima'],'Yugi Muto',[['Yugi Muto',`“${round?.name||'The next rival'} leans on ${round?.passive?.name||'a steady strategy'}. Watch how they spend energy, protect their field, and try to make you rush. Stay yourself—that’s what no bracket can predict.”`]],'Tactical advice between rounds.') }<div class="duel-actions"><button class="primary-button" data-bracket-open="${id}">BACK TO BRACKET</button></div>`, 'small');}
+      return;
+    }
+    if (has('data-tournament-partner')) { const id=tournamentPartner(),name=tournamentPartnerName();const line=id?(WIFE_CHEERS[id]||`${name} squeezes Ultima’s hand and reminds him that the match is only one part of the day.`):'A trusted partner is not at the arena yet.';openModal(`<div class="modal-head"><div><div class="modal-kicker">INTERMISSION • A MOMENT BEFORE THE NEXT ROUND</div><h2>${esc(name||'Your partner')}</h2></div><button class="close-modal" data-close aria-label="Close">×</button></div>${portraitHtml(name?[name,'Ultima']:['Ultima'],name||'Ultima',name?[[name,line]]:null,line)}<p class="dialogue-copy">${esc(line)}</p><p class="consent-note">Ultima’s bracket progress is saved. No relationship route or permanent choice is changed by this intermission.</p><div class="duel-actions"><button class="primary-button" data-bracket-open="${state.activeTournament?.id||''}">BACK TO BRACKET</button></div>`, 'small'); return; }
     if (has('data-tournament-enter')) { sfx('duel'); enterTournament(get('data-tournament-enter')); return; }
     if (has('data-tournament-next')) { sfx('duel'); startTournamentMatch(get('data-tournament-next')); return; }
     if (has('data-open-tournaments')) { sfx('open'); showTournamentHub(); return; }

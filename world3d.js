@@ -24,6 +24,7 @@
   const faceCache = new Map(), fabricCache = new Map();
   let renderer, scene, camera, land, player, playerLabel, water, shoreline, signature = '', viewHeight = 700;
   const npcModels = new Map(), treeModels = [], chips = [], dateMarkers = [], structures = {};
+  let sunsetUntil = 0, cutsceneT = 0, cutsceneCamera = null;
   const vec = (x, z, y = 0) => new THREE.Vector3(x, y, z);
 
   function makeLabel(text, color = '#f5e5c6', width = 256) {
@@ -73,6 +74,26 @@
         const a = i * Math.PI * 2 / 7;
         addMesh(g, new THREE.SphereGeometry(4, 8, 6), mat(i % 2 ? 0xe4c77e : 0xe4a5b0, .5, { emissive: 0x5c3920 }), Math.cos(a) * 78, 8, Math.sin(a) * 53);
       }
+    }
+    if (upgrades.includes('relics')) {
+      const alcove = addBox(g, 30, 22, 5, 0x3c323b, 0, 37, 40);
+      addBox(g, 30, 3, 7, 0xe8c779, 0, 49, 41);
+      for (let i = 0; i < 3; i++) addMesh(g, new THREE.OctahedronGeometry(3.4, 0), mat(0xf2d486, .6, { emissive: 0xb98d4d, emissiveIntensity: .8 }), -9 + i * 9, 37, 43);
+      alcove.receiveShadow = true;
+    }
+    if (upgrades.includes('trophyShelf')) {
+      addBox(g, 44, 4, 8, 0x6d4b39, -34, 26, 42);
+      addBox(g, 44, 4, 8, 0x6d4b39, -34, 39, 42);
+      for (let i = 0; i < 4; i++) addMesh(g, new THREE.ConeGeometry(2.6, 6.5, 6), mat(i % 2 ? 0xf0c978 : 0x9ad5c0, .7, { metalness: .35 }), -49 + i * 10, 31, 44);
+    }
+    if (upgrades.includes('overlook')) {
+      const deck = addBox(g, 52, 3, 42, 0x9c7a56, -4, 5, -66);
+      addBox(g, 36, 3, 6, 0x6f4e3b, -4, 12, -77);
+      for (const bx of [-18, 10]) addBox(g, 3, 10, 24, 0x6f4e3b, bx, 8, -66);
+      addBox(g, 7, 14, 7, 0x3b2d24, -27, 11, -84);
+      const lamp = addMesh(g, new THREE.SphereGeometry(4, 8, 6), mat(0xffd68a, .6, { emissive: 0xffb858, emissiveIntensity: 1.2 }), -27, 20, -84);
+      lamp.name = 'overlookLamp';
+      deck.receiveShadow = true;
     }
     if (!owned) {
       const sign = makeLabel('COTTAGE FOR SALE', '#e8d8b7', 250); sign.position.set(0, 113, 0); sign.scale.set(48, 10, 1); g.add(sign);
@@ -783,7 +804,45 @@
     camera.updateMatrixWorld();
     const sun = scene.children.find(o => o.isDirectionalLight);
     if (sun) { sun.position.set(px - 420, 850, pz - 300); sun.target.position.copy(target); }
+    if (t < sunsetUntil && cutsceneCamera) {
+      const f = Math.max(0, Math.min(1, (sunsetUntil - t) / 6));
+      if (cutsceneCamera.dawn) {
+        const sunrise = Math.max(0, Math.min(1, (1-f) * 1.35));
+        scene.background.setHex(0x101b32).lerp(new THREE.Color(0xf1a36d), sunrise).lerp(new THREE.Color(0x153c48), Math.max(0, sunrise - .55) * 2.2);
+      } else scene.background.setHex(0x3a263f).lerp(new THREE.Color(0x153c48), 1 - f);
+      if (scene.fog) scene.fog.color.copy(scene.background);
+      if (water) water.material.color.setHex(0x174451).lerp(new THREE.Color(cutsceneCamera.dawn ? 0x527d8a : 0x8a554c), cutsceneCamera.dawn ? Math.max(0,1-f)*.45 : f*.65);
+      if (sun) { sun.color.setHex(0xffe3ad).lerp(new THREE.Color(cutsceneCamera.dawn ? 0xffc47b : 0xff975e), cutsceneCamera.dawn ? Math.max(0,1-f) : f); sun.intensity = 2.8 + f * .9; }
+      camera.position.lerp(cutsceneCamera.pos, .06);
+      camera.lookAt(cutsceneCamera.target);
+      const bride = cutsceneCamera.bride;
+      const bpos = bride ? (npcModels.get(bride)?.position || vec(1180, 954, 2)) : vec(1180, 954, 2);
+      player.position.lerp(bpos.clone().add(vec(-10, 0, 0)), .04);
+      player.rotation.y = Math.PI;
+      animateRig(player, t, 0);
+    } else {
+      scene.background.setHex(0x153c48);
+      if (scene.fog) scene.fog.color.setHex(0x153c48);
+      if (water) water.material.color.setHex(0x174451);
+      if (sun) { sun.color.setHex(0xffe3ad); sun.intensity = 3.2; }
+    }
     renderer.render(scene, camera);
   }
-  window.Starfall3D = { init, resize, render };
+  function playSunsetCutscene(bride) {
+    if (!renderer || !scene) return;
+    cutsceneT = performance.now() / 1000;
+    sunsetUntil = cutsceneT + 6;
+    cutsceneCamera = { pos: vec(1232, 848, 96), target: vec(1176, 960, 34), bride };
+    const partner = npcModels.get(bride);
+    if (partner) { partner.position.set(1192, 2, 954); partner.rotation.y = -Math.PI / 2; }
+  }
+  function playDawnCutscene(partnerId) {
+    if (!renderer || !scene) return;
+    cutsceneT = performance.now() / 1000;
+    sunsetUntil = cutsceneT + 8;
+    cutsceneCamera = { pos: vec(1224, 780, 115), target: vec(1180, 1000, 42), bride: partnerId, dawn: true };
+    const partner = partnerId ? npcModels.get(partnerId) : null;
+    if (partner) { partner.position.set(1192, 2, 954); partner.rotation.y = -Math.PI / 2; }
+  }
+  window.Starfall3D = { init, resize, render, playSunsetCutscene, playDawnCutscene };
 })();
