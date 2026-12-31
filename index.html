@@ -261,7 +261,41 @@
  .bracketPanel{inset:5% 3% 7%;padding:14px}
  .bracketCol{flex-basis:112px}
 }
-</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Set Ultima’s Sovereign Domain skill and review the active deck, including Gravekeeper’s and Toon Signature Aces.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div id="deckCards"></div><button class="action gold" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><div class="toast" id="toast"></div></main>
+/* Deck Builder, collectible library, recipe book and Toon domain polish */
+.deckToolbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 6px}
+.deckToolbar .action{width:100%;margin:0;min-height:38px;padding:8px 7px;font-size:11px}
+.deckToolbar .action.primary{grid-column:1/-1;font-size:12px}
+.deckStats{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.deckStat{background:#173b4a;color:#fff5da;border-radius:8px;padding:3px 7px;font-size:9.5px;font-weight:800}
+.deckTabs{display:flex;gap:5px;overflow-x:auto;padding:4px 0 7px;margin-top:2px}
+.deckTab{flex:0 0 auto;border:1px solid #d7c39a;background:#f5e6c6;color:#284753;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:900;white-space:nowrap}
+.deckTab.active{background:#2b7986;border-color:#2b7986;color:#fff}
+.deckHeading{margin:10px 0 4px;font-size:14px;color:#214353}
+.deckLibrary{display:grid;gap:6px;max-height:270px;overflow:auto;padding:6px;margin-bottom:10px;background:#f3e6c8;border:1px solid #e1cda4;border-radius:14px}
+.libCard{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;background:#fffbf1;border:1px solid #e9d8b4;border-radius:12px;padding:8px 9px}
+.libInfo{min-width:0;flex:1;cursor:pointer}
+.libInfo b{display:block;font-size:11px;line-height:1.2;color:#1e3c4a}
+.libInfo small{display:block;font-size:9.5px;color:#536872;line-height:1.3;margin-top:3px}
+.libMeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.libMeta span{font-size:8.5px;font-weight:900;background:#173b4a;color:#fff5da;border-radius:7px;padding:2px 5px}
+.libAdd{flex:0 0 auto;border:1px solid #d9a64a;background:#f6c66b;color:#3a2407;border-radius:10px;padding:7px 8px;font-size:10px;font-weight:900;min-width:58px}
+.libAdd[disabled]{opacity:.45}
+.deckCard{margin:8px 0}
+.deckCard b{cursor:pointer}
+.deckCard .deckActions{display:flex;gap:6px;margin-top:7px}
+.deckCard .deckActions button{flex:1;border:1px solid #d5bf92;background:#f4e4c1;color:#244351;border-radius:9px;padding:6px 8px;font-size:10px;font-weight:900}
+.deckCard .deckActions button:last-child{background:#ffe1dc;border-color:#e5b1a8;color:#7a2e26}
+.recipeBook{margin-top:14px;border-top:1px solid #e4d4b4;padding-top:8px}
+.recipeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.recipeSlot{background:#fffbf1;border:1px dashed #cdb887;border-radius:12px;padding:8px;font-size:10px}
+.recipeSlot.filled{border-style:solid;border-color:#8fc9c0;background:#f4fbf5}
+.recipeSlot b{display:block;font-size:11px;margin-bottom:2px;color:#1e3f4c}
+.recipeSlot small{display:block;color:#536872;font-size:9px;line-height:1.3;margin-bottom:6px}
+.recipeActions{display:flex;gap:4px;flex-wrap:wrap}
+.recipeActions button{flex:1;min-width:42px;border:1px solid #c9b37f;background:#f0dfb8;color:#213f4b;border-radius:8px;padding:5px 4px;font-size:9px;font-weight:900}
+.recipeActions button.gold{background:#f3c66a;border-color:#d39b32}
+@media(max-width:360px){.recipeGrid{grid-template-columns:1fr}.deckToolbar{grid-template-columns:1fr}.deckToolbar .action.primary{grid-column:auto}}
+</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><div class="toast" id="toast"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
 /* ===== Starfall Solid Vision Hologram System ===== */
 const HOLO_STYLE_LABELS={mage:'Arcane Mage',oracle:'Temple Oracle',priest:'Abyssal Priest',knight:'Armored Knight','toon-knight':'Toon Knight',dragon:'Winged Dragon',fiend:'Strike Fiend','toon-fiend':'Toon Fiend',beast:'Spirit Beast',sprite:'Star Sprite',phoenix:'Solar Phoenix',titan:'Ancient Titan',golem:'Rune Golem',serpent:'Storm Serpent'};
@@ -1694,6 +1728,7 @@ function highPriestBanishBurn(){
 }
 function onSummonEffects(profile,ctx){
  if(!duel||duel.finished)return;
+ if(typeof applyCatalogSummonEffects==='function'&&applyCatalogSummonEffects(profile,ctx)){updateFieldSpellUI();return;}
  let extra=[];
  if(profile.id==='gk-oracle'){
   duelHeal(300);extra.push('Oracle’s Decree: restored 300 LP and inflicted 300 burn.');$('duelLog').textContent=extra.join(' ');
@@ -2312,8 +2347,8 @@ function showCardPreview(card){
  }else{
   let p=typeof card==='object'&&card.atk!=null?card:cardProfile(name);
   let def=p.def!=null?p.def:Math.round((p.atk||0)*0.8);
-  let stats=[];if(p.atk!=null){stats.push('⚔ '+p.atk+' ATK');stats.push('🛡 '+def+' DEF');}if(p.level)stats.push('★ Level '+p.level);if(p.tag)stats.push(p.tag);if(p.toon)stats.push('Toon');if(p.soulbound)stats.push('Soulbound');
-  let traitLine='';if(typeof holoTraitLine==='function'&&p.traits)traitLine='<small>'+holoTraitLine(p.traits)+'</small>';
+  let stats=[];if(p.kind==='spell'||p.kind==='trap'){stats.push(p.kind.toUpperCase());}else if(p.atk!=null){stats.push('⚔ '+p.atk+' ATK');stats.push('🛡 '+def+' DEF');}if(p.level)stats.push('★ Level '+p.level);if(p.tag)stats.push(p.tag);if(p.toon)stats.push('Toon');if(p.soulbound)stats.push('Soulbound');
+  let traitLine='';if(!(p.kind==='spell'||p.kind==='trap')&&typeof holoTraitLine==='function'&&p.traits)traitLine='<small>'+holoTraitLine(p.traits)+'</small>';
   html=`<span class="cpTag">${p.tag||'DUEL CARD'}${p.line?' · '+p.line:''}</span><b>${name}</b><div class="cpStats">${stats.map(s=>`<span>${s}</span>`).join('')}</div><p class="cpEffect">${p.effect||'A card in Ultima’s deck.'}</p>${traitLine}`;
  }
  el.dataset.card=name;
@@ -2509,7 +2544,7 @@ function updateFieldSpellUI(){
   zone.innerHTML=`<span class="fsIcon">💥</span><div class="fsBody"><small>ULTIMA’S FIELD SPELL ZONE · DESTROYED</small><b>${f.name}</b><div class="fsBadges"><span class="fsBadge">💥 Destroyed by rival removal</span></div></div>`;
  }else{
   zone.className='fieldSpellCard active '+f.theme;
-  zone.innerHTML=`<span class="fsIcon">${f.icon}</span><div class="fsBody"><small>ULTIMA’S FIELD SPELL ZONE · FACE-UP</small><b>${f.name}</b><div class="fsBadges"><span class="fsBadge">0 LP cost</span><span class="fsBadge ${duel.fieldProtected?'lock':'live'}">${duel.fieldProtected?'🛡 First-turn protected':'Active'}</span></div></div>`;
+  zone.innerHTML=`<span class="fsIcon">${f.icon}</span><div class="fsBody"><small>ULTIMA’S FIELD SPELL ZONE · FACE-UP</small><b>${f.name}</b><div class="fsBadges"><span class="fsBadge">0 LP cost</span><span class="fsBadge ${duel.fieldProtected?'lock':'live'}">${duel.fieldProtected?'🛡 First-turn protected':'Active'}</span>${f.id==='toon-kingdom'?'<span class="fsBadge">★ Toon weaknesses off: no summoning sickness / self-destruction</span>':''}</div></div>`;
  }
  if(hand){
   let bits=[];
@@ -2582,6 +2617,8 @@ function startDuelTurn(){
  let msgs=['Turn '+duel.turn+' — draw phase.'];
  let drawn=drawDuelHandCard();if(drawn)msgs.push('Ultima draws '+drawn+'.');
  if(expired)msgs.push('First-turn protection has ended; '+(duel.fieldDestroyed?duel.fieldSpell.short+' is destroyed.':duel.fieldSpell.short+' remains face-up.'));
+ if(typeof enforceToonWeaknesses==='function'){let toonLog=enforceToonWeaknesses();if(toonLog.length)msgs.push(toonLog.join(' '));}
+ if(duel.rivalStunned>0)duel.rivalStunned=Math.max(0,duel.rivalStunned-1);
  if(hasSupernaturalist()){let found=grantSupernaturalistSearch();if(found)msgs.push('Supernaturalist searches '+found+' to hand'+(necrovalleyActive()?' while Necrovalley wards your cards.':'.'));}
  if(hasHighPriest()&&!duel.finished){let burn=highPriestBanishBurn();if(burn){msgs.push('High Priest banishes '+burn.card+' from the graveyard for '+burn.dmg+' burn.');$('duelLog').textContent=msgs.join(' ');$('phaseLabel').textContent='DRAW PHASE';updateFieldSpellUI();if(burn.ended)return;}}
  $('duelLog').textContent=msgs.join(' ');$('phaseLabel').textContent='DRAW PHASE';beep(880,.1);
@@ -2672,12 +2709,13 @@ function duelTurn(act){
   let rawVal=$('cardSelect').value,idx=+rawVal,name,profile;
   if(String(rawVal).startsWith('apex:')){name=APEX_CARD_NAMES[+String(rawVal).slice(5)];if(!name)return;profile=cardProfile(name);}
   else{idx=+rawVal;name=gameState.deck[idx];if(!name)return;profile=cardProfile(name,idx);}
+  if(profile.kind==='spell'||profile.kind==='trap'){if(typeof activateCatalogCard==='function')activateCatalogCard(profile,idx);updateFieldSpellUI();updateDuelButtons();return;}
   let atk=profile.atk,level=profile.level||3,mine=playerMonsters(),tributed=null,wasGravekeeper=false;
   if(level>=5&&mine.length>0){let gk=mine.find(x=>x.line==='gravekeeper');tributed=(profile.id==='gk-highpriest'&&gk)?gk:mine.slice().sort((a,b)=>a.atk-b.atk)[0];wasGravekeeper=isGravekeeperCard(tributed.name);removeDuelMonster(tributed);duel.grave.push(tributed.name);updateFieldSpellUI();}
   let slot=playerMonsters().length;if(slot>=5)return toast('All five Monster Zones are occupied.');
   duel3d.addMonster(slot,name,atk,false,profile);
   let summonedMon=summoned[summoned.length-1];
-  if(summonedMon&&!summonedMon.side)summonedMon.position=duel.defenseMode?'defense':'attack';
+  if(summonedMon){summonedMon.summonTurn=duel.turn;if(!summonedMon.side)summonedMon.position=duel.defenseMode?'defense':'attack';}
   if(duel3d&&duel3d.objects.length){let last=duel3d.objects[duel3d.objects.length-1];if(last&&!last.side)last.defense=!!duel.defenseMode;}
   $('duelLog').textContent=(tributed?(profile.id==='gk-highpriest'&&wasGravekeeper?'Dark Memory Evolution! ':'Tribute Summon! '):(level>=5?'Sovereign Summon! ':'Summon! '))+name+' appears in Monster Zone '+(slot+1)+' ('+atk+' ATK / '+(profile.def??Math.round(atk*.8))+' DEF).';
   if(typeof showSummonCutIn==='function')showSummonCutIn({...profile,name,atk},false);
@@ -2705,7 +2743,11 @@ function duelTurn(act){
 }
 function performPlayerAttack(){
  if(!duel||duel.finished)return;
- let monsters=playerMonsters().slice().sort((a,b)=>b.atk-a.atk),attacker=monsters[0]||null,attackerName=attacker?attacker.name:'Ultima',toonStrike=!!(attacker&&attacker.toon);
+ let allMons=playerMonsters().slice();
+ let lockedToons=allMons.filter(m=>typeof monsterBlockedByToonSickness==='function'&&monsterBlockedByToonSickness(m));
+ let monsters=allMons.filter(m=>!lockedToons.includes(m)).sort((a,b)=>b.atk-a.atk);
+ if(!monsters.length&&lockedToons.length){$('duelLog').textContent='Toon summoning sickness — '+lockedToons[0].name+' cannot attack the turn it was summoned. Activate Ultima’s Toon World Domain to remove Toon weaknesses.';toast('Toon World Domain removes Toon summoning sickness.');updateDuelButtons();return;}
+ let attacker=monsters[0]||null,attackerName=attacker?attacker.name:'Ultima',toonStrike=!!(attacker&&attacker.toon);
  let rivalMons=rivalMonsters(),battleNote='';
  if(attacker&&rivalMons.length&&!toonStrike){
   let scored=rivalMons.map(m=>({m,val:Math.round(duelMonsterBattleValue(m))})).sort((a,b)=>a.val-b.val);
@@ -2715,6 +2757,7 @@ function performPlayerAttack(){
  }
  let base=attacker?Math.round(attacker.atk*.22)+90+Math.floor(Math.random()*140):320+Math.floor(Math.random()*250);
  if(toonStrike&&toonKingdomActive())base+=150;
+ let synergyStrike=0;if(duel.synergyCharge>0){synergyStrike=Math.min(900,duel.synergyCharge*200);duel.synergyCharge=0;base+=synergyStrike;battleNote+=' Searcher synergy +'+synergyStrike+' damage!';}
  if(duel.pl<=(duel.maxPl||duel.pl)*.3)base=Math.round(base*1.15);
  let shadowHit=gameState.shadowBoostReady,dmg=base+(shadowHit?260:0)+(gameState.marriage?.partnerRelic?150:0);
  if(shadowHit)gameState.shadowBoostReady=false;
@@ -2813,7 +2856,7 @@ function aiPlanTurn(){
  let trapIdx=hand.findIndex(c=>c.kind==='trap');
  let willAttackBoss=attackers.some(a=>a.atk>=2400);
  if(trapIdx>=0&&(ai.trapsSet||0)<2&&(willAttackBoss||Math.random()<D.trapChance)){let tr=hand.splice(trapIdx,1)[0];actions.push({type:'setTrap',name:tr.name,label:'Set Trap',stats:'Face-down Spell/Trap set before battle'});}
- attackers.forEach(att=>{
+ if(!(duel.rivalStunned>0))attackers.forEach(att=>{
   let target=null,direct=false;
   if(!playerMons.length||att.toon){direct=true;}
   else{
@@ -3135,6 +3178,449 @@ function endDuel(win){
  }
  if(win)toast('Trial complete! +60 coins · +2 star chips');else toast('Duel ended — your journey continues.');
 }
+/* ===== Iconic 45+ card archive, tuned decks, Deck Builder tools & Toon World Domain rules ===== */
+function addCatalogCard(name,data){
+ let entry={id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,...data};
+ DUEL_CARD_CATALOG[name]=entry;return entry;
+}
+addCatalogCard("Gravekeeper's Visionary",{atk:2000,def:1800,level:8,line:'gravekeeper',tag:"Gravekeeper's",icon:'👁️',effect:'Can be Tribute Summoned with one Gravekeeper’s; gains 200 ATK for each Gravekeeper’s in the Graveyard.'});
+addCatalogCard('Necrovalley Throne',{kind:'spell',line:'gravekeeper',tag:"Gravekeeper's Spell",icon:'🏺',effect:'Searcher Spell: add a Gravekeeper’s boss or Necrovalley from the Deck to hand and charge synergy.'});
+addCatalogCard('Hidden Temples of Necrovalley',{kind:'spell',line:'gravekeeper',tag:"Gravekeeper's Spell",icon:'🏛️',effect:'While Necrovalley is active, empowers Gravekeeper’s monsters by +300 ATK and charges synergy.'});
+addCatalogCard('Imperial Tombs of Necrovalley',{kind:'trap',line:'gravekeeper',tag:"Gravekeeper's Trap",icon:'🗿',effect:'Counter Trap: negates rival pressure while Necrovalley protects the tombs, restores 300 LP and burns 250.'});
+addCatalogCard('Rite of Spirit',{kind:'trap',line:'gravekeeper',tag:"Gravekeeper's Trap",icon:'🕯️',effect:'Special Summon a Gravekeeper’s from the Graveyard, or restore 500 LP.'});
+addCatalogCard('Royal Tribute',{kind:'spell',line:'gravekeeper',tag:"Gravekeeper's Spell",icon:'👑',effect:'While Necrovalley is active, strips rival resources, weakens their monsters and burns 400.'});
+addCatalogCard('Necrovalley',{kind:'spell',line:'gravekeeper',tag:'Field Spell',icon:'🏜️',effect:'Gravekeeper’s Field Spell: activates Necrovalley and empowers Gravekeeper’s monsters by +200 ATK.'});
+addCatalogCard("Gravekeeper's Stele",{kind:'spell',line:'gravekeeper',tag:"Gravekeeper's Spell",icon:'🪨',effect:'Recover up to two Gravekeeper’s cards from the Graveyard and restore 300 LP.'});
+
+addCatalogCard('Toon Table of Contents',{kind:'spell',line:'toon',toon:true,tag:'Toon Spell',icon:'📖',effect:'Searcher Spell: add a Toon boss from the Deck to hand and charge synergy.'});
+addCatalogCard('Toon Bookmark',{kind:'spell',line:'toon',toon:true,tag:'Toon Spell',icon:'🔖',effect:'Searcher Spell: add Toon Kingdom or Comic Hand from the Deck to hand and charge double synergy.'});
+addCatalogCard('Comic Hand',{kind:'spell',line:'toon',toon:true,tag:'Toon Spell',icon:'🃏',effect:'Steal the rival’s strongest monster; with Toon World Domain active, its story obeys Ultima.'});
+addCatalogCard('Toon Briefcase',{kind:'trap',line:'toon',toon:true,tag:'Toon Trap',icon:'💼',effect:'Return a rival monster to the hand and burn 150.'});
+addCatalogCard('Toon Terror',{kind:'trap',line:'toon',toon:true,tag:'Toon Trap',icon:'🎭',effect:'Counter Trap: negate rival Trap pressure, restore 200 LP and burn 200.'});
+addCatalogCard('Toon Kingdom',{kind:'spell',line:'toon',toon:true,tag:'Field Spell',icon:'★',effect:'Toon World Domain Field Spell: removes Toon summoning sickness and self-destruction for Ultima while face-up.'});
+
+addCatalogCard('Buster Blader',{atk:2600,def:2300,level:7,line:'classic',tag:'Warrior',icon:'⚔️',effect:'Dragon slayer: gains +800 ATK against a rival Dragon and burns 150.'});
+addCatalogCard('Jinzo',{atk:2400,def:1500,level:6,line:'classic',tag:'Machine',icon:'🤖',effect:'Trap hunter: disables the rival’s set Traps when summoned.'});
+addCatalogCard('Elemental HERO Neos',{atk:2500,def:2000,level:7,line:'classic',tag:'Hero',icon:'🦸',effect:'Neos aura: empowers all of Ultima’s monsters by +200 ATK.'});
+addCatalogCard('Stardust Dragon',{atk:2500,def:2000,level:8,line:'classic',tag:'Dragon',icon:'🐉',effect:'Stardust ward: negates the next rival pressure and burns 200.'});
+addCatalogCard('Kuriboh',{atk:300,def:200,level:1,line:'classic',tag:'Fiend',icon:'🐾',effect:'Furry shield: restores 400 LP when summoned.'});
+addCatalogCard('Mirror Force',{kind:'trap',line:'classic',tag:'Trap',icon:'🪞',effect:'Rival attacks are punished — burns 300 and restores 200 LP.'});
+addCatalogCard('Magic Cylinder',{kind:'trap',line:'classic',tag:'Trap',icon:'🌀',effect:'Redirect rival force — burns 350 damage.'});
+addCatalogCard('Swords of Revealing Light',{kind:'spell',line:'classic',tag:'Spell',icon:'⚔️',effect:'Rival monsters cannot attack for two turns and Ultima gains synergy.'});
+addCatalogCard('Monster Reborn',{kind:'spell',line:'classic',tag:'Spell',icon:'⚱️',effect:'Special Summon a monster from the Graveyard, or restore 400 LP.'});
+addCatalogCard('Pot of Greed',{kind:'spell',line:'classic',tag:'Spell',icon:'🏺',effect:'Draw two extra cards into Ultima’s hand.'});
+addCatalogCard('Polymerization',{kind:'spell',line:'classic',tag:'Spell',icon:'🧪',effect:'Fusion surge: all of Ultima’s monsters gain +400 ATK and synergy charges.'});
+addCatalogCard('Raigeki',{kind:'spell',line:'classic',tag:'Spell',icon:'⚡',effect:'Destroy all rival monsters, or burn 500 if the field is empty.'});
+addCatalogCard('Mystical Space Typhoon',{kind:'spell',line:'classic',tag:'Quick-Play Spell',icon:'🌪️',effect:'Destroy rival Spell/Trap pressure and burn 200.'});
+addCatalogCard('Dark Hole',{kind:'spell',line:'classic',tag:'Spell',icon:'🕳️',effect:'Destroy all rival monsters, or burn 400 if the field is empty.'});
+addCatalogCard('Call of the Haunted',{kind:'trap',line:'classic',tag:'Trap',icon:'⛓️',effect:'Revive a monster from the Graveyard, or restore 350 LP.'});
+addCatalogCard('Solemn Judgment',{kind:'trap',line:'classic',tag:'Counter Trap',icon:'⚖️',effect:'Solemn negation: restores 250 LP, burns 250 and seals rival pressure.'});
+addCatalogCard('Crush Card Virus',{kind:'trap',line:'classic',tag:'Trap',icon:'🦠',effect:'Weaken all rival monsters by 400 ATK and burn 250.'});
+
+const GK_SUPPORT_NAMES=new Set(['Necrovalley','Necrovalley Throne','Hidden Temples of Necrovalley','Imperial Tombs of Necrovalley','Rite of Spirit','Royal Tribute',"Gravekeeper's Stele"]);
+const TOON_SUPPORT_NAMES=new Set(['Comic Hand']);
+function isGravekeeperCard(name){let ace=SIGNATURE_ACE_BY_NAME[name];if(ace)return ace.line==='gravekeeper';return /^Gravekeeper['’]s/i.test(name||'')||GK_SUPPORT_NAMES.has(name);}
+function isToonCard(name){let ace=SIGNATURE_ACE_BY_NAME[name];if(ace)return !!ace.toon;return /^Toon\s/i.test(name||'')||TOON_SUPPORT_NAMES.has(name);}
+
+const STRUCTURE_DECKS={
+ gravekeeper:[
+  "Gravekeeper's Supernaturalist","Gravekeeper's Oracle Sovereign","Gravekeeper's Abyssal High Priest","Gravekeeper's Visionary",
+  "Gravekeeper's Spy","Gravekeeper's Spy","Gravekeeper's Commandant","Gravekeeper's Commandant",
+  "Gravekeeper's Descendant","Gravekeeper's Descendant","Gravekeeper's Recruiter","Gravekeeper's Recruiter",
+  "Gravekeeper's Priestess","Gravekeeper's Heretic","Gravekeeper's Headman","Gravekeeper's Guard",
+  'Necrovalley Throne','Necrovalley Throne','Hidden Temples of Necrovalley','Imperial Tombs of Necrovalley','Rite of Spirit','Royal Tribute','Necrovalley',"Gravekeeper's Stele"
+ ],
+ toon:[
+  'Toon Black Luster Sovereign','Toon Blue-Eyes White Dragon','Toon Dark Magician','Toon Dark Magician Girl',
+  'Toon Red-Eyes Black Dragon','Toon Starfall Summoned Skull','Toon Cyber Dragon','Toon Harpie Lady',
+  'Toon Mermaid','Toon Gemini Elf','Toon Masked Sorcerer','Toon Goblin Attack Force',
+  'Toon Table of Contents','Toon Table of Contents','Toon Bookmark','Toon Bookmark','Toon Kingdom','Comic Hand','Toon Briefcase','Toon Terror',
+  'Toon Summoned Skull','Toon Buster Blader','Toon Barrel Dragon','Toon Ancient Gear Golem'
+ ]
+};
+DECK_PRESETS.gravekeeper=STRUCTURE_DECKS.gravekeeper.slice();
+DECK_PRESETS.toon=STRUCTURE_DECKS.toon.slice();
+
+const RECIPE_SLOT_COUNT=6;
+const DECK_FILTERS=[{id:'all',label:'All Cards'},{id:'gravekeeper',label:"Gravekeeper’s"},{id:'toon',label:'Toon'},{id:'classic',label:'Classic Staples'},{id:'spell-trap',label:'Spells & Traps'}];
+let deckFilter='all';
+
+function ensureDeckSystems(){
+ if(!gameState||typeof gameState!=='object')return false;
+ let changed=false;
+ if(!Array.isArray(gameState.deck)){gameState.deck=[];changed=true;}
+ if(!Array.isArray(gameState.deckRecipes)){gameState.deckRecipes=[];changed=true;}
+ if(gameState.deckRecipes.length!==RECIPE_SLOT_COUNT){
+  let old=gameState.deckRecipes.slice(0,RECIPE_SLOT_COUNT);
+  while(old.length<RECIPE_SLOT_COUNT)old.push(null);
+  gameState.deckRecipes=old;changed=true;
+ }
+ if(!gameState.deckRecipesSeeded){
+  gameState.deckRecipesSeeded=true;changed=true;
+  if(!gameState.deckRecipes[0])gameState.deckRecipes[0]={name:"Gravekeeper's Structure",archetype:'gravekeeper',deck:STRUCTURE_DECKS.gravekeeper.slice(),savedAt:'Starter'};
+  if(!gameState.deckRecipes[1])gameState.deckRecipes[1]={name:'Toon Structure',archetype:'toon',deck:STRUCTURE_DECKS.toon.slice(),savedAt:'Starter'};
+ }
+ return changed;
+}
+function normalizeDeckSystems(){ensureDeckSystems();save();}
+
+function deckArchetypeCounts(deck){
+ let gk=0,toon=0,other=0;(deck||[]).forEach(c=>{if(isToonCard(c))toon++;else if(isGravekeeperCard(c))gk++;else other++;});
+ return {gk,toon,other};
+}
+function deckArchetypeLabel(deck){
+ let c=deckArchetypeCounts(deck);if(c.gk&&!c.toon&&!c.other)return "Gravekeeper's";if(c.toon&&!c.gk&&!c.other)return 'Toon';if(c.toon>c.gk&&c.toon>=c.gk+c.other)return 'Toon';if(c.gk>c.toon&&c.gk>=c.toon+c.other)return "Gravekeeper's";return 'Mixed';
+}
+function deckLibraryNames(){
+ let names=Object.keys(DUEL_CARD_CATALOG).slice();
+ SIGNATURE_ACES.forEach(a=>{if(!names.includes(a.name))names.push(a.name);});
+ return names;
+}
+function deckCardMatchesFilter(name,filter){
+ if(filter==='gravekeeper')return isGravekeeperCard(name);
+ if(filter==='toon')return isToonCard(name);
+ if(filter==='classic')return !isGravekeeperCard(name)&&!isToonCard(name);
+ if(filter==='spell-trap'){let p=cardProfile(name);return p.kind==='spell'||p.kind==='trap';}
+ return true;
+}
+function deckBadgeFor(p){
+ if(p.soulbound)return '<span class="aceTag soulbound">Soulbound</span>';
+ if(p.kind==='spell')return '<span class="aceTag gk">Spell</span>';
+ if(p.kind==='trap')return '<span class="aceTag toon">Trap</span>';
+ if(p.toon||isToonCard(p.name))return '<span class="aceTag toon">Toon</span>';
+ if(p.line==='gravekeeper'||isGravekeeperCard(p.name))return '<span class="aceTag gk">Gravekeeper’s</span>';
+ return '<span class="aceTag gk">Deck</span>';
+}
+function deckStatFor(p){
+ if(p.kind==='spell')return 'SPELL';
+ if(p.kind==='trap')return 'TRAP';
+ if(p.atk!=null)return p.atk+' ATK';
+ return 'CARD';
+}
+function setDeckFilter(filter){if(!DECK_FILTERS.some(f=>f.id===filter))return;deckFilter=filter;renderDeck();}
+
+function renderDeck(){
+ let deckEl=$('deckCards');if(!deckEl)return;
+ ensureDeckSystems();
+ let picker=$('domainPicker'),preview=$('domainPreview');
+ if(picker)picker.innerHTML=domainPickerHTML();
+ if(preview){
+  let f=resolveSovereignDomain();
+  preview.innerHTML=`<b>Field Spell preview:</b> ${f.icon} ${f.name}<br>${f.arena}.${gameState.sovereignDomain==='auto'?' '+autoMatchSummary()+'.':''}${f.id==='toon-kingdom'?'<br><b>Toon World Domain:</b> Toon summoning sickness and self-destruction are disabled while Toon Kingdom remains face-up.':''}`;
+ }
+ let counts=deckArchetypeCounts(gameState.deck);
+ let stats=$('deckStats');
+ if(stats)stats.innerHTML=`<span class="deckStat">${gameState.deck.length}/40 cards</span><span class="deckStat">Archetype: ${deckArchetypeLabel(gameState.deck)}</span><span class="deckStat">GK ${counts.gk}</span><span class="deckStat">Toon ${counts.toon}</span><span class="deckStat">Other ${counts.other}</span>`;
+ let tabs=$('deckTabs');
+ if(tabs)tabs.innerHTML=DECK_FILTERS.map(f=>`<button type="button" class="deckTab ${deckFilter===f.id?'active':''}" onclick="setDeckFilter('${f.id}')">${f.label}</button>`).join('');
+ let lib=$('deckLibrary');
+ if(lib){
+  let names=deckLibraryNames().filter(n=>deckCardMatchesFilter(n,deckFilter));
+  lib.innerHTML=names.map(name=>{
+   let p=cardProfile(name),copies=(gameState.deck||[]).filter(c=>c===name).length,full=(gameState.deck||[]).length>=40||copies>=3,enc=encodeURIComponent(name);
+   let meta=`<span>${deckStatFor(p)}</span>${p.level?'<span>★ Lv '+p.level+'</span>':''}${p.tag?'<span>'+p.tag+'</span>':''}`;
+   return `<div class="libCard"><div class="libInfo" onclick="showCardPreview(decodeURIComponent('${enc}'))"><b>${p.icon||'✦'} ${name}</b><small>${p.effect||'Island deck card.'}</small><div class="libMeta">${meta}</div></div><button type="button" class="libAdd" ${full?'disabled':''} onclick="addCardToDeck(decodeURIComponent('${enc}'))">${copies}/3 ＋</button></div>`;
+  }).join('')||'<p class="muted" style="padding:10px">No cards match this filter.</p>';
+ }
+ let dc=$('deckCount');if(dc)dc.textContent=String(gameState.deck.length);
+ deckEl.innerHTML=gameState.deck.map((c,i)=>{
+  let p=cardProfile(c,i),enc=encodeURIComponent(c);
+  return `<div class="card deckCard"><div class="deckCardTop">${deckBadgeFor(p)}<span class="atk">${deckStatFor(p)}</span></div><b onclick="previewDeckCard(${i})">${p.icon||'✦'} ${c}</b><small>${p.effect||'Island deck card.'}</small><div class="deckActions"><button type="button" onclick="previewDeckCard(${i})">👁 Preview</button><button type="button" onclick="removeCardFromDeck(${i})">− Remove</button></div></div>`;
+ }).join('')||'<p class="muted">Your deck is empty — add cards from the library or load a structure deck.</p>';
+ renderRecipeBook();
+ if(typeof syncDuelCardSelectLabel==='function')syncDuelCardSelectLabel();
+}
+function previewDeckCard(i){let name=gameState.deck?.[i];if(name)showCardPreview(name);}
+function addCardToDeck(name){
+ ensureDeckSystems();
+ if(!name||!DUEL_CARD_CATALOG[name]&&!SIGNATURE_ACE_BY_NAME[name])return toast('That card is not in the collection.');
+ if(gameState.deck.length>=40)return toast('Deck limit reached (40 cards). Remove a card first.');
+ let copies=gameState.deck.filter(c=>c===name).length;if(copies>=3)return toast('You can include up to 3 copies of '+name+'.');
+ gameState.deck.push(name);save();updateUI();renderDeck();toast(name+' added to your deck.');
+}
+function removeCardFromDeck(i){
+ ensureDeckSystems();if(!Number.isInteger(i)||i<0||i>=gameState.deck.length)return;
+ let name=gameState.deck.splice(i,1)[0];save();updateUI();renderDeck();toast(name+' removed from your deck.');
+}
+function loadStructureDeck(type){
+ ensureDeckSystems();let preset=STRUCTURE_DECKS[type];if(!preset)return;
+ gameState.deckBackup=(gameState.deck||[]).slice();
+ gameState.deck=preset.slice();gameState.sovereignDomain=type==='toon'?'toon':'tombkeeper';
+ save();updateUI();renderDeck();if($('preDuelModal')?.classList.contains('open'))renderPreDuel();
+ toast('Loaded tuned '+(type==='toon'?'Toon':'Gravekeeper’s')+' structure deck — '+preset.length+' cards with searchers and bosses.');
+}
+function autoTuneSynergy(){
+ ensureDeckSystems();
+ let counts=deckArchetypeCounts(gameState.deck),target;
+ if(deckFilter==='toon')target='toon';
+ else if(deckFilter==='gravekeeper')target='gravekeeper';
+ else if(counts.toon>counts.gk)target='toon';
+ else if(counts.gk>counts.toon)target='gravekeeper';
+ else if(gameState.sovereignDomain==='toon')target='toon';
+ else target='gravekeeper';
+ let tuned=STRUCTURE_DECKS[target].slice();
+ gameState.deckBackup=(gameState.deck||[]).slice();
+ gameState.deck=tuned;gameState.sovereignDomain=target==='toon'?'toon':'tombkeeper';
+ save();updateUI();renderDeck();if($('preDuelModal')?.classList.contains('open'))renderPreDuel();
+ toast('Auto-Tuned '+deckArchetypeLabel(tuned)+' synergy — '+tuned.length+' cards: searchers fire before the bosses!');
+}
+function renderRecipeBook(){
+ let book=$('recipeBook');if(!book)return;ensureDeckSystems();
+ book.innerHTML=gameState.deckRecipes.map((r,i)=>{
+  if(!r||!Array.isArray(r.deck)||!r.deck.length)return `<div class="recipeSlot"><b>Slot ${i+1} · Empty</b><small>Save your active deck here for one-tap recall.</small><div class="recipeActions"><button type="button" class="gold" onclick="saveRecipeSlot(${i})">Save Deck</button></div></div>`;
+  let c=deckArchetypeCounts(r.deck),arch=r.archetype==='toon'?'Toon':r.archetype==='gravekeeper'?"Gravekeeper's":r.archetype==='mixed'?'Mixed':deckArchetypeLabel(r.deck);
+  return `<div class="recipeSlot filled"><b>Slot ${i+1} · ${r.name||'Recipe'}</b><small>${arch} · ${r.deck.length} cards · GK ${c.gk} · Toon ${c.toon}${r.savedAt?' · '+r.savedAt:''}</small><div class="recipeActions"><button type="button" class="gold" onclick="loadRecipeSlot(${i})">Load</button><button type="button" onclick="saveRecipeSlot(${i})">Overwrite</button><button type="button" onclick="clearRecipeSlot(${i})">Clear</button></div></div>`;
+ }).join('');
+}
+function saveRecipeSlot(i){
+ ensureDeckSystems();if(i<0||i>=RECIPE_SLOT_COUNT)return;if(!gameState.deck.length)return toast('Add cards to your deck before saving a recipe.');
+ let c=deckArchetypeCounts(gameState.deck),arch=c.toon>c.gk?'toon':c.gk>c.toon?'gravekeeper':(c.toon&&c.gk?'mixed':'other');
+ let label=arch==='toon'?'Toon':arch==='gravekeeper'?"Gravekeeper's":arch==='mixed'?'Mixed':'Recipe';
+ gameState.deckRecipes[i]={name:label+' Recipe '+(i+1),archetype:arch,deck:gameState.deck.slice(),savedAt:'Day '+gameState.day};
+ save();renderDeck();toast('Deck saved to Recipe slot '+(i+1)+'.');
+}
+function loadRecipeSlot(i){
+ ensureDeckSystems();let r=gameState.deckRecipes[i];if(!r||!Array.isArray(r.deck)||!r.deck.length)return toast('That recipe slot is empty.');
+ gameState.deckBackup=(gameState.deck||[]).slice();gameState.deck=r.deck.slice();
+ if(r.archetype==='toon')gameState.sovereignDomain='toon';else if(r.archetype==='gravekeeper')gameState.sovereignDomain='tombkeeper';
+ save();updateUI();renderDeck();if($('preDuelModal')?.classList.contains('open'))renderPreDuel();
+ toast('Loaded '+r.name+' from Recipe slot '+(i+1)+'.');
+}
+function clearRecipeSlot(i){ensureDeckSystems();if(i<0||i>=RECIPE_SLOT_COUNT)return;gameState.deckRecipes[i]=null;save();renderDeck();toast('Recipe slot '+(i+1)+' cleared.');}
+
+function drawCard(){
+ if(gameState.coins<20)return toast('Not enough Duel Coins.');
+ ensureDeckSystems();
+ if(gameState.deck.length>=40)return toast('Deck is full — remove a card before buying another.');
+ let pool=deckLibraryNames();let name=pool[Math.floor(Math.random()*pool.length)];
+ for(let tries=0;tries<12&&gameState.deck.filter(c=>c===name).length>=3;tries++)name=pool[Math.floor(Math.random()*pool.length)];
+ if(gameState.deck.filter(c=>c===name).length>=3)return toast('Try again — that card is already at 3 copies.');
+ gameState.coins-=20;gameState.deck.push(name);save();updateUI();renderDeck();toast('Card Shop pull: '+name+' joined your deck!');
+}
+
+function drawHand(){
+ let opts='';
+ (gameState.deck||[]).forEach((c,i)=>{
+  let p=cardProfile(c,i),kind=p.kind==='spell'?'SPELL':p.kind==='trap'?'TRAP':((p.atk??0)+' ATK');
+  let tag=p.toon?' · Toon':p.line==='gravekeeper'?' · GK':p.soulbound?' · Soulbound':'';
+  opts+=`<option value="${i}">${c} · ${kind}${tag}</option>`;
+ });
+ if(typeof APEX_CARD_NAMES!=='undefined'&&APEX_CARD_NAMES.length){
+  opts+='<optgroup label="✦ Apex Boss Holograms">'+APEX_CARD_NAMES.map((c,i)=>{let p=apexProfileForName(c);return `<option value="apex:${i}">${c} · ${p.atk} ATK · ${p.tag}</option>`;}).join('')+'</optgroup>';
+ }
+ let sel=$('cardSelect');if(sel)sel.innerHTML=opts;
+ if(typeof syncDuelCardSelectLabel==='function')syncDuelCardSelectLabel();
+ beep(880,.09);
+}
+function syncDuelCardSelectLabel(){
+ let sel=$('cardSelect'),btn=$('summonBtn');if(!sel||!btn)return;
+ if(!sel.value){btn.textContent='Summon';return;}
+ if(String(sel.value).startsWith('apex:')){btn.textContent='Summon';return;}
+ let name=gameState.deck?.[+sel.value];if(!name){btn.textContent='Summon';return;}
+ let p=cardProfile(name,+sel.value);
+ btn.textContent=p.kind==='spell'||p.kind==='trap'?'Activate':'Summon';
+}
+function initDeckBuilderSystems(){
+ let sel=$('cardSelect');if(sel&&!sel.__deckBuilderBound){sel.__deckBuilderBound=true;sel.addEventListener('change',syncDuelCardSelectLabel);}
+ ensureDeckSystems();
+}
+
+/* ===== Toon World Domain rules: no summoning sickness or self-destruction ===== */
+function toonDomainActive(){return typeof toonKingdomActive==='function'&&toonKingdomActive();}
+function monsterBlockedByToonSickness(m){return !!(duel&&m&&m.toon&&m.summonTurn===duel.turn&&!toonDomainActive());}
+function enforceToonWeaknesses(){
+ if(!duel||duel.finished||toonDomainActive())return [];
+ let doomed=playerMonsters().filter(m=>m.toon);if(!doomed.length)return [];
+ let names=doomed.map(m=>m.name).join(', ');
+ doomed.forEach(m=>{duel.grave=duel.grave||[];duel.grave.push(m.name);removeDuelMonster(m);});
+ updateFieldSpellUI();updateRivalField();
+ return ['Toon self-destruction! Without Toon World Domain active, '+names+' returned to the Graveyard. Activate the Toon World Domain to remove Toon weaknesses.'];
+}
+
+/* ===== Search, synergy, spell/trap activation and on-summon effects ===== */
+function searchCardToHand(name){
+ if(!duel)return '';duel.hand=duel.hand||[];if(duel.hand.length>=9)duel.hand.shift();duel.hand.push(name);
+ if(typeof updateHandTray==='function')updateHandTray();return name;
+}
+function pickDeckCard(re,fallback){
+ let rx=re instanceof RegExp?re:new RegExp(re,'i');let hit=(gameState.deck||[]).find(c=>rx.test(c));return hit||fallback;
+}
+function duelSynergyCharge(amount=1){if(!duel)return;duel.synergyCharge=Math.max(0,(duel.synergyCharge||0)+(Number(amount)||0));}
+function buffPlayerMonsters(amount,predicate){
+ let list=playerMonsters().filter(m=>!predicate||predicate(m));list.forEach(m=>{m.atk=Math.max(0,(m.atk||0)+amount);});return list;
+}
+function weakenRivalMonsters(amount){
+ let list=rivalMonsters();list.forEach(m=>{m.atk=Math.max(0,(m.atk||0)-amount);});return list;
+}
+function specialSummonFromGrave(){
+ if(!duel||!duel.grave?.length)return null;
+ let slot=playerMonsters().length;if(slot>=5)return null;
+ let name=duel.grave.pop();let prof=cardProfile(name);if(!prof||prof.atk==null)return null;
+ if(duel3d&&duel3d.addMonster){
+  duel3d.addMonster(slot,name,prof.atk,false,prof);let m=summoned[summoned.length-1];
+  if(m){m.position='attack';m.summonTurn=duel.turn-1;}
+ }
+ updateFieldSpellUI();return name;
+}
+function applyCatalogSummonEffects(profile,ctx){
+ if(!duel||duel.finished||!profile)return false;
+ let id=profile.id||'',enemy=rivalMonsters();
+ const finish=(text,extraCharge)=>{if(extraCharge)duelSynergyCharge(extraCharge);$('duelLog').textContent=text;updateFieldSpellUI();return true;};
+ if(id==='gravekeepers-spy'){
+  let found=searchCardToHand("Gravekeeper's Recruiter");
+  return finish(profile.name+' Flip Search — added '+found+' to hand. Searcher synergy charged: next attack +200 damage!',1);
+ }
+ if(id==='gravekeepers-commandant'){
+  let found=searchCardToHand('Necrovalley');
+  if(necrovalleyActive()){buffPlayerMonsters(250,m=>isGravekeeperCard(m.name));return finish(profile.name+' searches '+found+' and channels Necrovalley — all Gravekeeper’s gain +250 ATK this duel!');}
+  return finish(profile.name+' discards to add '+found+' to hand. Searcher synergy charged!',1);
+ }
+ if(id==='gravekeepers-descendant'){
+  if(enemy.length){let t=enemy.slice().sort((a,b)=>a.atk-b.atk)[0];removeDuelMonster(t);updateRivalField();let ended=burnRival(220);return finish(profile.name+' tributes a Gravekeeper’s to destroy '+t.name+' and burn 220!'+(ended?'':' Searcher synergy charged.'),ended?0:1);}
+  let ended=burnRival(260);return finish(profile.name+' channels the tomb — 260 burn!'+(ended?'':' Searcher synergy charged.'),ended?0:1);
+ }
+ if(id==='gravekeepers-recruiter'){
+  let found=searchCardToHand('Necrovalley Throne');
+  return finish(profile.name+' Recruiter search — added '+found+' to hand and charged boss synergy!',1);
+ }
+ if(id==='gravekeepers-priestess'){
+  if(necrovalleyActive()){buffPlayerMonsters(200,m=>isGravekeeperCard(m.name));return finish(profile.name+' channels Necrovalley — all Gravekeeper’s gain +200 ATK this duel!',1);}
+  return finish(profile.name+' unlocks the tomb gate. Searcher synergy charged!',1);
+ }
+ if(id==='gravekeepers-heretic'){
+  if(necrovalleyActive()){duel.hereticWard=true;return finish(profile.name+' is shielded by Necrovalley — rival effects cannot touch the heretic. Synergy charged!',1);}
+  return finish(profile.name+' stands firm. Synergy charged!',1);
+ }
+ if(id==='gravekeepers-visionary'){
+  let gkGrave=(duel.grave||[]).filter(isGravekeeperCard).length;let bonus=200*Math.max(1,gkGrave);
+  buffPlayerMonsters(bonus,m=>m===summoned[summoned.length-1]||m.name===profile.name);
+  return finish(profile.name+' draws strength from '+gkGrave+' Gravekeeper’s in the Graveyard — gains +'+bonus+' ATK!',1);
+ }
+ if(id==='buster-blader'){
+  let hasDragon=enemy.some(m=>/dragon|blue-eyes|red-eyes|stardust|cyber/i.test(m.name));let bonus=hasDragon?800:300;
+  buffPlayerMonsters(bonus,m=>m.name===profile.name||m===playerMonsters().find(x=>x.name===profile.name));
+  let ended=hasDragon?burnRival(150):false;
+  return finish(profile.name+(hasDragon?' identifies a rival Dragon — +800 ATK and 150 burn!':' gains +300 ATK!'),ended?0:1);
+ }
+ if(id==='jinzo'){
+  if(duel.tag&&duel.tag.opponentAis)duel.tag.opponentAis.forEach(o=>{if(o.ai)o.ai.traps=0;});else if(duel.ai)duel.ai.traps=0;
+  updateRivalField();return finish(profile.name+' jams every rival Trap! Searcher synergy charged!',1);
+ }
+ if(id==='elemental-hero-neos'){
+  buffPlayerMonsters(200);return finish(profile.name+' awakens a hero aura — all of Ultima’s monsters gain +200 ATK!',1);
+ }
+ if(id==='stardust-dragon'){
+  duel.stardustWard=true;let ended=burnRival(200);return finish(profile.name+' raises a Stardust ward — next rival pressure is sealed and 200 burn strikes!',ended?0:1);
+ }
+ if(id==='kuriboh'){
+  duelHeal(400);return finish(profile.name+' curls into a fluffy shield — restored 400 LP and charged synergy!',1);
+ }
+ return false;
+}
+function activateCatalogCard(profile,idx){
+ if(!duel||duel.finished||!profile)return false;
+ let id=profile.id||'',key=id+':'+duel.turn;duel.spellUses=duel.spellUses||{};
+ if(duel.spellUses[key]){toast(profile.name+' already activated this turn.');return true;}
+ duel.spellUses[key]=true;
+ const done=(text,charge)=>{if(charge)duelSynergyCharge(charge);$('duelLog').textContent=text;updateFieldSpellUI();updateRivalField();updateDuelButtons();return true;};
+ const enemy=rivalMonsters();
+ if(id==='necrovalley-throne'){
+  let found=searchCardToHand(pickDeckCard(/Supernaturalist|Oracle Sovereign|Visionary|Abyssal High Priest/,"Gravekeeper's Supernaturalist"));
+  return done('Necrovalley Throne — searched '+found+' to hand. Boss synergy charged!',1);
+ }
+ if(id==='hidden-temples-of-necrovalley'){
+  if(necrovalleyActive()){buffPlayerMonsters(300,m=>isGravekeeperCard(m.name));return done('Hidden Temples of Necrovalley — all Gravekeeper’s gain +300 ATK while Necrovalley stands!',1);}
+  let found=searchCardToHand('Necrovalley');return done('Hidden Temples of Necrovalley — searched '+found+' to hand. Synergy charged!',1);
+ }
+ if(id==='imperial-tombs-of-necrovalley'){
+  duel.aiTrapBlocked=true;duelHeal(300);let ended=burnRival(250);
+  return done('Imperial Tombs of Necrovalley — rival pressure is sealed, restored 300 LP and burned 250!'+(ended?'':''),1);
+ }
+ if(id==='rite-of-spirit'){
+  let revived=specialSummonFromGrave();
+  if(revived)return done('Rite of Spirit — special summoned '+revived+' from the Graveyard! Synergy charged!',1);
+  duelHeal(500);return done('Rite of Spirit — restored 500 LP and charged synergy!',1);
+ }
+ if(id==='royal-tribute'){
+  weakenRivalMonsters(400);let ended=burnRival(400);
+  return done('Royal Tribute — rival monsters lose 400 ATK and take 400 burn! Synergy charged!',ended?0:1);
+ }
+ if(id==='necrovalley'){
+  duel.fieldSpell=FIELD_SPELLS.necrovalley;duel.fieldActivated=true;duel.fieldDestroyed=false;
+  if(duel3d&&duel3d.fieldMesh)duel3d.fieldMesh.visible=true;
+  buffPlayerMonsters(200,m=>isGravekeeperCard(m.name));
+  return done('Necrovalley rises — Gravekeeper’s gain +200 ATK and the tomb empowers every search!',1);
+ }
+ if(id==='gravekeepers-stele'){
+  let recovered=[];for(let k=0;k<2&&duel.grave?.length;k++){let c=duel.grave.pop();if(isGravekeeperCard(c)){searchCardToHand(c);recovered.push(c);}else duel.grave.push(c);}
+  duelHeal(300);return done('Gravekeeper’s Stele — recovered '+(recovered.join(', ')||'tomb memory')+' and restored 300 LP!',1);
+ }
+ if(id==='toon-table-of-contents'){
+  let found=searchCardToHand(pickDeckCard(/Toon (Dark Magician|Blue-Eyes White Dragon|Black Luster Sovereign|Red-Eyes Black Dragon|Starfall)/,'Toon Dark Magician'));
+  return done('Toon Table of Contents — searched '+found+' to hand. Toon boss synergy charged!',1);
+ }
+ if(id==='toon-bookmark'){
+  let found=searchCardToHand(pickDeckCard(/Toon Kingdom|Comic Hand/,'Toon Kingdom'));
+  return done('Toon Bookmark — searched '+found+' to hand and charged double synergy!',2);
+ }
+ if(id==='comic-hand'){
+  if(duel.comicUsed)return done('Comic Hand — the storybook’s control effect has already been used this duel; synergy charged instead!',1);
+  if(typeof activateComicHand==='function'){activateComicHand();return true;}
+  return done('Comic Hand — the storybook answers!',1);
+ }
+ if(id==='toon-briefcase'){
+  if(enemy.length){let t=enemy.slice().sort((a,b)=>b.atk-a.atk)[0];removeDuelMonster(t);updateRivalField();}
+  let ended=burnRival(150);return done('Toon Briefcase — '+(enemy.length?'returned the rival’s strongest monster to hand and ':'')+'burned 150! Synergy charged!',ended?0:1);
+ }
+ if(id==='toon-terror'){
+  consumeAiTrap();duel.aiTrapBlocked=true;duelHeal(200);let ended=burnRival(200);
+  return done('Toon Terror — rival Trap pressure negated, restored 200 LP and burned 200! Synergy charged!',ended?0:1);
+ }
+ if(id==='toon-kingdom'){
+  duel.fieldSpell=FIELD_SPELLS.toon;duel.fieldActivated=true;duel.fieldDestroyed=false;
+  if(duel3d&&duel3d.fieldMesh)duel3d.fieldMesh.visible=true;
+  buffPlayerMonsters(200,m=>m.toon);
+  return done('Toon Kingdom rises — Toon World Domain is active! Toon summoning sickness and self-destruction are disabled, and Toon monsters gain +200 ATK!',1);
+ }
+ if(id==='pot-of-greed'){
+  let a=drawDuelHandCard(),b=drawDuelHandCard();
+  return done('Pot of Greed — drew '+(a||'a card')+' and '+(b||'a card')+'!',1);
+ }
+ if(id==='swords-of-revealing-light'){
+  duel.rivalStunned=2;return done('Swords of Revealing Light — rival monsters cannot attack for two turns! Synergy charged!',1);
+ }
+ if(id==='raigeki'||id==='dark-hole'){
+  let n=enemy.length;if(n){enemy.slice().forEach(m=>{duel.grave=duel.grave||[];duel.grave.push(m.name);removeDuelMonster(m);});updateRivalField();}
+  let ended=burnRival(n?200:500);
+  return done(profile.name+' — '+(n?'destroyed '+n+' rival monster'+(n>1?'s':'')+' and burned 200!':'the empty field takes 500 burn!')+' Synergy charged!',ended?0:1);
+ }
+ if(id==='mystical-space-typhoon'){
+  consumeAiTrap();duel.aiTrapBlocked=true;let ended=burnRival(200);
+  return done('Mystical Space Typhoon — rival Spell/Trap pressure blown away and 200 burn! Synergy charged!',ended?0:1);
+ }
+ if(id==='monster-reborn'||id==='call-of-the-haunted'){
+  let revived=specialSummonFromGrave();
+  if(revived)return done(profile.name+' — revived '+revived+' from the Graveyard! Synergy charged!',1);
+  duelHeal(400);return done(profile.name+' — no fallen monster yet; restored 400 LP and charged synergy!',1);
+ }
+ if(id==='polymerization'){
+  buffPlayerMonsters(400);return done('Polymerization — fusion surge! All of Ultima’s monsters gain +400 ATK and synergy charges!',1);
+ }
+ if(id==='mirror-force'){
+  duelHeal(200);let ended=burnRival(300);return done('Mirror Force — rival force reflected for 300 burn and 200 LP restored!',ended?0:1);
+ }
+ if(id==='magic-cylinder'){
+  let ended=burnRival(350);return done('Magic Cylinder — 350 damage redirected at the rival! Synergy charged!',ended?0:1);
+ }
+ if(id==='solemn-judgment'){
+  duel.aiTrapBlocked=true;duelHeal(250);let ended=burnRival(250);return done('Solemn Judgment — rival pressure sealed, 250 LP restored and 250 burn!',ended?0:1);
+ }
+ if(id==='crush-card-virus'){
+  weakenRivalMonsters(400);let ended=burnRival(250);return done('Crush Card Virus — rival monsters lose 400 ATK and take 250 burn! Synergy charged!',ended?0:1);
+ }
+ return done(profile.name+' resolves — synergy charged!',1);
+}
+
 function initDuelSystem(){
  if(!['standard','pro','king'].includes(gameState.duelDifficulty))gameState.duelDifficulty='standard';
  gameState.tournamentRecords=gameState.tournamentRecords||{};
@@ -3145,5 +3631,5 @@ function initDuelSystem(){
  }
 }
 
-load();initDuelSystem();
+load();normalizeDeckSystems();initDuelSystem();initDeckBuilderSystems();
 </script></main></body></html>
