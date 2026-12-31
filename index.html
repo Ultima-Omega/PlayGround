@@ -521,7 +521,63 @@
 .outfitCard .action,.diskCard .action{font-size:10px}
 @media (max-width:380px){.armoryHero{flex-direction:column}.armoryPortraitWrap{width:100%;height:178px}.armoryPortraitWrap canvas{width:100%;height:178px}.outfitGrid,.diskGrid{grid-template-columns:1fr 1fr}.styleBtn{padding:4px 5px;font-size:8px}}
 
-.estateTiers,.estateRooms,.estateActions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.estateTier{min-width:180px;flex:1}.estateTier.active{border-color:#f0c76a;box-shadow:0 0 16px #f0c76a55}.estateRooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.estateRooms .action{padding:8px 5px}.estateCanvas{min-height:170px;border:1px solid #fff7;border-radius:16px;background:linear-gradient(150deg,#d8e8dc,#6f9c98 62%,#18384a);display:grid;place-items:center;text-align:center}.estateScene{font-size:34px;text-shadow:0 2px 8px #16364a88}.estateScene b{display:block;font-size:14px;color:#fff5df}.estateActions{align-items:center}.loungeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.loungeGrid .card{padding:10px}.loungeGame{min-height:220px}.billiardsTable{height:170px;border:8px solid #6b4a32;border-radius:18px;background:#1b7868;position:relative;touch-action:none}.billiardBall{position:absolute;width:20px;height:20px;border-radius:50%;left:12%;top:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px #0008}.puzzleOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.starfallCabinet{height:260px;border:8px solid #273b58;border-radius:12px;background:#071421;position:relative;overflow:hidden;touch-action:none}.starfallPlayer{position:absolute;width:24px;height:24px;border-radius:50%;background:#79d7ff;bottom:8px;left:50%;transform:translateX(-50%);box-shadow:0 0 12px #79d7ff}.starfallMeteor{position:absolute;width:16px;height:16px;border-radius:3px;background:#ffd56a;box-shadow:0 0 10px #ff9e62}@media(max-width:700px){.loungeGrid{grid-template-columns:1fr}.puzzleOptions{grid-template-columns:1fr}.estateRooms{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><div class="toast" id="toast"></div></main>
+.estateTiers,.estateRooms,.estateActions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.estateTier{min-width:180px;flex:1}.estateTier.active{border-color:#f0c76a;box-shadow:0 0 16px #f0c76a55}.estateRooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.estateRooms .action{padding:8px 5px}.estateCanvas{min-height:170px;border:1px solid #fff7;border-radius:16px;background:linear-gradient(150deg,#d8e8dc,#6f9c98 62%,#18384a);display:grid;place-items:center;text-align:center}.estateScene{font-size:34px;text-shadow:0 2px 8px #16364a88}.estateScene b{display:block;font-size:14px;color:#fff5df}.estateActions{align-items:center}.loungeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.loungeGrid .card{padding:10px}.loungeGame{min-height:220px}.billiardsTable{height:170px;border:8px solid #6b4a32;border-radius:18px;background:#1b7868;position:relative;touch-action:none}.billiardBall{position:absolute;width:20px;height:20px;border-radius:50%;left:12%;top:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px #0008}.puzzleOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.starfallCabinet{height:260px;border:8px solid #273b58;border-radius:12px;background:#071421;position:relative;overflow:hidden;touch-action:none}.starfallPlayer{position:absolute;width:24px;height:24px;border-radius:50%;background:#79d7ff;bottom:8px;left:50%;transform:translateX(-50%);box-shadow:0 0 12px #79d7ff}.starfallMeteor{position:absolute;width:16px;height:16px;border-radius:3px;background:#ffd56a;box-shadow:0 0 10px #ff9e62}@media(max-width:700px){.loungeGrid{grid-template-columns:1fr}.puzzleOptions{grid-template-columns:1fr}.estateRooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.loungeHero{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#fffbf1;border:1px solid #e9d8b4;border-radius:16px;padding:12px;margin-bottom:10px}
+.loungeCompanionComp{display:flex;align-items:center;gap:10px;min-width:190px}
+.loungeCompanionEmoji{font-size:32px;line-height:1}
+.loungeBanter{flex:1;min-width:220px;background:#eaf6f4;border:1px solid #b9d8d4;border-radius:12px;padding:9px 11px;color:#1d4350;font-weight:600}
+.loungeGameCard{display:flex;flex-direction:column;justify-content:space-between}
+.loungeCompanionList{gap:6px;max-height:190px;overflow:auto;padding:4px;background:#fffbf1;border:1px solid #e9d8b4;border-radius:14px}
+.loungeRivalBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.loungeHud{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:7px 0}
+.loungeBadge{display:inline-flex;align-items:center;gap:5px;background:#18465a;color:#f4fbfa;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+.loungeBadge b{color:#ffe29a}
+.loungeMeter{display:inline-block;width:140px;height:12px;border-radius:999px;background:#d8c7a5;overflow:hidden;vertical-align:middle}
+.loungeMeterFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#5fc5ff,#ffe08a,#ff8f6b);transition:width .08s linear}
+.loungeCanvasWrap{position:relative;width:100%;border-radius:14px;overflow:hidden;border:2px solid #27425c;background:#0b1e2f;touch-action:none}
+.loungeBilliardsCanvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none}
+.loungeOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,18,34,.84);padding:12px;text-align:center;z-index:2}
+.loungeOverlayCard{max-width:390px;color:#f8f4e8;background:rgba(18,44,66,.97);border:1px solid #6fa8b3;border-radius:15px;padding:14px}
+.loungeOverlayCard h3{margin:0 0 6px;color:#ffe08a}
+.loungeOverlayCard p{margin:5px 0}
+.loungeOverlayCard .action{background:#357d83;color:#fff}
+.loungeOverlayCard .action.gold{background:#f0c76a;color:#183446}
+.loungePuzzleTabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 9px}
+.loungePuzzleTab{border:1px solid #c7b58f;background:#fff8e8;color:#26495c;border-radius:9px;min-width:34px;padding:7px 8px;font-weight:800}
+.loungePuzzleTab.active{background:#1f6a73;color:#fff;border-color:#1f6a73}
+.loungePuzzleTab.cleared{box-shadow:0 0 0 2px #f0c76a inset}
+.loungePuzzleHead{margin-top:0}
+.loungeBattlefield{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.loungeBattlefield h3{margin:0 0 6px;font-size:15px;color:#214358}
+.loungeMonsterGrid{display:flex;flex-direction:column;gap:6px}
+.loungeMonster{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fffbf1;border:1px solid #dcc9a2;border-radius:12px;padding:8px;color:#213f50;font-family:inherit}
+.loungeMonster small{display:block;color:#687d80}
+.loungeMonster .action{margin:0 0 0 auto;padding:7px 9px;font-size:12px;white-space:nowrap}
+.loungeMonster.foe{background:#fff0e8}
+.loungeMonster.targetable{border-color:#c9473c;box-shadow:0 0 0 2px #f2a28e inset;cursor:pointer}
+.loungeMonster.selected{border-color:#2a7d82;box-shadow:0 0 0 2px #7ac9c9 inset}
+.loungeMonster:disabled{opacity:.92}
+.lmIcon{font-size:22px;min-width:28px;text-align:center}
+.loungeHandGrid{display:flex;flex-direction:column;gap:6px}
+.loungeCardBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;border:1px solid #d7c49d;border-radius:12px;background:#fffaf0;color:#1f3f50;padding:9px 10px;font-family:inherit}
+.loungeCardBtn small{color:#9a6a2d;font-weight:800;letter-spacing:.04em}
+.loungeCardBtn span{font-size:12px;color:#60777c}
+.loungeCardBtn.selected{border-color:#1f6a73;box-shadow:0 0 0 2px #8fd1d0 inset}
+.loungeTargetBox{border-color:#8ec7c4;background:#eefaf8}
+.loungeLog{margin:9px 0;background:#f7f0df;border:1px solid #e1d1ae;border-radius:12px;padding:9px 11px;font-size:13px;color:#3d5663}
+.loungeLog div{padding:2px 0;border-bottom:1px dashed #e5d6b8}
+.loungeLog div:last-child{border-bottom:0}
+.loungeWinBox{border-color:#7dc7a5;background:#effaf3}
+.loungeFailBox{border-color:#e0b293;background:#fff5eb}
+.loungeArcadeWrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+.loungeArcadeStage{position:relative;width:min(100%,calc(52vh * 360 / 440));aspect-ratio:360/440;margin:0 auto;border:6px solid #273b58;border-radius:14px;background:#050e1c;overflow:hidden;touch-action:none;box-shadow:0 0 0 2px #8ec7c4 inset}
+.loungeArcadeCanvas{display:block;width:100%;height:100%;touch-action:none}
+.loungeArcadeOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,12,26,.82);padding:10px;text-align:center;z-index:2}
+.loungeBoardCard .loungeBoardRow{display:flex;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px dashed #e3d3b3;font-size:14px}
+.loungeBoardCard .loungeBoardRow:last-child{border-bottom:0}
+.loungeBoardCard .loungeBoardRow.you{background:#fff1c9;border-radius:8px;color:#173a4b;font-weight:800}
+@media(max-width:700px){.loungeArcadeWrap{grid-template-columns:1fr}.loungeBattlefield{grid-template-columns:1fr}.loungeHud{align-items:flex-start}.loungeArcadeStage{width:min(100%,calc(46vh * 360 / 440))}}
+</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><div class="toast" id="toast"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
 /* ===== Starfall Solid Vision Hologram System ===== */
 const HOLO_STYLE_LABELS={mage:'Arcane Mage',oracle:'Temple Oracle',priest:'Abyssal Priest',knight:'Armored Knight','toon-knight':'Toon Knight',dragon:'Winged Dragon',fiend:'Strike Fiend','toon-fiend':'Toon Fiend',beast:'Spirit Beast',sprite:'Star Sprite',phoenix:'Solar Phoenix',titan:'Ancient Titan',golem:'Rune Golem',serpent:'Storm Serpent'};
@@ -6514,9 +6570,19 @@ function ensureEstateState(){
  p.lounge=p.lounge&&typeof p.lounge==='object'?p.lounge:{};
  p.lounge.companion=p.lounge.companion||'Tea Gardner';
  p.lounge.billiards=p.lounge.billiards&&typeof p.lounge.billiards==='object'?p.lounge.billiards:{wins:0,duelCoins:0};
+ p.lounge.billiards.wins=Math.max(0,Number(p.lounge.billiards.wins)||0);
+ p.lounge.billiards.duelCoins=Math.max(0,Number(p.lounge.billiards.duelCoins)||0);
+ p.lounge.billiards.losses=Math.max(0,Number(p.lounge.billiards.losses)||0);
+ p.lounge.billiards.opponent=typeof p.lounge.billiards.opponent==='string'?p.lounge.billiards.opponent:'';
  p.lounge.puzzles=p.lounge.puzzles&&typeof p.lounge.puzzles==='object'?p.lounge.puzzles:{cleared:0,claimed:[]};
+ p.lounge.puzzles.claimed=Array.isArray(p.lounge.puzzles.claimed)?p.lounge.puzzles.claimed.filter(n=>Number.isInteger(n)&&n>=0&&n<10):[];
+ p.lounge.puzzles.cleared=p.lounge.puzzles.claimed.length;
  p.lounge.starfall=p.lounge.starfall&&typeof p.lounge.starfall==='object'?p.lounge.starfall:{highScore:0};
  p.lounge.starfall.highScore=Math.max(0,Number(p.lounge.starfall.highScore)||0);
+ p.lounge.starfall.games=Math.max(0,Number(p.lounge.starfall.games)||0);
+ p.lounge.starfall.rivals=p.lounge.starfall.rivals&&typeof p.lounge.starfall.rivals==='object'?p.lounge.starfall.rivals:{};
+ let starfallDefaults={Yugi:180,Joey:140,Mai:220,Tea:120,Kaiba:260};
+ Object.keys(starfallDefaults).forEach(k=>{p.lounge.starfall.rivals[k]=Math.max(0,Number(p.lounge.starfall.rivals[k])||starfallDefaults[k]);});
  gameState.property=p;return p;
 }
 function estateTierName(){let p=ensureEstateState();return p.tier?ESTATE_TIERS[p.tier-1].name:'No estate owned'}
@@ -6586,55 +6652,690 @@ function estateRoomVisual(room,p){
  return art;
 }
 
-/* ===== Harbor Guest Lounge ===== */
-let loungeStarTimer=null;
+/* ===== Harbor House Guest Lounge ===== */
+let loungeCleanup=null,loungePuzzleSession=null,loungePuzzleUid=0;
+function stopLoungeGames(){if(typeof loungeCleanup==='function'){try{loungeCleanup()}catch{}loungeCleanup=null;}}
+function registerLoungeCleanup(fn){stopLoungeGames();loungeCleanup=fn;}
+
+const LOUNGE_COMPANION_LINES={
+ hub:['Ready when you are, Ultima. What should we play first?','The Guest Lounge feels brighter when you’re here.','Pick a game—I’ll keep the banter coming.'],
+ billiardsStart:['Break them gently, Ultima. Or don’t—I like a little drama.','Rack ’em up! I want to see that pull-back shot.','Let’s see if you can keep the cue ball on the table.'],
+ billiardsTurn:['Your shot, Ultima. Take your time.','The table’s yours. Show me something fancy.','Aim true—I’m watching.'],
+ billiardsPocket:['Ooh, nice pocket! Keep the run going.','That ball never stood a chance.','Now that’s a shot worth remembering.'],
+ billiardsWin:['You won! I had fun watching you concentrate like that.','That final shot was all you. Rematch soon?','Rack won! I’ll brag about you to the others.'],
+ billiardsLose:['Close one. Want to run it back?','Don’t frown—it’s only the lounge table.','Good game. Next rack is yours, I can feel it.'],
+ puzzleStart:['One turn, one lethal line. I believe in you.','Read the field before you act—the clues are all there.','Millennium puzzles reward patience. You’ve got this.'],
+ puzzleClear:['One turn, zero hesitation. That was beautiful!','You read that board like a story. Well solved!','Lethal! I’m impressed all over again.'],
+ puzzleFail:['Take a breath and reset. The answer is closer than it looks.','That line fizzled—try a different order next time.','No harm done. Puzzle masters reset all the time.'],
+ starfallStart:['Beat your high score, Ultima! I’ll cheer from here.','Let’s see how long you can dodge those meteors!','Fast fingers, Ultima—I’m watching that score climb.'],
+ starfallEnd:['That was fast! My heart was racing the whole time.','Not bad! I think you can push that score even higher.','Look at that scoreboard—everyone’s chasing you now.'],
+ starfallBehind:['They edged ahead this time—next run is yours, Ultima.','Close race! I know you can top that board.','A rival is leading for now—go take the crown back!']
+};
+function loungeCompanion(){
+ ensureEstateState();
+ return COMPANION_CAST.find(c=>c.displayName===gameState.property.lounge.companion)||COMPANION_CAST[0];
+}
+function loungeCompanionSay(kind){
+ let c=loungeCompanion(),lines=LOUNGE_COMPANION_LINES[kind]||LOUNGE_COMPANION_LINES.hub;
+ let line=lines[Math.floor(Math.random()*lines.length)].replace(/\{name\}/g,c.shortName||c.displayName);
+ return c.emoji+' '+(c.shortName||c.displayName)+': '+line;
+}
+function loungeAffinityReward(amount){
+ ensureEstateState();let name=gameState.property.lounge.companion;
+ if(typeof romanceCast!=='undefined'&&romanceCast.some(x=>x.name===name)&&typeof changeAffinity==='function')changeAffinity(name,amount);
+ if(typeof gainShopAffinity==='function')gainShopAffinity(amount);
+ save();updateUI();
+}
+function setLoungeCompanion(name){
+ ensureEstateState();
+ if(!COMPANION_CAST.some(c=>c.displayName===name))return;
+ gameState.property.lounge.companion=name;save();renderGuestLounge();toast(name+' joined the lounge');
+}
 function renderGuestLounge(){
- ensureEstateState();let l=gameState.property.lounge;
- let companions=COMPANION_CAST.map(c=>`<button class="action ${l.companion===c.displayName?'gold':''}" onclick="setLoungeCompanion('${escHtml(c.displayName)}')">${c.emoji} ${escHtml(c.displayName)}</button>`).join('');
+ stopLoungeGames();ensureEstateState();
+ let l=gameState.property.lounge,c=loungeCompanion();
+ let aff=romanceCast.some(x=>x.name===l.companion)?(gameState.romance?.characters?.[l.companion]?.affinity||0):null;
+ let companions=COMPANION_CAST.map(x=>`<button class="action ${l.companion===x.displayName?'gold':''}" onclick="setLoungeCompanion(decodeURIComponent('${encodeURIComponent(x.displayName)}'))">${x.emoji} ${escHtml(x.displayName)}${l.companion===x.displayName?' ★':''}</button>`).join('');
  let el=$('estatePanel');if(!el)return;
  closePanels();el.classList.add('open');
- el.innerHTML=`<button class="close" onclick="closePanels();renderEstatePanel()">×</button><h2>🎱 Harbor House Guest Lounge</h2><p class="muted">Companion: <b>${escHtml(l.companion)}</b></p><div class="loungeGrid"><div class="card"><h3>Harbor Billiards</h3><p>Wins: ${l.billiards.wins||0} · Duel Coins: ${l.billiards.duelCoins||0}</p><button class="action gold" onclick="renderLoungeBilliards()">Play Billiards</button></div><div class="card"><h3>Millennium Duel Puzzles</h3><p>${(l.puzzles.claimed||[]).length}/10 cleared</p><button class="action gold" onclick="renderLoungePuzzles()">Solve Puzzles</button></div><div class="card"><h3>Retro Starfall</h3><p>High score: ${l.starfall.highScore||0}</p><button class="action gold" onclick="renderRetroStarfall()">Play Starfall</button></div></div><h3>Choose a Companion</h3><div class="estateActions">${companions}</div>`;
+ el.innerHTML=`<button class="close" onclick="stopLoungeGames();closePanels();renderEstatePanel()">×</button>
+  <h2>🎱 Harbor House Guest Lounge</h2>
+  <div class="loungeHero"><div class="loungeCompanionComp"><span class="loungeCompanionEmoji">${c.emoji}</span><div><b>${escHtml(c.displayName)}</b><div class="muted">Lounge companion${aff===null?'':' · '+aff+'/100 Affinity'}</div></div></div><p class="loungeBanter">${escHtml(loungeCompanionSay('hub'))}</p></div>
+  <div class="loungeGrid">
+   <div class="card loungeGameCard"><h3>🎱 Harbor Billiards</h3><p class="muted">Quick 8-ball against Yugi, Joey, Mai, or your chosen partner. Drag back and release to shoot.</p><p>Wins: <b>${l.billiards.wins||0}</b> · Duel Coins earned: <b>${l.billiards.duelCoins||0}</b></p><button class="action gold" onclick="renderLoungeBilliards()">Play Billiards</button></div>
+   <div class="card loungeGameCard"><h3>🧩 Millennium Duel Puzzles</h3><p class="muted">10 escalating 1-turn lethal puzzles. Find the exact spell, equip, and attack sequence.</p><p>Cleared: <b>${(l.puzzles.claimed||[]).length}/10</b></p><button class="action gold" onclick="renderLoungePuzzles()">Solve Puzzles</button></div>
+   <div class="card loungeGameCard"><h3>⭐ Retro Starfall</h3><p class="muted">A fast touch-controlled arcade cabinet with a living high-score board.</p><p>High score: <b>${l.starfall.highScore||0}</b></p><button class="action gold" onclick="renderRetroStarfall()">Play Starfall</button></div>
+  </div>
+  <h3>Choose a Lounge Companion</h3><p class="muted">Ultima can hang out with any friend or partner while playing. Companion banter and Affinity rewards follow your choice.</p>
+  <div class="estateActions loungeCompanionList">${companions}</div>`;
 }
-function setLoungeCompanion(name){ensureEstateState();gameState.property.lounge.companion=name;save();changeAffinity?.(name,1);renderGuestLounge();toast(name+' joined the lounge');}
-function loungeAffinityReward(amount){let name=gameState.property?.lounge?.companion||'Tea Gardner';if(typeof changeAffinity==='function')changeAffinity(name,amount);gainShopAffinity?.(amount);save();updateUI();}
-function renderLoungeBilliards(){
- ensureEstateState();let el=$('estatePanel');el.innerHTML=`<button class="close" onclick="renderGuestLounge()">×</button><h2>🎱 Harbor Billiards</h2><div class="loungeGame"><div id="billiardsTable" class="billiardsTable"><div id="billiardBall" class="billiardBall"></div></div><p class="muted">Tap or drag the table to aim and shoot.</p><button id="billiardsShoot" class="action gold">Shoot</button></div>`;
- let table=$('billiardsTable'),ball=$('billiardBall'),target={x:12,y:50};
- function aim(e){let r=table.getBoundingRect?.()||table.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;target.x=Math.max(2,Math.min(98,(cx-r.left)/r.width*100));target.y=Math.max(2,Math.min(98,(cy-r.top)/r.height*100));ball.style.left=target.x+'%';ball.style.top=target.y+'%';}
- table.addEventListener('pointerdown',e=>{e.preventDefault();table.setPointerCapture?.(e.pointerId);aim(e)});table.addEventListener('pointermove',e=>{if(e.buttons||e.pressure)aim(e)});
- $('billiardsShoot').addEventListener('click',()=>{let l=gameState.property.lounge.billiards;let success=target.x>72&&target.x<96&&target.y>36&&target.y<64;if(success){l.wins=(l.wins||0)+1;l.duelCoins=(l.duelCoins||0)+25;gameState.chips=(gameState.chips||0)+1;loungeAffinityReward(2);toast('Pocketed! +25 Duel Coins, +1 Star Chip')}else{l.duelCoins=(l.duelCoins||0)+5;loungeAffinityReward(1);toast('Good shot · +5 Duel Coins')}save();updateUI();renderLoungeBilliards();});
-}
-const loungePuzzles=[
- {q:'A Dark Magician Girl is in 1800 ATK position. Its opponent is 1500. Which tactic wins?',a:['Attack directly','Change to Defense','Set a Spell','Surrender'],c:0},
- {q:'What protects a monster best during Battle Phase?',a:['Trap on standby','Defense Position','Discard your hand','Skip Damage'],c:1},
- {q:'You have no cards. Which action can still draw?',a:['Normal Draw','Destroy a deck','Summon twice','Bank Life'],c:0},
- {q:'Your opponent has 1000 LP left. Choose the fastest win.',a:['Draw next turn','Deal 1000 damage','Wait','Shuffle'],c:1},
- {q:'A face-down trap is which kind of bluff?',a:['Hidden counter','New monster','Coin','Deck box'],c:0},
- {q:'Tributing unlocks which high-level option?',a:['High-level summon','More LP','Extra zones','Shop discount'],c:0},
- {q:'Combining clues is called?',a:['Chain thinking','Random draw','Coin toss','Banking'],c:0},
- {q:'A Spell needs what timing?',a:['Valid main timing','Every damage step','At midnight','Never'],c:0},
- {q:'Millennium focus means?',a:['Read every clue','Rush blindly','Hide the board','Skip rewards'],c:0},
- {q:'The final puzzle: preserve LP and force the best line. What wins?',a:['Protect and counter','Discard everything','Give up','Ignore the board'],c:0}
-];
-function renderLoungePuzzles(index=0){
- ensureEstateState();let l=gameState.property.lounge.puzzles;l.claimed=l.claimed||[];
- if(index>=loungePuzzles.length){l.cleared=l.claimed.length;save();renderGuestLounge();toast('All Millennium Duels cleared');return;}let p=loungePuzzles[index];
- let el=$('estatePanel');el.innerHTML=`<button class="close" onclick="renderGuestLounge()">×</button><h2>🧩 Millennium Duel ${index+1}/10</h2><div class="loungeGame"><p><b>${escHtml(p.q)}</b></p><div class="puzzleOptions">${p.a.map((a,i)=>`<button class="action" onclick="answerLoungePuzzle(${index},${i})">${escHtml(a)}</button>`).join('')}</div></div>`;
-}
-function answerLoungePuzzle(index,choice){let p=loungePuzzles[index];let l=gameState.property.lounge.puzzles;l.claimed=l.claimed||[];if(choice!==p.c){toast('Not quite · study the clue and try again');return;}if(!l.claimed.includes(index)){l.claimed.push(index);l.cleared=l.claimed.length;gameState.coins+=50;gameState.chips=(gameState.chips||0)+1;if(index===9){let c=shopCollector();c.shards=(c.shards||0)+25;let reward=['Toon Dark Magician','Dark Magician Girl','Millennium Puzzle'][index%3];let e=c.collection[reward]||(c.collection[reward]={count:0,prismatic:0,ghostFoil:0});e.prismatic=(e.prismatic||0)+1;e.count=(e.count||0)+1;}else{shopCollector().shards=(shopCollector().shards||0)+3;}loungeAffinityReward(2);save();updateUI();toast('Puzzle cleared · +50 Coins, shards, and affinity');}renderLoungePuzzles(index+1);}
-function renderRetroStarfall(){
- ensureEstateState();let el=$('estatePanel');el.innerHTML=`<button class="close" onclick="stopRetroStarfall();renderGuestLounge()">×</button><h2>⭐ Retro Starfall</h2><div id="starfallCabinet" class="starfallCabinet"><div id="starfallPlayer" class="starfallPlayer"></div></div><p>Score: <b id="starfallScore">0</b> · Move with touch, mouse, or arrow keys</p>`;
- let cabinet=$('starfallCabinet'),player=$('starfallPlayer'),scoreEl=$('starfallScore');let px=50,score=0,running=true,meteors=[];
- function boundsClientX(clientX){let r=cabinet.getBoundingClientRect();return Math.max(12,Math.min(r.width-12,(clientX-r.left)));}
- function movePointer(e){e.preventDefault();let r=cabinet.getBoundingClientRect();px=Math.max(12,Math.min(r.width-12,boundsClientX(e.touches?e.touches[0].clientX:e.clientX)));player.style.left=(px/r.width*100)+'%';}
- cabinet.addEventListener('pointerdown',e=>{cabinet.setPointerCapture?.(e.pointerId);movePointer(e)});cabinet.addEventListener('pointermove',e=>{if(e.buttons||e.pressure)movePointer(e)});
- function keyMove(e){if(e.key==='ArrowLeft'){px=Math.max(12,px-14);player.style.left=(px/cabinet.clientWidth*100)+'%';}if(e.key==='ArrowRight'){px=Math.min(cabinet.clientWidth-12,px+14);player.style.left=(px/cabinet.clientWidth*100)+'%';}}
- window.addEventListener('keydown',keyMove);window._retroStarfallKey=keyMove;
- loungeStarTimer=setInterval(()=>{if(!running)return;let m=document.createElement('div');m.className='starfallMeteor';m.style.left=(Math.random()*92+4)+'%';m.style.top='-18px';cabinet.appendChild(m);meteors.push({el:m,y:-18});for(let i=meteors.length-1;i>=0;i--){let x=meteors[i];x.y+=5;x.el.style.top=x.y+'px';let mr=x.el.getBoundingClientRect(),pr=player.getBoundingClientRect();if(mr.bottom>=pr.top&&mr.left<pr.right&&mr.right>pr.left){running=false;clearInterval(loungeStarTimer);x.el.remove();let l=gameState.property.lounge.starfall;if(score>l.highScore)l.highScore=score;if(score>=20)addToCollection('Starfall Dragon',1,{noSave:true});shopCollector().shards=(shopCollector().shards||0)+Math.max(1,Math.floor(score/10));loungeAffinityReward(Math.max(1,Math.floor(score/10)));toast('Starfall ended · score '+score);renderRetroStarfall();return;}if(x.y>cabinet.clientHeight){x.el.remove();meteors.splice(i,1);score+=10;scoreEl.textContent=score;if(score>gameState.property.lounge.starfall.highScore){gameState.property.lounge.starfall.highScore=score;save();}}}},45);
-}
-function stopRetroStarfall(){if(loungeStarTimer)clearInterval(loungeStarTimer);loungeStarTimer=null;if(window._retroStarfallKey){window.removeEventListener('keydown',window._retroStarfallKey);window._retroStarfallKey=null;}}
-try{updateUI()}catch{}
 
+/* ---------- Harbor Billiards ---------- */
+const LOUNGE_BILLIARD_PRESETS={
+ Yugi:{key:'Yugi',short:'Yugi',full:'Yugi Muto',emoji:'🧑🏻',skill:.07,power:.58,lines:{turn:['Your turn—show me your best shot!','I’m not going easy on you, Ultima.'],potted:['Nice pot! I’m still in this.','That’s one down. Let’s see the next one.'],win:['Good game! That last ball was brilliant.','You’ve got a steady hand. Let’s play again sometime.']}},
+ Joey:{key:'Joey',short:'Joey',full:'Joey Wheeler',emoji:'🧑🏼',skill:.12,power:.72,lines:{turn:['My turn! Watch this break!','Brooklyn style—here comes the shot!'],potted:['Ha! Told you I could sink it!','Now that’s how you pocket a ball.'],win:['Whoa, you beat me fair and square!','Nice shot, Ultima. Rematch next time!']}},
+ Mai:{key:'Mai',short:'Mai',full:'Mai Valentine',emoji:'👩🏼',skill:.05,power:.62,lines:{turn:['Let me show you how it’s done.','Don’t blink—I hate missing a good shot.'],potted:['Too easy.','That’s how you play with style.'],win:['Hmph. You’re better than I expected.','I’ll win the next rack—count on it.']}}
+};
+function loungeBilliardProfile(key){
+ let base=LOUNGE_BILLIARD_PRESETS[key];
+ if(base)return base;
+ let cast=COMPANION_CAST.find(c=>c.shortName===key||c.displayName===key);
+ let rom=romanceCast.find(c=>c.short===key||c.name===key);
+ let short=cast?.shortName||rom?.short||key;
+ let full=cast?.displayName||rom?.name||key;
+ return {key:short,short,full,emoji:cast?.emoji||rom?.emoji||'✦',skill:.085,power:.64,lines:{
+  turn:['My turn! Let’s make this interesting.','Watch closely, Ultima. I’m going for it.'],
+  potted:['Nice pocket for me!','I’m getting the hang of this table.'],
+  win:['Good game! Rematch whenever you want.','I enjoyed that—even if you did leave the cue ball short.']
+ }};
+}
+function loungeBilliardRivalOptions(){
+ let keys=['Yugi','Joey','Mai'],l=ensureEstateState().lounge,c=loungeCompanion();
+ let ck=c.shortName||c.displayName;if(ck&&!keys.includes(ck))keys.push(ck);
+ if(gameState.marriage){let sp=romanceCast.find(x=>x.name===gameState.marriage.spouse);let sk=sp?.short||gameState.marriage.spouse;if(sk&&!keys.includes(sk))keys.push(sk);}
+ return keys.map(loungeBilliardProfile);
+}
+function setLoungeBilliardsOpponent(key){
+ ensureEstateState();let l=gameState.property.lounge;
+ if(!loungeBilliardRivalOptions().some(o=>o.key===key))return;
+ l.billiards.opponent=key;save();renderLoungeBilliards();
+}
+function renderLoungeBilliards(){
+ stopLoungeGames();ensureEstateState();
+ let panel=$('estatePanel');if(!panel)return;
+ let l=gameState.property.lounge,options=loungeBilliardRivalOptions();
+ let comp=loungeCompanion();
+ let rivalKey=l.billiards.opponent;
+ if(!options.some(o=>o.key===rivalKey)){rivalKey=comp.shortName||'Yugi';if(!options.some(o=>o.key===rivalKey))rivalKey=options[0].key;l.billiards.opponent=rivalKey;}
+ let rival=loungeBilliardProfile(rivalKey);
+ let opponentButtons=options.map(o=>`<button class="action ${o.key===rival.key?'gold':''}" onclick="setLoungeBilliardsOpponent(decodeURIComponent('${encodeURIComponent(o.key)}'))">${o.emoji} ${escHtml(o.short)}</button>`).join('');
+ panel.innerHTML=`<button class="close" onclick="stopLoungeGames();renderGuestLounge()">×</button>
+  <h2>🎱 Harbor Billiards</h2>
+  <div class="loungeRivalBar"><span class="muted">Opponent:</span>${opponentButtons}</div>
+  <div class="loungeHud"><span class="loungeBadge">Ultima <b id="billiardsPlayerScore">0</b></span><span class="loungeBadge">${rival.emoji} ${escHtml(rival.short)} <b id="billiardsRivalScore">0</b></span><span class="loungeBadge" id="billiardsTurn">Your shot</span></div>
+  <div class="loungeCanvasWrap"><canvas id="loungeBilliardsCanvas" class="loungeBilliardsCanvas"></canvas><div id="billiardsOverlay" class="loungeOverlay" style="display:none"></div></div>
+  <div class="loungeHud"><span class="muted" id="billiardsHint">Drag away from the cue ball and release to shoot.</span><span class="loungeMeter"><span id="billiardsPower" class="loungeMeterFill"></span></span></div>
+  <div id="billiardsBanter" class="loungeBanter"></div>
+  <div class="estateActions"><button class="action" onclick="renderLoungeBilliards()">↺ Re-rack</button><button class="action" onclick="stopLoungeGames();renderGuestLounge()">← Back to Lounge</button></div>`;
+ let canvas=$('loungeBilliardsCanvas'),ctx=canvas?canvas.getContext('2d'):null;if(!canvas||!ctx)return;
+ let overlay=$('billiardsOverlay'),banterEl=$('billiardsBanter'),scoreEl=$('billiardsPlayerScore'),rivalScoreEl=$('billiardsRivalScore'),turnEl=$('billiardsTurn'),hintEl=$('billiardsHint'),powerEl=$('billiardsPower');
+ const W=720,H=360,R=11,LEFT=18,TOP=18,RIGHT=W-18,BOTTOM=H-18;
+ const POCKETS=[{x:20,y:20},{x:W/2,y:14},{x:W-20,y:20},{x:20,y:H-20},{x:W/2,y:H-14},{x:W-20,y:H-20}];
+ function makeBall(num,type,color,x,y){return {num,type,color,x,y,vx:0,vy:0,alive:true,r:R};}
+ let balls=[makeBall(0,'cue','#f4f0df',180,180),makeBall(8,'eight','#15151c',470,180),makeBall(1,'solid','#f2c230',493,168),makeBall(2,'solid','#2f6fd0',493,192),makeBall(3,'solid','#d64040',516,156),makeBall(4,'solid','#8b57c9',516,180),makeBall(5,'solid','#e8822e',516,204)];
+ let state={phase:'aim',turn:'player',playerScore:0,rivalScore:0,pottedThisShot:[],shooter:null,over:false,drag:null,aimDir:{x:1,y:0},power:0};
+ let dead=false,raf=0,lastTs=0,acc=0,timers=[];
+ function schedule(fn,ms){let id=setTimeout(()=>{timers=timers.filter(x=>x!==id);if(!dead)fn();},ms);timers.push(id);}
+ function cleanup(){
+  if(dead)return;dead=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];
+  canvas.removeEventListener('pointerdown',onDown);canvas.removeEventListener('pointermove',onMove);canvas.removeEventListener('pointerup',onUp);canvas.removeEventListener('pointercancel',onUp);
+  window.removeEventListener('resize',resizeCanvas);
+  if(loungeCleanup===cleanup)loungeCleanup=null;
+ }
+ function resizeCanvas(){
+  let rect=canvas.getBoundingClientRect(),cssW=rect.width||360,dpr=Math.min(2,window.devicePixelRatio||1);
+  let cw=Math.max(300,Math.round(cssW*dpr)),ch=Math.max(150,Math.round(cssW*(H/W)*dpr));
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+ }
+ function toWorld(e){
+  let r=canvas.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)),y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))};
+ }
+ function setBanter(text){if(banterEl)banterEl.textContent=text;}
+ function rivalLine(kind){
+  let lines=rival.lines?.[kind]||['Let’s see what you’ve got.'];return rival.emoji+' '+rival.short+': '+lines[Math.floor(Math.random()*lines.length)];
+ }
+ function updateHud(){
+  if(scoreEl)scoreEl.textContent=state.playerScore;
+  if(rivalScoreEl)rivalScoreEl.textContent=state.rivalScore;
+  if(turnEl)turnEl.textContent=state.over?'Rack over':state.phase==='moving'?'Balls rolling…':state.turn==='player'?'Your shot':'Opponent’s shot';
+  if(hintEl)hintEl.textContent=state.over?'Press Play Again for a fresh rack.':state.turn==='player'&&state.phase==='aim'?'Drag back and release to shoot.':'Watch the table—turn passes when the balls settle.';
+  if(powerEl)powerEl.style.width=Math.round((state.power||0)*100)+'%';
+ }
+ function onDown(e){
+  e.preventDefault();if(state.over||state.turn!=='player'||state.phase!=='aim')return;
+  let p=toWorld(e);state.drag={sx:p.x,sy:p.y,cx:p.x,cy:p.y,id:e.pointerId};state.power=0;
+  try{canvas.setPointerCapture(e.pointerId)}catch{}updateHud();
+ }
+ function onMove(e){
+  if(!state.drag||e.pointerId!==state.drag.id)return;e.preventDefault();
+  let p=toWorld(e);state.drag.cx=p.x;state.drag.cy=p.y;
+  let dx=state.drag.sx-p.x,dy=state.drag.sy-p.y,len=Math.hypot(dx,dy);
+  if(len>4){state.aimDir={x:dx/len,y:dy/len};state.power=Math.min(1,len/130);}
+  updateHud();
+ }
+ function onUp(e){
+  if(!state.drag||e.pointerId!==state.drag.id)return;e.preventDefault();
+  let drag=state.drag;state.drag=null;
+  if(state.over||state.turn!=='player'||state.phase!=='aim'){state.power=0;updateHud();return;}
+  let dx=drag.sx-drag.cx,dy=drag.sy-drag.cy,len=Math.hypot(dx,dy);
+  if(len<10){state.power=0;updateHud();return;}
+  shootCue(dx/len,dy/len,Math.max(.12,Math.min(1,len/130)));
+ }
+ function shootCue(dx,dy,power){
+  let cue=balls[0];if(!cue.alive||state.over)return;
+  let speed=420+power*980;cue.vx=dx*speed;cue.vy=dy*speed;
+  state.phase='moving';state.shooter=state.turn;state.pottedThisShot=[];state.power=0;state.drag=null;
+  if(typeof beep==='function')beep(520,.04);
+  updateHud();
+ }
+ function pocketBall(b){b.alive=false;b.vx=0;b.vy=0;state.pottedThisShot.push(b);}
+ function respotCue(){
+  let cue=balls[0];cue.alive=true;cue.vx=0;cue.vy=0;
+  let spots=[[180,180],[200,180],[160,180],[180,200],[180,160],[220,180],[140,180]];
+  for(let s of spots){
+   if(balls.every(b=>b===cue||!b.alive||Math.hypot(b.x-s[0],b.y-s[1])>R*2+2)){cue.x=s[0];cue.y=s[1];return;}
+  }
+  cue.x=120;cue.y=180;
+ }
+ function physicsStep(){
+  let dt=1/60;
+  for(let b of balls){
+   if(!b.alive)continue;
+   b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=0.976;b.vy*=0.976;
+   let pocketed=false;
+   for(let p of POCKETS){if(Math.hypot(b.x-p.x,b.y-p.y)<22){pocketed=true;break;}}
+   if(pocketed){pocketBall(b);continue;}
+   if(b.x<LEFT+b.r){b.x=LEFT+b.r;b.vx=Math.abs(b.vx)*0.86;}
+   if(b.x>RIGHT-b.r){b.x=RIGHT-b.r;b.vx=-Math.abs(b.vx)*0.86;}
+   if(b.y<TOP+b.r){b.y=TOP+b.r;b.vy=Math.abs(b.vy)*0.86;}
+   if(b.y>BOTTOM-b.r){b.y=BOTTOM-b.r;b.vy=-Math.abs(b.vy)*0.86;}
+   if(Math.hypot(b.vx,b.vy)<9){b.vx=0;b.vy=0;}
+  }
+  for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){
+   let a=balls[i],b=balls[j];if(!a.alive||!b.alive)continue;
+   let dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
+   if(dist<0.001){a.x-=0.2;continue;}
+   let min=a.r+b.r;
+   if(dist<min){
+    let nx=dx/dist,ny=dy/dist,overlap=min-dist;
+    a.x-=nx*overlap/2;a.y-=ny*overlap/2;b.x+=nx*overlap/2;b.y+=ny*overlap/2;
+    let p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+    if(p>0){let imp=p*0.97;a.vx-=imp*nx;a.vy-=imp*ny;b.vx+=imp*nx;b.vy+=imp*ny;}
+   }
+  }
+ }
+ function allStopped(){return balls.every(b=>!b.alive||(Math.abs(b.vx)<0.01&&Math.abs(b.vy)<0.01));}
+ function settleShot(){
+  let shooter=state.shooter,potted=state.pottedThisShot.slice();state.pottedThisShot=[];
+  let scratch=false,eight=false,solids=0;
+  for(let b of potted){if(b.type==='cue')scratch=true;else if(b.type==='eight')eight=true;else solids++;}
+  if(scratch)respotCue();
+  if(shooter==='player')state.playerScore+=solids;else state.rivalScore+=solids;
+  if(eight){updateHud();endRack(shooter==='player');return;}
+  if(scratch){setBanter(shooter==='player'?'Scratch! The cue ball comes back to the table.':rival.short+' scratched—your shot.');switchTurn(shooter==='player'?'rival':'player');return;}
+  if(solids>0){
+   setBanter(shooter==='player'?loungeCompanionSay('billiardsPocket'):rivalLine('potted'));
+   if(shooter==='player'){state.phase='aim';updateHud();}else{state.phase='rival';updateHud();scheduleRivalShot();}
+  }else switchTurn(shooter==='player'?'rival':'player');
+ }
+ function switchTurn(turn){
+  if(state.over)return;state.turn=turn;
+  if(turn==='rival'){state.phase='rival';setBanter(rivalLine('turn'));updateHud();scheduleRivalShot();}
+  else{state.phase='aim';setBanter(loungeCompanionSay('billiardsTurn'));updateHud();}
+ }
+ function rivalAI(){
+  let cue=balls[0],targets=balls.filter(b=>b.alive&&b.type!=='cue');
+  let best=null;
+  for(let ball of targets)for(let pocket of POCKETS){
+   let px=pocket.x-ball.x,py=pocket.y-ball.y,pd=Math.hypot(px,py);if(pd<10)continue;
+   let ux=px/pd,uy=py/pd,gx=ball.x-ux*(R*2+1),gy=ball.y-uy*(R*2+1);
+   if(gx<LEFT||gx>RIGHT||gy<TOP||gy>BOTTOM)continue;
+   let cx=gx-cue.x,cy=gy-cue.y,cd=Math.hypot(cx,cy);if(cd<1)continue;
+   let align=(cx/cd)*ux+(cy/cd)*uy;if(align<0.18)continue;
+   let blocked=false;
+   for(let other of balls){
+    if(!other.alive||other===cue||other===ball)continue;
+    let t=Math.max(0,Math.min(1,((other.x-cue.x)*cx+(other.y-cue.y)*cy)/(cd*cd)));
+    let qx=cue.x+cx*t,qy=cue.y+cy*t;
+    if(Math.hypot(other.x-qx,other.y-qy)<R*1.7){blocked=true;break;}
+   }
+   if(blocked)continue;
+   let score=align*100-pd*.05-cd*.02;
+   if(!best||score>best.score)best={score,gx,gy,cd};
+  }
+  let dx,dy,power;
+  if(best){dx=best.gx-cue.x;dy=best.gy-cue.y;let d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;power=Math.max(.35,Math.min(.9,.35+best.cd/900+best.score/300));}
+  else{
+   let target=targets.slice().sort((a,b)=>Math.hypot(a.x-cue.x,a.y-cue.y)-Math.hypot(b.x-cue.x,b.y-cue.y))[0]||balls[2];
+   dx=target.x-cue.x;dy=target.y-cue.y;let d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;power=.62;
+  }
+  let err=(Math.random()*2-1)*(rival.skill||.08),cos=Math.cos(err),sin=Math.sin(err);
+  return {dir:{x:dx*cos-dy*sin,y:dx*sin+dy*cos},power};
+ }
+ function scheduleRivalShot(){
+  schedule(()=>{
+   if(dead||state.over||state.turn!=='rival'||state.phase!=='rival')return;
+   let shot=rivalAI();shootCue(shot.dir.x,shot.dir.y,shot.power);
+  },650);
+ }
+ function endRack(playerWon){
+  if(state.over)return;state.over=true;state.phase='over';state.drag=null;state.power=0;
+  let pl=ensureEstateState().lounge,reward=0;
+  if(playerWon){
+   pl.billiards.wins=(pl.billiards.wins||0)+1;pl.billiards.duelCoins=(pl.billiards.duelCoins||0)+30;
+   gameState.coins=(gameState.coins||0)+30;gameState.chips=(gameState.chips||0)+1;reward=30;
+   save();loungeAffinityReward(2);
+  }else{pl.billiards.losses=(pl.billiards.losses||0)+1;save();updateUI();}
+  updateHud();setBanter(loungeCompanionSay(playerWon?'billiardsWin':'billiardsLose'));
+  if(overlay){
+   overlay.style.display='flex';
+   overlay.innerHTML=`<div class="loungeOverlayCard"><h3>${playerWon?'🏆 Rack Won!':'💫 Rack Over'}</h3><p>Ultima ${state.playerScore} · ${escHtml(rival.short)} ${state.rivalScore}</p><p>${escHtml(loungeCompanionSay(playerWon?'billiardsWin':'billiardsLose'))}</p>${playerWon?`<p class="muted">+${reward} Duel Coins · +1 Star Chip · Affinity up</p>`:`<p class="muted">${escHtml(rivalLine('win'))}</p>`}<div class="estateActions"><button class="action gold" onclick="renderLoungeBilliards()">Play Again</button><button class="action" onclick="stopLoungeGames();renderGuestLounge()">Back to Lounge</button></div></div>`;
+  }
+ }
+ function drawTable(){
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#4b2f20';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#146b5a';ctx.fillRect(14,14,W-28,H-28);
+  ctx.strokeStyle='#0c4a3e';ctx.lineWidth=6;ctx.strokeRect(17,17,W-34,H-34);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2,TOP);ctx.lineTo(W/2,BOTTOM);ctx.moveTo(W/2,TOP);ctx.lineTo(W/2,BOTTOM);ctx.stroke();
+  for(let p of POCKETS){ctx.beginPath();ctx.arc(p.x,p.y,20,0,Math.PI*2);ctx.fillStyle='#081411';ctx.fill();ctx.strokeStyle='#2a1a10';ctx.lineWidth=4;ctx.stroke();}
+  let cue=balls[0];
+  if(!state.over&&state.turn==='player'&&state.phase==='aim'&&state.drag&&cue.alive){
+   let dir=state.aimDir,pw=state.power||0;
+   ctx.save();ctx.setLineDash([8,8]);ctx.strokeStyle='rgba(255,244,200,.78)';ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(cue.x+dir.x*(R+4),cue.y+dir.y*(R+4));ctx.lineTo(cue.x+dir.x*(R+60+pw*180),cue.y+dir.y*(R+60+pw*180));ctx.stroke();ctx.restore();
+   let back=R+18+pw*55;
+   ctx.strokeStyle='#d8b182';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cue.x-dir.x*back,cue.y-dir.y*back);ctx.lineTo(cue.x-dir.x*(R+8),cue.y-dir.y*(R+8));ctx.stroke();
+   ctx.strokeStyle='#f5e8d0';ctx.beginPath();ctx.moveTo(cue.x-dir.x*back,cue.y-dir.y*back);ctx.lineTo(cue.x-dir.x*(back-14),cue.y-dir.y*(back-14));ctx.stroke();
+  }
+  for(let b of balls){
+   if(!b.alive)continue;
+   ctx.save();
+   ctx.beginPath();ctx.arc(b.x+2,b.y+3,R,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,.28)';ctx.fill();
+   let grd=ctx.createRadialGradient(b.x-R*.35,b.y-R*.35,R*.15,b.x,b.y,R);
+   if(b.type==='cue'){grd.addColorStop(0,'#ffffff');grd.addColorStop(1,'#d9d2bd');}
+   else if(b.type==='eight'){grd.addColorStop(0,'#5a5a6d');grd.addColorStop(1,'#0a0a10');}
+   else{grd.addColorStop(0,'rgba(255,255,255,.9)');grd.addColorStop(.35,b.color);grd.addColorStop(1,b.color);}
+   ctx.beginPath();ctx.arc(b.x,b.y,R,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+   ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.stroke();
+   if(b.type==='cue'){ctx.beginPath();ctx.arc(b.x+3,b.y-3,3,0,Math.PI*2);ctx.fillStyle='rgba(200,60,60,.55)';ctx.fill();}
+   else{ctx.beginPath();ctx.arc(b.x,b.y,R*.52,0,Math.PI*2);ctx.fillStyle='#fff8e9';ctx.fill();ctx.fillStyle='#1a2230';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(b.num),b.x,b.y+.5);}
+   ctx.restore();
+  }
+ }
+ function loop(ts){
+  if(dead)return;if(!canvas.isConnected){cleanup();return;}
+  let dt=Math.min(.05,(ts-lastTs)/1000||.016);lastTs=ts;
+  if(state.phase==='moving'){
+   acc+=dt;let guard=0;
+   while(acc>=1/60&&guard<4){physicsStep();acc-=1/60;guard++;}
+   if(acc>.1)acc=0;
+   if(allStopped())settleShot();
+  }
+  resizeCanvas();drawTable();raf=requestAnimationFrame(loop);
+ }
+ canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);
+ window.addEventListener('resize',resizeCanvas);
+ registerLoungeCleanup(cleanup);
+ setBanter(loungeCompanionSay('billiardsStart'));updateHud();resizeCanvas();raf=requestAnimationFrame(loop);
+}
+
+/* ---------- Millennium Duel Puzzles ---------- */
+const LOUNGE_PUZZLE_CARDS={
+ edge:()=>({id:'edge',n:'Harbor Edge',kind:'EQUIP',desc:'Target ally gains +500 ATK.',target:'own',resolve:(s,t)=>{t.atk+=500;}}),
+ lance:()=>({id:'lance',n:'Tidal Lance',kind:'EQUIP',desc:'Target ally gains +300 ATK and Piercing.',target:'own',resolve:(s,t)=>{t.atk+=300;t.piercing=true;}}),
+ spark:()=>({id:'spark',n:'Millennium Spark',kind:'EQUIP',desc:'Target ally gains +1000 ATK and Piercing.',target:'own',resolve:(s,t)=>{t.atk+=1000;t.piercing=true;}}),
+ surge:()=>({id:'surge',n:'Moonlit Surge',kind:'SPELL',desc:'Double target ally’s current ATK.',target:'own',resolve:(s,t)=>{t.atk*=2;}}),
+ crush:()=>({id:'crush',n:'Tidal Crush',kind:'SPELL',desc:'Destroy 1 rival monster.',target:'foe',resolve:(s,t)=>{s.foe=s.foe.filter(m=>m.uid!==t.uid);}}),
+ ebb:()=>({id:'ebb',n:'Ebb Tide',kind:'SPELL',desc:'Halve a rival monster’s ATK or DEF.',target:'foe',resolve:(s,t)=>{if(t.pos==='def')t.def=Math.floor(t.def/2);else t.atk=Math.floor(t.atk/2);}}),
+ rally:()=>({id:'rally',n:'Harbor Rally',kind:'SPELL',desc:'All allies gain +400 ATK.',target:'none',resolve:(s)=>{s.own.forEach(m=>{m.atk+=400;});}}),
+ beacon:()=>({id:'beacon',n:'Starfall Beacon',kind:'SPELL',desc:'Special Summon a 1500 ATK Starfall Drake.',target:'none',resolve:(s)=>{s.own.push(makeLoungeMonster({name:'Starfall Drake',atk:1500,def:1200,pos:'atk',icon:'🐉'}));}})
+};
+function loungeMonsterRaw(name,atk,def,pos='atk',icon='✦'){return {name,atk,def,pos,icon};}
+function makeLoungeMonster(m){return {uid:++loungePuzzleUid,name:m.name,atk:Number(m.atk)||0,def:Number(m.def)||0,pos:m.pos||'atk',icon:m.icon||'✦',attacked:false,piercing:!!m.piercing};}
+const LOUNGE_PUZZLES=[
+ {title:'First Spark',rival:'Yugi',rivalLP:1500,own:[loungeMonsterRaw('Spark Knight',1000,1000,'atk','✨')],foe:[],hand:['edge'],shards:10,foil:'Tideglass Sprite',foilKind:'prismatic',hint:'Equip Harbor Edge before attacking. The boost turns 1,000 into exact lethal.'},
+ {title:'Clear the Tide',rival:'Joey',rivalLP:1400,own:[loungeMonsterRaw('Reef Guard',1800,1500,'atk','🛡️'),loungeMonsterRaw('Spark Knight',700,700,'atk','✨')],foe:[loungeMonsterRaw('Harbor Brute',1500,1200,'atk','🪓')],hand:['edge'],shards:12,foil:'Lantern Fox',foilKind:'prismatic',hint:'Boost an attacker, break the Brute with Reef Guard, then send your other monster in directly.'},
+ {title:'Break the Golem',rival:'Mai',rivalLP:1800,own:[loungeMonsterRaw('Tide Lancer',2000,1600,'atk','🔱'),loungeMonsterRaw('Spark Knight',1200,1000,'atk','✨')],foe:[loungeMonsterRaw('Abyss Golem',2400,2000,'atk','🗿')],hand:['crush'],shards:15,foil:'Crescent Knight',foilKind:'prismatic',hint:'Destroy the Golem first. Two direct attacks will finish the duel.'},
+ {title:'Through the Wall',rival:'Kaiba',rivalLP:800,own:[loungeMonsterRaw('Tide Lancer',2300,1800,'atk','🔱'),loungeMonsterRaw('Spark Knight',700,700,'atk','✨')],foe:[loungeMonsterRaw('Coral Bulwark',0,2500,'def','🪨')],hand:['lance'],shards:18,foil:'Starfall Dragon',foilKind:'prismatic',hint:'Tidal Lance grants Piercing. Break the wall with Tide Lancer, then let Spark Knight strike directly.'},
+ {title:'Moonlit Double',rival:'Tea',rivalLP:1200,own:[loungeMonsterRaw('Spark Knight',1600,1600,'atk','✨')],foe:[loungeMonsterRaw('Harbor Colossus',3000,3000,'atk','🌊')],hand:['edge','surge'],shards:20,foil:'Dark Magician Girl',foilKind:'prismatic',hint:'Add Harbor Edge before Moonlit Surge so the doubling multiplies the boost too.'},
+ {title:'Ebb and Flow',rival:'Yugi',rivalLP:1000,own:[loungeMonsterRaw('Tide Lancer',2000,1600,'atk','🔱'),loungeMonsterRaw('Spark Knight',1500,1500,'atk','✨')],foe:[loungeMonsterRaw('Storm Titan',2600,2000,'atk','⛈️'),loungeMonsterRaw('Reef Sentry',1200,1000,'atk','🐚')],hand:['ebb'],shards:22,foil:'Dark Magician',foilKind:'prismatic',hint:'Halve Storm Titan so Tide Lancer can break it, then let Spark Knight crush the Reef Sentry for exact lethal.'},
+ {title:'Rally the Harbor',rival:'Joey',rivalLP:2000,own:[loungeMonsterRaw('Tide Lancer',1500,1200,'atk','🔱'),loungeMonsterRaw('Spark Knight',900,700,'atk','✨')],foe:[loungeMonsterRaw('Harbor Brute',1200,1000,'atk','🪓')],hand:['rally'],shards:25,foil:'Toon Dark Magician',foilKind:'prismatic',hint:'Play Harbor Rally before any attack. Both attackers need the +400.'},
+ {title:'Beacon in the Dark',rival:'Mai',rivalLP:900,own:[loungeMonsterRaw('Spark Knight',800,800,'atk','✨')],foe:[loungeMonsterRaw('Harpy Guard',1700,1400,'atk','🪶')],hand:['beacon','lance'],shards:28,foil:'Toon Dark Magician Girl',foilKind:'prismatic',hint:'Summon Starfall Drake, equip it with Tidal Lance, break the Harpy Guard, then Spark Knight goes direct.'},
+ {title:'King Tide',rival:'Kaiba',rivalLP:3500,own:[loungeMonsterRaw('Tide Lancer',2000,1600,'atk','🔱'),loungeMonsterRaw('Spark Knight',1200,1000,'atk','✨')],foe:[loungeMonsterRaw('Blue-Eyes Sentinel',3000,2500,'atk','🐉'),loungeMonsterRaw('Coral Bulwark',0,2200,'def','🪨')],hand:['crush','lance','surge'],shards:32,foil:'Toon Blue-Eyes White Dragon',foilKind:'prismatic',hint:'Shatter the Sentinel, stack Tidal Lance before Moonlit Surge on Tide Lancer, then pierce the Bulwark and attack directly with Spark Knight.'},
+ {title:'Dawn of the Millennium',rival:'Pharaoh Atem',rivalLP:2300,own:[loungeMonsterRaw('Tide Lancer',2000,1600,'atk','🔱'),loungeMonsterRaw('Spark Knight',1000,800,'atk','✨')],foe:[loungeMonsterRaw('Obelisk Sentinel',4000,4000,'atk','👁️'),loungeMonsterRaw('Dark Magician Guard',2500,2000,'atk','🪄'),loungeMonsterRaw('Coral Bulwark',0,3000,'def','🪨')],hand:['ebb','crush','spark','rally','beacon'],shards:50,foil:'Starfall Dragon',foilKind:'ghost',hint:'Halve Coral Bulwark with Ebb Tide, destroy Obelisk Sentinel with Tidal Crush, Summon Starfall Drake, equip Tide Lancer with Millennium Spark, then play Harbor Rally before attacking.'}
+];
+function newLoungePuzzleSession(index){
+ let def=LOUNGE_PUZZLES[index];
+ return {index,def,rivalLP:def.rivalLP,maxLP:def.rivalLP,own:def.own.map(makeLoungeMonster),foe:def.foe.map(makeLoungeMonster),hand:def.hand.map(id=>{let card=LOUNGE_PUZZLE_CARDS[id]();return {...card,uid:++loungePuzzleUid};}),log:['Preset field and hand ready. Win in a single turn.'],selectedCard:null,selectedAttacker:null,status:'playing',rewardText:''};
+}
+function loungePuzzleCardName(id){return LOUNGE_PUZZLE_CARDS[id]?LOUNGE_PUZZLE_CARDS[id]().n:id;}
+function renderLoungePuzzles(index){
+ stopLoungeGames();ensureEstateState();
+ let l=gameState.property.lounge;l.puzzles.claimed=l.puzzles.claimed||[];
+ let target=typeof index==='number'?index:LOUNGE_PUZZLES.findIndex((_,i)=>!l.puzzles.claimed.includes(i));
+ if(target<0)target=0;
+ startLoungePuzzle(target);
+}
+function startLoungePuzzle(index){
+ if(index<0||index>=LOUNGE_PUZZLES.length)return;
+ loungePuzzleSession=newLoungePuzzleSession(index);
+ if(typeof loungeCompanionSay==='function'){
+  let say=loungeCompanionSay('puzzleStart'),cut=say.indexOf(': ');
+  loungePuzzleSession.log.unshift(cut>=0?say.slice(cut+2):say);
+ }
+ renderLoungePuzzleBoard();
+}
+function resetLoungePuzzle(){if(loungePuzzleSession)startLoungePuzzle(loungePuzzleSession.index);}
+function nextLoungePuzzle(){if(!loungePuzzleSession)return;let n=loungePuzzleSession.index+1;if(n>=LOUNGE_PUZZLES.length)n=0;startLoungePuzzle(n);}
+function loungeAddLog(s,text){s.log.unshift(text);s.log=s.log.slice(0,6);}
+function renderLoungePuzzleBoard(){
+ let s=loungePuzzleSession;if(!s)return;
+ let l=ensureEstateState().lounge,claimed=l.puzzles.claimed||[];
+ let panel=$('estatePanel');if(!panel)return;
+ let tabs=LOUNGE_PUZZLES.map((p,i)=>`<button class="loungePuzzleTab ${i===s.index?'active':''} ${claimed.includes(i)?'cleared':''}" onclick="startLoungePuzzle(${i})">${claimed.includes(i)?'✓':''}${i+1}</button>`).join('');
+ let foe=s.foe.length?s.foe.map(m=>{
+  let targetable=s.selectedAttacker!==null&&s.status==='playing';
+  return `<button class="loungeMonster foe ${targetable?'targetable':''}" ${targetable?`onclick="attackLoungePuzzleMonster(${m.uid})"`:'disabled'}><span class="lmIcon">${m.icon}</span><b>${escHtml(m.name)}</b><small>${m.pos==='def'?`DEF ${m.def}`:`ATK ${m.atk}`}${m.pos==='def'?' · Shield':' · Attack'}</small></button>`;
+ }).join(''):'<div class="muted">No rival monsters on the field.</div>';
+ let own=s.own.length?s.own.map(m=>{
+  let canAttack=!m.attacked&&s.status==='playing';
+  let selected=s.selectedAttacker===m.uid;
+  return `<div class="loungeMonster ${selected?'selected':''}"><span class="lmIcon">${m.icon}</span><div><b>${escHtml(m.name)}</b><small>ATK ${m.atk} · DEF ${m.def}${m.piercing?' · Piercing':''}${m.attacked?' · Attacked':''}</small></div><button class="action ${selected?'gold':''}" ${canAttack&&!selected?`onclick="selectLoungePuzzleAttacker(${m.uid})"`:'disabled'}>${m.attacked?'Spent':selected?'Selected':'Attack'}</button></div>`;
+ }).join(''):'<div class="muted">No allies on the field.</div>';
+ let hand=s.hand.length?s.hand.map(c=>`<button class="loungeCardBtn ${s.selectedCard===c.uid?'selected':''}" ${s.status==='playing'?`onclick="selectLoungePuzzleCard(${c.uid})"`:'disabled'}><small>${c.kind}</small><b>${escHtml(c.n)}</b><span>${escHtml(c.desc)}</span></button>`).join(''):'<div class="muted">Your hand is empty.</div>';
+ let selectedCard=s.selectedCard!==null?s.hand.find(c=>c.uid===s.selectedCard):null;
+ let targetArea='';
+ if(selectedCard&&s.status==='playing'){
+  let targets=selectedCard.target==='own'?s.own:s.foe;
+  targetArea=`<div class="card loungeTargetBox"><b>Choose a target for ${escHtml(selectedCard.n)}</b><div class="estateActions">${targets.map(m=>`<button class="action gold" onclick="playLoungePuzzleCard(${selectedCard.uid},${m.uid})">${escHtml(m.name)} (${m.pos==='def'?m.def+' DEF':m.atk+' ATK'})</button>`).join('')||'<span class="muted">No legal targets.</span>'}<button class="action" onclick="cancelLoungePuzzleSelection()">Cancel</button></div></div>`;
+ }else if(s.selectedAttacker!==null&&s.status==='playing'){
+  let attacker=s.own.find(m=>m.uid===s.selectedAttacker);
+  targetArea=`<div class="card loungeTargetBox"><b>${escHtml(attacker?.name||'Monster')} — choose an attack</b><div class="estateActions">${s.foe.length?'<span class="muted">Tap a highlighted rival monster to attack it.</span>':`<button class="action gold" onclick="directLoungePuzzleAttack()">Direct Attack · ${attacker?.atk||0} damage</button>`}<button class="action" onclick="cancelLoungePuzzleSelection()">Cancel</button></div></div>`;
+ }
+ let statusBox='';
+ if(s.status==='won'){
+  let next=s.index<LOUNGE_PUZZLES.length-1;
+  statusBox=`<div class="card loungeWinBox"><h3>✓ Lethal! Puzzle Cleared</h3><p>${escHtml(s.rewardText)}</p><p>${escHtml(loungeCompanionSay('puzzleClear'))}</p><div class="estateActions">${next?`<button class="action gold" onclick="nextLoungePuzzle()">Next Puzzle →</button>`:''}<button class="action" onclick="resetLoungePuzzle()">Replay</button><button class="action" onclick="renderGuestLounge()">Back to Lounge</button></div></div>`;
+ }else if(s.status==='failed'){
+  statusBox=`<div class="card loungeFailBox"><h3>✕ Turn Ended</h3><p>${escHtml(s.failReason||'The rival still has LP. Reset and try another line.')}</p><p>${escHtml(loungeCompanionSay('puzzleFail'))}</p><div class="estateActions"><button class="action gold" onclick="resetLoungePuzzle()">↺ Reset Puzzle</button><button class="action" onclick="renderGuestLounge()">Back to Lounge</button></div></div>`;
+ }
+ panel.innerHTML=`<button class="close" onclick="renderGuestLounge()">×</button>
+  <h2>🧩 Millennium Duel Puzzles</h2>
+  <div class="loungePuzzleTabs">${tabs}</div>
+  <div class="card loungePuzzleHead"><b>${s.index+1}/10 · ${escHtml(s.def.title)}</b><p class="muted">Opponent: ${escHtml(s.def.rival)} · Rival LP: <b>${Math.max(0,s.rivalLP)}</b> / ${s.maxLP}</p><details><summary>Hint</summary><p class="muted">${escHtml(s.def.hint)}</p></details></div>
+  ${statusBox}
+  <div class="loungeBattlefield"><div><h3>Rival Field</h3><div class="loungeMonsterGrid">${foe}</div></div><div><h3>Ultima’s Field</h3><div class="loungeMonsterGrid">${own}</div></div></div>
+  <h3>Hand</h3><div class="loungeHandGrid">${hand}</div>
+  ${targetArea}
+  <div class="loungeLog"><b>Duel Log</b>${s.log.map(x=>`<div>${escHtml(x)}</div>`).join('')}</div>
+  <div class="estateActions"><button class="action" onclick="resetLoungePuzzle()">↺ Reset</button><button class="action" ${s.status==='playing'?'':'disabled'} onclick="endLoungePuzzleTurn()">End Turn (Fail)</button><button class="action" onclick="renderGuestLounge()">← Back to Lounge</button></div>`;
+}
+function selectLoungePuzzleCard(uid){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ let card=s.hand.find(c=>c.uid===uid);if(!card)return;
+ if(card.target==='none'){playLoungePuzzleCard(uid,null);return;}
+ s.selectedCard=uid;s.selectedAttacker=null;renderLoungePuzzleBoard();
+}
+function cancelLoungePuzzleSelection(){
+ let s=loungePuzzleSession;if(!s)return;s.selectedCard=null;s.selectedAttacker=null;renderLoungePuzzleBoard();
+}
+function playLoungePuzzleCard(uid,targetUid){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ let card=s.hand.find(c=>c.uid===uid);if(!card)return;
+ let target=null;
+ if(card.target==='own')target=s.own.find(m=>m.uid===targetUid);
+ if(card.target==='foe')target=s.foe.find(m=>m.uid===targetUid);
+ if(card.target!=='none'&&!target){toast('Choose a valid target.');return;}
+ card.resolve(s,target);
+ s.hand=s.hand.filter(c=>c.uid!==uid);s.selectedCard=null;s.selectedAttacker=null;
+ loungeAddLog(s,`Ultima activated ${card.n}${target?' on '+target.name:''}.`);
+ if(typeof beep==='function')beep(680,.05);
+ checkLoungePuzzleOutcome(s);renderLoungePuzzleBoard();
+}
+function selectLoungePuzzleAttacker(uid){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ let m=s.own.find(x=>x.uid===uid);if(!m||m.attacked)return;
+ s.selectedAttacker=uid;s.selectedCard=null;renderLoungePuzzleBoard();
+}
+function directLoungePuzzleAttack(){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ let a=s.own.find(m=>m.uid===s.selectedAttacker);if(!a||a.attacked)return;
+ if(s.foe.length){toast('Rival monsters block direct attacks.');return;}
+ s.rivalLP=Math.max(0,s.rivalLP-a.atk);a.attacked=true;s.selectedAttacker=null;
+ loungeAddLog(s,`${a.name} attacks directly for ${a.atk} damage.`);
+ if(typeof beep==='function')beep(820,.06);
+ checkLoungePuzzleOutcome(s);renderLoungePuzzleBoard();
+}
+function attackLoungePuzzleMonster(foeUid){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ let a=s.own.find(m=>m.uid===s.selectedAttacker);let target=s.foe.find(m=>m.uid===foeUid);
+ if(!a||!target||a.attacked)return;
+ a.attacked=true;s.selectedAttacker=null;
+ if(target.pos==='def'){
+  if(a.atk>target.def){
+   let pierce=a.piercing?Math.max(0,a.atk-target.def):0;
+   s.rivalLP=Math.max(0,s.rivalLP-pierce);
+   s.foe=s.foe.filter(m=>m.uid!==target.uid);
+   loungeAddLog(s,`${a.name} breaks ${target.name}'s defense${pierce?` and pierces for ${pierce} damage`:' for no damage'}.`);
+  }else{
+   loungeAddLog(s,`${a.name} fails to break ${target.name}'s ${target.def} DEF.`);
+  }
+ }else{
+  if(a.atk>target.atk){
+   let dmg=a.atk-target.atk;s.rivalLP=Math.max(0,s.rivalLP-dmg);
+   s.foe=s.foe.filter(m=>m.uid!==target.uid);
+   loungeAddLog(s,`${a.name} destroys ${target.name} and deals ${dmg} damage.`);
+  }else if(a.atk===target.atk){
+   s.foe=s.foe.filter(m=>m.uid!==target.uid);s.own=s.own.filter(m=>m.uid!==a.uid);
+   loungeAddLog(s,`${a.name} trades equally with ${target.name}.`);
+  }else{
+   s.own=s.own.filter(m=>m.uid!==a.uid);
+   loungeAddLog(s,`${a.name} is destroyed by ${target.name}.`);
+  }
+ }
+ if(typeof beep==='function')beep(600,.05);
+ checkLoungePuzzleOutcome(s);renderLoungePuzzleBoard();
+}
+function endLoungePuzzleTurn(){
+ let s=loungePuzzleSession;if(!s||s.status!=='playing')return;
+ failLoungePuzzle(s,'The turn ended before the rival’s LP reached 0. Reset and find the lethal line.');
+ renderLoungePuzzleBoard();
+}
+function checkLoungePuzzleOutcome(s){
+ if(s.status!=='playing')return;
+ if(s.rivalLP<=0){completeLoungePuzzle(s);return;}
+ let playable=s.own.some(m=>!m.attacked)||s.hand.some(c=>c.target==='none'||(c.target==='own'&&s.own.length)||(c.target==='foe'&&s.foe.length));
+ if(!playable)failLoungePuzzle(s,'No moves remain and the rival still has LP. Reset and try a different order.');
+}
+function failLoungePuzzle(s,reason){
+ s.status='failed';s.failReason=reason;s.selectedCard=null;s.selectedAttacker=null;loungeAddLog(s,reason);
+ if(typeof beep==='function')beep(220,.12);
+}
+function completeLoungePuzzle(s){
+ if(s.status==='won')return;
+ s.status='won';s.selectedCard=null;s.selectedAttacker=null;
+ let l=ensureEstateState().lounge;l.puzzles.claimed=Array.isArray(l.puzzles.claimed)?l.puzzles.claimed:[];
+ let idx=s.index,def=s.def,first=!l.puzzles.claimed.includes(idx);
+ if(first){
+  l.puzzles.claimed.push(idx);l.puzzles.cleared=l.puzzles.claimed.length;
+  let c=shopCollector();c.shards=(c.shards||0)+def.shards;
+  let e=c.collection[def.foil]||(c.collection[def.foil]={count:0,prismatic:0,ghostFoil:0});
+  e.count++;if(def.foilKind==='ghost')e.ghostFoil++;else e.prismatic++;
+  s.rewardText=`+${def.shards} Card Shards · ${def.foilKind==='ghost'?'Ghost Foil':'Prismatic Foil'} “${def.foil}” added to your collection.`;
+  loungeAddLog(s,`Puzzle solved! ${s.rewardText}`);
+  save();loungeAffinityReward(2);
+  if(typeof toast==='function')toast('Puzzle cleared · Card Shards and a foil card earned!');
+ }else{
+  s.rewardText='Already cleared — replay complete with no duplicate reward.';
+  loungeAddLog(s,'Puzzle solved again!');
+ }
+ if(typeof beep==='function')beep(980,.1);
+}
+
+/* ---------- Retro Starfall Arcade Cabinet ---------- */
+const STARFALL_FRIENDS=[{name:'Yugi',emoji:'🧑🏻'},{name:'Joey',emoji:'🧑🏼'},{name:'Mai',emoji:'👩🏼'},{name:'Tea',emoji:'👩🏻'},{name:'Kaiba',emoji:'🧑🏻‍💼'}];
+const STARFALL_DEFAULT_RIVALS={Yugi:180,Joey:140,Mai:220,Tea:120,Kaiba:260};
+function starfallBoardRows(l){
+ let rivals=l.starfall.rivals||{};
+ let rows=[{name:'Ultima',emoji:'🧥',score:Number(l.starfall.highScore)||0,you:true}];
+ STARFALL_FRIENDS.forEach(f=>rows.push({name:f.name,emoji:f.emoji,score:Number(rivals[f.name])||Number(STARFALL_DEFAULT_RIVALS[f.name])||0,you:false}));
+ return rows.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+}
+function starfallBoardHTML(l){
+ let rows=starfallBoardRows(l);
+ return rows.map((r,i)=>`<div class="loungeBoardRow ${r.you?'you':''}"><span><b>${i+1}.</b> ${r.emoji} ${escHtml(r.name)}${r.you?' · You':''}</span><b>${r.score}</b></div>`).join('');
+}
+function renderRetroStarfall(){
+ stopLoungeGames();ensureEstateState();
+ let panel=$('estatePanel');if(!panel)return;
+ let l=gameState.property.lounge;
+ panel.innerHTML=`<button class="close" onclick="stopLoungeGames();renderGuestLounge()">×</button>
+  <h2>⭐ Retro Starfall Arcade Cabinet</h2>
+  <div class="loungeArcadeWrap">
+   <div>
+    <div class="loungeHud"><span class="loungeBadge">Score <b id="starfallHudScore">0</b></span><span class="loungeBadge">Best <b id="starfallHudBest">${l.starfall.highScore||0}</b></span><span class="loungeBadge" id="starfallHudStatus">Drag to steer · auto-fire</span></div>
+    <div class="loungeArcadeStage" id="starfallStage"><canvas id="loungeStarCanvas" class="loungeArcadeCanvas"></canvas><div class="loungeArcadeOverlay" id="starfallOverlay" style="display:none"></div></div>
+    <div id="starfallMsg" class="loungeBanter"></div>
+   </div>
+   <div class="card loungeBoardCard"><b>🏆 Starfall High-Score Board</b><p class="muted">Yugi and friends keep trying to beat Ultima’s score.</p><div id="starfallBoard">${starfallBoardHTML(l)}</div><div class="estateActions"><button class="action" onclick="renderRetroStarfall()">↺ Restart Run</button><button class="action" onclick="stopLoungeGames();renderGuestLounge()">← Back to Lounge</button></div></div>
+  </div>`;
+ let canvas=$('loungeStarCanvas'),stage=$('starfallStage'),ctx=canvas?canvas.getContext('2d'):null;
+ if(!canvas||!stage||!ctx)return;
+ let overlay=$('starfallOverlay'),scoreEl=$('starfallHudScore'),bestEl=$('starfallHudBest'),statusEl=$('starfallHudStatus'),boardEl=$('starfallBoard'),msgEl=$('starfallMsg');
+ const W=360,H=440;
+ let dead=false,raf=0,lastTs=0;
+ let running=true,gameOver=false,elapsed=0,scoreFloat=0,score=0,spawnTimer=.4,fireTimer=0;
+ let player={x:180,targetX:180,y:392};
+ let bullets=[],meteors=[],particles=[],keys={left:false,right:false};
+ let dragging=false;
+ let hudScore=-1;
+ let bgStars=[];
+ for(let i=0;i<70;i++){let fx=Math.abs(Math.sin(i*78.233)*43758.5453)%1,fy=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;bgStars.push({x:fx*W,y:fy*H,s:i%3===0?1.8:i%3===1?1.2:.8,o:.25+(i%5)*.12,sp:18+(i%4)*8});}
+ function cleanup(){
+  if(dead)return;dead=true;cancelAnimationFrame(raf);
+  canvas.removeEventListener('pointerdown',onDown);canvas.removeEventListener('pointermove',onMove);canvas.removeEventListener('pointerup',onUp);canvas.removeEventListener('pointercancel',onUp);
+  window.removeEventListener('keydown',onKeyDown);window.removeEventListener('keyup',onKeyUp);
+  if(loungeCleanup===cleanup)loungeCleanup=null;
+ }
+ function setFromEvent(e){
+  let r=canvas.getBoundingClientRect(),x=((e.clientX-r.left)/Math.max(1,r.width))*W;
+  player.targetX=Math.max(18,Math.min(W-18,x));
+ }
+ function onDown(e){if(!running)return;e.preventDefault();dragging=true;try{canvas.setPointerCapture(e.pointerId)}catch{}setFromEvent(e);}
+ function onMove(e){if(!running||!dragging)return;e.preventDefault();setFromEvent(e);}
+ function onUp(e){dragging=false;try{canvas.releasePointerCapture(e.pointerId)}catch{}}
+ function onKeyDown(e){
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();if(e.key==='ArrowLeft')keys.left=true;if(e.key==='ArrowRight')keys.right=true;
+  }
+  if(e.key===' '&&gameOver){e.preventDefault();renderRetroStarfall();}
+ }
+ function onKeyUp(e){if(e.key==='ArrowLeft')keys.left=false;if(e.key==='ArrowRight')keys.right=false;}
+ function burst(x,y,color,count=8){
+  for(let i=0;i<count;i++){
+   let a=Math.random()*Math.PI*2,v=30+Math.random()*110;
+   particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.45+Math.random()*.35,max:.8,color});
+  }
+ }
+ function spawnMeteor(){
+  let r=10+Math.random()*10;
+  meteors.push({x:r+8+Math.random()*(W-2*r-16),y:-r-8,r,vy:115+elapsed*6.5+Math.random()*80,rot:Math.random()*6.28,vr:(Math.random()-.5)*3,color:['#ffd56a','#ff9e62','#ff6b8a','#8fd3ff'][Math.floor(Math.random()*4)]});
+ }
+ function endStarfall(){
+  if(gameOver)return;gameOver=true;running=false;
+  let finalScore=Math.floor(scoreFloat),prevHigh=Number(l.starfall.highScore)||0;
+  if(finalScore>prevHigh)l.starfall.highScore=finalScore;
+  let rivals=l.starfall.rivals=l.starfall.rivals||{};
+  STARFALL_FRIENDS.forEach(f=>{
+   let cur=Number(rivals[f.name])||Number(STARFALL_DEFAULT_RIVALS[f.name])||100;
+   let chase=finalScore>cur?Math.min(90,Math.floor((finalScore-cur)*.16)):0;
+   rivals[f.name]=cur+6+Math.floor(Math.random()*26)+chase;
+  });
+  l.starfall.games=(l.starfall.games||0)+1;
+  let rewardCoins=Math.min(150,10+Math.floor(finalScore/20));
+  let rewardShards=Math.min(30,Math.floor(finalScore/80));
+  let rewardAff=Math.max(1,Math.min(5,1+Math.floor(finalScore/180)));
+  gameState.coins=(gameState.coins||0)+rewardCoins;
+  let col=shopCollector();col.shards=(col.shards||0)+rewardShards;
+  save();loungeAffinityReward(rewardAff);updateUI();
+  if(scoreEl)scoreEl.textContent=finalScore;
+  if(bestEl)bestEl.textContent=l.starfall.highScore||0;
+  if(boardEl)boardEl.innerHTML=starfallBoardHTML(l);
+  if(statusEl)statusEl.textContent='Run complete';
+  let rows=starfallBoardRows(l),topFriend=rows.find(r=>!r.you),bestScore=Number(l.starfall.highScore)||0;
+  let msg=loungeCompanionSay(topFriend&&topFriend.score>bestScore?'starfallBehind':'starfallEnd');if(msgEl)msgEl.textContent=msg;
+  let chasing=topFriend?(topFriend.score>bestScore?`${topFriend.name} leads the board at ${topFriend.score}—can you catch up next run?`:`${topFriend.name} is at ${topFriend.score} and chasing your ${bestScore} high score!`):'';
+  if(overlay){
+   overlay.style.display='flex';
+   overlay.innerHTML=`<div class="loungeOverlayCard"><h3>${finalScore>prevHigh?'🌟 New High Score!':'🛸 Run Complete'}</h3><p><b>${finalScore}</b> points · Best ${l.starfall.highScore||0}</p><p>+${rewardCoins} Duel Coins · +${rewardShards} Card Shards · Affinity up</p><p class="muted">${escHtml(chasing)}</p><p>${escHtml(msg)}</p><div class="estateActions"><button class="action gold" onclick="renderRetroStarfall()">Play Again</button><button class="action" onclick="stopLoungeGames();renderGuestLounge()">Back to Lounge</button></div></div>`;
+  }
+ }
+ function update(dt){
+  elapsed+=dt;scoreFloat+=dt*12;
+  if(keys.left)player.targetX=Math.max(18,player.targetX-310*dt);
+  if(keys.right)player.targetX=Math.min(W-18,player.targetX+310*dt);
+  player.x+=(player.targetX-player.x)*Math.min(1,dt*14);
+  player.x=Math.max(18,Math.min(W-18,player.x));
+  fireTimer-=dt;
+  if(fireTimer<=0){fireTimer=Math.max(.12,.24-Math.min(.08,elapsed*.002));bullets.push({x:player.x,y:player.y-15,vy:-540});}
+  spawnTimer-=dt;
+  if(spawnTimer<=0){spawnTimer=Math.max(.20,.68-elapsed*.014);spawnMeteor();if(elapsed>18&&Math.random()<.35)spawnMeteor();}
+  for(let i=bullets.length-1;i>=0;i--){let b=bullets[i];b.y+=b.vy*dt;if(b.y<-10)bullets.splice(i,1);}
+  for(let i=meteors.length-1;i>=0;i--){
+   let m=meteors[i];m.y+=m.vy*dt;m.rot+=m.vr*dt;
+   if(m.y-m.r>H+20){meteors.splice(i,1);continue;}
+   let hit=false;
+   for(let j=bullets.length-1;j>=0;j--){
+    let b=bullets[j];
+    if(Math.hypot(b.x-m.x,b.y-m.y)<m.r+4){bullets.splice(j,1);hit=true;burst(m.x,m.y,m.color);scoreFloat+=50;break;}
+   }
+   if(hit){meteors.splice(i,1);continue;}
+   if(Math.hypot(player.x-m.x,player.y-m.y)<m.r+13){burst(player.x,player.y,'#79d7ff',24);endStarfall();return;}
+  }
+  for(let i=particles.length-1;i>=0;i--){
+   let p=particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;
+   if(p.life<=0)particles.splice(i,1);
+  }
+  score=Math.floor(scoreFloat);
+ }
+ function draw(){
+  let rect=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+  let cw=Math.max(200,Math.round((rect.width||300)*dpr)),ch=Math.max(240,Math.round((rect.height||360)*dpr));
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+  let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#050b1c');bg.addColorStop(.55,'#0b2240');bg.addColorStop(1,'#071322');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  for(let s of bgStars){let y=(s.y+elapsed*s.sp)%H;ctx.globalAlpha=s.o;ctx.fillStyle='#d9f2ff';ctx.fillRect(s.x,y,s.s,s.s);}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='rgba(121,215,255,.08)';ctx.beginPath();ctx.arc(W*.5,H+40,W*.75,Math.PI,Math.PI*2);ctx.fill();
+  for(let m of meteors){
+   ctx.save();ctx.translate(m.x,m.y);ctx.rotate(m.rot);
+   let tg=ctx.createLinearGradient(0,-m.r*3,0,0);tg.addColorStop(0,'rgba(255,255,255,0)');tg.addColorStop(1,m.color+'88');
+   ctx.fillStyle=tg;ctx.fillRect(-m.r*.35,-m.r*3,m.r*.7,m.r*3);
+   ctx.fillStyle=m.color;ctx.beginPath();
+   for(let k=0;k<6;k++){let a=k/6*Math.PI*2,rr=m.r*(k%2?.78:1),px=Math.cos(a)*rr,py=Math.sin(a)*rr;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+   ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
+  }
+  ctx.fillStyle='#9ff5ff';for(let b of bullets){ctx.beginPath();ctx.arc(b.x,b.y,2.8,0,Math.PI*2);ctx.fill();}
+  for(let p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.fillRect(p.x-1.5,p.y-1.5,3,3);}
+  ctx.globalAlpha=1;
+  if(running){
+   ctx.save();ctx.translate(player.x,player.y);ctx.shadowColor='#79d7ff';ctx.shadowBlur=14;
+   let flick=6+Math.sin(elapsed*30)*3;ctx.fillStyle='rgba(255,190,90,.9)';ctx.beginPath();ctx.moveTo(-4,10);ctx.lineTo(0,10+flick);ctx.lineTo(4,10);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#79d7ff';ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(13,10);ctx.lineTo(0,5);ctx.lineTo(-13,10);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='#e9fdff';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#e9fdff';ctx.beginPath();ctx.arc(0,-2,3,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  ctx.fillStyle='rgba(6,18,34,.6)';ctx.fillRect(10,10,146,28);ctx.fillStyle='#d8f7ff';ctx.font='bold 13px ui-monospace, monospace';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('SCORE '+String(score).padStart(5,'0'),18,24);
+  ctx.fillStyle='rgba(6,18,34,.6)';ctx.fillRect(W-156,10,146,28);ctx.fillStyle='#ffe7a3';ctx.fillText('BEST '+String(l.starfall.highScore||0).padStart(5,'0'),W-148,24);
+ }
+ function loop(ts){
+  if(dead)return;if(!canvas.isConnected){cleanup();return;}
+  let dt=lastTs?Math.min(.045,(ts-lastTs)/1000):.016;lastTs=ts;
+  if(running)update(dt);
+  draw();
+  if(scoreEl&&score!==hudScore){hudScore=score;scoreEl.textContent=score;}
+  raf=requestAnimationFrame(loop);
+ }
+ canvas.addEventListener('pointerdown',onDown);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onUp);canvas.addEventListener('pointercancel',onUp);
+ window.addEventListener('keydown',onKeyDown);window.addEventListener('keyup',onKeyUp);
+ registerLoungeCleanup(cleanup);
+ if(msgEl)msgEl.textContent=loungeCompanionSay('starfallStart');
+ raf=requestAnimationFrame(loop);
+}
+
+try{updateUI()}catch{}
 
 </script>
 <div class="panel" id="estatePanel"><button class="close" onclick="closePanels()">×</button><h2>Harbor Estate</h2></div></main></body></html>
