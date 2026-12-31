@@ -47,8 +47,8 @@
 .sovereignCutIn b{display:block;font-size:20px;line-height:1.1;margin:3px 0;color:#fff8df;text-shadow:0 2px 8px #0009}
 .sovereignCutIn span{display:block;font-size:11px;color:#dffcff;font-weight:800}
 @keyframes sovereignCut{0%{opacity:0;transform:translateX(115%) skewX(-8deg)}16%{opacity:1;transform:translateX(0) skewX(-8deg)}82%{opacity:1;transform:translateX(0) skewX(-8deg)}100%{opacity:0;transform:translateX(-115%) skewX(-8deg)}}
-.fieldZoneWrap{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px;padding:0 2px}
-.fieldSpellCard{width:min(100%,270px);display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;border:1px dashed #8fb8c4;background:#071c28d9;color:#dffcff;box-shadow:0 3px 14px #0007;transition:.25s}
+.fieldZoneWrap{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:4px;padding:0 2px}
+.fieldSpellCard{width:min(100%,250px);display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:12px;border:1px dashed #8fb8c4;background:#071c28d9;color:#dffcff;box-shadow:0 3px 14px #0007;transition:.25s}
 .fieldSpellCard.empty{opacity:.72}
 .fieldSpellCard .fsBack{font-size:22px;opacity:.7}
 .fieldSpellCard .fsBody{min-width:0;flex:1}
@@ -68,8 +68,715 @@
 .handChip.grave{border-color:#b495ff;color:#eee5ff}
 .duel-log{max-height:84px;overflow:auto}
 .toast{z-index:40}
-</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Set Ultima’s Sovereign Domain skill and review the active deck, including Gravekeeper’s and Toon Signature Aces.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div id="deckCards"></div><button class="action gold" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span></div><div class="life">ULTIMA<br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">ULTIMA’S FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" onclick="duelTurn('summon')">Summon</button><button class="action" onclick="duelTurn('attack')">Attack</button><button class="action" onclick="duelTurn('settrap')">Set Trap</button><button class="action" onclick="advancePhase()">Next Phase</button></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt"><b>⚠ Trap activation detected!</b><p>A face-down card is reacting to the attack.</p><button class="action gold" onclick="resolveTrap(true)">Flip Trap</button><button class="action" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><div class="toast" id="toast"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
+
+.arenaWeather{position:absolute;z-index:5;top:96px;left:10px;font-size:9px;font-weight:900;letter-spacing:.4px;color:#dffcff;background:#071a26bb;border:1px solid #6cf4ff88;border-radius:999px;padding:4px 9px;pointer-events:none;text-shadow:0 0 8px #3fe7ff}
+.arenaWeather:empty{display:none}
+.furyBadge{position:absolute;z-index:5;left:50%;top:58px;transform:translateX(-50%) scale(.8);font-size:10px;font-weight:900;letter-spacing:.5px;color:#fff3df;background:linear-gradient(90deg,#ff3d2ecc,#ff9d2ecc);border:1px solid #ffe1a8;border-radius:999px;padding:4px 10px;opacity:0;pointer-events:none;transition:.22s;text-shadow:0 1px 4px #000;white-space:nowrap}
+.furyBadge.show{opacity:1;transform:translateX(-50%) scale(1);animation:furyPulse .7s infinite alternate}
+@keyframes furyPulse{from{box-shadow:0 0 8px #ff5a2eaa}to{box-shadow:0 0 24px #ffb347ff}}
+.duel-actions .action.active{background:linear-gradient(180deg,#67f4ff,#2a9fb8);color:#06232e;border-color:#d6feff;box-shadow:0 0 14px #57e9ffcc}
+.summonCutIn{position:absolute;z-index:9;inset:0;display:none;pointer-events:none;overflow:hidden}
+.summonCutIn.show{display:block}
+.summonCutIn .cutHalf{position:absolute;top:24%;bottom:34%;width:52%;display:flex;flex-direction:column;justify-content:center;padding:12px 14px;border-top:3px solid var(--holo-accent,#ffe7a8);border-bottom:3px solid var(--holo-accent,#ffe7a8);box-shadow:0 12px 38px #000b;backdrop-filter:blur(3px)}
+.summonCutIn .cutPortraitHalf{left:0;background:linear-gradient(115deg,var(--holo-primary,#102e3d),#07131ee6 80%);clip-path:polygon(0 0,100% 0,86% 100%,0 100%);align-items:center;animation:summonLeft 1.25s cubic-bezier(.2,.9,.25,1) both}
+.summonCutIn .cutArtHalf{right:0;background:linear-gradient(245deg,var(--holo-primary,#3a2340),#0a1220e6 82%);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);align-items:flex-start;padding-left:17%;padding-right:10px;animation:summonRight 1.25s cubic-bezier(.2,.9,.25,1) both}
+.summonCutIn[data-side="rival"] .cutPortraitHalf{animation-name:summonRight}
+.summonCutIn[data-side="rival"] .cutArtHalf{animation-name:summonLeft}
+.summonCutIn .cutPortraitHalf span{font-size:64px;line-height:1;filter:drop-shadow(0 0 14px var(--holo-accent,#fff));animation:cutPortraitFloat .38s ease-out both}
+.summonCutIn .cutPortraitHalf small{font-size:9px;font-weight:900;letter-spacing:1px;color:var(--holo-accent,#ffe7aa);margin-top:6px;text-align:center}
+.summonCutIn .cutArtHalf b{font-size:16px;line-height:1.06;color:#fff8e6;text-shadow:0 2px 10px #000;max-width:88%}
+.summonCutIn .cutArtHalf span{font-size:11px;font-weight:800;color:#dffcff;margin-top:4px}
+.summonCutIn .cutArtHalf small{font-size:8.5px;font-weight:900;letter-spacing:.5px;color:var(--holo-accent,#ffe7aa);margin-top:6px;line-height:1.25;max-width:92%}
+@keyframes summonLeft{0%{transform:translateX(-115%)}14%,76%{transform:translateX(0)}100%{transform:translateX(-115%)}}
+@keyframes summonRight{0%{transform:translateX(115%)}14%,76%{transform:translateX(0)}100%{transform:translateX(115%)}}
+@keyframes cutPortraitFloat{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Set Ultima’s Sovereign Domain skill and review the active deck, including Gravekeeper’s and Toon Signature Aces.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div id="deckCards"></div><button class="action gold" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span></div><div class="life">ULTIMA<br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">ULTIMA’S FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" onclick="duelTurn('summon')">Summon</button><button class="action" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" onclick="duelTurn('settrap')">Set Trap</button><button class="action" onclick="advancePhase()">Next Phase</button></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt"><b>⚠ Trap activation detected!</b><p>A face-down card is reacting to the attack.</p><button class="action gold" onclick="resolveTrap(true)">Flip Trap</button><button class="action" onclick="resolveTrap(false)">Keep Hidden</button></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><div class="toast" id="toast"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
+/* ===== Starfall Solid Vision Hologram System ===== */
+const HOLO_STYLE_LABELS={mage:'Arcane Mage',oracle:'Temple Oracle',priest:'Abyssal Priest',knight:'Armored Knight','toon-knight':'Toon Knight',dragon:'Winged Dragon',fiend:'Strike Fiend','toon-fiend':'Toon Fiend',beast:'Spirit Beast',sprite:'Star Sprite',phoenix:'Solar Phoenix',titan:'Ancient Titan',golem:'Rune Golem',serpent:'Storm Serpent'};
+const HOLO_WING_LABELS={none:'No Wings',dragon:'Dragon Wings',feather:'Feathered Wings',bat:'Bat Wings',mech:'Mecha Wings',fairy:'Fairy Wings',energy:'Energy Wings',spirit:'Spirit Wings',shadow:'Abyssal Wings',toon:'Toon Wings',storm:'Thunder Wings'};
+const HOLO_BODY_STYLES=['mage','oracle','priest','knight','dragon','fiend','beast','sprite','golem','serpent','phoenix','titan','toon-knight','toon-fiend'];
+const HOLO_HEADGEAR=['crown','horns','nemes','hood','helmet','wizardhat','halo','mask','ears','antenna','toonhat','obelisk','none'];
+const HOLO_WEAPONS=['staff','scythe','sword','claws','orb','bow','spear','tome','none'];
+const HOLO_WINGS=['none','dragon','feather','bat','mech','fairy','energy','spirit','shadow','toon','storm'];
+const HOLO_AURAS=['oracle','storm','fire','shadow','radiance','toon','abyss','soul','nature','water','thunder','solar','phantom','searing'];
+const HOLO_PALETTE=[0x52e6ff,0xff5fa8,0xffd166,0x7c6bff,0x4be0a0,0xff7a4d,0x3f7fff,0xd66bff,0x9be564,0xff4d6d,0x35c9c0,0xf6a5c0,0xc9a227,0x6b8cff,0x2de2e6,0xb388ff,0xffb347,0x5ce1b9,0xe86bff,0xff8a5c];
+const CARD_HOLOGRAM_TRAITS={
+ "Gravekeeper's Oracle Sovereign":{bodyStyle:'oracle',primaryColor:0x3b2f78,accentColor:0xffd36e,headgear:'nemes',weapon:'staff',wingStyle:'spirit',auraType:'oracle',scale:1.14,eyeColor:0xffe58a},
+ "Gravekeeper's Supernaturalist":{bodyStyle:'mage',primaryColor:0x1e7f7d,accentColor:0xf4d58c,headgear:'hood',weapon:'orb',wingStyle:'spirit',auraType:'oracle',scale:1.1,eyeColor:0x9bfff1},
+ "Gravekeeper's Abyssal High Priest":{bodyStyle:'priest',primaryColor:0x251a4d,accentColor:0xff6b6b,headgear:'crown',weapon:'scythe',wingStyle:'shadow',auraType:'abyss',scale:1.24,eyeColor:0xff4d6d},
+ "Toon Starfall Summoned Skull":{bodyStyle:'toon-fiend',primaryColor:0xff65c8,accentColor:0xffe66d,headgear:'horns',weapon:'claws',wingStyle:'toon',auraType:'toon',scale:1.16,eyeColor:0xffffff,toon:true},
+ "Toon Black Luster Sovereign":{bodyStyle:'toon-knight',primaryColor:0x7b5cff,accentColor:0x53f0ff,headgear:'helmet',weapon:'sword',wingStyle:'toon',auraType:'toon',scale:1.22,eyeColor:0x9dfcff,toon:true},
+ 'Dark Magician':{bodyStyle:'mage',primaryColor:0x5a2d9c,accentColor:0xff5fb2,headgear:'wizardhat',weapon:'staff',wingStyle:'none',auraType:'soul',scale:1.12,eyeColor:0xd6b3ff},
+ 'Dark Magician Girl':{bodyStyle:'mage',primaryColor:0xf1a8d8,accentColor:0xffe17a,headgear:'wizardhat',weapon:'staff',wingStyle:'fairy',auraType:'radiance',scale:1.02,eyeColor:0xfff0a8},
+ 'Blue-Eyes White Dragon':{bodyStyle:'dragon',primaryColor:0xeaf6ff,accentColor:0x58c8ff,headgear:'horns',weapon:'claws',wingStyle:'dragon',auraType:'radiance',scale:1.35,eyeColor:0x6be4ff},
+ 'Red-Eyes Black Dragon':{bodyStyle:'dragon',primaryColor:0x25222e,accentColor:0xff473d,headgear:'horns',weapon:'claws',wingStyle:'dragon',auraType:'fire',scale:1.32,eyeColor:0xff5b3d},
+ 'Tideglass Sprite':{bodyStyle:'sprite',primaryColor:0x35c9c0,accentColor:0xb9fff4,headgear:'halo',weapon:'orb',wingStyle:'fairy',auraType:'water',scale:.96,eyeColor:0xd8fffb},
+ 'Lantern Fox':{bodyStyle:'beast',primaryColor:0xff8a3d,accentColor:0xffe08a,headgear:'ears',weapon:'claws',wingStyle:'none',auraType:'fire',scale:.98,eyeColor:0xfff0a0},
+ 'Crescent Knight':{bodyStyle:'knight',primaryColor:0x4466a8,accentColor:0xf2e6b0,headgear:'helmet',weapon:'sword',wingStyle:'none',auraType:'soul',scale:1.05,eyeColor:0xfff4c2},
+ 'Moonlit Familiar':{bodyStyle:'beast',primaryColor:0x5c4a9c,accentColor:0xd8c8ff,headgear:'ears',weapon:'claws',wingStyle:'bat',auraType:'shadow',scale:.94,eyeColor:0xf1e6ff},
+ 'Coral Guardian':{bodyStyle:'golem',primaryColor:0xff6f7d,accentColor:0x7ff4e2,headgear:'crown',weapon:'spear',wingStyle:'none',auraType:'water',scale:1.1,eyeColor:0xb8fff4},
+ 'Starfall Dragon':{bodyStyle:'dragon',primaryColor:0x4b3f9e,accentColor:0xffd166,headgear:'horns',weapon:'claws',wingStyle:'dragon',auraType:'storm',scale:1.28,eyeColor:0xfff1a8},
+ 'Galewing Scout':{bodyStyle:'sprite',primaryColor:0x8fd3ff,accentColor:0xffffff,headgear:'antenna',weapon:'bow',wingStyle:'feather',auraType:'storm',scale:.94,eyeColor:0xffffff},
+ 'Toon Gemini Gift':{bodyStyle:'toon-knight',primaryColor:0x54d6a0,accentColor:0xfff07a,headgear:'toonhat',weapon:'tome',wingStyle:'toon',auraType:'toon',scale:.98,eyeColor:0xffffff,toon:true},
+ 'Toon Masked Sorcerer':{bodyStyle:'toon-fiend',primaryColor:0xff7a4d,accentColor:0x6be8ff,headgear:'mask',weapon:'staff',wingStyle:'toon',auraType:'toon',scale:1.02,eyeColor:0xffffff,toon:true},
+ "Gravekeeper's Guard":{bodyStyle:'knight',primaryColor:0x2b6f6c,accentColor:0xffd36e,headgear:'nemes',weapon:'sword',wingStyle:'none',auraType:'oracle',scale:1.02,eyeColor:0xfff0b0},
+ "Gravekeeper's Spear Soldier":{bodyStyle:'knight',primaryColor:0x214b5e,accentColor:0xf4d58c,headgear:'hood',weapon:'spear',wingStyle:'none',auraType:'oracle',scale:1.02,eyeColor:0xfff0b0},
+ "Gravekeeper's Commandant":{bodyStyle:'oracle',primaryColor:0x3a3a7a,accentColor:0xffe08a,headgear:'nemes',weapon:'scepter',wingStyle:'spirit',auraType:'oracle',scale:1.08,eyeColor:0xfff4c8},
+ "Gravekeeper's Descendant":{bodyStyle:'priest',primaryColor:0x2d5a5e,accentColor:0xffb86b,headgear:'hood',weapon:'staff',wingStyle:'shadow',auraType:'abyss',scale:1.02,eyeColor:0xffe3a8},
+ 'Soulbound Dark Paladin':{bodyStyle:'knight',primaryColor:0x3d2a78,accentColor:0xffe17a,headgear:'helmet',weapon:'sword',wingStyle:'spirit',auraType:'soul',scale:1.3,eyeColor:0xfff0a8},
+ "Soulbound Magician's Valkyria":{bodyStyle:'mage',primaryColor:0xf2c46b,accentColor:0xff7ab8,headgear:'halo',weapon:'staff',wingStyle:'fairy',auraType:'radiance',scale:1.1,eyeColor:0xfff6cf},
+ "Soulbound Harpie's Pet Dragon":{bodyStyle:'dragon',primaryColor:0x8b5cf6,accentColor:0x67f0ff,headgear:'crown',weapon:'claws',wingStyle:'dragon',auraType:'storm',scale:1.26,eyeColor:0xc8fbff},
+ 'Soulbound St. Joan':{bodyStyle:'knight',primaryColor:0xf3ead7,accentColor:0x7fb8ff,headgear:'halo',weapon:'sword',wingStyle:'feather',auraType:'radiance',scale:1.12,eyeColor:0xeaf6ff},
+ 'Soulbound Millennium Seer':{bodyStyle:'oracle',primaryColor:0x3e2f6e,accentColor:0xf2d27a,headgear:'nemes',weapon:'orb',wingStyle:'spirit',auraType:'oracle',scale:1.08,eyeColor:0xfff2b0},
+ 'Soulbound Gem Dragon':{bodyStyle:'dragon',primaryColor:0x5bd6c8,accentColor:0xff7ab8,headgear:'crown',weapon:'claws',wingStyle:'dragon',auraType:'radiance',scale:1.22,eyeColor:0xfff0c8},
+ 'Soulbound Dragon Lady':{bodyStyle:'dragon',primaryColor:0xd94f6b,accentColor:0xffd36e,headgear:'horns',weapon:'claws',wingStyle:'dragon',auraType:'fire',scale:1.24,eyeColor:0xfff0b0},
+ 'Soulbound Dark Burning Sorceress':{bodyStyle:'mage',primaryColor:0x6a2c8c,accentColor:0xff8ad8,headgear:'wizardhat',weapon:'staff',wingStyle:'fairy',auraType:'fire',scale:1.1,eyeColor:0xffd6f4},
+ 'Soulbound Cyber Angel':{bodyStyle:'mage',primaryColor:0x4f8fe8,accentColor:0xfff0a8,headgear:'halo',weapon:'staff',wingStyle:'mech',auraType:'radiance',scale:1.12,eyeColor:0xfff6c8},
+ 'Soulbound Maiden of the Stars':{bodyStyle:'sprite',primaryColor:0x7b6bff,accentColor:0xffe17a,headgear:'crown',weapon:'orb',wingStyle:'fairy',auraType:'soul',scale:1.04,eyeColor:0xfff0a8},
+ 'Soulbound Black Rose Dragon':{bodyStyle:'dragon',primaryColor:0x2b1a33,accentColor:0xff5f8f,headgear:'horns',weapon:'claws',wingStyle:'dragon',auraType:'nature',scale:1.3,eyeColor:0xff8fb8}
+};
+const BOSS_CARD_PROFILES=[
+ {name:'Sky-Thunder Sovereign Dragon',atk:4000,level:10,line:'god',tag:'God-Tier',icon:'🌩',effect:'God-Tier boss hologram. Storm wings answer the sky and thunder shakes the arena.',apex:true,weather:'thunderstorm',shadow:false,traits:{bodyStyle:'dragon',primaryColor:0x3355ff,accentColor:0xffe36e,headgear:'crown',weapon:'claws',wingStyle:'storm',auraType:'thunder',scale:2.55,eyeColor:0xfff2a0}},
+ {name:'Solar Phoenix Sun-God',atk:4500,level:10,line:'god',tag:'God-Tier',icon:'☀',effect:'God-Tier boss hologram. Solar wings ignite the arena and scorch all shadows.',apex:true,weather:'solar',shadow:false,traits:{bodyStyle:'phoenix',primaryColor:0xff7a1a,accentColor:0xffe66d,headgear:'halo',weapon:'none',wingStyle:'feather',auraType:'solar',scale:2.7,eyeColor:0xfffbe0}},
+ {name:'Abyssal Titan Obelisk',atk:4300,level:10,line:'god',tag:'God-Tier',icon:'🗿',effect:'God-Tier boss hologram. The abyssal colossus reshapes the arena into a drowned void.',apex:true,weather:'abyss',shadow:false,traits:{bodyStyle:'titan',primaryColor:0x1f3a7a,accentColor:0x54f0ff,headgear:'obelisk',weapon:'claws',wingStyle:'energy',auraType:'abyss',scale:2.85,eyeColor:0xaefcff}},
+ {name:'Raviel, Emperor of Phantoms',atk:4000,level:10,line:'sacred',tag:'Sacred Beast',icon:'👁',effect:'Sacred Beast. Phantom legions coil through Shadow Game chains.',apex:true,weather:'shadow',shadow:true,traits:{bodyStyle:'fiend',primaryColor:0x4b1e78,accentColor:0xff4fd8,headgear:'horns',weapon:'claws',wingStyle:'bat',auraType:'phantom',scale:2.35,eyeColor:0xff8af0}},
+ {name:'Hamon, Lord of Striking Thunder',atk:4000,level:10,line:'sacred',tag:'Sacred Beast',icon:'⚡',effect:'Sacred Beast. Crackling thunder strikes through the Shadow Game chains.',apex:true,weather:'shadow',shadow:true,traits:{bodyStyle:'serpent',primaryColor:0xffb000,accentColor:0xfff2a8,headgear:'crown',weapon:'claws',wingStyle:'energy',auraType:'thunder',scale:2.35,eyeColor:0xfff8d8}},
+ {name:'Uria, Lord of Searing Flames',atk:4000,level:10,line:'sacred',tag:'Sacred Beast',icon:'🔥',effect:'Sacred Beast. Searing flames rise around the Shadow Game chains.',apex:true,weather:'shadow',shadow:true,traits:{bodyStyle:'serpent',primaryColor:0xb32020,accentColor:0xffa64d,headgear:'horns',weapon:'claws',wingStyle:'energy',auraType:'searing',scale:2.35,eyeColor:0xffe0a0}}
+];
+const APEX_BY_NAME={},APEX_CARD_NAMES=[];
+BOSS_CARD_PROFILES.forEach(p=>{APEX_BY_NAME[p.name]=p;APEX_CARD_NAMES.push(p.name)});
+function apexProfileForName(name){let p=APEX_BY_NAME[name];return p?{...p,traits:{...p.traits}}:null}
+function hashHoloName(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function generatedHologramTraits(name){
+ let h=hashHoloName(name),h2=hashHoloName(name+'|aura'),h3=hashHoloName(name+'|wing');
+ let primary=HOLO_PALETTE[h%HOLO_PALETTE.length],accent=HOLO_PALETTE[(h2>>>3)%HOLO_PALETTE.length];
+ if(accent===primary)accent=HOLO_PALETTE[((h2>>>3)+1)%HOLO_PALETTE.length];
+ let t={bodyStyle:HOLO_BODY_STYLES[h%HOLO_BODY_STYLES.length],primaryColor:primary,accentColor:accent,headgear:HOLO_HEADGEAR[(h>>>4)%HOLO_HEADGEAR.length],weapon:HOLO_WEAPONS[(h>>>8)%HOLO_WEAPONS.length],wingStyle:HOLO_WINGS[(h3>>>2)%HOLO_WINGS.length],auraType:HOLO_AURAS[(h2>>>6)%HOLO_AURAS.length],scale:.95+((h>>>12)%24)/100,eyeColor:accent};
+ let lower=(name||'').toLowerCase();
+ if(/^toon\s/.test(lower)){t.bodyStyle=['toon-fiend','toon-knight','toon-fiend'][h%3];t.wingStyle='toon';t.auraType='toon';t.toon=true;t.primaryColor=[0xff65c8,0x6a7cff,0xffb347][h%3];t.accentColor=[0xffe66d,0x64f4ff,0xff7ad9][(h>>>3)%3];t.scale=.98+((h>>>9)%15)/100;return t}
+ if(/gravekeeper/.test(lower)){t.auraType='oracle';t.primaryColor=[0x2b6f6c,0x3b2f78,0x214b5e][h%3];t.accentColor=[0xffd36e,0xf4d58c,0x8ff7e2][(h>>>3)%3];t.wingStyle=['spirit','shadow','none'][h3%3];t.bodyStyle=['oracle','priest','mage'][(h>>>5)%3];t.headgear=['nemes','hood','crown'][(h>>>6)%3];t.weapon=['staff','orb','scythe'][(h>>>7)%3];t.scale=1+((h>>>10)%16)/100;return t}
+ if(/dragon/.test(lower)){t.bodyStyle='dragon';t.wingStyle='dragon';t.headgear='horns';t.weapon='claws';t.auraType=['fire','storm','radiance','water'][(h>>>6)%4];t.scale=1.12+((h>>>12)%18)/100;return t}
+ if(/sorcerer|magician|mage|witch|seer|oracle/.test(lower)){t.bodyStyle='mage';t.weapon=t.weapon==='none'?'staff':t.weapon;t.wingStyle=['none','fairy','spirit'][h3%3];t.headgear=['wizardhat','hood','halo'][(h>>>4)%3];return t}
+ if(/knight|paladin|warrior|samurai|guard|soldier/.test(lower)){t.bodyStyle='knight';t.weapon=['sword','spear','claws'][h%3];t.wingStyle=['none','mech','feather'][h3%3];t.auraType=['radiance','soul','storm'][(h>>>6)%3];return t}
+ if(/fox|beast|cat|wolf|hound|chimera|familiar/.test(lower)){t.bodyStyle='beast';t.headgear='ears';t.weapon='claws';t.wingStyle=['none','fairy','dragon'][h3%3];t.auraType=['nature','fire','soul'][(h>>>6)%3];return t}
+ if(/sprite|fairy|star|galewing|tideglass|scout/.test(lower)){t.bodyStyle='sprite';t.wingStyle=['fairy','spirit','feather'][h3%3];t.auraType=['water','radiance','storm','nature'][(h>>>6)%4];t.headgear=['halo','antenna','crown'][(h>>>4)%3];t.weapon=['orb','bow','none'][h%3];t.scale=.9+((h>>>12)%12)/100;return t}
+ if(/phoenix/.test(lower)){t.bodyStyle='phoenix';t.wingStyle='feather';t.auraType='solar';t.headgear='halo';t.weapon='none';return t}
+ return t;
+}
+function traitsForCard(card){
+ let name=typeof card==='string'?card:(card?.name||'Mystery Monster');
+ let prof=typeof card==='object'?card:null;
+ let t=prof?.traits||CARD_HOLOGRAM_TRAITS[name]||APEX_BY_NAME[name]?.traits||generatedHologramTraits(name);
+ return {...t,toon:!!(t.toon||prof?.toon||/^Toon\s/i.test(name))};
+}
+function holoTraitLine(traits){
+ let body=HOLO_STYLE_LABELS[traits.bodyStyle]||'Hologram Creature';
+ let wing=HOLO_WING_LABELS[traits.wingStyle]||'Spirit Wings';
+ return body+' · '+wing+' · '+String(traits.auraType||'soul').replace(/^./,c=>c.toUpperCase())+' Aura';
+}
+function disposeObject3D(root){
+ if(!root)return;
+ const geos=new Set(),mats=new Set(),texs=new Set();
+ root.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material){let ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(!m)return;mats.add(m);for(const k of ['map','alphaMap','emissiveMap','bumpMap','normalMap','roughnessMap','metalnessMap','specularMap']){let tx=m[k];if(tx&&!tx.__shared)texs.add(tx)}})}});
+ geos.forEach(g=>{try{g.dispose()}catch{}});texs.forEach(t=>{try{t.dispose()}catch{}});mats.forEach(m=>{try{m.dispose()}catch{}});
+}
+let hexShieldTexture=null;
+function getHexShieldTexture(){
+ if(hexShieldTexture)return hexShieldTexture;
+ let c=document.createElement('canvas');c.width=128;c.height=128;let g=c.getContext('2d');
+ g.clearRect(0,0,128,128);g.strokeStyle='rgba(160,255,255,.95)';g.lineWidth=2.4;
+ let r=13,dx=r*1.5,dy=r*Math.sqrt(3);
+ for(let row=-1;row<7;row++)for(let col=-1;col<7;col++){
+  let cx=col*dx,cy=row*dy+(col%2?dy/2:0);
+  g.beginPath();for(let i=0;i<6;i++){let a=Math.PI/6+i*Math.PI/3,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.stroke();
+ }
+ let tx=new THREE.CanvasTexture(c);tx.__shared=true;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,2);tx.colorSpace=THREE.SRGBColorSpace;hexShieldTexture=tx;return tx;
+}
+function makeCardArtTexture(name,traits,icon,tag,atk){
+ let c=document.createElement('canvas');c.width=256;c.height=384;let g=c.getContext('2d');
+ let prim='#'+new THREE.Color(traits.primaryColor||0x3456aa).getHexString(),acc='#'+new THREE.Color(traits.accentColor||0xffd166).getHexString();
+ let grad=g.createLinearGradient(0,0,256,384);grad.addColorStop(0,prim);grad.addColorStop(.55,'#101a2c');grad.addColorStop(1,prim);
+ g.fillStyle=grad;g.fillRect(0,0,256,384);
+ let rg=g.createRadialGradient(128,190,10,128,190,130);rg.addColorStop(0,acc+'cc');rg.addColorStop(.6,acc+'33');rg.addColorStop(1,acc+'00');g.fillStyle=rg;g.fillRect(0,60,256,260);
+ g.strokeStyle=acc;g.lineWidth=9;g.strokeRect(9,9,238,366);g.strokeStyle='#fff6d8';g.lineWidth=2;g.strokeRect(19,19,218,346);
+ g.fillStyle='#0b1424d9';g.fillRect(21,21,214,58);g.fillStyle='#fff4d4';g.textAlign='center';g.font='bold 20px system-ui';
+ let words=name.split(' '),lines=[],line='';for(const w of words){if((line+' '+w).trim().length>15&&line){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);
+ lines=lines.slice(0,2);lines.forEach((l,i)=>g.fillText(l,128,46+i*23));
+ // rotating-card crest sigil
+ g.save();g.translate(128,190);g.strokeStyle=acc;g.lineWidth=4;g.beginPath();g.arc(0,0,74,0,Math.PI*2);g.stroke();g.shadowColor=acc;g.shadowBlur=18;
+ g.beginPath();for(let i=0;i<8;i++){let a=i*Math.PI/4-Math.PI/2,r=i%2?30:68;let x=Math.cos(a)*r,y=Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.strokeStyle='#fff3c4';g.lineWidth=3;g.stroke();
+ g.shadowBlur=12;g.fillStyle='#fff7dd';g.font='bold 76px system-ui';g.fillText(icon||'✦',0,26);g.restore();
+ g.fillStyle='#0b1424cc';g.fillRect(26,292,204,64);g.fillStyle=acc;g.font='bold 16px system-ui';g.fillText((tag||'HOLOGRAM').toUpperCase(),128,315);g.fillStyle='#fff4d4';g.font='bold 20px system-ui';g.fillText(atk?(atk+' ATK'):'SOLID VISION',128,342);
+ g.fillStyle='#bff9ff';g.font='bold 11px system-ui';g.fillText('STARFALL ISLES · CARD ART',128,371);
+ let tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;return tex;
+}
+function addHoloMesh(parent,geo,mat,x,y,z,rx,ry,rz,sx,sy,sz){
+ let m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);m.rotation.set(rx||0,ry||0,rz||0);m.scale.set(sx==null?1:sx,sy==null?1:sy,sz==null?1:sz);parent.add(m);return m;
+}
+function buildHologramBody(traits,mats,model,parts,toon){
+ const style=traits.bodyStyle||'mage',eyes=[];
+ const add=(geo,mat,x,y,z,rx,ry,rz,sx,sy,sz,parent)=>addHoloMesh(parent||model,geo,mat,x,y,z,rx,ry,rz,sx,sy,sz);
+ const makeHead=(y,z,scale)=>{let g=new THREE.Group();g.position.set(0,y,z||0);g.scale.setScalar(scale||1);model.add(g);return g};
+ function finishHead(head,eyeY,eyeZ,eyeSpread,eyeSize){
+  for(const sx of [-1,1]){let e=add(new THREE.SphereGeometry(eyeSize||.038,8,6),mats.eye,sx*(eyeSpread||.08),eyeY||0.02,eyeZ||.18,0,0,0,1,1,.65,head);eyes.push(e)}
+  parts.head=head;parts.eyes=eyes;buildHologramHeadgear(traits,mats,head,toon);return head;
+ }
+ if(style==='mage'||style==='oracle'||style==='priest'){
+  let h=style==='priest'?1.08:.98;
+  add(new THREE.ConeGeometry(.46,h,9),mats.main,0,h/2+.02,0);
+  add(new THREE.TorusGeometry(.33,.045,6,14),mats.accent,0,.32,0,Math.PI/2);
+  let chest=add(new THREE.SphereGeometry(.27,10,8),mats.main,0,.92,0,0,0,0,1,1.14,.82);parts.chest=chest;parts.chestBase={x:1,y:1.14,z:.82};
+  add(new THREE.SphereGeometry(.17,8,6),mats.accent,-.37,.98,0);add(new THREE.SphereGeometry(.17,8,6),mats.accent,.37,.98,0);
+  add(new THREE.CylinderGeometry(.07,.09,.56,6),mats.main,-.38,.72,.04,0,0,-.2);add(new THREE.CylinderGeometry(.07,.09,.56,6),mats.main,.38,.72,.04,0,0,.2);
+  add(new THREE.SphereGeometry(.075,7,5),mats.accent,-.42,.45,.08);add(new THREE.SphereGeometry(.075,7,5),mats.accent,.42,.45,.08);
+  let head=makeHead(1.3,0,1);add(new THREE.SphereGeometry(.21,10,8),mats.main,0,0,0,0,0,0,1,1.02,.94,head);
+  add(new THREE.BoxGeometry(.24,.05,.04),mats.accent,0,-.06,.19,0,0,0,1,1,1,head);
+  if(style==='oracle'){add(new THREE.CylinderGeometry(.3,.36,.14,10),mats.accent,0,1.03,0);add(new THREE.ConeGeometry(.16,.22,6),mats.glow,0,1.18,0)}
+  finishHead(head,.03,.185,.08,.038);
+ }
+ else if(style==='knight'||style==='toon-knight'){
+  let big=style==='toon-knight'?1.15:1;
+  add(new THREE.BoxGeometry(.46*big,.44*big,.28*big),mats.main,0,.94,0);
+  let chest=add(new THREE.BoxGeometry(.4*big,.25*big,.3*big),mats.accent,0,1.04,.015);parts.chest=chest;parts.chestBase={x:1,y:1,z:1};
+  add(new THREE.BoxGeometry(.34*big,.16,.24*big),mats.dark,0,.66,0);
+  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.15*big,.5*big,.17*big),mats.main,sx*.17,.4,0);add(new THREE.BoxGeometry(.18*big,.12*big,.28*big),mats.accent,sx*.17,.13,.04);add(new THREE.SphereGeometry(.16*big,8,6),mats.accent,sx*.34*big,1.12,0);add(new THREE.CylinderGeometry(.065*big,.08*big,.52*big,6),mats.main,sx*.4*big,.82,.03,0,0,sx*.22)}
+  add(new THREE.BoxGeometry(.2*big,.13*big,.34*big),mats.accent,0,.72,.06);
+  let head=makeHead(1.45,0,1);add(new THREE.SphereGeometry(.22*big,10,8),mats.main,0,0,0,0,0,0,1,1,.96,head);
+  add(new THREE.BoxGeometry(.3*big,.09*big,.08*big),mats.glow,0,.02,.19,0,0,0,1,1,1,head);
+  finishHead(head,.04,.195,.085,.036);
+ }
+ else if(style==='dragon'){
+  let body=add(new THREE.SphereGeometry(.36,10,8),mats.main,0,.88,0,0,0,0,1.08,.86,1.5);parts.chest=body;parts.chestBase={x:1.08,y:.86,z:1.5};
+  add(new THREE.CylinderGeometry(.17,.23,.56,8),mats.main,0,1.3,.16,.55);
+  add(new THREE.CylinderGeometry(.25,.31,.28,8),mats.accent,0,1.02,.04,0,0,0,1,.7,1.55);
+  let head=makeHead(1.6,.4,1);add(new THREE.SphereGeometry(.24,10,8),mats.main,0,0,0,0,0,0,1,.92,1.08,head);
+  add(new THREE.BoxGeometry(.2,.13,.32),mats.main,0,-.04,.25,0,0,0,1,1,1,head);add(new THREE.BoxGeometry(.17,.05,.28),mats.accent,0,-.13,.25,0,0,0,1,1,1,head);
+  add(new THREE.SphereGeometry(.045,6,5),mats.glow,0,.05,.41,0,0,0,1,1,1,head);
+  for(const sx of [-1,1]){add(new THREE.CylinderGeometry(.09,.11,.46,6),mats.main,sx*.28,.42,.36,0,0,0);add(new THREE.CylinderGeometry(.09,.11,.46,6),mats.main,sx*.3,.42,-.3,0,0,0);add(new THREE.ConeGeometry(.06,.2,5),mats.glow,sx*.28,.16,.5,1.2);add(new THREE.ConeGeometry(.045,.16,5),mats.glow,sx*.28,.16,.24,1.2)}
+  for(let i=0;i<4;i++)add(new THREE.ConeGeometry(.075,.22,4),mats.accent,0,1.18-i*.06,-.34-i*.16,.45);
+  add(new THREE.ConeGeometry(.17,.85,7),mats.main,0,.72,-.72,1.15);add(new THREE.ConeGeometry(.09,.42,6),mats.accent,0,.55,-1.05,1.6);
+  for(const sx of [-1,1])add(new THREE.SphereGeometry(.09,7,5),mats.accent,sx*.14,1.06,.12);
+  finishHead(head,.055,.25,.11,.043);
+ }
+ else if(style==='fiend'||style==='toon-fiend'){
+  let body=add(new THREE.SphereGeometry(.34,10,8),mats.main,0,.88,0,0,0,0,1,1.08,.86);parts.chest=body;parts.chestBase={x:1,y:1.08,z:.86};
+  add(new THREE.ConeGeometry(.3,.5,8),mats.dark,0,.56,0,Math.PI);
+  for(const sx of [-1,1]){add(new THREE.CylinderGeometry(.07,.09,.5,6),mats.main,sx*.38,.84,.05,0,0,sx*-.35);add(new THREE.ConeGeometry(.075,.25,5),mats.glow,sx*.5,.56,.08,Math.PI);add(new THREE.BoxGeometry(.15,.42,.17),mats.dark,sx*.17,.3,0);add(new THREE.BoxGeometry(.18,.1,.25),mats.accent,sx*.17,.08,.05)}
+  let head=makeHead(1.33,0,1);add(new THREE.SphereGeometry(.27,10,8),mats.main,0,0,0,0,0,0,1.02,.98,1,head);
+  add(new THREE.BoxGeometry(.22,.13,.2),mats.accent,0,-.04,.22,0,0,0,1,1,1,head);
+  for(const sx of [-1,1])add(new THREE.ConeGeometry(.04,.12,5),mats.glow,sx*.085,-.05,.33,0,0,0,1,1,1,head);
+  add(new THREE.ConeGeometry(.13,.55,6),mats.main,0,.48,-.66,1.1);add(new THREE.ConeGeometry(.07,.25,5),mats.glow,0,.34,-.95,1.5);
+  finishHead(head,.06,.2,.11,.045);
+ }
+ else if(style==='beast'){
+  let body=add(new THREE.SphereGeometry(.32,10,8),mats.main,0,.82,0,0,0,0,1.02,.86,1.55);parts.chest=body;parts.chestBase={x:1.02,y:.86,z:1.55};
+  for(const sx of [-1,1]){add(new THREE.CylinderGeometry(.075,.085,.44,6),mats.main,sx*.22,.42,.34);add(new THREE.CylinderGeometry(.075,.085,.44,6),mats.main,sx*.22,.42,-.34);add(new THREE.BoxGeometry(.16,.09,.24),mats.accent,sx*.22,.2,.38);add(new THREE.BoxGeometry(.16,.09,.24),mats.accent,sx*.22,.2,-.3)}
+  add(new THREE.CylinderGeometry(.06,.1,.72,6),mats.main,0,.92,-.66,1.05);add(new THREE.ConeGeometry(.09,.34,6),mats.accent,0,1.3,-1.04,1.9);
+  let head=makeHead(1.08,.44,1);add(new THREE.SphereGeometry(.23,10,8),mats.main,0,0,0,0,0,0,1.05,.92,.95,head);
+  add(new THREE.BoxGeometry(.17,.11,.22),mats.accent,0,-.05,.22,0,0,0,1,1,1,head);add(new THREE.SphereGeometry(.04,6,5),mats.glow,0,.01,.34,0,0,0,1,1,1,head);
+  finishHead(head,.035,.18,.095,.042);
+ }
+ else if(style==='sprite'){
+  let body=add(new THREE.SphereGeometry(.24,10,8),mats.main,0,.98,0,0,0,0,1,1.12,.9);parts.chest=body;parts.chestBase={x:1,y:1.12,z:.9};
+  add(new THREE.TorusGeometry(.34,.022,5,20),mats.accent,0,.98,0,Math.PI/2.6);add(new THREE.TorusGeometry(.4,.016,5,20),mats.glow,0,.98,0,-Math.PI/3);
+  for(const sx of [-1,1]){add(new THREE.ConeGeometry(.06,.36,5),mats.main,sx*.16,.4,.02,0,0,sx*.25);add(new THREE.SphereGeometry(.06,6,5),mats.accent,sx*.2,.22,.04)}
+  let head=makeHead(1.34,0,1);add(new THREE.SphereGeometry(.21,10,8),mats.main,0,0,0,0,0,0,1,.98,.96,head);
+  add(new THREE.SphereGeometry(.05,6,5),mats.glow,0,.02,.19,0,0,0,1,1,1,head);
+  finishHead(head,.035,.18,.08,.04);
+ }
+ else if(style==='golem'||style==='titan'){
+  let big=style==='titan'?1.24:1;
+  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.23*big,.58*big,.3*big),mats.dark,sx*.22,.34,0);add(new THREE.BoxGeometry(.27*big,.14*big,.38*big),mats.accent,sx*.22,.08,.04)}
+  let torso=add(new THREE.BoxGeometry(.66*big,.68*big,.44*big),mats.main,0,1.02,0);parts.chest=torso;parts.chestBase={x:1,y:1,z:1};
+  add(new THREE.SphereGeometry(.13*big,8,6),mats.glow,0,1.08,.24,0,0,0,1,1,.6);
+  for(const sx of [-1,1]){add(new THREE.BoxGeometry(.24*big,.26*big,.32*big),mats.accent,sx*.44*big,1.28,0);add(new THREE.BoxGeometry(.2*big,.66*big,.26*big),mats.main,sx*.5*big,.9,.02,0,0,sx*.08);add(new THREE.BoxGeometry(.24*big,.22*big,.3*big),mats.glow,sx*.53*big,.52,.06)}
+  let head=makeHead(1.56,0,1);add(new THREE.BoxGeometry(.3*big,.28*big,.3*big),mats.main,0,0,0,0,0,0,1,1,1,head);
+  add(new THREE.BoxGeometry(.22*big,.08*big,.05*big),mats.glow,0,.02,.17,0,0,0,1,1,1,head);
+  finishHead(head,.035,.16,.075,.04);
+ }
+ else if(style==='phoenix'){
+  let body=add(new THREE.SphereGeometry(.28,10,8),mats.main,0,.95,0,0,0,0,.94,1.1,1.25);parts.chest=body;parts.chestBase={x:.94,y:1.1,z:1.25};
+  add(new THREE.CylinderGeometry(.1,.15,.42,7),mats.accent,0,1.32,.14,-.35);
+  for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.075,.84-i*.12,5),mats.glow,0,.62-i*.04,-.6-i*.12,2.2+i*.12,0,(i-1)*.28);
+  for(const sx of [-1,1]){add(new THREE.CylinderGeometry(.025,.03,.36,5),mats.accent,sx*.12,.36,.02);for(let i=0;i<3;i++)add(new THREE.ConeGeometry(.025,.14,4),mats.glow,sx*.12+(i-1)*.05,.15,.1,1.4)}
+  let head=makeHead(1.55,.2,1);add(new THREE.SphereGeometry(.16,9,7),mats.main,0,0,0,0,0,0,1,.95,1,head);
+  add(new THREE.ConeGeometry(.075,.25,6),mats.glow,0,-.02,.21,Math.PI/2,0,0,1,1,1,head);
+  finishHead(head,.04,.12,.075,.033);
+ }
+ else if(style==='serpent'){
+  let segs=[[0,.34,-.62,.24],[0,.52,-.32,.27],[0,.7,0,.29],[0,.88,.3,.3],[0,1.08,.52,.28]];
+  segs.forEach((s,i)=>{let m=add(new THREE.SphereGeometry(s[3],9,7),i%2?mats.main:mats.accent,s[0],s[1],s[2],0,0,0,1,1,1.12);if(i===3){parts.chest=m;parts.chestBase={x:1,y:1,z:1.12}}});
+  add(new THREE.ConeGeometry(.16,.75,7),mats.main,0,.34,-.95,1.75);
+  let head=makeHead(1.32,.72,1);add(new THREE.SphereGeometry(.24,10,8),mats.main,0,0,0,0,0,0,1.04,.9,1.12,head);
+  add(new THREE.BoxGeometry(.2,.11,.28),mats.accent,0,-.04,.22,0,0,0,1,1,1,head);
+  for(const sx of [-1,1])add(new THREE.ConeGeometry(.05,.36,5),mats.glow,sx*.12,.2,.02,0,0,sx*-.3,1,1,1,head);
+  finishHead(head,.05,.22,.1,.045);
+ }
+ else {
+  add(new THREE.ConeGeometry(.42,.95,8),mats.main,0,.5,0);let chest=add(new THREE.SphereGeometry(.25,10,8),mats.main,0,.9,0);parts.chest=chest;parts.chestBase={x:1,y:1,z:1};
+  let head=makeHead(1.3,0,1);add(new THREE.SphereGeometry(.2,10,8),mats.main,0,0,0,0,0,0,1,1,.95,head);finishHead(head,.03,.18,.08,.036);
+ }
+}
+function buildHologramHeadgear(traits,mats,head,toon){
+ if(!head)return;let hg=traits.headgear;if(!hg||hg==='none')return;
+ const add=(geo,mat,x,y,z,rx,ry,rz,sx,sy,sz)=>addHoloMesh(head,geo,mat,x,y,z,rx,ry,rz,sx,sy,sz);
+ if(hg==='crown'){add(new THREE.CylinderGeometry(.16,.19,.1,8),mats.accent,0,.24,0);for(let i=0;i<5;i++){let a=i/5*Math.PI*2;add(new THREE.ConeGeometry(.042,.16,5),mats.glow,Math.cos(a)*.15,.35,Math.sin(a)*.15)}add(new THREE.SphereGeometry(.04,6,5),mats.glow,0,.27,.17)}
+ else if(hg==='horns'){for(const sx of [-1,1]){add(new THREE.ConeGeometry(.055,.36,6),mats.accent,sx*.17,.25,0,0,0,sx*-.48);add(new THREE.ConeGeometry(.03,.18,5),mats.glow,sx*.25,.38,0,0,0,sx*-.7)}}
+ else if(hg==='nemes'){add(new THREE.BoxGeometry(.44,.08,.38),mats.accent,0,.2,0);for(const sx of [-1,1]){add(new THREE.BoxGeometry(.07,.32,.3),mats.accent,sx*.25,-.02,0,0,0,sx*.12);add(new THREE.BoxGeometry(.06,.09,.24),mats.glow,sx*.25,-.18,.03)}add(new THREE.BoxGeometry(.1,.12,.05),mats.glow,0,.13,.2)}
+ else if(hg==='hood'){add(new THREE.SphereGeometry(.28,10,8,0,Math.PI*2,0,Math.PI*.62),mats.dark,0,.02,-.05,-.14);add(new THREE.TorusGeometry(.235,.03,5,16,Math.PI),mats.accent,0,.04,.03,.3)}
+ else if(hg==='helmet'){add(new THREE.SphereGeometry(.25,10,8,0,Math.PI*2,0,Math.PI*.62),mats.accent,0,.04,0);add(new THREE.BoxGeometry(.34,.05,.06),mats.glow,0,.14,.19);add(new THREE.ConeGeometry(.05,.24,6),mats.glow,0,.36,-.02)}
+ else if(hg==='wizardhat'){add(new THREE.CylinderGeometry(.33,.35,.045,12),mats.dark,0,.22,0);add(new THREE.ConeGeometry(.24,.56,10),mats.accent,0,.5,-.02,0,0,.08);add(new THREE.TorusGeometry(.24,.028,5,16),mats.glow,0,.27,0,Math.PI/2);add(new THREE.SphereGeometry(.045,6,5),mats.glow,0,.79,-.05)}
+ else if(hg==='toonhat'){add(new THREE.CylinderGeometry(.33,.35,.05,12),mats.accent,0,.22,0);add(new THREE.CylinderGeometry(.2,.24,.38,10),mats.main,0,.43,0);add(new THREE.CylinderGeometry(.24,.24,.045,10),mats.accent,0,.24,0);add(new THREE.SphereGeometry(.09,7,5),mats.glow,.24,.28,.05)}
+ else if(hg==='halo'){let halo=addHoloMesh(head,new THREE.TorusGeometry(.24,.028,6,22),mats.glow,0,.38,0,Math.PI/2);halo.userData.spin=.9;partsHalo(head,halo)}
+ else if(hg==='mask'){add(new THREE.BoxGeometry(.28,.16,.055),mats.glow,0,.01,.19);add(new THREE.BoxGeometry(.07,.09,.06),mats.dark,-.07,.02,.2);add(new THREE.BoxGeometry(.07,.09,.06),mats.dark,.07,.02,.2)}
+ else if(hg==='ears'){for(const sx of [-1,1])add(new THREE.ConeGeometry(.065,.22,5),mats.main,sx*.14,.22,-.02,0,0,sx*-.22)}
+ else if(hg==='antenna'){for(const sx of [-1,1]){add(new THREE.CylinderGeometry(.015,.02,.3,5),mats.accent,sx*.09,.34,0,0,0,sx*.18);add(new THREE.SphereGeometry(.045,6,5),mats.glow,sx*.13,.5,0)}}
+ else if(hg==='obelisk'){add(new THREE.ConeGeometry(.18,.5,4),mats.accent,0,.42,0);add(new THREE.TorusGeometry(.18,.03,5,14),mats.glow,0,.36,0,Math.PI/2)}
+}
+function partsHalo(head,halo){head.userData.halo=halo}
+function buildHologramWings(traits,mats,model,parts,toon){
+ const style=traits.wingStyle;if(!style||style==='none')return[];
+ const list=[];
+ for(const side of [-1,1]){
+  const pivot=new THREE.Group();pivot.position.set(side*.16,1.02,-.16);pivot.scale.x=side;model.add(pivot);
+  let baseZ=-.12,amp=.55,speed=3.8;
+  if(style==='dragon'||style==='bat'||style==='storm'||style==='shadow'||style==='spirit'||style==='toon'||style==='energy'){
+   let sh=new THREE.Shape();
+   if(style==='toon'){sh.moveTo(0,0);sh.quadraticCurveTo(.55,.78,.98,.52);sh.quadraticCurveTo(1.14,.22,.86,.06);sh.quadraticCurveTo(.98,-.3,.62,-.22);sh.quadraticCurveTo(.4,-.52,.12,-.2);sh.closePath()}
+   else if(style==='bat'||style==='shadow'){sh.moveTo(0,0);sh.lineTo(.88,.56);sh.lineTo(.76,.12);sh.lineTo(1.02,-.04);sh.lineTo(.7,-.18);sh.lineTo(.9,-.44);sh.lineTo(.46,-.3);sh.lineTo(.16,-.48);sh.lineTo(0,-.16);sh.closePath()}
+   else if(style==='storm'){sh.moveTo(0,0);sh.lineTo(.46,.62);sh.lineTo(.64,.34);sh.lineTo(.94,.52);sh.lineTo(.82,.14);sh.lineTo(1.1,.05);sh.lineTo(.76,-.1);sh.lineTo(.94,-.42);sh.lineTo(.52,-.28);sh.lineTo(.36,-.5);sh.lineTo(0,-.18);sh.closePath()}
+   else if(style==='energy'){sh.moveTo(0,0);sh.lineTo(.5,.5);sh.lineTo(.7,.25);sh.lineTo(1.02,.28);sh.lineTo(.8,.02);sh.lineTo(1.0,-.22);sh.lineTo(.56,-.2);sh.lineTo(.3,-.4);sh.lineTo(0,-.15);sh.closePath()}
+   else {sh.moveTo(0,0);sh.lineTo(.92,.56);sh.lineTo(.86,.12);sh.lineTo(1.04,0);sh.lineTo(.84,-.12);sh.lineTo(.98,-.36);sh.lineTo(.58,-.34);sh.lineTo(.32,-.48);sh.lineTo(0,-.16);sh.closePath()}
+   let wingMat;
+   if(style==='toon')wingMat=mats.accent;
+   else if(style==='storm'||style==='energy')wingMat=new THREE.MeshBasicMaterial({color:traits.accentColor,transparent:true,opacity:.62,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+   else if(style==='shadow')wingMat=new THREE.MeshBasicMaterial({color:traits.accentColor,transparent:true,opacity:.48,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+   else if(style==='spirit')wingMat=new THREE.MeshBasicMaterial({color:traits.accentColor,transparent:true,opacity:.42,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+   else if(style==='bat')wingMat=new THREE.MeshStandardMaterial({color:traits.primaryColor,emissive:traits.accentColor,emissiveIntensity:.32,roughness:.5,metalness:.2,transparent:true,opacity:.88,side:THREE.DoubleSide});
+   else wingMat=new THREE.MeshStandardMaterial({color:traits.accentColor,emissive:traits.accentColor,emissiveIntensity:.3,roughness:.5,metalness:.25,transparent:true,opacity:.84,side:THREE.DoubleSide});
+   const wing=new THREE.Mesh(new THREE.ShapeGeometry(sh),wingMat);wing.position.set(.05,0,0);pivot.add(wing);
+   const boneMat=(style==='toon')?mats.dark:mats.accent;
+   addHoloMesh(pivot,new THREE.CylinderGeometry(.032,.018,.92,5),boneMat,.46,.28,0,0,0,Math.PI/2-.55);
+   for(let k=0;k<2;k++)addHoloMesh(pivot,new THREE.CylinderGeometry(.018,.012,.56,4),boneMat,.36+k*.3,.16-k*.15,.005,0,0,Math.PI/2-.5-k*.35);
+   if(style==='dragon'||style==='storm'||style==='energy'){
+    const inner=new THREE.Mesh(new THREE.ShapeGeometry(sh),mats.soft);inner.scale.set(.62,.68,1);inner.position.set(0,-.02,.02);pivot.add(inner);
+   }
+   if(style==='storm'){for(let k=0;k<3;k++)addHoloMesh(pivot,new THREE.BoxGeometry(.34,.035,.03),mats.glow,.38+k*.18,.32-k*.18,k*.04,0,0,-.35+k*.3)}
+   amp=style==='toon'?.78:.55;speed=style==='toon'?6.4:(style==='storm'?4.8:3.6);
+  } else if(style==='feather'||style==='fairy'){
+   const count=style==='fairy'?3:5;
+   for(let i=0;i<count;i++){
+    const len=.55+i*.15,wid=style==='fairy'?.18:.13;
+    const feather=new THREE.Mesh(new THREE.SphereGeometry(.5,8,6),style==='fairy'?mats.soft:mats.accent);
+    feather.scale.set(len*.62,wid*1.5,.045);feather.position.set(.28+i*.09,.36-i*.13,-.02*i);feather.rotation.z=-.55+i*.2;pivot.add(feather);
+   }
+   const glow=new THREE.Mesh(new THREE.SphereGeometry(.5,8,6),mats.soft);glow.scale.set(.66,.34,.05);glow.position.set(.3,.16,0);pivot.add(glow);
+   amp=style==='fairy'?.5:.44;speed=style==='fairy'?4.6:3.9;
+  } else if(style==='mech'){
+   for(let i=0;i<3;i++){
+    const panel=addHoloMesh(pivot,new THREE.BoxGeometry(.46,.1,.035),i%2?mats.glow:mats.accent,.24+i*.23,.28-i*.14,-.03*i,0,0,-.35+i*.28);
+    addHoloMesh(pivot,new THREE.BoxGeometry(.035,.055,.44),mats.dark,panel.position.x,panel.position.y,panel.position.z,0,0,panel.rotation.z);
+   }
+   amp=.42;speed=3.2;
+  } else {
+   for(let i=0;i<3;i++)addHoloMesh(pivot,new THREE.ConeGeometry(.085,.78,5),mats.glow,.36+i*.08,.2-i*.12,0,0,0,-1.05+i*.22);
+   addHoloMesh(pivot,new THREE.TorusGeometry(.5,.028,5,16,Math.PI*.9),mats.glow,.15,.05,0,0,0,-.4);
+   amp=.5;speed=4.2;
+  }
+  list.push({pivot,side,baseZ,amp,speed});
+ }
+ return list;
+}
+function buildHologramWeapon(traits,mats,model,parts,toon){
+ const w=traits.weapon||'none';if(w==='none')return null;
+ const pivot=new THREE.Group();pivot.position.set(.51,.88,.12);pivot.rotation.z=-.25;model.add(pivot);
+ const add=(geo,mat,x,y,z,rx,ry,rz)=>addHoloMesh(pivot,geo,mat,x,y,z,rx,ry,rz);
+ if(w==='staff'||w==='scepter'){add(new THREE.CylinderGeometry(.028,.036,1.38,6),mats.accent,0,.16,0);add(new THREE.SphereGeometry(.115,10,8),mats.glow,0,.9,0);add(new THREE.TorusGeometry(.155,.026,6,18),mats.accent,0,.9,0,Math.PI/2);add(new THREE.OctahedronGeometry(.075),mats.glow,0,1.05,0);if(w==='scepter')add(new THREE.ConeGeometry(.08,.24,4),mats.accent,0,1.0,0)}
+ else if(w==='scythe'){add(new THREE.CylinderGeometry(.03,.036,1.42,6),mats.dark,0,.14,0);add(new THREE.TorusGeometry(.35,.045,6,16,Math.PI*.85),mats.glow,.05,.84,0,0,0,-.7);add(new THREE.ConeGeometry(.065,.32,5),mats.glow,.5,.55,0,0,0,-1.2)}
+ else if(w==='sword'){add(new THREE.BoxGeometry(.095,.98,.038),toon?mats.glow:mats.accent,0,.58,0);add(new THREE.ConeGeometry(.06,.17,4),mats.glow,0,1.15,0);add(new THREE.BoxGeometry(.31,.05,.075),mats.accent,0,.08,0);add(new THREE.CylinderGeometry(.03,.036,.25,6),mats.dark,0,-.07,0);add(new THREE.SphereGeometry(.045,6,5),mats.glow,0,-.21,0)}
+ else if(w==='claws'){for(let i=-1;i<=1;i++)add(new THREE.ConeGeometry(.048,.36,5),mats.glow,0,.18+i*.02,i*.095,.2,0,0);add(new THREE.BoxGeometry(.15,.08,.32),mats.accent,0,.02,0)}
+ else if(w==='orb'){add(new THREE.SphereGeometry(.155,10,8),mats.glow,0,.36,0);add(new THREE.TorusGeometry(.215,.022,6,18),mats.accent,0,.36,0,Math.PI/3);add(new THREE.TorusGeometry(.27,.018,6,18),mats.accent,0,.36,0,-Math.PI/3)}
+ else if(w==='bow'){add(new THREE.TorusGeometry(.39,.03,6,18,Math.PI),mats.accent,0,.32,0,0,0,Math.PI/2);add(new THREE.CylinderGeometry(.009,.009,.78,4),mats.glow,0,.32,0)}
+ else if(w==='spear'){add(new THREE.CylinderGeometry(.025,.032,1.5,6),mats.accent,0,.22,0);add(new THREE.ConeGeometry(.085,.32,5),mats.glow,0,1.12,0);add(new THREE.TorusGeometry(.08,.02,5,12),mats.accent,0,.92,0,Math.PI/2)}
+ else if(w==='tome'){add(new THREE.BoxGeometry(.3,.38,.1),mats.accent,0,.22,0,0,0,.1);add(new THREE.BoxGeometry(.23,.31,.02),mats.glow,.15,.22,.02,0,0,.1);add(new THREE.BoxGeometry(.06,.24,.03),mats.dark,0,.22,-.06,0,0,.1)}
+ parts.weaponPivot=pivot;return pivot;
+}
+function buildHologramAura(traits,mats,model,toon){
+ const g=new THREE.Group();g.position.y=.86;model.add(g);
+ const aura=traits.auraType||'soul',c1=traits.accentColor||0x88eeff,c2=traits.primaryColor||0x4466cc;
+ const ringCount=aura==='toon'?2:2+(aura==='solar'||aura==='thunder'?1:0);
+ const rings=[];
+ for(let i=0;i<ringCount;i++){
+  const rmat=new THREE.MeshBasicMaterial({color:i%2?c2:c1,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.66+i*.17,.022,5,26),rmat);ring.rotation.x=Math.PI/2+(i?.42:-.25);ring.rotation.y=i*.7;g.add(ring);rings.push(ring);
+ }
+ const shapes=[new THREE.OctahedronGeometry(.07,0),new THREE.TetrahedronGeometry(.06,0),new THREE.ConeGeometry(.05,.16,4)];
+ const partGeo=shapes[hashHoloName(aura)%shapes.length];
+ const count=aura==='toon'?5:6;
+ const pmat=new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:.86,blending:THREE.AdditiveBlending,depthWrite:false});
+ const particles=[];const rise=(aura==='fire'||aura==='solar'||aura==='searing'||aura==='toon');
+ for(let i=0;i<count;i++){
+  const p=new THREE.Mesh(partGeo,pmat);const ang=i/count*Math.PI*2;const rad=.56+(i%3)*.16;
+  p.position.set(Math.cos(ang)*rad,(i%4)*.22-.1,Math.sin(ang)*rad);p.scale.setScalar(.85+(i%3)*.25);
+  if(rise)p.rotation.z=Math.PI;
+  p.userData={ang,rad,y:(i%4)*.2-.12,speed:(aura==='toon'?1.4:1.05)+i*.07,phase:i*1.13,rise};g.add(p);particles.push(p);
+ }
+ if(aura==='toon'){const star=new THREE.OctahedronGeometry(.13,0);const sm=new THREE.MeshBasicMaterial({color:0xffe66d,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});for(let i=0;i<3;i++){const s=new THREE.Mesh(star,sm);s.position.set(Math.cos(i*2.1)*.75,.65+i*.15,Math.sin(i*2.1)*.75);s.userData={ang:i*2.1,rad:.75,y:.65+i*.15,speed:1.5,phase:i*2.1,rise:false};g.add(s);particles.push(s)}}
+ return {group:g,rings,particles,rise};
+}
+function buildHexShield(traits){
+ const group=new THREE.Group();group.position.y=.48;group.visible=false;
+ const mat=new THREE.MeshBasicMaterial({map:getHexShieldTexture(),color:0x74f7ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending});
+ const sphere=new THREE.Mesh(new THREE.SphereGeometry(.82,14,10),mat);sphere.scale.set(1.08,1.16,1.08);group.add(sphere);
+ const wireMat=new THREE.MeshBasicMaterial({color:0xa8ffff,wireframe:true,transparent:true,opacity:.3,depthWrite:false});
+ const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),wireMat);wire.scale.set(1.08,1.16,1.08);group.add(wire);
+ return {group,mat,wireMat,sphere,wire};
+}
+function buildFuryAura(traits){
+ const group=new THREE.Group();group.visible=false;
+ const mat=new THREE.MeshBasicMaterial({color:0xff5a2e,transparent:true,opacity:.72,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ const flames=[];
+ for(let i=0;i<10;i++){
+  const a=i/10*Math.PI*2;const h=.34+(i%3)*.12;
+  const f=new THREE.Mesh(new THREE.ConeGeometry(.075,h,4),mat);f.position.set(Math.cos(a)*.62,.45+(i%3)*.1,Math.sin(a)*.62);f.rotation.set(Math.sin(a)*.25,0,-Math.cos(a)*.25);group.add(f);flames.push(f);
+ }
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.68,.03,5,24),new THREE.MeshBasicMaterial({color:0xffc24d,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));ring.rotation.x=Math.PI/2;ring.position.y=.1;group.add(ring);
+ return {group,flames,ring};
+}
+function makeSummonRing(traits,toon){
+ const group=new THREE.Group();group.position.y=.06;
+ const col=traits.accentColor||0xffd166;const glyphs=[];
+ const mk=(r,tube,op)=>{let m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});let ring=new THREE.Mesh(new THREE.TorusGeometry(r,tube,6,32),m);ring.rotation.x=Math.PI/2;group.add(ring);return ring};
+ const r1=mk(.73,.042,.82),r2=mk(.55,.018,.6);
+ for(let i=0;i<6;i++){let a=i/6*Math.PI*2;let gm=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false});let g=new THREE.Mesh(new THREE.OctahedronGeometry(.06,0),gm);g.position.set(Math.cos(a)*.73,.04,Math.sin(a)*.73);group.add(g);glyphs.push(g)}
+ group.userData={r1,r2,glyphs};return group;
+}
+function makeCardEmblem(name,traits,icon,tag,atk){
+ const group=new THREE.Group();group.position.set(0,.055,0);
+ const tex=makeCardArtTexture(name,traits,icon,tag,atk);
+ const glowMat=new THREE.MeshBasicMaterial({color:traits.accentColor||0xffd166,transparent:true,opacity:.28,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.42),glowMat);glow.rotation.x=-Math.PI/2;glow.position.y=-.012;group.add(glow);
+ const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.96,side:THREE.DoubleSide});const card=new THREE.Mesh(new THREE.PlaneGeometry(.9,1.28),mat);card.rotation.x=-Math.PI/2;card.position.y=0;group.add(card);
+ // soft vertical light shaft from the card-art emblem
+ const shaftMat=new THREE.MeshBasicMaterial({color:traits.accentColor||0xffd166,transparent:true,opacity:.1,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.28,.46,.85,10,1,true),shaftMat);shaft.position.y=.42;group.add(shaft);
+ return {group,mat,glowMat,shaftMat};
+}
+function buildMonsterHologram(card,opts={}){
+ opts=opts||{};
+ const name=typeof card==='string'?card:(card?.name||'Mystery Monster');
+ const traits=traitsForCard(card),toon=!!traits.toon;
+ const group=new THREE.Group(),model=new THREE.Group();group.add(model);
+ let mainMat,accentMat,darkMat;
+ const pc=traits.primaryColor==null?0x4466cc:traits.primaryColor,ac=traits.accentColor==null?0xffd166:traits.accentColor;
+ try{
+  if(toon){mainMat=new THREE.MeshToonMaterial({color:pc,emissive:pc,emissiveIntensity:.2});accentMat=new THREE.MeshToonMaterial({color:ac,emissive:ac,emissiveIntensity:.35})}
+  else{mainMat=new THREE.MeshStandardMaterial({color:pc,emissive:pc,emissiveIntensity:.34,roughness:.38,metalness:.42});accentMat=new THREE.MeshStandardMaterial({color:ac,emissive:ac,emissiveIntensity:.5,roughness:.32,metalness:.45})}
+ }catch{mainMat=new THREE.MeshBasicMaterial({color:pc});accentMat=new THREE.MeshBasicMaterial({color:ac})}
+ const darkHex=new THREE.Color(pc).multiplyScalar(.42).getHex(),darkEm=new THREE.Color(pc).multiplyScalar(.2).getHex();
+ try{darkMat=toon?new THREE.MeshToonMaterial({color:darkHex,emissive:darkEm,emissiveIntensity:.2}):new THREE.MeshStandardMaterial({color:darkHex,emissive:pc,emissiveIntensity:.14,roughness:.5,metalness:.5})}catch{darkMat=new THREE.MeshBasicMaterial({color:darkHex})}
+ const mats={main:mainMat,accent:accentMat,dark:darkMat,glow:new THREE.MeshBasicMaterial({color:ac}),eye:new THREE.MeshBasicMaterial({color:traits.eyeColor==null?ac:traits.eyeColor}),soft:new THREE.MeshBasicMaterial({color:ac,transparent:true,opacity:.55,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false})};
+ const parts={};
+ buildHologramBody(traits,mats,model,parts,toon);
+ parts.wings=buildHologramWings(traits,mats,model,parts,toon);
+ parts.weaponPivot=buildHologramWeapon(traits,mats,model,parts,toon);
+ parts.aura=buildHologramAura(traits,mats,model,toon);
+ parts.shield=buildHexShield(traits);model.add(parts.shield.group);
+ parts.fury=buildFuryAura(traits);model.add(parts.fury.group);
+ const ring=makeSummonRing(traits,toon);group.add(ring);
+ const emblem=makeCardEmblem(name,traits,card?.icon,card?.tag,card?.atk);group.add(emblem.group);
+ const scale=(traits.scale==null?1:traits.scale)*(opts.scaleMul==null?1:opts.scaleMul);
+ group.scale.setScalar(scale);
+ const light=new THREE.PointLight(ac,opts.boss?5:1.8,opts.boss?8:3.2);light.position.set(0,1.15,.25);group.add(light);
+ const holo={name,group,model,ring,emblem:emblem.group,emblemMat:emblem.mat,emblemGlowMat:emblem.glowMat,traits,toon,scene:null,id:card?.id||'generic',tag:card?.tag||'',icon:card?.icon||'✦',atk:card?.atk||0,light,
+  phase:(hashHoloName(name)%628)/100,wingSpeed:toon?6.2:3.8+((hashHoloName(name)>>>3)%10)/10,wingAmp:toon?.75:.52,
+  wings:parts.wings||[],head:parts.head||model,eyes:parts.eyes||[],chest:parts.chest||null,chestBase:parts.chestBase||{x:1,y:1,z:1},
+  weaponPivot:parts.weaponPivot||null,aura:parts.aura||null,shield:parts.shield,fury:parts.fury,
+  baseScale:scale,headBaseY:parts.head?parts.head.position.y:0,headBaseZ:parts.head?parts.head.position.z:0,
+  modelBaseY:0,modelBaseZ:0,shieldShow:0,furyShow:0,lastDefense:false};
+ group.userData.holo=holo;group.userData.cardName=name;
+ return holo;
+}
+function animateHologram(o,d,t,dt,target,lowLP){
+ const h=o.holo;if(!h)return;
+ const p=h.phase,sideSign=o.side?1:-1;
+ const bob=Math.sin(t*1.9+p)*.055;
+ h.model.position.y=h.modelBaseY+bob;
+ h.model.rotation.y=o.side?0:Math.PI;
+ h.model.position.z=h.modelBaseZ+(o.attackKick>0?Math.sin((1-o.attackKick)*Math.PI)*.38*(o.side?1:-1):0);
+ if(o.attackKick>0)o.attackKick=Math.max(0,o.attackKick-dt*2.2);
+ // chest breathing
+ if(h.chest){let breath=Math.sin(t*2.7+p)*.045;h.chest.scale.set(h.chestBase.x*(1-breath*.45),h.chestBase.y*(1+breath),h.chestBase.z*(1-breath*.35))}
+ // wing beats
+ for(let i=0;i<h.wings.length;i++){const w=h.wings[i];const beat=Math.sin(t*h.wingSpeed+p+i*.35);w.pivot.rotation.z=w.side*(w.baseZ+beat*w.amp*(h.toon?1.05:1));w.pivot.rotation.y=w.side*.4+Math.sin(t*h.wingSpeed*.5+p)*.08}
+ // head + eye enemy tracking
+ if(h.head){const dx=(target&&target.x!=null)?target.x-o.mesh.position.x:0;const look=Math.max(-.68,Math.min(.68,Math.atan2(dx,Math.abs((target&&target.z!=null?target.z:0)-o.mesh.position.z)+1.5)*.75));h.head.rotation.y=(o.side?look:-look)+Math.sin(t*.85+p)*.16;h.head.rotation.x=-.06+Math.sin(t*1.3+p)*.045+(o.attackKick>0?-.16:0);h.head.position.y=h.headBaseY+Math.sin(t*2.1+p)*.012}
+ for(const e of h.eyes){const s=1+Math.sin(t*4.2+p)*.22;e.scale.set(s,s,.65)}
+ // weapon sway / idle
+ if(h.weaponPivot){h.weaponPivot.rotation.z=-.25+Math.sin(t*1.7+p)*.09;h.weaponPivot.rotation.x=Math.sin(t*1.1+p)*.06+(o.attackKick>0?-.55:0)}
+ // aura
+ if(h.aura){h.aura.group.rotation.y=t*(h.toon?.9:.55)+p*.2;
+  for(let i=0;i<h.aura.rings.length;i++){let r=h.aura.rings[i];r.rotation.z=t*(.6+i*.3)*(i%2?-1:1);r.material.opacity=.38+Math.sin(t*3+i+p)*.16}
+  for(const q of h.aura.particles){const u=q.userData,a=t*u.speed+u.phase;let y=u.y+Math.sin(t*2.4+u.phase)*.1;if(u.rise){y=((t*.26+u.phase)%1)*.95-.25}q.position.set(Math.cos(a)*u.rad,y,Math.sin(a)*u.rad);q.rotation.y=t*1.7+u.phase;const s=(.78+Math.sin(t*5+u.phase)*.26)*(u.rise?Math.sin(Math.max(.05,((t*.26+u.phase)%1))*Math.PI):1);q.scale.setScalar(s)}
+ }
+ // emblem & ring
+ h.emblem.position.y=.055+Math.sin(t*2.4+p)*.012;h.emblem.rotation.y=Math.sin(t*.8+p)*.05;h.emblemMat.opacity=.84+Math.sin(t*3.1+p)*.12;h.emblemGlowMat.opacity=.22+Math.sin(t*3.1+p)*.1;
+ const ringParts=h.ring.userData||{};if(ringParts.glyphs){ringParts.glyphs.forEach((g,i)=>{let a=t*.9+i/ringParts.glyphs.length*Math.PI*2;g.position.set(Math.cos(a)*.73,.04,Math.sin(a)*.73);g.rotation.y=t*2+i})}
+ if(ringParts.r2)ringParts.r2.rotation.z=t*.7;if(ringParts.r1)ringParts.r1.material.opacity=.62+Math.sin(t*3+p)*.2;
+ // hex shield
+ const sideways=o.defense||false;if(sideways!==h.lastDefense){h.lastDefense=sideways}
+ const shieldTarget=sideways?1:0;h.shieldShow+=(shieldTarget-h.shieldShow)*Math.min(1,dt*9);const sh=h.shield;
+ sh.group.visible=h.shieldShow>.02;
+ if(sh.group.visible){const sc=.75+.25*h.shieldShow+Math.sin(t*4+p)*.025;sh.group.scale.setScalar(sc);sh.group.rotation.y=t*1.1;sh.mat.opacity=h.shieldShow*(.22+Math.sin(t*4.4+p)*.06);sh.wireMat.opacity=h.shieldShow*(.24+Math.sin(t*3.4+p)*.08)}
+ // cornered fury
+ const furyTarget=(lowLP&&!o.side)?1:0;h.furyShow+=(furyTarget-h.furyShow)*Math.min(1,dt*6);const fu=h.fury;
+ fu.group.visible=h.furyShow>.02;
+ if(fu.group.visible){fu.group.scale.setScalar((.82+.18*h.furyShow)*(1+Math.sin(t*7+p)*.035));fu.group.rotation.y=t*1.5;fu.flames.forEach((f,i)=>{f.scale.y=1+Math.sin(t*8+i*1.1+p)*.3;f.scale.x=f.scale.z=1+Math.sin(t*6+i)*.15});fu.ring.rotation.z=t*.8}
+ // toon squash & stretch
+ if(h.toon){const sq=Math.sin(t*5+p)*.5+.5;h.model.scale.set(1+sq*.035,1-sq*.045,1+sq*.03)}else h.model.scale.set(1,1,1);
+ if(h.light)h.light.intensity=(o.boss?5:1.8)*(.86+Math.sin(t*2.4+p)*.14)*(lowLP&&!o.side?1.35:1);
+}
+let holoAudioCtx=null;
+function holoAudio(){
+ try{let A=window.AudioContext||window.webkitAudioContext;if(!A)return null;let c=beep&&beep.ctx?beep.ctx:holoAudioCtx;if(!c)c=holoAudioCtx=new A();else holoAudioCtx=c;if(beep)beep.ctx=c;if(c.state==='suspended'&&c.resume)c.resume().catch(()=>{});return c}catch{return null}
+}
+function holoNoiseBuffer(c){if(c.__holoNoise)return c.__holoNoise;try{let len=Math.floor(c.sampleRate*.6),buf=c.createBuffer(1,len,c.sampleRate),data=buf.getChannelData(0);for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);c.__holoNoise=buf}catch{}return c.__holoNoise}
+function sfxRoar(kind,boss){
+ let c=holoAudio();if(!c)return;try{
+  let now=c.currentTime,dur=boss?1.35:(kind==='toon'?.55:.7),master=c.createGain();
+  master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(boss?.34:.2,now+.055);master.gain.exponentialRampToValueAtTime(.0001,now+dur);master.connect(c.destination);
+  let base=boss?78:(kind==='toon'?250:128+(hashHoloName(String(kind||'roar'))%46));
+  let osc=c.createOscillator();osc.type=boss?'sawtooth':'triangle';osc.frequency.setValueAtTime(base*1.8,now);osc.frequency.exponentialRampToValueAtTime(base*.55,now+dur*.82);
+  let filt=c.createBiquadFilter();filt.type='lowpass';filt.frequency.setValueAtTime(boss?1500:950,now);filt.frequency.exponentialRampToValueAtTime(220,now+dur);filt.Q.value=5;
+  let g=c.createGain();g.gain.setValueAtTime(.55,now);g.gain.exponentialRampToValueAtTime(.04,now+dur);osc.connect(filt);filt.connect(g);g.connect(master);osc.start(now);osc.stop(now+dur+.04);
+  let osc2=c.createOscillator();osc2.type='sawtooth';osc2.frequency.setValueAtTime(base*2.03,now);osc2.frequency.exponentialRampToValueAtTime(base*.88,now+dur*.7);let g2=c.createGain();g2.gain.setValueAtTime(.17,now);g2.gain.exponentialRampToValueAtTime(.015,now+dur*.9);osc2.connect(g2);g2.connect(filt);osc2.start(now);osc2.stop(now+dur);
+  if(kind==='toon'){let w=c.createOscillator();w.type='square';w.frequency.setValueAtTime(520,now);w.frequency.exponentialRampToValueAtTime(980,now+dur*.6);let gw=c.createGain();gw.gain.setValueAtTime(.07,now);gw.gain.exponentialRampToValueAtTime(.001,now+dur*.8);w.connect(gw);gw.connect(master);w.start(now);w.stop(now+dur)}
+  let nb=holoNoiseBuffer(c);if(nb){let src=c.createBufferSource();src.buffer=nb;let nf=c.createBiquadFilter();nf.type='bandpass';nf.frequency.setValueAtTime(boss?380:620,now);nf.frequency.exponentialRampToValueAtTime(140,now+dur);nf.Q.value=1.2;let ng=c.createGain();ng.gain.setValueAtTime(boss?.28:.14,now);ng.gain.exponentialRampToValueAtTime(.001,now+dur);src.connect(nf);nf.connect(ng);ng.connect(master);src.start(now);src.stop(now+dur)}
+ }catch{}
+}
+function toneSfx(freqStart,freqEnd,dur,type,vol,when){
+ let c=holoAudio();if(!c)return;try{let now=c.currentTime+(when||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sawtooth';o.frequency.setValueAtTime(freqStart,now);o.frequency.exponentialRampToValueAtTime(Math.max(30,freqEnd),now+dur);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(vol||.12,now+.015);g.gain.exponentialRampToValueAtTime(.0001,now+dur);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+dur+.03)}catch{}
+}
+function sfxBeam(){toneSfx(1250,180,.42,'sawtooth',.14,0);toneSfx(640,110,.5,'square',.06,.02)}
+function sfxSlash(){toneSfx(1900,420,.22,'triangle',.13,0);toneSfx(860,220,.3,'sawtooth',.07,.03)}
+function sfxShieldOn(){toneSfx(320,880,.28,'sine',.12,0);toneSfx(660,1320,.32,'triangle',.06,.08)}
+function sfxShatter(big){let c=holoAudio();if(!c)return;try{let nb=holoNoiseBuffer(c);if(!nb)return;let now=c.currentTime,src=c.createBufferSource();src.buffer=nb;let f=c.createBiquadFilter();f.type='highpass';f.frequency.setValueAtTime(big?600:1200,now);let g=c.createGain();g.gain.setValueAtTime(big?.26:.16,now);g.gain.exponentialRampToValueAtTime(.001,now+(big?.5:.32));src.connect(f);f.connect(g);g.connect(c.destination);src.start(now);src.stop(now+.55)}catch{}}
+function spawnPixelShatter(pos,colors,scale,count){
+ if(!duel3d)return;scale=scale||1;count=count||24;
+ let g=new THREE.Group();g.position.copy(pos);duel3d.scene.add(g);
+ let sz=.11*Math.max(.75,scale*.78);let geo=new THREE.BoxGeometry(sz,sz,.045);
+ let mats=(colors||[0x66e8ff,0xffffff]).slice(0,2).map(c=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.95}));
+ let bits=[];
+ for(let i=0;i<count;i++){
+  let m=new THREE.Mesh(geo,mats[i%2]);m.position.set((Math.random()-.5)*.95*scale,.35*scale+Math.random()*1.35*scale,(Math.random()-.5)*.75*scale);
+  let a=Math.random()*Math.PI*2,sp=(1.1+Math.random()*2.3)*scale;m.userData={vx:Math.cos(a)*sp,vy:(.7+Math.random()*2.1)*scale,vz:Math.sin(a)*sp-.7,spinx:(Math.random()-.5)*7,spiny:(Math.random()-.5)*7};m.scale.setScalar(.6+Math.random()*.7);g.add(m);bits.push(m);
+ }
+ duel3d.fx.push({group:g,age:0,dur:.98,update(age,dt){
+  let k=Math.min(1,age/.98);
+  for(const m of bits){let u=m.userData;u.vy-=4.2*dt;m.position.x+=u.vx*dt;m.position.y+=u.vy*dt;m.position.z+=u.vz*dt;m.rotation.x+=u.spinx*dt;m.rotation.y+=u.spiny*dt;m.scale.setScalar(Math.max(.04,(1-k*1.05)))}
+  mats.forEach((mt,i)=>{mt.opacity=Math.max(0,(.95-k*.95)*(i?.8:1))});
+ }});
+ sfxShatter(scale>1.5);
+}
+function spawnAttackFx(attacker,mode,opts){
+ if(!duel3d)return null;opts=opts||{};let d=duel3d;
+ let from=new THREE.Vector3(0,1.1,5.6);
+ if(attacker&&attacker.mesh){attacker.mesh.updateMatrixWorld(true);from.copy(attacker.mesh.position);from.y+=.95*(attacker.holo?attacker.holo.baseScale:1)}
+ let targetObj=opts.target||d.bosses.find(o=>o.rivalBoss)||d.bosses[0];
+ let to=new THREE.Vector3(0,1.15,-5.6);
+ if(targetObj&&targetObj.mesh){to.copy(targetObj.mesh.position);to.y+=.95*(targetObj.holo?targetObj.holo.baseScale:1)}
+ if(opts.targetPos)to.copy(opts.targetPos);
+ let color=opts.color!=null?opts.color:(attacker&&attacker.holo?attacker.holo.traits.accentColor:0x66e8ff);
+ let dir=new THREE.Vector3().subVectors(to,from),len=Math.max(.1,dir.length()),unit=dir.clone().normalize();
+ let q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),unit);
+ let group=new THREE.Group();d.scene.add(group);let parts=[];
+ if(mode==='slash'){
+  for(let k=0;k<3;k++){
+   let m=new THREE.Mesh(new THREE.TorusGeometry(.55+k*.14,.045,5,18,Math.PI*.95),new THREE.MeshBasicMaterial({color:k===0?0xffffff:color,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   m.position.copy(to);m.quaternion.copy(q);m.rotateX(1.05*k);m.rotateZ(.8*k);m.scale.setScalar(.2);m.userData.role='slash';group.add(m);parts.push(m);
+  }
+  let flash=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,5),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));
+  flash.position.copy(from).lerp(to,.5);flash.quaternion.copy(q);flash.scale.set(1,len,1);flash.userData.role='line';group.add(flash);parts.push(flash);
+  sfxSlash();
+ } else {
+  let core=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  core.position.copy(from).lerp(to,.5);core.quaternion.copy(q);core.scale.set(1,len,1);core.userData.role='beam';group.add(core);parts.push(core);
+  let halo=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,1,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  halo.position.copy(core.position);halo.quaternion.copy(q);halo.scale.set(1,len,1);halo.userData.role='beam';group.add(halo);parts.push(halo);
+  let impact=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+  impact.position.copy(to);impact.scale.setScalar(.2);impact.userData.role='impact';group.add(impact);parts.push(impact);
+  sfxBeam();
+ }
+ if(attacker)attacker.attackKick=1;
+ d.fx.push({group,age:0,dur:.65,update(age,dt){
+  let k=Math.min(1,age/.65);
+  for(const m of parts){
+   if(m.userData.role==='line'){m.material.opacity=Math.max(0,.7*(1-k*2));continue}
+   if(m.userData.role==='beam'){m.material.opacity=Math.max(0,(m.geometry.parameters.radiusTop>.1?.5:.95)*(1-k));m.scale.x=m.scale.z=1-k*.72;continue}
+   if(m.userData.role==='slash'){m.scale.setScalar(.2+k*1.85);m.material.opacity=Math.max(0,.9*(1-k));m.rotation.z+=dt*4.5;continue}
+   m.scale.setScalar(.2+k*2.4);m.material.opacity=Math.max(0,.85*(1-k));
+  }
+ }});
+ return d.fx[d.fx.length-1];
+}
+function buildShadowChains(){
+ let g=new THREE.Group(),linkGeo=new THREE.TorusGeometry(.22,.06,5,10),mat=new THREE.MeshStandardMaterial({color:0x12041c,emissive:0x7a2cff,emissiveIntensity:.9,metalness:.7,roughness:.28});
+ const chains=[];
+ function chainLine(a,b,links){
+  let grp=new THREE.Group();
+  for(let i=0;i<links;i++){let t=i/(links-1),m=new THREE.Mesh(linkGeo,mat);m.position.lerpVectors(a,b,t);m.position.y+=Math.sin(t*Math.PI)*-.32;m.rotation.x=(i%2?Math.PI/2:.15)+.15;m.rotation.y=i*.35;grp.add(m)}
+  g.add(grp);chains.push(grp);
+ }
+ chainLine(new THREE.Vector3(-7.5,.95,-5.8),new THREE.Vector3(7.5,1.55,5.6),13);
+ chainLine(new THREE.Vector3(7.5,.95,-5.8),new THREE.Vector3(-7.5,1.55,5.6),13);
+ chainLine(new THREE.Vector3(-7.2,2.5,-6),new THREE.Vector3(7.2,2.5,-6),11);
+ chainLine(new THREE.Vector3(-7.2,.5,5.8),new THREE.Vector3(7.2,.5,5.8),11);
+ return {group:g,chains,mat};
+}
+const ARENA_WEATHER={
+ thunderstorm:{sky:0x0c1526,fog:0x0c1526,part:0xa8e4ff,mode:'rain',n:110,label:'⛈ Thunderstorm',light:0x9fdcff},
+ solar:{sky:0x3a1606,fog:0x4a1a08,part:0xffb347,mode:'ember',n:95,label:'☀ Solar Eclipse',light:0xffb347},
+ abyss:{sky:0x070312,fog:0x0b0620,part:0x8d7bff,mode:'rise',n:95,label:'🌑 Abyssal Void',light:0x7b6bff},
+ shadow:{sky:0x15061f,fog:0x1b0a28,part:0xc04bff,mode:'rise',n:105,label:'⛓ Shadow Game',light:0xb04bff},
+ divine:{sky:0x1a0f38,fog:0x24124a,part:0xfff1a8,mode:'ember',n:110,label:'✦ Divine Convergence',light:0xfff1a8}
+};
+function setArenaWeather(kind){
+ if(!duel3d)return;let d=duel3d,scene=d.scene;
+ if(d.weatherGroup){scene.remove(d.weatherGroup);disposeObject3D(d.weatherGroup);d.weatherGroup=null;d.weatherChains=null;d.weatherParticles=null;d.weatherLight=null}
+ d.weatherKind=kind||'clear';
+ let label=$('arenaWeather');if(label)label.textContent='';
+ if(d.baseSky==null){d.baseSky=scene.background&&scene.background.getHex?scene.background.getHex():0x2a1730;d.baseFog=scene.fog&&scene.fog.color?scene.fog.color.getHex():0x2a1730}
+ if(!kind||kind==='clear'||!ARENA_WEATHER[kind]){scene.background=new THREE.Color(d.baseSky);if(scene.fog)scene.fog.color=new THREE.Color(d.baseFog);return}
+ let cfg=ARENA_WEATHER[kind];scene.background=new THREE.Color(cfg.sky);if(scene.fog)scene.fog.color=new THREE.Color(cfg.fog);
+ let g=new THREE.Group();g.name='arenaWeather';scene.add(g);
+ let n=cfg.n,arr=new Float32Array(n*3);
+ for(let i=0;i<n;i++){arr[i*3]=(Math.random()-.5)*16;arr[i*3+1]=Math.random()*7;arr[i*3+2]=(Math.random()-.5)*14}
+ let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(arr,3));
+ let pmat=new THREE.PointsMaterial({color:cfg.part,size:cfg.mode==='rain'?.095:.12,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending});
+ let points=new THREE.Points(geo,pmat);g.add(points);d.weatherParticles={points,n,arr,mode:cfg.mode};
+ let wl=new THREE.PointLight(cfg.light,5,26);wl.position.set(0,6.5,0);g.add(wl);d.weatherLight=wl;d.weatherFlash=0;d.weatherTimer=1.6+Math.random()*2.5;
+ if(kind==='shadow'){let ch=buildShadowChains();g.add(ch.group);d.weatherChains=ch}
+ d.weatherGroup=g;
+ if(label)label.textContent=cfg.label;
+}
+function setShadowChains(on){if(!duel3d)return;if(on)setArenaWeather('shadow');else if(duel3d.weatherKind==='shadow')setArenaWeather('clear')}
+function updateArenaWeather(d,t,dt){
+ if(!d||!d.weatherKind||d.weatherKind==='clear')return;
+ let w=d.weatherParticles;
+ if(w&&w.points){
+  let arr=w.arr;
+  for(let i=0;i<w.n;i++){
+   let ix=i*3;
+   if(w.mode==='rain'){arr[ix+1]-=dt*(5.4+(i%5)*.5);arr[ix]-=dt*1.1;if(arr[ix+1]<0){arr[ix+1]=6.8;arr[ix]=(Math.random()-.5)*16;arr[ix+2]=(Math.random()-.5)*14}}
+   else if(w.mode==='ember'){arr[ix+1]+=dt*(1.6+(i%4)*.45);if(arr[ix+1]>7.4){arr[ix+1]=.1;arr[ix]=(Math.random()-.5)*16;arr[ix+2]=(Math.random()-.5)*14}}
+   else{arr[ix+1]+=dt*(.7+(i%3)*.35);if(arr[ix+1]>7){arr[ix+1]=.1;arr[ix]=(Math.random()-.5)*16;arr[ix+2]=(Math.random()-.5)*14}}
+  }
+  w.points.geometry.attributes.position.needsUpdate=true;
+ }
+ if(d.weatherChains){
+  let ch=d.weatherChains;
+  ch.chains.forEach((c,i)=>{c.rotation.y=Math.sin(t*.5+i)*.045;c.position.y=Math.sin(t*1.3+i*1.3)*.14;c.position.x=Math.sin(t*.7+i*2)*.09});
+  ch.mat.emissiveIntensity=.75+Math.sin(t*3.2)*.28;
+ }
+ if(d.weatherLight){
+  d.weatherTimer=(d.weatherTimer||0)-dt;
+  if(d.weatherTimer<=0){d.weatherTimer=2+Math.random()*3.2;d.weatherFlash=.24}
+  d.weatherFlash=Math.max(0,(d.weatherFlash||0)-dt);
+  d.weatherLight.intensity=(d.weatherFlash>0?14+Math.random()*10:4+Math.sin(t*2.1)*1.1);
+ }
+}
+function encounterBossPlan(name){
+ let n=String(name||'').toLowerCase();
+ if(/kagemaru|sacred beast/.test(n))return{cards:['Raviel, Emperor of Phantoms','Hamon, Lord of Striking Thunder','Uria, Lord of Searing Flames'],weather:'shadow',text:'The three Sacred Beasts rise as arena-swallowing holograms — Shadow Game chains bind the field!'};
+ if(/zorc|dartz|nightmare|darkness/.test(n))return{cards:['Raviel, Emperor of Phantoms','Uria, Lord of Searing Flames'],weather:'shadow',text:'Shadow Game chains coil around the arena as the Sacred Beast echoes awaken!'};
+ if(/spirit|pharaoh atem/.test(n))return{cards:['Sky-Thunder Sovereign Dragon','Solar Phoenix Sun-God','Abyssal Titan Obelisk'],weather:'divine',text:'Three God-Tier holograms answer the call — the sky splits with divine weather!'};
+ if(/kaiba|prototype|ultimate/.test(n))return{cards:['Abyssal Titan Obelisk'],weather:'abyss',text:'A towering Abyssal Titan Obelisk hologram floods the arena with void weather!'};
+ if(/pegasus/.test(n))return{cards:['Sky-Thunder Sovereign Dragon'],weather:'thunderstorm',text:'Sky-Thunder Sovereign Dragon descends in a storm of Solid Vision lightning!'};
+ if(/yugi/.test(n))return{cards:['Solar Phoenix Sun-God'],weather:'solar',text:'Solar Phoenix Sun-God spreads its wings and turns the arena to blazing daylight!'};
+ return null;
+}
+function spawnEncounterBosses(){
+ if(!duel||!duel3d||duel.bossSpawned)return;
+ let plan=encounterBossPlan($('rivalName')?.textContent||'');if(!plan)return;
+ duel.bossSpawned=true;setArenaWeather(plan.weather);
+ let list=[];
+ plan.cards.forEach((cn,i)=>{let obj=duel3d.spawnBoss(cn,i,plan.cards.length);if(obj)list.push(obj)});
+ if(!list.length)return;
+ let first=APEX_BY_NAME[plan.cards[0]];showSummonCutIn(first||plan.cards[0],true,{tag:'BOSS HOLOGRAM',silent:true});
+ sfxRoar('boss',true);
+ let log=$('duelLog');if(log)log.textContent+=' '+plan.text;
+ updateFieldSpellUI();
+}
+function onPlayerBossSummon(profile){
+ if(!duel||!duel3d||!profile)return;
+ if(profile.shadow)setArenaWeather('shadow');else setArenaWeather(profile.weather||'divine');
+ sfxRoar('boss',true);
+ let log=$('duelLog');if(log)log.textContent+=' '+profile.name+' summons arena-reshaping weather!';
+}
+function showSummonCutIn(card,side,opts){
+ opts=opts||{};let el=$('summonCutIn');if(!el)return;
+ let name=typeof card==='object'&&card?card.name:String(card||'Hologram');
+ let icon=typeof card==='object'&&card&&card.icon?card.icon:'✦',atk=typeof card==='object'&&card&&card.atk?card.atk:'';
+ let traits=traitsForCard(typeof card==='object'?card:name);
+ $('summonCutPortrait').textContent=icon;$('summonCutOwner').textContent=side?'RIVAL SUMMON':'ULTIMA SUMMON';
+ $('summonCutName').textContent=name;$('summonCutStats').textContent=(atk?atk+' ATK':'SOLID VISION')+(opts.tag?' · '+opts.tag:'');
+ $('summonCutTraits').textContent=holoTraitLine(traits);
+ el.dataset.side=side?'rival':'player';el.dataset.theme=traits.auraType||'soul';
+ el.style.setProperty('--holo-primary','#'+new THREE.Color(traits.primaryColor).getHexString());
+ el.style.setProperty('--holo-accent','#'+new THREE.Color(traits.accentColor).getHexString());
+ el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+ if(duel){if(duel.cutTimer)clearTimeout(duel.cutTimer);duel.cutTimer=setTimeout(()=>{el.classList.remove('show')},1300)}
+}
+function toggleDuelDefense(){
+ if(!duel||duel.finished)return;
+ duel.defenseMode=!duel.defenseMode;
+ if(duel3d)duel3d.objects.forEach(o=>{if(!o.side)o.defense=duel.defenseMode});
+ sfxShieldOn();
+ let b=$('defenseBtn');if(b){b.textContent=duel.defenseMode?'🛡 Defense ON':'Defense';b.classList.toggle('active',!!duel.defenseMode)}
+ $('duelLog').textContent=duel.defenseMode?'Defense Mode engaged — hex shields reinforce your monsters and blunt rival counters.':'Defense Mode released — hex shields power down.';
+}
+function shatterSummonedMonster(o){
+ if(!o)return;
+ let obj=duel3d?duel3d.objects.find(x=>x.mesh===o.group):null;
+ if(obj){shatterMonsterObject(obj)}else if(o.group){if(o.group.parent)o.group.parent.remove(o.group);disposeObject3D(o.group)}
+ summoned=summoned.filter(x=>x!==o);
+}
+function shatterMonsterObject(o,opts){
+ if(!o)return;opts=opts||{};
+ let pos=o.mesh.position.clone();let sc=o.holo?o.holo.baseScale:1;pos.y+=.5*sc;
+ let cols=o.holo?[o.holo.traits.primaryColor,o.holo.traits.accentColor]:[0x66e8ff,0xffffff];
+ if(duel3d){duel3d.scene.remove(o.mesh);duel3d.objects=duel3d.objects.filter(x=>x!==o);duel3d.bosses=duel3d.bosses.filter(x=>x!==o);duel3d.allies=duel3d.allies.filter(x=>x!==o);spawnPixelShatter(pos,cols,sc,o.boss?56:24)}
+ disposeObject3D(o.mesh);
+}
+function updateDuelFx(d,t,dt){
+ for(let i=d.fx.length-1;i>=0;i--){
+  let f=d.fx[i];f.age+=dt;if(f.update)f.update(f.age,dt,t);
+  if(f.age>=f.dur||f.dead){if(f.group){d.scene.remove(f.group);disposeObject3D(f.group)}d.fx.splice(i,1)}
+ }
+}
+function updateDuelSceneFrame(d,t,dt){
+ if(!d)return;
+ if(typeof d.updateField==='function')d.updateField(d,t,dt);
+ d.bobbers.forEach((b,i)=>{b.mesh.position.y=b.baseY+Math.sin(t*1.6+b.phase)*b.amp;if(b.spin)b.mesh.rotation.y=t*.8+b.phase});
+ let playerTarget={x:0,z:-6.2},rivalTarget={x:0,z:6.2};
+ let rivalBoss=d.bosses.find(o=>o.rivalBoss);
+ if(rivalBoss)playerTarget={x:rivalBoss.mesh.position.x,z:rivalBoss.mesh.position.z};
+ let ally=d.objects.find(o=>!o.side);
+ if(ally)rivalTarget={x:ally.mesh.position.x,z:ally.mesh.position.z};
+ let lowLP=!!(duel&&!duel.finished&&duel.pl<=(duel.maxPl||duel.pl)*.3);
+ d.objects.forEach((o,i)=>{
+  o.mesh.position.y=o.baseY;
+  if(o.holo)animateHologram(o,d,t,dt,o.side?rivalTarget:playerTarget,lowLP);
+  else if(o.mesh){o.mesh.position.y=o.baseY+Math.sin(t*2+i)*.09;if(o.ring&&o.ring.material)o.ring.material.opacity=.55+Math.sin(t*3+i)*.3}
+  if(o.bounce>0){o.bounce=Math.max(0,o.bounce-dt*2.4);let hop=Math.sin((1-o.bounce)*Math.PI);o.mesh.position.y+=hop*(o.boss?.7:1.35)}
+ });
+ updateArenaWeather(d,t,dt);
+ updateDuelFx(d,t,dt);
+ let badge=$('furyBadge');if(badge){let show=lowLP&&d.objects.some(o=>!o.side);badge.classList.toggle('show',show);if(show)badge.textContent='🔥 CORNERED FURY · '+duel.pl+' LP';}
+}
+
+</script><script>
 const $=id=>document.getElementById(id);
 const BASE_ACE_NAMES=["Gravekeeper's Oracle Sovereign","Gravekeeper's Supernaturalist","Gravekeeper's Abyssal High Priest",'Toon Starfall Summoned Skull','Toon Black Luster Sovereign'];
 const STARTER_DECK=['Tideglass Sprite','Lantern Fox','Crescent Knight',...BASE_ACE_NAMES];
@@ -462,7 +1169,7 @@ const SOULBOUND_BONDS=SIGNATURE_ACES.filter(a=>a.soulbound).map(a=>({owner:a.own
 function soulboundAceForOwner(owner){let bond=SOULBOUND_BONDS.find(b=>b.owner===owner)||SOULBOUND_BONDS.find(b=>b.owner.startsWith(owner+' '));return bond?SIGNATURE_ACE_BY_NAME[bond.cardName]:null}
 function isGravekeeperCard(name){let ace=SIGNATURE_ACE_BY_NAME[name];return ace?ace.line==='gravekeeper':/^Gravekeeper['’]s/i.test(name||'')}
 function isToonCard(name){let ace=SIGNATURE_ACE_BY_NAME[name];return ace?!!ace.toon:/^Toon\s/i.test(name||'')}
-function cardProfile(name,deckIndex=0){let ace=SIGNATURE_ACE_BY_NAME[name];if(ace)return ace;let idx=Math.max(0,Number(deckIndex)||0);return {id:'generic',name,atk:650+idx*120,level:idx>2?5:3,line:'starter',tag:'Deck',icon:'✦',effect:'Island deck monster.',toon:false,soulbound:false}}
+function cardProfile(name,deckIndex=0){let ace=SIGNATURE_ACE_BY_NAME[name]||(typeof apexProfileForName==='function'?apexProfileForName(name):null);if(ace){if(typeof traitsForCard==='function'&&!ace.traits)ace.traits=traitsForCard(ace.name);return ace}let idx=Math.max(0,Number(deckIndex)||0);let p={id:'generic',name,atk:650+idx*120,level:idx>2?5:3,line:'starter',tag:'Deck',icon:'✦',effect:'Island deck monster.',toon:false,soulbound:false};if(typeof traitsForCard==='function')p.traits=traitsForCard(name);return p}
 function syncSoulboundAces(announce=true){
  if(!gameState.soulboundAces||typeof gameState.soulboundAces!=='object'||Array.isArray(gameState.soulboundAces))gameState.soulboundAces={};
  if(!Array.isArray(gameState.deck))gameState.deck=[];
@@ -517,6 +1224,7 @@ function confirmPreDuel(){let p=pendingDuel;if(!p)return;pendingDuel=null;$('pre
 function cancelPreDuel(){let p=pendingDuel;if(!p)return;pendingDuel=null;$('preDuelModal').classList.remove('open');if(p.onCancel)p.onCancel();else toast(p.cancelLabel==='Retreat to safety'?'You step back from the duel.':'Duel cancelled — no ante paid.')}
 function disposeDuelScene(scene){
  if(!scene)return;
+ if(typeof disposeObject3D==='function'){disposeObject3D(scene);if(scene.clear)scene.clear();return}
  scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){let mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(!m)return;if(m.map)m.map.dispose();if(typeof m.dispose==='function')m.dispose()})}});
 }
 function makeFieldCardTexture(field){
@@ -665,48 +1373,51 @@ function addToonArena(scene,bobbers){
 function duelResize(){
  if(!duel3d)return;
  let canvas=$('duelCanvas'),w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
- duel3d.camera.aspect=w/h;duel3d.camera.updateProjectionMatrix();duel3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));duel3d.renderer.setSize(w,h,false);
+ duel3d.camera.aspect=w/h;duel3d.camera.updateProjectionMatrix();duel3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));duel3d.renderer.setSize(w,h,false);
 }
 function buildDuel3D(theme='necrovalley',field=null){
- if(duel3d){cancelAnimationFrame(duel3d.raf);disposeDuelScene(duel3d.scene);duel3d=null}
- let canvas=$('duelCanvas'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,12,17);camera.lookAt(0,0,0);
- let renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=false;
+ if(duel3d){cancelAnimationFrame(duel3d.raf);disposeDuelScene(duel3d.scene);if(duel3d.renderer&&duel3d.renderer.dispose)duel3d.renderer.dispose();duel3d=null}
+ let canvas=$('duelCanvas'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,14.5,21.5);camera.lookAt(0,.6,.2);
+ let renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(canvas.clientWidth||360,canvas.clientHeight||360,false);renderer.shadowMap.enabled=false;
  let bobbers=[];
  if(theme==='toon')addToonArena(scene,bobbers);else if(theme==='necrovalley')addNecrovalleyArena(scene);else addCyberArena(scene);
  let chosenField=field||FIELD_SPELLS.necrovalley,fieldMesh=new THREE.Group();
  let cardFace=new THREE.Mesh(new THREE.PlaneGeometry(1.28,1.92),new THREE.MeshBasicMaterial({map:makeFieldCardTexture(chosenField),transparent:true,side:THREE.DoubleSide}));fieldMesh.add(cardFace);
  let cardGlow=new THREE.Mesh(new THREE.PlaneGeometry(1.62,2.26),new THREE.MeshBasicMaterial({color:chosenField.theme==='toon'?0xffe36e:0x67ffe4,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));cardGlow.position.z=-.02;fieldMesh.add(cardGlow);
  fieldMesh.position.set(-4.72,1.65,-2.45);fieldMesh.rotation.set(-.34,.24,0);fieldMesh.visible=false;fieldMesh.scale.setScalar(.01);scene.add(fieldMesh);
- let objects=[],last=performance.now();
+ let objects=[],fx=[],last=performance.now();
  function animate(now){
   if(!duel3d)return;duel3d.raf=requestAnimationFrame(animate);
   let ts=now||performance.now(),t=ts*.001,dt=Math.min(.05,Math.max(0,(ts-last)/1000));last=ts;
-  bobbers.forEach((b,i)=>{b.mesh.position.y=b.baseY+Math.sin(t*1.6+b.phase)*b.amp;if(b.spin)b.mesh.rotation.y=t*.8+b.phase});
-  if(duel3d.fieldReveal<1){duel3d.fieldReveal=Math.min(1,duel3d.fieldReveal+dt*3.2);if(duel3d.fieldReveal>0)fieldMesh.scale.setScalar(.2+duel3d.fieldReveal*.8)}
-  if(fieldMesh.visible)fieldMesh.position.y=1.65+Math.sin(t*2.1)*.09;
-  objects.forEach((o,i)=>{
-   let base=o.baseY||.62;
-   if(o.toon){let sq=Math.sin(t*4+i)*.5+.5,sc=1+sq*.07;o.mesh.position.y=base+Math.abs(Math.sin(t*3+i))*.22;o.mesh.scale.set(sc,1-(sc-1)*1.2,sc)}
-   else{o.mesh.position.y=base+Math.sin(t*2+i)*.09;o.mesh.scale.setScalar(1)}
-   if(o.bounce>0){o.bounce=Math.max(0,o.bounce-dt*2.4);let hop=Math.sin((1-o.bounce)*Math.PI);o.mesh.position.y+=hop*1.5;o.mesh.scale.multiplyScalar(1+hop*.22)}
-   o.ring.material.opacity=.55+Math.sin(t*3+i)*.3;o.ring.rotation.z=t*(o.toon?1.2:.6)+i;
-  });
+  if(typeof updateDuelSceneFrame==='function')updateDuelSceneFrame(duel3d,t,dt);
+  else{duel3d.objects.forEach((o,i)=>{o.mesh.position.y=(o.baseY||.62)+Math.sin(t*2+i)*.09;if(o.ring&&o.ring.material)o.ring.material.opacity=.55+Math.sin(t*3+i)*.3});bobbers.forEach(b=>{b.mesh.position.y=b.baseY+Math.sin(t*1.6+b.phase)*b.amp;if(b.spin)b.mesh.rotation.y=t*.8+b.phase})}
   renderer.render(scene,camera);
  }
- duel3d={scene,camera,renderer,objects,bobbers,raf:0,theme,fieldMesh,fieldReveal:0};
+ duel3d={scene,camera,renderer,objects,fx,bobbers,raf:0,theme,fieldMesh,fieldReveal:0,weatherKind:'clear',weatherGroup:null,weatherParticles:null,weatherLight:null,weatherChains:null,weatherFlash:0,weatherTimer:0,bosses:[],allies:[],baseSky:null,baseFog:null};
+ duel3d.updateField=function(d,t,dt){
+  if(d.fieldReveal<1){d.fieldReveal=Math.min(1,d.fieldReveal+dt*3.2);if(d.fieldReveal>0)d.fieldMesh.scale.setScalar(.2+d.fieldReveal*.8)}
+  if(d.fieldMesh.visible)d.fieldMesh.position.y=1.65+Math.sin(t*2.1)*.09;
+ };
  duel3d.addMonster=(index,name,atk,side,profile={})=>{
-  let x=(index%5-2)*1.65,z=side?-4.2:4.2,group=new THREE.Group(),toon=!!profile.toon;
-  let color=side?0xff9d5c:toon?0xff5fc8:profile.line==='gravekeeper'?0x58f0c8:profile.soulbound?0xffe36e:0x63f4ff;
-  let gem=toon?new THREE.Mesh(new THREE.TetrahedronGeometry(.56),new THREE.MeshToonMaterial({color,emissive:color,emissiveIntensity:.25})):new THREE.Mesh(new THREE.OctahedronGeometry(.48,1),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:profile.soulbound?1.8:1.35,transparent:true,opacity:.86,metalness:.3,roughness:.15}));
-  group.add(gem);
-  let ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.045,8,32),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.8}));ring.rotation.x=Math.PI/2;group.add(ring);
-  if(profile.soulbound){let halo=new THREE.Mesh(new THREE.TorusGeometry(.74,.025,6,28),new THREE.MeshBasicMaterial({color:0xfff3b0,transparent:true,opacity:.85}));halo.rotation.x=Math.PI/2;halo.position.y=.35;group.add(halo)}
-  let aura=new THREE.PointLight(color,toon?2.2:3,4);group.add(aura);
-  group.position.set(x,.6,z);scene.add(group);
-  objects.push({mesh:group,ring,toon,bounce:0,baseY:.62});
-  summoned.push({...profile,name,atk,side,index,group,line:profile.line||'starter',id:profile.id||'generic',toon});
+  profile=profile||{};let spacing=profile.apex?1.2:1.45;let x=(index%5-2)*spacing,z=side?-4.2:4.2;
+  let card={...profile,name,atk};let holo=buildMonsterHologram(card,{side:!!side,boss:!!profile.apex,scaleMul:profile.apex?.68:.78});
+  let group=holo.group,baseY=profile.apex?.45:.62;group.position.set(x,baseY,z);scene.add(group);
+  let obj={mesh:group,ring:holo.ring,toon:!!profile.toon,bounce:0,baseY,holo,side:!!side,boss:!!profile.apex,rivalBoss:false,defense:!!(duel&&duel.defenseMode&&!side),attackKick:0};
+  duel3d.objects.push(obj);if(side)duel3d.bosses.push(obj);else if(profile.apex)duel3d.allies.push(obj);
+  if(profile.apex&&side&&typeof setArenaWeather==='function')setArenaWeather(profile.shadow?'shadow':profile.weather||'divine');
+  summoned.push({...profile,name,atk,side,index,group,holo,line:profile.line||'starter',id:profile.id||'generic',toon:!!profile.toon,traits:holo.traits});
+  return obj;
+ };
+ duel3d.spawnBoss=(name,index,count)=>{
+  let profile=apexProfileForName(name)||cardProfile(name);
+  let x=count>1?(index-(count-1)/2)*2.45:0,z=count>1?-5.9:-6.1;
+  let holo=buildMonsterHologram({...profile,name,atk:profile.atk},{side:true,boss:true,scaleMul:count>1?.78:.85});
+  let baseY=count>1?.6:.7;holo.group.position.set(x,baseY,z);scene.add(holo.group);
+  let obj={mesh:holo.group,ring:holo.ring,toon:!!profile.toon,bounce:0,baseY,holo,side:true,boss:true,rivalBoss:true,defense:false,attackKick:0,profile};
+  duel3d.objects.push(obj);duel3d.bosses.push(obj);return obj;
  };
  window.removeEventListener('resize',duelResize);window.addEventListener('resize',duelResize,{passive:true});
+ duelResize();
  animate();
  return duel3d;
 }
@@ -731,6 +1442,7 @@ function updateFieldSpellUI(){
 function duelHeal(amount){if(!duel)return;duel.pl=Math.min(duel.maxPl||duel.pl,duel.pl+amount);lpTick('playerLife',duel.pl)}
 function declareDuelWin(){
  if(!duel||duel.finished)return;duel.finished=true;
+ if(duel3d&&typeof shatterMonsterObject==='function'){let bosses=duel3d.bosses.slice();bosses.forEach((b,i)=>{if(!b||!b.rivalBoss)return;setTimeout(()=>{if(duel3d&&b.mesh&&b.mesh.parent)shatterMonsterObject(b)},120+i*90)})}
  if(!ambushRecord&&!storySession?.inBattle&&!endgameRun){
   let weekend=(((gameState.day-1)%7)>=5&&(gameState.districtIndex||0)===3);
   gameState.wins++;gameState.coins+=60+(weekend?100:0);gameState.chips+=2;gameState.day++;
@@ -754,6 +1466,7 @@ function hasHighPriest(){return playerMonsters().some(x=>x.id==='gk-highpriest')
 function wardActive(){return necrovalleyActive()&&hasSupernaturalist()}
 function removeDuelMonster(o){
  if(!o)return;
+ if(typeof shatterSummonedMonster==='function'){shatterSummonedMonster(o);return}
  if(duel3d&&o.group){duel3d.scene.remove(o.group);duel3d.objects=duel3d.objects.filter(x=>x.mesh!==o.group)}
  if(o.group)o.group.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material){let mats=Array.isArray(m.material)?m.material:[m.material];mats.forEach(mm=>{if(mm&&typeof mm.dispose==='function')mm.dispose()})}});
  summoned=summoned.filter(x=>x!==o);
@@ -814,13 +1527,13 @@ function startDuel(name,story=false,context=''){
  let notes=[];if(spouseMeal)notes.push('Spouse’s Blessing meal · +400 LP.');if(gameState.marriage?.partnerRelic)notes.push('Partner Relic hums in support.');
  let baseLog=[notes.join(' '),profile?.intro||'Draw phase — begin your turn.'].filter(Boolean).join(' ');
  let field=resolveSovereignDomain();
- duel={pl:life,maxPl:life,rl:rivalLP,turn:0,selected:0,fieldSpell:field,fieldActivated:false,fieldProtected:true,grave:[],hand:[],searches:0,searchTurn:-1,toonBounceTurn:-1,toonBounceTurns:{},priestBurnTurn:-1,soulboundUsed:{},introDone:false,finished:false,timers:[],endTimer:0,contextLog:context||'',baseLog};
+ duel={pl:life,maxPl:life,rl:rivalLP,turn:0,selected:0,fieldSpell:field,fieldActivated:false,fieldProtected:true,grave:[],hand:[],searches:0,searchTurn:-1,toonBounceTurn:-1,toonBounceTurns:{},priestBurnTurn:-1,soulboundUsed:{},defenseMode:false,bossSpawned:false,cutTimer:0,introDone:false,finished:false,timers:[],endTimer:0,contextLog:context||'',baseLog};
  storyThresholds=[false,false];phaseIndex=0;summoned=[];setTraps=0;turnCards=[];
  $('rivalName').textContent=name;$('rivalLife').textContent=String(rivalLP);$('playerLife').textContent=String(life);
  $('duel').classList.add('open','introLock');$('duel').dataset.arena=field.theme;
  $('duelFlash').classList.remove('show');$('sovereignCutIn').classList.remove('show');$('sovereignCutIn').dataset.theme=field.theme;
  $('duelLog').textContent='The Solid Vision arena is forming…';$('phaseLabel').textContent='DRAW PHASE';
- buildDuel3D(field.theme,field);drawHand();updateFieldSpellUI();playDuelIntro();
+ $('summonCutIn')?.classList.remove('show');let aw=$('arenaWeather');if(aw)aw.textContent='';$('furyBadge')?.classList.remove('show');let db=$('defenseBtn');if(db){db.textContent='Defense';db.classList.remove('active')}buildDuel3D(field.theme,field);drawHand();updateFieldSpellUI();playDuelIntro();
 }
 function playDuelIntro(){
  let f=duel.fieldSpell;
@@ -831,7 +1544,7 @@ function playDuelIntro(){
   $('duelLog').textContent='Ultima raises a Field Spell card — “My Sovereign Domain activates!”';beep(780,.12);
  },700);
  scheduleDuel(()=>activateFieldSpell(),1400);
- scheduleDuel(()=>{if(!duel)return;$('sovereignCutIn').classList.remove('show');$('duel').classList.remove('introLock');duel.introDone=true;updateFieldSpellUI()},2250);
+ scheduleDuel(()=>{if(!duel)return;$('sovereignCutIn').classList.remove('show');$('duel').classList.remove('introLock');duel.introDone=true;updateFieldSpellUI();if(typeof spawnEncounterBosses==='function')spawnEncounterBosses()},2250);
 }
 function activateFieldSpell(){
  if(!duel||duel.fieldActivated)return;
@@ -842,7 +1555,9 @@ function activateFieldSpell(){
  updateFieldSpellUI();beep(560,.18);scheduleDuel(()=>beep(840,.12),120);
 }
 function drawHand(){
- $('cardSelect').innerHTML=gameState.deck.map((c,i)=>{let p=cardProfile(c,i);return `<option value="${i}">${c} · ${p.atk} ATK${p.toon?' · Toon':p.line==='gravekeeper'?' · GK':p.soulbound?' · Soulbound':''}</option>`}).join('');
+ let opts=gameState.deck.map((c,i)=>{let p=cardProfile(c,i);return `<option value="${i}">${c} · ${p.atk} ATK${p.toon?' · Toon':p.line==='gravekeeper'?' · GK':p.soulbound?' · Soulbound':''}</option>`}).join('');
+ if(typeof APEX_CARD_NAMES!=='undefined')opts+='<optgroup label="✦ Apex Boss Holograms">'+APEX_CARD_NAMES.map((c,i)=>{let p=apexProfileForName(c);return `<option value="apex:${i}">${c} · ${p.atk} ATK · ${p.tag}</option>`}).join('')+'</optgroup>';
+ $('cardSelect').innerHTML=opts;
  beep(880,.09);
 }
 function startDuelTurn(){
@@ -871,10 +1586,13 @@ function advancePhase(){
 function duelTurn(act){
  if(!duel||!duel.introDone){toast('Sovereign Domain is activating…');return}
  if(duel.finished)return;
+ if(act==='defense'){if(typeof toggleDuelDefense==='function')toggleDuelDefense();return}
  if(act==='summon'){
   if(!['MAIN 1','MAIN 2'].includes(phases[phaseIndex]))return toast('Summoning is allowed in a Main Phase.');
-  let idx=+$('cardSelect').value,name=gameState.deck[idx];if(!name)return;
-  let profile=cardProfile(name,idx),atk=profile.atk,level=profile.level||3,mine=playerMonsters(),tributed=null,wasGravekeeper=false;
+  let rawVal=$('cardSelect').value,idx=+rawVal,name,profile;
+  if(String(rawVal).startsWith('apex:')){name=APEX_CARD_NAMES[+String(rawVal).slice(5)];if(!name)return;profile=cardProfile(name)}
+  else{idx=+rawVal;name=gameState.deck[idx];if(!name)return;profile=cardProfile(name,idx)}
+  let atk=profile.atk,level=profile.level||3,mine=playerMonsters(),tributed=null,wasGravekeeper=false;
   if(level>=5&&mine.length>0){
    let gk=mine.find(x=>x.line==='gravekeeper');
    tributed=(profile.id==='gk-highpriest'&&gk)?gk:mine.slice().sort((a,b)=>a.atk-b.atk)[0];
@@ -883,7 +1601,11 @@ function duelTurn(act){
   }
   let slot=playerMonsters().length;if(slot>=5)return toast('All five Monster Zones are occupied.');
   duel3d.addMonster(slot,name,atk,false,profile);
+  if(duel.defenseMode&&duel3d.objects.length){let last=duel3d.objects[duel3d.objects.length-1];if(last&&!last.side)last.defense=true}
   $('duelLog').textContent=(tributed?(profile.id==='gk-highpriest'&&wasGravekeeper?'Dark Memory Evolution! ':'Tribute Summon! '):(level>=5?'Sovereign Summon! ':'Summon! '))+name+' appears in Monster Zone '+(slot+1)+' ('+atk+' ATK).';
+  if(typeof showSummonCutIn==='function')showSummonCutIn({...profile,name,atk},false);
+  if(typeof sfxRoar==='function')sfxRoar(profile.toon?'toon':'creature',!!profile.apex);
+  if(profile.apex&&typeof onPlayerBossSummon==='function')onPlayerBossSummon(profile);
   beep(980,.16);onSummonEffects(profile,{tributed,evolved:wasGravekeeper});
  } else if(act==='settrap'){
   if(!['MAIN 1','MAIN 2'].includes(phases[phaseIndex]))return toast('Set a Trap during a Main Phase.');
@@ -896,15 +1618,18 @@ function duelTurn(act){
   let monsters=playerMonsters().slice().sort((a,b)=>b.atk-a.atk),attacker=monsters[0]||null,attackerName=attacker?attacker.name:'Ultima',toonStrike=!!(attacker&&attacker.toon);
   let base=attacker?Math.round(attacker.atk*.22)+90+Math.floor(Math.random()*140):320+Math.floor(Math.random()*250);
   if(toonStrike&&toonKingdomActive())base+=150;
+  let furyBoost=duel.pl<=(duel.maxPl||duel.pl)*.3;if(furyBoost)base=Math.round(base*1.15);
   let shadowHit=gameState.shadowBoostReady,dmg=base+(shadowHit?260:0)+(gameState.marriage?.partnerRelic?150:0);
   if(shadowHit)gameState.shadowBoostReady=false;
-  if(attacker&&duel3d){let obj=duel3d.objects.find(o=>o.mesh===attacker.group);if(obj)obj.bounce=1}
+  if(attacker&&duel3d){let obj=duel3d.objects.find(o=>o.mesh===attacker.group);if(obj){obj.bounce=1;if(typeof spawnAttackFx==='function'){let wp=attacker.traits?.weapon;spawnAttackFx(obj,(wp==='sword'||wp==='scythe'||wp==='claws'||wp==='spear')?'slash':'beam')}}}
+  else if(duel3d&&typeof spawnAttackFx==='function')spawnAttackFx(null,'beam',{});
   let atkText=(toonStrike?'Toon direct attack! ':'Direct attack! ')+attackerName+(attacker?' ('+attacker.atk+' ATK)':'')+(shadowHit?' · Shadow Power surges!':'')+' — '+dmg+' damage.';
   let ended=burnRival(dmg);$('duelLog').textContent=atkText;if(ended)return;
   if(storySession?.inBattle&&duel.rl<=4000&&!storyThresholds[0]){storyThresholds[0]=true;triggerDuelBeat(4000);return}
   if(storySession?.inBattle&&duel.rl<=1500&&!storyThresholds[1]){storyThresholds[1]=true;triggerDuelBeat(1500);return}
   if(Math.random()<.55){
    let d=endgameRun?.profile?.counterDamage?endgameRun.profile.counterDamage+Math.floor(Math.random()*180):180+Math.floor(Math.random()*220);
+   if(duel.defenseMode)d=Math.round(d*.65);
    if(toonStrike){
     let bounceKey=attacker.id||attacker.name;
     if(duel.toonBounceTurns[bounceKey]!==duel.turn){
@@ -923,7 +1648,7 @@ function duelTurn(act){
     let reduced=Math.max(1,Math.round(d*.35));duel.pl=Math.max(0,duel.pl-reduced);lpTick('playerLife',duel.pl);
     $('duelLog').textContent+=' Necrovalley’s ward reduces the counter to '+reduced+' (Supernaturalist protects your cards).';beep(520,.06);
    } else {
-    duel.pl=Math.max(0,duel.pl-d);lpTick('playerLife',duel.pl);$('duelLog').textContent+=' Rival counters for '+d+'!';
+    duel.pl=Math.max(0,duel.pl-d);lpTick('playerLife',duel.pl);$('duelLog').textContent+=' Rival counters for '+d+'!'+(duel.defenseMode?' Hex shields blunt the counter.':'');
    }
    if(duel.pl===0){duel.finished=true;duel.endTimer=setTimeout(()=>endDuel(false),550)}
   }
@@ -948,7 +1673,7 @@ function triggerDuelBeat(lp){
 function continueDuelStory(){if(duelBeatTimer){clearInterval(duelBeatTimer);duelBeatTimer=0;$('duelBeatLine').textContent=duelBeatFull}$('duelStoryBeat').classList.remove('open')}
 function endDuel(win){
  if(duel){if(duel.timers)duel.timers.forEach(clearTimeout);duel.timers=[];if(duel.endTimer)clearTimeout(duel.endTimer);duel.endTimer=0;duel.finished=true}
- $('trapPrompt').classList.remove('open');$('duel').classList.remove('open','introLock');$('duelFlash').classList.remove('show');$('sovereignCutIn').classList.remove('show');
+ $('trapPrompt').classList.remove('open');$('duel').classList.remove('open','introLock');$('duelFlash').classList.remove('show');$('sovereignCutIn').classList.remove('show');$('summonCutIn')?.classList.remove('show');$('furyBadge')?.classList.remove('show');if(duel&&duel.cutTimer){clearTimeout(duel.cutTimer);duel.cutTimer=0}let awEl=$('arenaWeather');if(awEl)awEl.textContent='';
  if(duel3d){cancelAnimationFrame(duel3d.raf);disposeDuelScene(duel3d.scene);duel3d.renderer.dispose();duel3d=null}
  if(endgameRun){
   let run=endgameRun;
