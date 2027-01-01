@@ -610,6 +610,27 @@
 
 /* ===== Starfall Expansion: Rumors, Academy, Familiars, Festivals, Soundtrack ===== */
 #expansionFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#areaFade{position:absolute;inset:0 0 68px;background:#0a1b25;opacity:0;pointer-events:none;z-index:6;transition:opacity .16s ease}
+#areaFade.active{opacity:1}
+.townBlockStrip{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative;z-index:1}
+.townBlockBtn{border:1px solid #cfe4df;border-radius:12px;background:#eef9f5;color:#214358;font-weight:800;font-size:10px;padding:8px 7px;text-align:left;box-shadow:0 2px 6px #2447491a}
+.townBlockBtn small{display:block;color:#617b7d;font-weight:600;font-size:9px;margin-top:2px}
+.townBlockBtn.current{outline:2px solid #4b9aa0;background:#d9f2ee}
+#areaEdgeHud{position:absolute;inset:0 0 68px;pointer-events:none;z-index:5;overflow:hidden}
+#areaEdgeHud .edgeDest{position:absolute;top:45%;display:flex;flex-direction:column;gap:3px;max-width:118px;filter:drop-shadow(0 2px 4px #0c2c39aa)}
+#areaEdgeHud .edgeLeft{left:9px;align-items:flex-start}
+#areaEdgeHud .edgeRight{right:9px;align-items:flex-end}
+#areaEdgeHud .edgeChevrons{font:900 27px/1 system-ui;color:#f8f4e3;text-shadow:0 0 9px #3de6da,0 2px 0 #0d303b;letter-spacing:-4px}
+#areaEdgeHud .edgeLeft .edgeChevrons{animation:edgeChevL .85s ease-in-out infinite alternate}
+#areaEdgeHud .edgeRight .edgeChevrons{animation:edgeChevR .85s ease-in-out infinite alternate}
+#areaEdgeHud .edgeDest small{background:#103947e0;color:#e9fff9;border:1px solid #58f4e7aa;border-radius:9px;padding:4px 6px;font-size:9px;font-weight:800;line-height:1.15;max-width:118px}
+#areaEdgeHud .edgeLeft small{text-align:left}
+#areaEdgeHud .edgeRight small{text-align:right}
+#areaEdgeHud .edgeDest.empty{visibility:hidden}
+@keyframes edgeChevL{from{transform:translateX(0);opacity:.5}to{transform:translateX(-8px);opacity:1}}
+@keyframes edgeChevR{from{transform:translateX(0);opacity:.5}to{transform:translateX(8px);opacity:1}}
+.areaBadge{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:4;background:#0f3340d9;border:1px solid #7fe6dcaa;border-radius:11px;padding:4px 9px;color:#ecfff9;font-size:9px;font-weight:800;letter-spacing:.4px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px #0a2632aa;opacity:.92}
+.areaBadge.hidden{display:none}
 #musicToggle{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #fff9;background:#fff2dfed;color:#24465a;font:900 16px system-ui;line-height:1;display:grid;place-items:center;box-shadow:0 3px 12px #163b4250;cursor:pointer;padding:0}
 #musicToggle.muted{background:#d9e2e1ed;color:#7d8b8c;border-color:#ffffffb0}
 #musicToggle:active{transform:scale(.94)}
@@ -733,7 +754,7 @@
  #musicToggle{width:30px;height:30px;font-size:14px;box-shadow:0 3px 10px #163b4250}
 }
 
-</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p><div class="rankBadgeHud" id="rankBadge" onclick="openRankInfo()">🎖 Duelist Rank: Rookie</div></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button><button id="leagueTabBtn" onclick="showJournalTab('league')">Pro League</button></div><div id="memoryPane"><div id="rankJournal"></div><div id="alignmentView"></div><div id="rivalJournal"></div><div id="legendsJournal"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div id="leaguePane" style="display:none"><div id="proLeagueJournal"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel" id="proLeaguePanel"><button class="close" onclick="closePanels()">×</button><h2>🏆 Starfall Pro League</h2><p class="muted">Live top-16 standings across the isles. Win duels to raise your rating; the league pays weekly Duel Coins to ranked duelists.</p><div id="proLeagueColiseum"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><button class="mapGate" id="proLeagueBtn" style="top:430px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openProLeague()">🏆 Starfall Pro League</button><div class="toast" id="toast"></div></main>
+</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div id="areaFade" aria-hidden="true"></div><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p><div class="rankBadgeHud" id="rankBadge" onclick="openRankInfo()">🎖 Duelist Rank: Rookie</div></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button><button id="leagueTabBtn" onclick="showJournalTab('league')">Pro League</button></div><div id="memoryPane"><div id="rankJournal"></div><div id="alignmentView"></div><div id="rivalJournal"></div><div id="legendsJournal"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div id="leaguePane" style="display:none"><div id="proLeagueJournal"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel" id="proLeaguePanel"><button class="close" onclick="closePanels()">×</button><h2>🏆 Starfall Pro League</h2><p class="muted">Live top-16 standings across the isles. Win duels to raise your rating; the league pays weekly Duel Coins to ranked duelists.</p><div id="proLeagueColiseum"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><button class="mapGate" id="proLeagueBtn" style="top:430px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openProLeague()">🏆 Starfall Pro League</button><div class="toast" id="toast"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
 /* ===== Starfall Solid Vision Hologram System ===== */
 const HOLO_STYLE_LABELS={mage:'Arcane Mage',oracle:'Temple Oracle',priest:'Abyssal Priest',knight:'Armored Knight','toon-knight':'Toon Knight',dragon:'Winged Dragon',fiend:'Strike Fiend','toon-fiend':'Toon Fiend',beast:'Spirit Beast',sprite:'Star Sprite',phoenix:'Solar Phoenix',titan:'Ancient Titan',golem:'Rune Golem',serpent:'Storm Serpent'};
@@ -1450,10 +1471,10 @@ function updateDuelSceneFrame(d,t,dt){
 const $=id=>document.getElementById(id);
 const BASE_ACE_NAMES=["Gravekeeper's Oracle Sovereign","Gravekeeper's Supernaturalist","Gravekeeper's Abyssal High Priest",'Toon Starfall Summoned Skull','Toon Black Luster Sovereign'];
 const STARTER_DECK=['Tideglass Sprite','Lantern Fox','Crescent Knight',...BASE_ACE_NAMES];
-let gameState={slot:0,day:1,coins:120,chips:8,x:.48,y:.65,district:'Crescent Harbor Square',districtIndex:0,interior:'',clockMinutes:600,weather:'Clear',partner:false,wardCharm:false,ambushDays:{},rareRestockDay:0,choiceMemory:{score:0,log:[]},relics:{Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false},shadowBoostReady:false,sealAwakened:false,storyProgress:{},postGame:{unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false},romance:{active:'Tea Gardner',characters:{}},property:{tier:0,harborHouse:false,villa:false,estate:false,decor:'Sea-glass lanterns',room:'Foyer',bookcaseMoved:false,sanctumSeen:false,activities:{},boatWins:0},marriage:null,promiseRing:false,promiseRingHolder:'',cgGallery:[],tournamentBrackets:{},tagPartner:'yugi',tagDuelWins:0,tagVenueWins:{},sovereignDomain:'auto',soulboundAces:{},collector:{sleevesOwned:[]},expansion:{},quest:'Meet Yugi & Tea by the fountain.',journal:'A new journey begins at Crescent Harbor.',wins:0,look:0,deck:STARTER_DECK.slice(),visited:[]};let npc=[{name:'Ultima',x:.50,y:.64,emoji:'🧑🏻‍🎤',color:'#7251a0',line:['Welcome, wayfarer! The isles have been waiting for you.','Find the island duelists and earn their star chips.']},{name:'Yugi',x:.27,y:.70,emoji:'🧑🏻',color:'#493c74',line:['The cards feel alive here. Ready for a friendly duel?','Trust your deck—and trust yourself!']},{name:'Tea',x:.73,y:.70,emoji:'👩🏻',color:'#d97685',line:['The harbor is lovely at this time of day.','There’s a little cafe just past the fountain.']},{name:'Mai',x:.81,y:.62,emoji:'👩🏼',color:'#bd78ad',line:['I don’t lose often. Think you can keep up?','All right, show me what your deck can do.']},{name:'Pegasus',x:.22,y:.59,emoji:'🧑🏼‍🎨',color:'#4c8a8e',line:['Toon-tastic! A new challenger appears!','Your story is just getting started, my friend.']}],dialogueIndex=0,currentNpc=null,npcChatIndex=-1,npcChatLines=[],duel={pl:2000,rl:2000,turn:0,selected:0};const districts=[['Crescent Harbor Square','Card Shop · Cafe · Fountain','⚓','harbor'],['Boardwalk & Lighthouse Pier','Wooden docks · Sunset bench','〰','pier'],["Ultima’s Cliffside Estate",'Garden · Private boat dock','⌂','estate'],['Starfall Tournament Coliseum','Grand marble stadium · Brackets','✧','coliseum'],['Whispering Forest & Ancient Ruins','Sakura grove · Millennium Shrine','❀','forest'],['Neon Harbor City & Alley','Arcade strip · Rare-Hunter den','▣','neon'],['KaibaCorp Sky-Tower Plaza','Glass tower · Duel helipad','◇','tower'],['Starfall Duel Academy Island','Three dorms · Volcano','⚑','academy']];function renderWorldMap(){let el=$('worldMapGrid');if(!el)return;el.innerHTML=districts.map((d,i)=>`<button class="districtCard ${gameState.districtIndex===i?'current':''}" onclick="travelTo(${i})"><span class="pin">${d[2]}${i===gameState.districtIndex?'📍':i===3||i===4?'!':''}</span>${i+1}. ${d[0]}<small>${d[1]}</small></button>`).join('')}function travelTo(i){gameState.interior='';gameState.districtIndex=i;gameState.district=districts[i][0];gameState.x=.5;gameState.y=.68;gameState.journal='Arrived at '+gameState.district+'.';gameState.quest=i===0?'Meet Ultima by the fountain.':i===3?'Check the tournament brackets and challenge a duelist.':'Explore '+gameState.district+' and find its hidden trial.';save();updateUI();closePanels();toast('Arrived: '+gameState.district);checkAmbush()}function exitToMap(){openPanel('mapPanel');renderWorldMap()}function save(){localStorage.setItem('starfall-slot-'+gameState.slot,JSON.stringify(gameState));localStorage.setItem('starfall-active',gameState.slot)}function load(){let slot=+(localStorage.getItem('starfall-active')||0),s=localStorage.getItem('starfall-slot-'+slot);if(s)try{gameState={...gameState,...JSON.parse(s),slot}}catch{}gameState.clockMinutes??=600;gameState.weather??='Clear';gameState.partner??=false;gameState.wardCharm??=false;gameState.ambushDays??={};gameState.rareRestockDay??=0;gameState.choiceMemory??={score:0,log:[]};gameState.choiceMemory.log??=[];gameState.relics??={Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false};gameState.shadowBoostReady??=false;gameState.sealAwakened??=false;gameState.storyProgress??={};gameState.postGame??={unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false};gameState.postGame.exhibitionWins??=0;gameState.postGame.exhibitionCleared??=false;gameState.postGame.bossRushWins??=0;gameState.postGame.bossRushCleared??=false;gameState.postGame.superbosses??={spirit:false,kaiba:false,mirror:false};gameState.postGame.trueFinaleCleared??=false;gameState.romance??={active:'Tea Gardner',characters:{}};gameState.romance.characters??={};gameState.property??={harborHouse:false,decor:'Sea-glass lanterns'};gameState.marriage??=null;gameState.promiseRing??=false;gameState.promiseRingHolder??='';gameState.cgGallery??=[];gameState.tournamentBrackets??={};gameState.tagPartner??='yugi';gameState.tagDuelWins??=0;gameState.tagVenueWins??={};normalizeAceState();if(gameState.storyProgress['6-2']&&!gameState.postGame.unlocked)gameState.postGame={...gameState.postGame,unlocked:true,pendingOpening:!gameState.postGame.openingSeen};updateUI();if(gameState.postGame.pendingOpening)startPostGameReunion()}function updateUI(){try{ensureWardrobeState();refreshWardrobeUnlocks()}catch{}if(gameState.quest==='Meet Ultima by the fountain.')gameState.quest='Meet Yugi & Tea by the fountain.';syncSoulboundAces();$('mapGate').style.display=(gameState.districtIndex||0)?'block':'none';$('day').textContent=calendarLabel();$('weatherPill').textContent=weatherIcon()+' '+(gameState.weather==='Light Rain'?'Light Rain':timePhase())+(((gameState.day-1)%7)>=5?' · Tournament':(((gameState.day-1)%7)===1||((gameState.day-1)%7)===4)?' · Rare stock':timePhase()!=='Day'?' · Evening event':'' );$('weatherPill').title=calendarEvent();$('charmBtn').style.display=gameState.interior==='Card Shop'&&!gameState.wardCharm?'block':'none';$('restockBtn').style.display=gameState.interior==='Card Shop'?'block':'none';let shopHubBtn=$('shopHubBtn');if(shopHubBtn)shopHubBtn.style.display=gameState.interior==='Card Shop'?'block':'none';$('romanceShopBtn').style.display=((gameState.districtIndex||0)===0||gameState.interior==='Card Shop')?'block':'none';$('houseBtn').style.display=(gameState.districtIndex||0)===2&&!gameState.interior?'block':'none';$('houseBtn').textContent=gameState.property?.harborHouse?'⌂ Enter Harbor House':'⌂ Buy Harbor House · 300';let tagGate=$('tagGateBtn');if(tagGate){let tdi=gameState.districtIndex||0,tagGateOpen=!gameState.interior&&((tdi===3)||(tdi===6)||(tdi===2&&gameState.property?.harborHouse));tagGate.style.display=tagGateOpen?'block':'none';tagGate.textContent=tdi===3?'⚔ Coliseum Tag-Team Duel':tdi===2?'⚔ Rooftop Tag-Team Arena':'⚔ Sky-Tower Tag-Team Duel';}$('partnerBtn').textContent='Travel with Tea: '+(gameState.partner?'ON':'OFF');$('coins').textContent=gameState.coins;$('chips').textContent=gameState.chips;$('district').textContent=gameState.district;$('questText').textContent=gameState.quest;$('journalText').textContent=gameState.journal;renderDeck();renderSlots();renderLooks();if($('journalPanel')?.classList.contains('open'))renderJournal();draw()}function domainPickerHTML(){let current=gameState.sovereignDomain||'auto';return DOMAIN_CHOICES.map(c=>{let subtitle=c.id==='auto'?autoMatchSummary():(FIELD_SPELLS[c.field].name+' · '+FIELD_SPELLS[c.field].arena);return `<button type="button" class="domainChoice ${current===c.id?'active':''}" onclick="setSovereignDomain('${c.id}')"><b>${c.label}</b><small>${subtitle}</small></button>`}).join('')}
+let gameState={slot:0,day:1,coins:120,chips:8,x:.48,y:.65,district:'Fountain Plaza & Harbor Inn',districtIndex:0,townBlock:'plaza',interior:'',clockMinutes:600,weather:'Clear',partner:false,wardCharm:false,ambushDays:{},rareRestockDay:0,choiceMemory:{score:0,log:[]},relics:{Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false},shadowBoostReady:false,sealAwakened:false,storyProgress:{},postGame:{unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false},romance:{active:'Tea Gardner',characters:{}},property:{tier:0,harborHouse:false,villa:false,estate:false,decor:'Sea-glass lanterns',room:'Foyer',bookcaseMoved:false,sanctumSeen:false,activities:{},boatWins:0},marriage:null,promiseRing:false,promiseRingHolder:'',cgGallery:[],tournamentBrackets:{},tagPartner:'yugi',tagDuelWins:0,tagVenueWins:{},sovereignDomain:'auto',soulboundAces:{},collector:{sleevesOwned:[]},expansion:{},quest:'Meet Yugi & Tea by the fountain.',journal:'A new journey begins at Crescent Harbor.',wins:0,look:0,deck:STARTER_DECK.slice(),visited:[]};let npc=[{name:'Ultima',x:.50,y:.64,emoji:'🧑🏻‍🎤',color:'#7251a0',line:['Welcome, wayfarer! The isles have been waiting for you.','Find the island duelists and earn their star chips.']},{name:'Yugi',x:.27,y:.70,emoji:'🧑🏻',color:'#493c74',line:['The cards feel alive here. Ready for a friendly duel?','Trust your deck—and trust yourself!']},{name:'Tea',x:.73,y:.70,emoji:'👩🏻',color:'#d97685',line:['The harbor is lovely at this time of day.','There’s a little cafe just past the fountain.']},{name:'Mai',x:.81,y:.62,emoji:'👩🏼',color:'#bd78ad',line:['I don’t lose often. Think you can keep up?','All right, show me what your deck can do.']},{name:'Pegasus',x:.22,y:.59,emoji:'🧑🏼‍🎨',color:'#4c8a8e',line:['Toon-tastic! A new challenger appears!','Your story is just getting started, my friend.']}],dialogueIndex=0,currentNpc=null,npcChatIndex=-1,npcChatLines=[],duel={pl:2000,rl:2000,turn:0,selected:0};const districts=[['Crescent Harbor Square','4 street blocks · Cafe · Cards · Plaza · Pier','⚓','harbor'],['Boardwalk & Lighthouse Pier','Wooden docks · Sunset bench','〰','pier'],["Ultima’s Cliffside Estate",'Garden · Private boat dock','⌂','estate'],['Starfall Tournament Coliseum','Grand marble stadium · Brackets','✧','coliseum'],['Whispering Forest & Ancient Ruins','Sakura grove · Millennium Shrine','❀','forest'],['Neon Harbor City & Alley','Arcade strip · Rare-Hunter den','▣','neon'],['KaibaCorp Sky-Tower Plaza','Glass tower · Duel helipad','◇','tower'],['Starfall Duel Academy Island','Three dorms · Volcano','⚑','academy']];function renderWorldMap(){let el=$('worldMapGrid');if(!el)return;let blocks=typeof STREET_BLOCKS!=='undefined'?['cafe','plaza','card','boardwalk']:[];let blockHtml=blocks.map(id=>{let b=STREET_BLOCKS[id],cur=typeof currentBlockId==='function'&&currentBlockId()===id;return `<button class="townBlockBtn ${cur?'current':''}" onclick="travelToBlock('${id}')">${cur?'📍 ':''}${b.title}<small>${b.subtitle||'Street block'}</small></button>`}).join('');el.innerHTML=(blockHtml?`<div class="townBlockStrip">${blockHtml}</div>`:'')+districts.map((d,i)=>`<button class="districtCard ${gameState.districtIndex===i?'current':''}" onclick="travelTo(${i})"><span class="pin">${d[2]}${i===gameState.districtIndex?'📍':i===3||i===4?'!':''}</span>${i+1}. ${d[0]}<small>${d[1]}</small></button>`).join('')}function travelTo(i){i=Math.max(0,Math.min(districts.length-1,Number(i)||0));gameState.interior='';gameState.interiorType='';gameState.buildingId='';gameState.districtIndex=i;gameState.townBlock=i===0?'plaza':i===1?'boardwalk':'';let area=typeof AREA_GRAPH!=='undefined'?AREA_GRAPH[currentAreaId()]:null;gameState.district=area?.title||districts[i][0];gameState.x=.5;gameState.y=.68;walkTarget=null;activeInteract=null;gameState.journal='Arrived at '+gameState.district+'.';gameState.quest=i===0?'Meet Ultima by the fountain.':i===3?'Check the tournament brackets and challenge a duelist.':'Explore '+gameState.district+' and find its hidden trial.';save();updateUI();closePanels();toast('Arrived: '+gameState.district);checkAmbush()}function exitToMap(){openPanel('mapPanel');renderWorldMap()}function save(){localStorage.setItem('starfall-slot-'+gameState.slot,JSON.stringify(gameState));localStorage.setItem('starfall-active',gameState.slot)}function load(){let slot=+(localStorage.getItem('starfall-active')||0),s=localStorage.getItem('starfall-slot-'+slot),parsed=null;if(s)try{parsed=JSON.parse(s);gameState={...gameState,...parsed,slot}}catch{}if(Number(gameState.districtIndex)===0){if(!parsed){gameState.townBlock='plaza'}else if(!['cafe','card','plaza'].includes(parsed.townBlock)){let ox=Number(gameState.x)||.5;gameState.townBlock=ox<.34?'cafe':ox<.66?'card':'plaza'}}else if(Number(gameState.districtIndex)===1){gameState.townBlock='boardwalk'}else{gameState.townBlock=''}gameState.clockMinutes??=600;gameState.weather??='Clear';gameState.partner??=false;gameState.wardCharm??=false;gameState.ambushDays??={};gameState.rareRestockDay??=0;gameState.choiceMemory??={score:0,log:[]};gameState.choiceMemory.log??=[];gameState.relics??={Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false};gameState.shadowBoostReady??=false;gameState.sealAwakened??=false;gameState.storyProgress??={};gameState.postGame??={unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false};gameState.postGame.exhibitionWins??=0;gameState.postGame.exhibitionCleared??=false;gameState.postGame.bossRushWins??=0;gameState.postGame.bossRushCleared??=false;gameState.postGame.superbosses??={spirit:false,kaiba:false,mirror:false};gameState.postGame.trueFinaleCleared??=false;gameState.romance??={active:'Tea Gardner',characters:{}};gameState.romance.characters??={};gameState.property??={harborHouse:false,decor:'Sea-glass lanterns'};gameState.marriage??=null;gameState.promiseRing??=false;gameState.promiseRingHolder??='';gameState.cgGallery??=[];gameState.tournamentBrackets??={};gameState.tagPartner??='yugi';gameState.tagDuelWins??=0;gameState.tagVenueWins??={};normalizeAceState();if(gameState.storyProgress['6-2']&&!gameState.postGame.unlocked)gameState.postGame={...gameState.postGame,unlocked:true,pendingOpening:!gameState.postGame.openingSeen};updateUI();if(gameState.postGame.pendingOpening)startPostGameReunion()}function updateUI(){try{ensureWardrobeState();refreshWardrobeUnlocks()}catch{}if(gameState.quest==='Meet Ultima by the fountain.')gameState.quest='Meet Yugi & Tea by the fountain.';syncSoulboundAces();$('mapGate').style.display=(gameState.districtIndex||0)?'block':'none';$('day').textContent=calendarLabel();$('weatherPill').textContent=weatherIcon()+' '+(gameState.weather==='Light Rain'?'Light Rain':timePhase())+(((gameState.day-1)%7)>=5?' · Tournament':(((gameState.day-1)%7)===1||((gameState.day-1)%7)===4)?' · Rare stock':timePhase()!=='Day'?' · Evening event':'' );$('weatherPill').title=calendarEvent();$('charmBtn').style.display=gameState.interior==='Card Shop'&&!gameState.wardCharm?'block':'none';$('restockBtn').style.display=gameState.interior==='Card Shop'?'block':'none';let shopHubBtn=$('shopHubBtn');if(shopHubBtn)shopHubBtn.style.display=gameState.interior==='Card Shop'?'block':'none';$('romanceShopBtn').style.display=((gameState.districtIndex||0)===0||gameState.interior==='Card Shop')?'block':'none';$('houseBtn').style.display=(gameState.districtIndex||0)===2&&!gameState.interior?'block':'none';$('houseBtn').textContent=gameState.property?.harborHouse?'⌂ Enter Harbor House':'⌂ Buy Harbor House · 300';let tagGate=$('tagGateBtn');if(tagGate){let tdi=gameState.districtIndex||0,tagGateOpen=!gameState.interior&&((tdi===3)||(tdi===6)||(tdi===2&&gameState.property?.harborHouse));tagGate.style.display=tagGateOpen?'block':'none';tagGate.textContent=tdi===3?'⚔ Coliseum Tag-Team Duel':tdi===2?'⚔ Rooftop Tag-Team Arena':'⚔ Sky-Tower Tag-Team Duel';}$('partnerBtn').textContent='Travel with Tea: '+(gameState.partner?'ON':'OFF');$('coins').textContent=gameState.coins;$('chips').textContent=gameState.chips;if(typeof syncActiveAreaLabel==='function')syncActiveAreaLabel();$('district').textContent=gameState.district;$('questText').textContent=gameState.quest;$('journalText').textContent=gameState.journal;renderDeck();renderSlots();renderLooks();if($('journalPanel')?.classList.contains('open'))renderJournal();draw()}function domainPickerHTML(){let current=gameState.sovereignDomain||'auto';return DOMAIN_CHOICES.map(c=>{let subtitle=c.id==='auto'?autoMatchSummary():(FIELD_SPELLS[c.field].name+' · '+FIELD_SPELLS[c.field].arena);return `<button type="button" class="domainChoice ${current===c.id?'active':''}" onclick="setSovereignDomain('${c.id}')"><b>${c.label}</b><small>${subtitle}</small></button>`}).join('')}
 function autoMatchSummary(){let deck=gameState.deck||[],gk=deck.filter(isGravekeeperCard).length,toon=deck.filter(isToonCard).length,f=resolveSovereignDomain('auto');return `Deck read: ${gk} Gravekeeper’s · ${toon} Toon → ${f.name}`}
 function setSovereignDomain(value){if(!['tombkeeper','toon','auto'].includes(value))return;gameState.sovereignDomain=value;save();if($('preDuelModal')?.classList.contains('open')){renderPreDuel();return}renderDeck();if($('deckPanel')?.classList.contains('open')){let c=DOMAIN_CHOICES.find(x=>x.id===value);toast('Sovereign Domain set: '+(c?c.label:value))}}
-function renderDeck(){let deckEl=$('deckCards');if(!deckEl)return;let picker=$('domainPicker'),preview=$('domainPreview');if(picker)picker.innerHTML=domainPickerHTML();if(preview){let f=resolveSovereignDomain();preview.innerHTML=`<b>Field Spell preview:</b> ${f.icon} ${f.name}<br>${f.arena}.${gameState.sovereignDomain==='auto'?' '+autoMatchSummary()+'.':''}`}deckEl.innerHTML=gameState.deck.map((c,i)=>{let p=cardProfile(c,i),badge=p.soulbound?'<span class="aceTag soulbound">Soulbound</span>':p.line==='gravekeeper'?'<span class="aceTag gk">Gravekeeper’s</span>':p.line==='toon'?'<span class="aceTag toon">Toon</span>':'<span class="aceTag gk">Deck</span>';return `<div class="card deckCard" onclick="gameState.selectedCard=${i};toast('Selected '+${JSON.stringify(c)});save()"><div class="deckCardTop">${badge}<span class="atk">${p.atk} ATK</span></div><b>${p.icon||'✦'} ${c}</b><small class="muted">${p.effect||'Island deck monster.'}</small></div>`}).join('')}function renderSlots(){$('slots').innerHTML=[0,1,2].map(i=>{let d=JSON.parse(localStorage.getItem('starfall-slot-'+i)||'null');return `<div class="card slot"><span>Slot ${i+1} · ${d?`Day ${d.day} · ${d.district}`:'Empty'}</span><button class="action" onclick="selectSlot(${i})">${gameState.slot===i?'Active':'Load'}</button></div>`}).join('')}function renderLooks(){$('looks').innerHTML=['Harbor Adventurer','Moonlit Duelist','Sunset Voyager'].map((l,i)=>`<div class="card slot"><span>${['🧥','🧣','🧢'][i]}　${l}</span><button class="action" onclick="gameState.look=${i};save();renderLooks()">${gameState.look===i?'Wearing':'Wear'}</button></div>`).join('')}function selectSlot(i){gameState.slot=i;let d=localStorage.getItem('starfall-slot-'+i);if(d)gameState={...gameState,...JSON.parse(d),slot:i};else save();updateUI();toast('Save slot '+(i+1)+' selected')}function freshStart(){if(!confirm('Start a fresh journey in this save slot?'))return;let slot=gameState.slot;gameState={slot,day:1,coins:120,chips:8,x:.48,y:.65,district:'Crescent Harbor Square',districtIndex:0,interior:'',clockMinutes:600,weather:'Clear',partner:false,wardCharm:false,ambushDays:{},rareRestockDay:0,choiceMemory:{score:0,log:[]},relics:{Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false},shadowBoostReady:false,sealAwakened:false,storyProgress:{},postGame:{unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false},romance:{active:'Tea Gardner',characters:{}},property:{tier:0,harborHouse:false,villa:false,estate:false,decor:'Sea-glass lanterns',room:'Foyer',bookcaseMoved:false,sanctumSeen:false,activities:{},boatWins:0},marriage:null,promiseRing:false,promiseRingHolder:'',cgGallery:[],tournamentBrackets:{},tagPartner:'yugi',tagDuelWins:0,tagVenueWins:{},sovereignDomain:'auto',soulboundAces:{},quest:'Meet Yugi & Tea by the fountain.',journal:'A new journey begins at Crescent Harbor.',wins:0,look:0,deck:STARTER_DECK.slice(),visited:[]};save();updateUI();closePanels()}function newGamePlus(){gameState.day=1;gameState.x=.48;gameState.y=.65;gameState.district='Crescent Harbor Square';gameState.coins+=100;gameState.chips+=5;gameState.quest='Begin your New Game+ journey.';gameState.journal='A brighter journey begins. Your cards and collection carry forward.';save();updateUI();closePanels();toast('New Game+ — bonus 100 coins and 5 chips!')}function exportSave(){ $('saveCode').value=btoa(unescape(encodeURIComponent(JSON.stringify(gameState))));$('saveCode').select();navigator.clipboard?.writeText($('saveCode').value).catch(()=>{});toast('Save code exported')}function importSave(){try{let d=JSON.parse(decodeURIComponent(escape(atob($('saveCode').value.trim()))));gameState={...gameState,...d};gameState.tournamentBrackets??={};gameState.tagPartner??='yugi';gameState.tagDuelWins??=0;gameState.tagVenueWins??={};normalizeAceState();save();updateUI();toast('Save imported!')}catch{toast('That save code could not be read')}}function openPanel(id){if($('preDuelModal')?.classList.contains('open'))return;closePanels();$(id).classList.add('open');if(id==='shopPanel')renderShop();if(id==='journalPanel'){renderSlots();renderJournal();showJournalTab('memory')};if(id==='mapPanel')renderWorldMap();if(id==='deckPanel')renderDeck()}function closePanels(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('open'))}function toggleQuest(){$('quest').classList.toggle('collapsed');$('quest').querySelector('h3').style.display=$('quest').classList.contains('collapsed')?'none':'';$('questText').style.display=$('quest').classList.contains('collapsed')?'none':''}function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1700)}function draw(){if(gameState.interior){drawInterior();return}drawDistrict()}
+function renderDeck(){let deckEl=$('deckCards');if(!deckEl)return;let picker=$('domainPicker'),preview=$('domainPreview');if(picker)picker.innerHTML=domainPickerHTML();if(preview){let f=resolveSovereignDomain();preview.innerHTML=`<b>Field Spell preview:</b> ${f.icon} ${f.name}<br>${f.arena}.${gameState.sovereignDomain==='auto'?' '+autoMatchSummary()+'.':''}`}deckEl.innerHTML=gameState.deck.map((c,i)=>{let p=cardProfile(c,i),badge=p.soulbound?'<span class="aceTag soulbound">Soulbound</span>':p.line==='gravekeeper'?'<span class="aceTag gk">Gravekeeper’s</span>':p.line==='toon'?'<span class="aceTag toon">Toon</span>':'<span class="aceTag gk">Deck</span>';return `<div class="card deckCard" onclick="gameState.selectedCard=${i};toast('Selected '+${JSON.stringify(c)});save()"><div class="deckCardTop">${badge}<span class="atk">${p.atk} ATK</span></div><b>${p.icon||'✦'} ${c}</b><small class="muted">${p.effect||'Island deck monster.'}</small></div>`}).join('')}function renderSlots(){$('slots').innerHTML=[0,1,2].map(i=>{let d=JSON.parse(localStorage.getItem('starfall-slot-'+i)||'null');return `<div class="card slot"><span>Slot ${i+1} · ${d?`Day ${d.day} · ${d.district}`:'Empty'}</span><button class="action" onclick="selectSlot(${i})">${gameState.slot===i?'Active':'Load'}</button></div>`}).join('')}function renderLooks(){$('looks').innerHTML=['Harbor Adventurer','Moonlit Duelist','Sunset Voyager'].map((l,i)=>`<div class="card slot"><span>${['🧥','🧣','🧢'][i]}　${l}</span><button class="action" onclick="gameState.look=${i};save();renderLooks()">${gameState.look===i?'Wearing':'Wear'}</button></div>`).join('')}function selectSlot(i){gameState.slot=i;let d=localStorage.getItem('starfall-slot-'+i);if(d)gameState={...gameState,...JSON.parse(d),slot:i};else save();updateUI();toast('Save slot '+(i+1)+' selected')}function freshStart(){if(!confirm('Start a fresh journey in this save slot?'))return;let slot=gameState.slot;gameState={slot,day:1,coins:120,chips:8,x:.48,y:.65,district:'Fountain Plaza & Harbor Inn',districtIndex:0,townBlock:'plaza',interior:'',clockMinutes:600,weather:'Clear',partner:false,wardCharm:false,ambushDays:{},rareRestockDay:0,choiceMemory:{score:0,log:[]},relics:{Puzzle:false,Eye:false,Ring:false,Scale:false,Key:false,Rod:false,Necklace:false},shadowBoostReady:false,sealAwakened:false,storyProgress:{},postGame:{unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false},romance:{active:'Tea Gardner',characters:{}},property:{tier:0,harborHouse:false,villa:false,estate:false,decor:'Sea-glass lanterns',room:'Foyer',bookcaseMoved:false,sanctumSeen:false,activities:{},boatWins:0},marriage:null,promiseRing:false,promiseRingHolder:'',cgGallery:[],tournamentBrackets:{},tagPartner:'yugi',tagDuelWins:0,tagVenueWins:{},sovereignDomain:'auto',soulboundAces:{},quest:'Meet Yugi & Tea by the fountain.',journal:'A new journey begins at Crescent Harbor.',wins:0,look:0,deck:STARTER_DECK.slice(),visited:[]};save();updateUI();closePanels()}function newGamePlus(){gameState.day=1;gameState.districtIndex=0;gameState.townBlock='plaza';gameState.x=.48;gameState.y=.65;gameState.district='Fountain Plaza & Harbor Inn';gameState.coins+=100;gameState.chips+=5;gameState.quest='Begin your New Game+ journey.';gameState.journal='A brighter journey begins. Your cards and collection carry forward.';save();updateUI();closePanels();toast('New Game+ — bonus 100 coins and 5 chips!')}function exportSave(){ $('saveCode').value=btoa(unescape(encodeURIComponent(JSON.stringify(gameState))));$('saveCode').select();navigator.clipboard?.writeText($('saveCode').value).catch(()=>{});toast('Save code exported')}function importSave(){try{let d=JSON.parse(decodeURIComponent(escape(atob($('saveCode').value.trim()))));gameState={...gameState,...d};gameState.tournamentBrackets??={};gameState.tagPartner??='yugi';gameState.tagDuelWins??=0;gameState.tagVenueWins??={};normalizeAceState();save();updateUI();toast('Save imported!')}catch{toast('That save code could not be read')}}function openPanel(id){if($('preDuelModal')?.classList.contains('open'))return;closePanels();$(id).classList.add('open');if(id==='shopPanel')renderShop();if(id==='journalPanel'){renderSlots();renderJournal();showJournalTab('memory')};if(id==='mapPanel')renderWorldMap();if(id==='deckPanel')renderDeck()}function closePanels(){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('open'))}function toggleQuest(){$('quest').classList.toggle('collapsed');$('quest').querySelector('h3').style.display=$('quest').classList.contains('collapsed')?'none':'';$('questText').style.display=$('quest').classList.contains('collapsed')?'none':''}function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',1700)}function draw(){if(gameState.interior){drawInterior();return}drawDistrict()}
 function building(g,x,y,w,h,label,color){g.save();let card=label.includes('CARD'),cafe=label.includes('CAFE'),inn=label.includes('INN');let wall=card?'#cf8b55':cafe?'#e5bd73':inn?'#c39a78':color,roof=card?'#39845d':cafe?'#b85e43':inn?'#8d493c':'#586b62';g.fillStyle='#151b20';g.globalAlpha=.30;g.beginPath();g.moveTo(x+w*.09,y+h*.22);g.lineTo(x+w*.91,y+h*.22);g.lineTo(x+w*1.08,y+h*1.10);g.lineTo(x+w*.20,y+h*1.10);g.closePath();g.fill();g.globalAlpha=1;
 // foundation, shaded trim and brickwork
  g.fillStyle='#37383a';g.fillRect(x+w*.07,y+h*.24,w*.86,h*.73);g.fillStyle=wall;g.fillRect(x+w*.10,y+h*.27,w*.80,h*.67);g.fillStyle='#f4dca9';g.fillRect(x+w*.08,y+h*.24,w*.84,h*.055);g.fillStyle='#765445';g.fillRect(x+w*.10,y+h*.87,w*.80,h*.10);g.fillStyle='#bd8060';for(let row=0;row<3;row++)for(let k=0;k<8;k++){let bx=x+w*(.13+k*.095+(row%2)*.035),by=y+h*(.31+row*.035);g.fillRect(bx,by,w*.045,h*.018)}
@@ -10195,4 +10216,548 @@ initExpansionSystems();
 })();
 
 </script>
+<script id="street-block-areas">
+/* ===== Connected GBA-style Harbor street blocks ===== */
+const STREET_BLOCKS={
+ cafe:{
+  id:'cafe',districtIndex:0,title:'Harbor Cafe Terrace',subtitle:'Seaside cafe · Tea terrace · West edge to Whispering Forest',
+  buildings:[{label:'HARBOR CAFE',color:'#e6b95f',x:.13,w:.74,y:.305,h:.30}],
+  doors:[{x:.50,y:.545,name:'Harbor Cafe',kind:'door',buildingId:'harbor-cafe',interiorType:'cafe',emoji:'☕',color:'#e9bd65',line:['The cafe smells wonderful today.','Tea says hello!']}],
+  palms:[[.045,.855,.64],[.955,.855,.64]],
+  npcs:[
+   {name:'Cafe Barista',emoji:'👩🏻‍🍳',color:'#c58a62',x:.20,y:.72,line:['Welcome to Harbor Cafe Terrace! The sea breeze is perfect today.','Tea recommends the sunset tea and a seat facing the water.']},
+   {name:'Harbor Musician',emoji:'🧑🏽‍🎤',color:'#7188ba',x:.80,y:.72,line:['Every promenade should have a little music.','I play until the lighthouse starts shining.']}
+  ]
+ },
+ plaza:{
+  id:'plaza',districtIndex:0,title:'Fountain Plaza & Harbor Inn',subtitle:'Town fountain · Harbor Inn · Yugi & Tea',
+  buildings:[{label:'HARBOR INN',color:'#7898a2',x:.54,w:.42,y:.31,h:.295}],
+  doors:[{x:.75,y:.545,name:'Harbor Inn',kind:'door',buildingId:'harbor-inn',interiorType:'inn',emoji:'⚓',color:'#7998a1',line:['Welcome to the Harbor Inn. Rest up for your next trial.','Safe travels!']}],
+  fountain:{x:.31,y:.805,s:1.02},
+  palms:[[.045,.855,.62],[.955,.855,.62]],
+  npcs:[
+   Object.assign({},npc[1],{x:.20,y:.70}),
+   Object.assign({},npc[2],{x:.42,y:.72})
+  ]
+ },
+ card:{
+  id:'card',districtIndex:0,title:'Card Shop Avenue',subtitle:'Game / Card Shop · Collectors · Card displays',
+  buildings:[{label:'GAME / CARD SHOP',color:'#c98058',x:.14,w:.72,y:.31,h:.295}],
+  doors:[{x:.50,y:.545,name:'Card Shop',kind:'door',buildingId:'card-shop',interiorType:'shop',emoji:'🃏',color:'#db885d',line:['Welcome to the Card Shop! Browse the latest island cards.','Come back anytime, duelist!']}],
+  palmImpostor:false,
+  npcs:[
+   {name:'Card Collector',emoji:'🧑🏻‍🦱',color:'#b7734c',x:.18,y:.72,line:['Fresh sleeves and rare pulls are displayed all along Card Shop Avenue.','I am hunting a prismatic copy of the ace card!']},
+   {name:'Sleeve Trader',emoji:'👩🏽',color:'#8b6bb3',x:.82,y:.72,line:['Looking to trade sleeves? Show me your best pull.','The Card Shop backroom is for serious collectors.']}
+  ]
+ },
+ boardwalk:{
+  id:'boardwalk',districtIndex:1,title:'Boardwalk & Lighthouse Pier',subtitle:'Wooden docks · Lighthouse beam · Sunset bench',
+  buildings:[
+   {label:'PIER CAFE',color:'#c98855',x:.055,w:.34,y:.345,h:.26},
+   {label:'LIGHTHOUSE',color:'#f2e5be',x:.555,w:.39,y:.36,h:.245}
+  ],
+  doors:[],
+  npcs:[]
+ }
+};
+const AREA_GRAPH={
+ cafe:{title:'Harbor Cafe Terrace',districtIndex:0,block:'cafe',left:'forest',right:'plaza'},
+ plaza:{title:'Fountain Plaza & Harbor Inn',districtIndex:0,block:'plaza',left:'cafe',right:'card'},
+ card:{title:'Card Shop Avenue',districtIndex:0,block:'card',left:'plaza',right:'boardwalk'},
+ boardwalk:{title:'Boardwalk & Lighthouse Pier',districtIndex:1,block:'boardwalk',left:'card',right:'neon'},
+ forest:{title:'Whispering Forest & Ancient Ruins',districtIndex:4,block:'',left:'estate',right:'cafe'},
+ estate:{title:'Ultima’s Cliffside Estate',districtIndex:2,block:'',left:'academy',right:'forest'},
+ academy:{title:'Starfall Duel Academy Island',districtIndex:7,block:'',left:'coliseum',right:'estate'},
+ coliseum:{title:'Starfall Tournament Coliseum',districtIndex:3,block:'',left:'tower',right:'academy'},
+ tower:{title:'KaibaCorp Sky-Tower Plaza',districtIndex:6,block:'',left:'neon',right:'coliseum'},
+ neon:{title:'Neon Harbor City & Alley',districtIndex:5,block:'',left:'boardwalk',right:'tower'}
+};
+window.STREET_BLOCKS=STREET_BLOCKS;window.AREA_GRAPH=AREA_GRAPH;
+
+function normalizeTownBlock(){
+ let idx=Number(gameState.districtIndex)||0;
+ if(idx===0){
+  if(!['cafe','plaza','card'].includes(gameState.townBlock)){
+   let ox=Number(gameState.x)||.5;
+   gameState.townBlock=ox<.34?'cafe':ox<.66?'card':'plaza';
+  }
+ }else if(idx===1){
+  gameState.townBlock='boardwalk';
+ }else{
+  gameState.townBlock='';
+ }
+}
+function currentAreaId(){
+ let idx=Number(gameState.districtIndex)||0;
+ if(idx===0){let b=gameState.townBlock;return ['cafe','plaza','card'].includes(b)?b:'plaza';}
+ if(idx===1)return 'boardwalk';
+ return ({2:'estate',3:'coliseum',4:'forest',5:'neon',6:'tower',7:'academy'})[idx]||'plaza';
+}
+function currentBlockId(){
+ let idx=Number(gameState.districtIndex)||0;
+ return (idx===0||idx===1)?currentAreaId():'';
+}
+function activeAreaLayout(){
+ let idx=Number(gameState.districtIndex)||0;
+ if(idx===0||idx===1){let b=STREET_BLOCKS[currentAreaId()];if(b)return b;}
+ return WORLD_LAYOUT[idx]||WORLD_LAYOUT[0];
+}
+function sbAreaTitle(id){
+ let a=AREA_GRAPH[id];if(!a)return '';
+ if(id==='cafe'||id==='plaza'||id==='card'||id==='boardwalk')return a.title;
+ return (districts[a.districtIndex]&&districts[a.districtIndex][0])||a.title;
+}
+function ensureAreaEdgeHud(){
+ let hud=$('areaEdgeHud');
+ if(hud)return hud;
+ let shell=document.querySelector('.shell');
+ if(!shell)return null;
+ hud=document.createElement('div');hud.id='areaEdgeHud';hud.setAttribute('aria-hidden','true');
+ hud.innerHTML='<div class="edgeDest edgeLeft" id="edgeDestLeft"><div class="edgeChevrons">‹‹‹</div><small id="edgeLabelLeft"></small></div><div class="edgeDest edgeRight" id="edgeDestRight"><small id="edgeLabelRight"></small><div class="edgeChevrons">›››</div></div>';
+ shell.appendChild(hud);
+ return hud;
+}
+function updateAreaEdgeHud(){
+ let hud=ensureAreaEdgeHud();if(!hud)return;
+ hud.style.display=gameState.interior?'none':'block';
+ let cur=AREA_GRAPH[currentAreaId()];if(!cur)return;
+ let l=$('edgeDestLeft'),r=$('edgeDestRight'),ll=$('edgeLabelLeft'),rl=$('edgeLabelRight');
+ if(l){l.classList.toggle('empty',!cur.left);if(cur.left&&ll)ll.textContent=sbAreaTitle(cur.left);}
+ if(r){r.classList.toggle('empty',!cur.right);if(cur.right&&rl)rl.textContent=sbAreaTitle(cur.right);}
+}
+function syncActiveAreaLabel(){
+ normalizeTownBlock();
+ let idx=Number(gameState.districtIndex)||0;
+ if(idx===0||idx===1){let a=AREA_GRAPH[currentAreaId()];if(a)gameState.district=a.title;}
+ updateAreaEdgeHud();
+}
+function travelToBlock(id){
+ let b=STREET_BLOCKS[id];if(!b)return;
+ let targetIdx=Number(b.districtIndex)||0;
+ let changed=Number(gameState.districtIndex)!==targetIdx;
+ gameState.interior='';gameState.interiorType='';gameState.buildingId='';
+ gameState.districtIndex=targetIdx;gameState.townBlock=id;gameState.district=b.title;
+ gameState.x=.5;gameState.y=.68;walkTarget=null;activeInteract=null;
+ gameState.journal='Arrived at '+b.title+'.';
+ save();updateUI();closePanels();toast('Arrived: '+b.title);
+ if(changed)checkAmbush();
+}
+window.travelToBlock=travelToBlock;
+window.currentAreaId=currentAreaId;
+window.currentBlockId=currentBlockId;
+window.syncActiveAreaLabel=syncActiveAreaLabel;
+
+/* ---------- Area/door/interaction overrides ---------- */
+function sbChestInActiveBlock(c){
+ let idx=Number(c.district)||0;
+ if(idx===0)return currentAreaId()==='plaza';
+ if(idx===1)return currentAreaId()==='boardwalk';
+ return true;
+}
+window.drawDistrictChests=function(g,w,h,idx){
+ let wd=ensureWardrobeState();
+ DISTRICT_CHESTS.filter(c=>c.district===idx&&sbChestInActiveBlock(c)).forEach(c=>drawTreasureChest(g,w*c.x,h*c.y,c,!!wd.chests[c.id]));
+};
+window.chestHitTest=function(x,y,rect){
+ let px=x*rect.width,py=y*rect.height,idx=Number(gameState.districtIndex)||0;
+ return DISTRICT_CHESTS.find(c=>c.district===idx&&sbChestInActiveBlock(c)&&Math.abs(px-c.x*rect.width)<=28&&py>=c.y*rect.height-38&&py<=c.y*rect.height+12)||null;
+};
+window.nearestChest=function(x,y){
+ let idx=Number(gameState.districtIndex)||0;
+ let list=DISTRICT_CHESTS.filter(c=>c.district===idx&&sbChestInActiveBlock(c)).map(c=>({...c,d:Math.hypot(c.x-x,c.y-y)})).sort((a,b)=>a.d-b.d);
+ return list[0]||null;
+};
+window.buildingAt=function(x,y){
+ let layout=activeAreaLayout();
+ if(!layout||!layout.doors||!layout.doors.length)return null;
+ return layout.doors.find(o=>Math.hypot(o.x-x,o.y-y)<.078)||null;
+};
+window.indoorDoor=function(door){
+ let d=(door&&typeof door==='object')?door:null;
+ if(!d){
+  let layout=activeAreaLayout();
+  d=(layout&&layout.doors||[]).find(x=>x.name===door)||((WORLD_LAYOUT[gameState.districtIndex||0]||{}).doors||[]).find(x=>x.name===door);
+ }
+ if(!d)return false;
+ if(d.warpDistrict!=null){travelTo(d.warpDistrict);return true;}
+ if(!d.buildingId||!d.interiorType)return false;
+ gameState.interior=d.name;gameState.interiorType=d.interiorType;gameState.buildingId=d.buildingId;
+ walkTarget=null;activeInteract=null;
+ gameState.journal='Entered '+d.name+'.';
+ save();updateUI();return true;
+};
+
+/* ---------- Residents per street block ---------- */
+const sbBaseAreaCharacters=window.areaCharacters;
+window.areaCharacters=function(){
+ let idx=Number(gameState.districtIndex)||0;
+ if(idx!==0&&idx!==1)return sbBaseAreaCharacters.apply(this,arguments);
+ let area=currentAreaId(),list=[];
+ if(area==='boardwalk'){
+  list=(districtResidents[1]||[]).map(n=>({...n}));
+  if(gameState.postGame?.unlocked&&gameState.postGame.openingSeen){
+   let partner=highestAffinityPartner(),pc=romanceCast.find(x=>x.short===partner);
+   let details={emoji:pc?.emoji||'👩🏻',color:'#d97685',x:.67,y:.705};
+   list=[{name:'Yugi',emoji:'🧑🏻',color:'#493c74',x:.36,y:.70,line:['The island remembers what we did here. I’m glad it remembers that we came back.']},{name:partner,...details,line:['I chose to be here. Don’t turn that into a promise I didn’t make.']}];
+  }
+ }else{
+  let blk=STREET_BLOCKS[area];
+  let src=(blk&&blk.npcs&&blk.npcs.length)?blk.npcs:(districtResidents[0]||[]);
+  list=src.map(n=>({...n}));
+ }
+ if(gameState.postGame?.unlocked){
+  let score=gameState.choiceMemory?.score||0;
+  list.forEach(n=>{
+   let reflection=score>=5?'You gave people room to choose. They remember that.':score<=-5?'People remember your victories—and the shadow you carried into them.':'You left both kindness and hard questions behind.';
+   let earlier=n.line?.[0]||'The isles have changed.';
+   n.line=[earlier+' '+reflection,'Your story is part of the isles now, '+(score<=-5?'though not everyone feels safe around your power.':'and people still speak your name with respect.')];
+  });
+ }
+ let phase=timePhase();
+ if(phase==='Starlit Night')list.forEach((n,i)=>{n.x=Math.max(.12,Math.min(.88,n.x+(i%2?-.08:.08)));n.y=Math.min(.77,n.y+.035)});
+ if(phase==='Golden Sunset')list.forEach((n,i)=>{n.x=Math.max(.12,Math.min(.88,n.x+(i%2?-.025:.025)));n.y=Math.min(.75,n.y+.025)});
+ if((gameState.day%7)===6)list.forEach((n,i)=>n.x=.30+i*.20);
+ return list;
+};
+
+/* ---------- Movement and edge transitions ---------- */
+let areaTransitionBusy=false;
+function sbStartAreaTransition(targetId,enterSide){
+ if(areaTransitionBusy)return;
+ let target=AREA_GRAPH[targetId];if(!target)return;
+ areaTransitionBusy=true;
+ walkTarget=null;activeInteract=null;
+ if(walkRaf){cancelAnimationFrame(walkRaf);walkRaf=0;}
+ let fade=$('areaFade');if(fade)fade.classList.add('active');
+ if($('dialog')?.classList.contains('open'))$('dialog').classList.remove('open');
+ let switched=false;
+ let doSwitch=()=>{
+  if(switched)return;switched=true;
+  let rect=$('scene').getBoundingClientRect(),lw=rect.width||480,px=30;
+  gameState.interior='';gameState.interiorType='';gameState.buildingId='';
+  let idx=Number(target.districtIndex)||0;
+  gameState.districtIndex=idx;
+  if(target.block){gameState.townBlock=target.block;gameState.district=target.title;}
+  else{gameState.townBlock='';gameState.district=(districts[idx]&&districts[idx][0])||target.title;}
+  gameState.x=enterSide==='left'?px/lw:1-px/lw;
+  gameState.y=Math.max(.44,Math.min(.86,Number(gameState.y)||.68));
+  walkTarget=null;activeInteract=null;
+  facingX=enterSide==='left'?1:-1;
+  facingDir=enterSide==='left'?'right':'left';
+  updateAreaEdgeHud();
+  save();updateUI();checkAmbush();
+  setTimeout(()=>{if(fade)fade.classList.remove('active');areaTransitionBusy=false;},175);
+ };
+ setTimeout(doSwitch,165);
+}
+function sbCheckEdgeTransition(){
+ if(areaTransitionBusy||gameState.interior)return;
+ if($('dialog')?.classList.contains('open')||$('preDuelModal')?.classList.contains('open')||$('duel')?.classList.contains('open')||document.querySelector('.panel.open'))return;
+ let rect=$('scene').getBoundingClientRect(),w=rect.width;if(!w)return;
+ let atLeft=gameState.x*w<=24,atRight=(1-gameState.x)*w<=24;
+ if(!atLeft&&!atRight)return;
+ let cur=AREA_GRAPH[currentAreaId()];if(!cur)return;
+ let side=atLeft?'left':'right',targetId=cur[side];if(!targetId)return;
+ sbStartAreaTransition(targetId,atLeft?'right':'left');
+}
+window.move=function(dx,dy){
+ activeInteract=null;
+ walkTarget={x:Math.max(.012,Math.min(.988,gameState.x+dx*.10)),y:Math.max(.40,Math.min(.95,gameState.y+dy*.10))};
+ if(dx)facingX=Math.sign(dx);
+ facingDir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'back':'front');
+ startWalking();
+};
+const sbBaseWalkFrame=window.walkFrame;
+window.walkFrame=function(now){
+ sbBaseWalkFrame.call(this,now);
+ try{if(!gameState.interior)sbCheckEdgeTransition();}catch(e){}
+};
+window.setTouchTarget=function(ev){
+ let rect=$('scene').getBoundingClientRect(),x=(ev.clientX-rect.left)/rect.width,y=(ev.clientY-rect.top)/rect.height;
+ if(x<0||x>1||y<0||y>1)return;
+ if(gameState.interior){
+  if(y>.83){leaveInterior();return}
+  walkTarget={x,y};activeInteract=null;startWalking();return;
+ }
+ let chest=typeof chestHitTest==='function'?chestHitTest(x,y,rect):null;
+ if(chest){walkTarget={x:chest.x,y:Math.max(.40,Math.min(.95,chest.y+.06))};facingX=walkTarget.x<gameState.x?-1:1;activeInteract={kind:'chest',id:chest.id,x:chest.x,y:chest.y};startWalking();return;}
+ let person=characterAtPoint(x,y,rect);
+ if(person){walkTarget={x:Math.max(.06,Math.min(.94,person.x)),y:Math.max(.40,Math.min(.95,person.y+.055))};facingX=walkTarget.x<gameState.x?-1:1;activeInteract=person;startWalking();return;}
+ let door=buildingAt(x,y);
+ if(door){walkTarget={x:door.x,y:door.y};activeInteract=door;startWalking();return;}
+ activeInteract=null;
+ walkTarget={x:Math.max(.012,Math.min(.988,x)),y:Math.max(.40,Math.min(.96,y))};
+ facingX=walkTarget.x<gameState.x?-1:1;
+ startWalking();
+};
+
+/* ---------- Witness street-block drawing ---------- */
+function sbDrawTerraceFloor(g,w,h){
+ g.fillStyle='#dfcf9f';g.fillRect(0,h*.34,w,h*.66);
+ g.strokeStyle='#c6b37c';g.lineWidth=1;
+ for(let y=h*.38;y<h;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+ for(let x=0;x<w;x+=34){g.beginPath();g.moveTo(x,h*.34);g.lineTo(x+((Math.floor(x/34)%2)?8:-8),h);g.stroke();}
+ g.fillStyle='#b98554';g.fillRect(0,h*.875,w,h*.125);
+ g.strokeStyle='#96663e';g.lineWidth=1;
+ for(let y=h*.892;y<h;y+=11){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+ for(let x=0;x<w;x+=42){g.beginPath();g.moveTo(x,h*.875);g.lineTo(x,h);g.stroke();}
+}
+function sbDrawPlazaFloor(g,w,h){
+ g.fillStyle='#d4c9a6';g.fillRect(0,h*.34,w,h*.66);
+ let seed=771;
+ for(let yy=Math.floor(h*.34/8)*8;yy<h*.88;yy+=8)for(let xx=0;xx<w;xx+=8){
+  seed=(seed*1664525+1013904223)>>>0;
+  if((seed>>>27)<13){g.fillStyle=['#c2b590','#e4d8b5','#b9aa84','#d9cda9'][seed%4];g.fillRect(xx,yy,3,2);}
+ }
+ g.strokeStyle='#b8aa85';g.lineWidth=1;
+ for(let r=26;r<160;r+=24){g.beginPath();g.arc(w*.31,h*.805,r*.72,0,Math.PI*2);g.stroke();}
+ g.fillStyle='#e9e5d6';g.fillRect(0,h*.878,w,h*.122);
+ g.fillStyle='#d8dcda';for(let x=0;x<w;x+=22){g.fillRect(x,h*.878,1,h*.122);}
+}
+function sbDrawAvenueFloor(g,w,h){
+ g.fillStyle='#4d555e';g.fillRect(0,h*.34,w,h*.66);
+ g.fillStyle='#5c6570';for(let y=h*.37;y<h*.84;y+=16){g.fillRect(w*.07,y,w*.86,1);}
+ g.fillStyle='#e8e4d6';g.fillRect(0,h*.865,w,h*.012);g.fillRect(0,h*.877,w,h*.123);
+ g.fillStyle='#d4d9d7';for(let x=0;x<w;x+=23){g.fillRect(x,h*.877,1,h*.123);g.fillRect(0,h*.877+((Math.floor(x/23)%2)?11:0),w,1);}
+ g.save();g.globalAlpha=.16;g.fillStyle='#f7e7bb';
+ for(let k=0;k<5;k++){let cx=w*(.13+k*.185),cy=h*.792;g.beginPath();g.roundRect(cx-9,cy-13,18,26,3);g.fill();g.fillStyle='#4d555e';g.fillRect(cx-2,cy-6,4,9);g.fillStyle='#f7e7bb';}
+ g.restore();
+}
+function sbDrawWoodPierFloor(g,w,h){
+ g.fillStyle='#237f99';g.fillRect(0,h*.34,w,h*.28);
+ for(let k=0;k<7;k++){
+  g.strokeStyle='#a9e1e7aa';g.lineWidth=1.5;g.beginPath();
+  let yy=h*(.375+k*.034);
+  g.moveTo(w*.03,yy);g.quadraticCurveTo(w*.28,yy-4+Math.sin(performance.now()/900+k)*1.2,w*.5,yy);
+  g.quadraticCurveTo(w*.76,yy+4,w*.97,yy);g.stroke();
+ }
+ g.fillStyle='#a6cfd1';g.beginPath();g.ellipse(w*.5,h*.29,22,7,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#9b6d47';g.fillRect(0,h*.61,w,h*.39);
+ g.strokeStyle='#7b5337';g.lineWidth=1;
+ for(let y=h*.625;y<h;y+=15){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke();}
+ for(let x=0;x<w;x+=44)for(let y=h*.625;y<h;y+=30){
+  let odd=Math.floor((y-h*.625)/15)%2;
+  g.beginPath();g.moveTo(x+(odd?22:0),y);g.lineTo(x+(odd?22:0),y+15);g.stroke();
+ }
+ g.fillStyle='#70492f';g.fillRect(0,h*.607,w,5);
+ g.fillStyle='#3d2b23';for(let x=14;x<w;x+=42){g.fillRect(x,h*.587,6,24);}
+}
+function sbDrawUmbrella(g,cx,y,s){
+ g.save();g.translate(cx,y);g.scale(s,s);
+ g.fillStyle='#14202955';g.beginPath();g.ellipse(2,16,29,8,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#5b4036';g.fillRect(-2,-44,4,58);
+ g.fillStyle='#f4e7c7';g.beginPath();g.arc(0,-44,30,Math.PI,0);g.fill();
+ g.fillStyle='#cf5b4e';
+ for(let i=0;i<3;i++){let a0=Math.PI+(i*2*Math.PI/6),a1=a0+Math.PI/3;g.beginPath();g.moveTo(0,-44);g.arc(0,-44,30,a0,a1);g.closePath();g.fill();}
+ g.fillStyle='#8d5b42';g.fillRect(-22,10,44,5);
+ g.fillStyle='#b27a54';g.fillRect(-17,15,4,16);g.fillRect(13,15,4,16);
+ g.fillStyle='#2f5f57';g.fillRect(-14,9,10,8);g.fillRect(6,9,10,8);
+ g.restore();
+}
+function sbDrawLampPost(g,cx,y,s){
+ g.save();g.translate(cx,y);g.scale(s,s);
+ g.fillStyle='#15232a44';g.beginPath();g.ellipse(2,4,11,4,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#26343b';g.fillRect(-2,-58,4,62);g.fillRect(-7,-2,14,5);
+ g.fillStyle='#30454e';g.fillRect(-1,-66,2,10);
+ g.fillStyle='#ffd77d';g.beginPath();g.roundRect(-7,-78,14,14,4);g.fill();
+ g.strokeStyle='#26343b';g.lineWidth=2;g.strokeRect(-7,-78,14,14);
+ g.fillStyle='#fff3cf';g.fillRect(-4,-74,8,6);
+ g.fillStyle='#26343b';g.fillRect(-9,-81,18,4);
+ g.restore();
+}
+function sbDrawCardBanner(g,cx,y,color,label,sc){
+ g.save();g.translate(cx,y);g.scale(sc,sc);
+ g.fillStyle='#2c1e1d';g.fillRect(-2,-64,4,68);
+ g.fillStyle=color;g.beginPath();g.roundRect(-15,-62,30,40,4);g.fill();
+ g.strokeStyle='#f5e5b8';g.lineWidth=2;g.stroke();
+ g.fillStyle='#fff1cf';g.font='900 8px system-ui';g.textAlign='center';g.fillText(label,0,-39);
+ g.fillStyle='#213b2e';g.beginPath();g.roundRect(-10,-59,20,15,3);g.fill();
+ g.fillStyle='#f8d884';g.beginPath();g.arc(0,-51,3,0,Math.PI*2);g.fill();
+ g.fillStyle='#d69a55';g.fillRect(-3,-22,6,16);
+ g.restore();
+}
+function sbDrawCardRack(g,cx,y,sc){
+ g.save();g.translate(cx,y);g.scale(sc,sc);
+ g.fillStyle='#16232a55';g.beginPath();g.ellipse(3,14,30,7,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#4b352b';g.fillRect(-24,-26,48,36);g.fillStyle='#7a4e39';g.fillRect(-21,-23,42,30);
+ for(let i=0;i<4;i++){g.fillStyle=['#f0c26e','#e78e62','#68b7bd','#c18fd0'][i];g.beginPath();g.roundRect(-17+i*10,-19,7,21,2);g.fill();g.strokeStyle='#fff4d6';g.lineWidth=1;g.stroke();}
+ g.fillStyle='#2f211b';g.fillRect(-22,10,44,5);g.fillRect(-19,15,4,8);g.fillRect(15,15,4,8);
+ g.restore();
+}
+function sbDrawLighthouseTower(g,w,h){
+ let cx=w*.75,base=h*.41,top=h*.125,tw=w*.105;
+ let t=performance.now()/1000;
+ g.save();
+ // sweeping beam
+ g.globalAlpha=.14+.05*Math.sin(t*1.7);
+ g.fillStyle='#fff2b0';
+ g.save();g.translate(cx,h*.165);g.rotate(Math.sin(t*.72)*.62);
+ g.beginPath();g.moveTo(0,0);g.lineTo(w*.75,-h*.085);g.lineTo(w*.75,h*.05);g.closePath();g.fill();g.restore();
+ g.restore();
+ // tower body in bands
+ g.fillStyle='#d3c59d';g.fillRect(cx-tw/2,top,tw,base-top);
+ g.fillStyle='#f4ecd2';g.fillRect(cx-tw*.42,top,tw*.84,base-top);
+ for(let k=0;k<5;k++){g.fillStyle=k%2?'#b96255':'#e9dcbb';g.fillRect(cx-tw*.42,top+(base-top)*(.14+k*.158),tw*.84,(base-top)*.105);}
+ g.fillStyle='#6d5b4e';g.fillRect(cx-tw*.52,top-7,tw*1.04,8);
+ // lantern room
+ g.fillStyle='#253b42';g.fillRect(cx-tw*.42,h*.105,tw*.84,h*.045);
+ g.fillStyle='#ffe07c';g.fillRect(cx-tw*.28,h*.112,tw*.56,h*.03);
+ g.strokeStyle='#1d3037';g.lineWidth=2;g.strokeRect(cx-tw*.42,h*.105,tw*.84,h*.045);
+ // dome
+ g.fillStyle='#3e5960';g.beginPath();g.arc(cx,h*.108,tw*.46,Math.PI,0);g.fill();
+ g.fillStyle='#2a3c42';g.fillRect(cx-1.5,top-30,3,22);
+ // door arch glow
+ g.fillStyle='#5e4437';g.beginPath();g.roundRect(cx-tw*.15,base-h*.075,tw*.30,h*.075,4);g.fill();
+ g.fillStyle='#f6c76c';g.fillRect(cx-tw*.08,base-h*.062,tw*.16,h*.05);
+ // base rocks
+ g.fillStyle='#7b7f78';g.beginPath();g.ellipse(cx,base+3,w*.16,7,0,0,Math.PI*2);g.fill();
+}
+function sbDrawBench(g,cx,y,sc){
+ g.save();g.translate(cx,y);g.scale(sc,sc);
+ g.fillStyle='#14202955';g.beginPath();g.ellipse(2,8,28,7,0,0,Math.PI*2);g.fill();
+ g.fillStyle='#4c3328';g.fillRect(-25,-12,50,7);g.fillRect(-22,-26,44,6);
+ g.fillStyle='#955e3b';g.fillRect(-24,-11,48,5);g.fillRect(-21,-25,42,4);
+ g.fillStyle='#3e2a22';g.fillRect(-20,-7,4,16);g.fillRect(16,-7,4,16);
+ g.fillStyle='#b3744b';for(let k=0;k<4;k++)g.fillRect(-22+k*12,-9,2,9);
+ g.restore();
+}
+function sbDrawBoat(g,cx,y,s){
+ g.save();g.translate(cx,y);g.scale(s,s);
+ g.fillStyle='#3a2d28';g.beginPath();g.moveTo(-26,4);g.lineTo(26,4);g.lineTo(19,15);g.lineTo(-18,15);g.closePath();g.fill();
+ g.fillStyle='#f4ead0';g.beginPath();g.moveTo(-21,5);g.lineTo(21,5);g.lineTo(16,12);g.lineTo(-15,12);g.closePath();g.fill();
+ g.fillStyle='#7a5237';g.fillRect(-1,-42,3,47);
+ g.fillStyle='#fff5de';g.beginPath();g.moveTo(2,-39);g.lineTo(2,-4);g.lineTo(27,-4);g.closePath();g.fill();
+ g.fillStyle='#df8a5c';g.beginPath();g.moveTo(-2,-31);g.lineTo(-2,-4);g.lineTo(-20,-4);g.closePath();g.fill();
+ g.restore();
+}
+function sbDrawGull(g,x,y,t,i){
+ let bob=Math.sin(t*1.3+i*1.7)*3;
+ g.save();g.translate(x,y+bob);g.strokeStyle='#f8f4e8';g.lineWidth=1.6;g.beginPath();g.moveTo(-9,2);g.quadraticCurveTo(-4,-4,0,0);g.quadraticCurveTo(4,-4,9,2);g.stroke();g.restore();
+}
+
+function sbDrawStreetBlock(){
+ let c=$('scene'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;
+ c.width=r.width*d;c.height=r.height*d;
+ let g=c.getContext('2d');g.scale(d,d);
+ let w=r.width,h=r.height,idx=Number(gameState.districtIndex)||0;
+ let area=currentAreaId(),block=STREET_BLOCKS[area]||STREET_BLOCKS.plaza;
+ let sky='#9bd2d1',land='#d4c9a6';
+ g.fillStyle=sky;g.fillRect(0,0,w,h);
+ if(area==='cafe')sbDrawTerraceFloor(g,w,h);
+ else if(area==='plaza')sbDrawPlazaFloor(g,w,h);
+ else if(area==='card')sbDrawAvenueFloor(g,w,h);
+ else sbDrawWoodPierFloor(g,w,h);
+ if(area==='boardwalk'){
+  sbDrawBoat(g,w*.485,h*.405,.62);
+  sbDrawGull(g,w*.43,h*.21,performance.now()/1000,0);
+  sbDrawGull(g,w*.63,h*.25,performance.now()/1000,1);
+  sbDrawGull(g,w*.78,h*.18,performance.now()/1000,2);
+ }
+ // far skyline / harbor details
+ if(area==='plaza'){
+  g.fillStyle='#86b9b6';g.fillRect(0,h*.30,w,h*.04);
+  g.fillStyle='#a8d3cd';for(let k=0;k<8;k++)g.fillRect(k*w/8,h*.315,w/16,h*.008);
+ }
+ if(area==='card'){
+  g.fillStyle='#2f4f58';g.fillRect(0,h*.315,w,h*.02);
+  g.fillStyle='rgba(255,214,120,.18)';for(let k=0;k<4;k++){g.beginPath();g.roundRect(w*(.12+k*.24),h*.24,16,24,3);g.fill();}
+ }
+ if(area==='boardwalk'&&block.buildings[0])sbDrawLighthouseTower(g,w,h);
+ // buildings
+ block.buildings.forEach(b=>building(g,w*b.x,h*b.y,w*b.w,h*b.h,b.label,b.color));
+ if(area==='cafe'){
+  let t=performance.now()/1000;
+  // string lights across the cafe front
+  g.strokeStyle='#5b4437cc';g.lineWidth=1.5;g.beginPath();g.moveTo(w*.04,h*.285);g.quadraticCurveTo(w*.5,h*.34,w*.96,h*.285);g.stroke();
+  for(let k=0;k<9;k++){
+   let u=k/8,cx=w*(.04+u*.92),cy=h*(.285+Math.sin(u*Math.PI)*.045);
+   g.fillStyle=['#ffd36e','#ff8d73','#8fe3d1'][k%3];
+   g.beginPath();g.arc(cx,cy+5,3.2,0,Math.PI*2);g.fill();
+  }
+  sbDrawUmbrella(g,w*.13,h*.865,.86);
+  sbDrawUmbrella(g,w*.87,h*.865,.86);
+  streetPalm(g,w*.045,h*.95,.42);streetPalm(g,w*.955,h*.95,.42);
+  sidewalkBoard(g,w*.50,h*.925,'CAFE TERRACE',.82);
+ }
+ if(area==='plaza'){
+  if(block.fountain)plazaFountain(g,w*block.fountain.x,h*block.fountain.y,block.fountain.s);
+  sbDrawLampPost(g,w*.075,h*.835,.92);
+  sbDrawLampPost(g,w*.925,h*.835,.92);
+  sbDrawBench(g,w*.60,h*.905,.9);
+  sidewalkBoard(g,w*.50,h*.925,'FOUNTAIN PLAZA',.82);
+ }
+ if(area==='card'){
+  let t=performance.now()/1000;
+  // floating card holo-signs
+  for(let k=0;k<2;k++){
+   let cx=w*(k?.88:.12),cy=h*(.35+Math.sin(t*1.4+k)*.012);
+   g.save();g.translate(cx,cy);g.rotate((k?-1:1)*.13+Math.sin(t+k)*.04);g.globalAlpha=.82;
+   g.fillStyle=k?'#6c4fb0':'#327f72';g.beginPath();g.roundRect(-13,-19,26,38,4);g.fill();
+   g.strokeStyle='#fff0c0';g.lineWidth=2;g.stroke();
+   g.fillStyle='#ffd77d';g.beginPath();g.arc(0,0,5,0,Math.PI*2);g.fill();
+   g.restore();
+  }
+  sbDrawCardBanner(g,w*.08,h*.83,'#3f8f68','NEW',1.0);
+  sbDrawCardBanner(g,w*.92,h*.83,'#d17a52','RARE',1.0);
+  sbDrawCardRack(g,w*.135,h*.88,.9);
+  sbDrawCardRack(g,w*.865,h*.88,.9);
+  sidewalkBoard(g,w*.50,h*.925,'CARD SHOP AVE',.82);
+ }
+ if(area==='boardwalk'){
+  sbDrawBench(g,w*.17,h*.90,.92);
+  sbDrawBench(g,w*.83,h*.90,.92);
+  // pier posts and ropes
+  g.fillStyle='#3a2922';for(let k=0;k<5;k++){let x=w*(.08+k*.21);g.fillRect(x,h*.846,5,26);g.fillStyle='#b0784b';g.fillRect(x+1,h*.85,2,22);g.fillStyle='#3a2922';}
+  g.strokeStyle='#d0ad7bcc';g.lineWidth=2;g.beginPath();g.moveTo(w*.08,h*.87);g.quadraticCurveTo(w*.5,h*.895,w*.92,h*.87);g.stroke();
+  sidewalkBoard(g,w*.50,h*.925,'LIGHTHOUSE PIER',.82);
+ }
+ // draw doors interaction hints? Doors drawn by building() interior art; add door glow markers handled below.
+ try{if(typeof drawDistrictChests==='function')drawDistrictChests(g,w,h,idx)}catch{}
+ let pins=areaCharacters();
+ pins.forEach(n=>{sprite(g,w*n.x,h*n.y,n.emoji,n.color,1.1,n.name);g.fillStyle='#ffecab';g.font='bold 16px system-ui';g.textAlign='center';g.fillText('!',w*n.x+12,h*n.y-20)});
+ sprite(g,w*gameState.x,h*gameState.y,['🧥','🧣','🧢'][gameState.look],['#4b8b8a','#a66a7c','#bb8451'][gameState.look],1.15,'Ultima');
+ pins.forEach(n=>{if(Math.hypot(n.x-gameState.x,n.y-gameState.y)<.17){g.save();g.strokeStyle='#4de4d4aa';g.lineWidth=2;g.beginPath();g.ellipse(w*n.x,h*n.y+12,13,4,0,0,Math.PI*2);g.stroke();g.restore()}});
+ (block.doors||[]).forEach(dr=>{if(Math.hypot(dr.x-gameState.x,dr.y-gameState.y)<.13){g.strokeStyle='#4de4d4aa';g.lineWidth=2;g.beginPath();g.arc(w*dr.x,h*dr.y,8,0,Math.PI*2);g.stroke()}});
+ if(walkTarget){g.save();g.shadowColor='#31e6d7';g.shadowBlur=12;g.strokeStyle='#63f4e5cc';g.lineWidth=2;g.beginPath();g.arc(w*walkTarget.x,h*walkTarget.y,8+Math.sin(performance.now()/120)*1.5,0,Math.PI*2);g.stroke();g.restore()}
+ applyAtmosphere(g,w,h);
+ // block minimap
+ let m=$('minimap'),mr=m.getBoundingClientRect();m.width=mr.width*d;m.height=mr.height*d;
+ let mg=m.getContext('2d');mg.scale(d,d);mg.fillStyle=sky;mg.fillRect(0,0,mr.width,mr.height);mg.fillStyle=land;mg.fillRect(0,mr.height*.35,mr.width,mr.height*.65);
+ (block.buildings||[]).forEach(b=>{mg.fillStyle='#f8ecd1';mg.fillRect(b.x*mr.width,b.y*mr.height,b.w*mr.width,b.h*mr.height*.55)});
+ mg.fillStyle='#e85e52';mg.beginPath();mg.arc(gameState.x*mr.width,gameState.y*mr.height,4,0,7);mg.fill();
+}
+const sbBaseDrawDistrict=window.drawDistrict;
+window.drawDistrict=function(){
+ let idx=Number(gameState.districtIndex)||0;
+ if((idx===0||idx===1)&&STREET_BLOCKS[currentAreaId()]){sbDrawStreetBlock();return;}
+ return sbBaseDrawDistrict.apply(this,arguments);
+};
+
+/* ---------- Lifecycle hooks ---------- */
+const sbPrevUpdateUI=window.updateUI;
+window.updateUI=function(){
+ let ret=sbPrevUpdateUI.apply(this,arguments);
+ try{
+  let mg=$('mapGate');if(mg)mg.style.display='block';
+  updateAreaEdgeHud();
+ }catch(e){}
+ return ret;
+};
+const sbPrevLoad=window.load;
+window.load=function(){
+ let ret=sbPrevLoad.apply(this,arguments);
+ try{normalizeTownBlock();syncActiveAreaLabel();updateAreaEdgeHud();}catch(e){}
+ return ret;
+};
+const sbPrevTravelTo=window.travelTo;
+window.travelTo=function(i){
+ let ret=sbPrevTravelTo.apply(this,arguments);
+ try{normalizeTownBlock();updateAreaEdgeHud();let mg=$('mapGate');if(mg)mg.style.display='block';}catch(e){}
+ return ret;
+};
+normalizeTownBlock();
+updateAreaEdgeHud();
+try{updateUI()}catch(e){}
+</script>
+
 </body></html>
