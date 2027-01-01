@@ -607,6 +607,132 @@
 .trophySlot.earned .trophyIcon{filter:none;opacity:1;text-shadow:0 2px 6px #5c3500}
 .proLeagueTeaser{background:linear-gradient(145deg,#17364a,#0d2232);color:#eef8fb;border-color:#3f6c80}
 .proLeagueTeaser .muted{color:#b7d1db}
+
+/* ===== Starfall Expansion: Rumors, Academy, Familiars, Festivals, Soundtrack ===== */
+#expansionFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#musicToggle{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #fff9;background:#fff2dfed;color:#24465a;font:900 16px system-ui;line-height:1;display:grid;place-items:center;box-shadow:0 3px 12px #163b4250;cursor:pointer;padding:0}
+#musicToggle.muted{background:#d9e2e1ed;color:#7d8b8c;border-color:#ffffffb0}
+#musicToggle:active{transform:scale(.94)}
+.mapGate.expansionGate{background:#e8f5ef;border-color:#b6dace;color:#1f4b45}
+.questPin{position:absolute;top:-4px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:900;line-height:1;box-shadow:0 2px 6px #17314255;border:1px solid #fff}
+.questPin.active{background:#f0a92f;color:#3d2600;animation:questPinPulse 1.4s ease-in-out infinite}
+.questPin.available{background:#fff3d7;color:#8a6a2e;border-color:#e8c57e;opacity:.9}
+.questPin.done{background:#4d9a71;color:#fff}
+@keyframes questPinPulse{0%,100%{transform:scale(1);box-shadow:0 2px 6px #17314255}50%{transform:scale(1.14);box-shadow:0 0 0 4px #f0a92f38}}
+.expansionShortcuts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.expansionShortcuts button{flex:1 1 40%;border:1px solid #e3cda4;background:#fff9ec;color:#27444e;border-radius:10px;padding:7px 6px;font-size:10px;font-weight:900;cursor:pointer;box-shadow:0 2px 5px #17314218}
+.expansionShortcuts button.gold{background:#f7d690;border-color:#e3b35c;color:#53360f}
+.questLegend{flex-basis:100%;font-size:9px;color:#6b7d7e;padding:1px 2px 0}
+#sideQuestHud{margin-top:6px;padding:6px 7px;border-radius:9px;background:#eef7f2;border:1px dashed #a8c9b8;color:#31574b;font-size:9px;font-weight:800;line-height:1.3;cursor:pointer}
+#sideQuestHud.active{background:#fff1cf;border-color:#dba94c;color:#6a4307}
+#sideQuestHud b{display:block;font-size:10px;color:inherit}
+#sideQuestHud small{display:block;font-size:9px;font-weight:700;opacity:.9}
+.expansionEventsHub{margin-top:14px;border-top:1px dashed #d6c39d;padding-top:10px}
+.expansionEventsHub h3{color:#214358;margin:4px 0 8px}
+.xCard,.questCardX{margin:8px 0}
+.xNotice{margin:8px 0;padding:9px 10px;border-radius:12px;background:#fff1d6;border:1px solid #e3c07a;color:#674810;font-size:10px;font-weight:800;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.xNotice button{font-size:10px;padding:7px 9px}
+.questCardX{border-left:5px solid #dfd2b6;background:#fffbf2}
+.questCardX.active{border-left-color:#e3a43e;background:#fff8e8}
+.questCardX.done{border-left-color:#5b9b78;background:#f5fbf5}
+.questCardX h3{font-size:13px}
+.questStepsX{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.questStepsX span{font-size:8.5px;font-weight:800;padding:3px 6px;border-radius:8px;background:#efe5d1;color:#74654f}
+.questStepsX span.done{background:#dcefdd;color:#2e6a45}
+.questStepsX span.current{background:#ffe1a0;color:#6c4304;box-shadow:0 0 0 1px #dba94c inset}
+.questStepNow{margin-top:7px;padding:9px;border-radius:12px;background:#fffdf7;border:1px solid #ecd8b0;display:grid;gap:5px}
+.questStepNow p{margin:0;font-size:11px;line-height:1.4;color:#4a4a3f}
+.questStepNow small{font-size:9px;color:#7c6a4c;font-weight:800}
+.questStepNow button{font-size:10px;padding:8px 10px}
+.questRewardLine{font-size:9px;color:#7a5b20;font-weight:800}
+.crestBadge{width:58px;height:58px;flex:none;border-radius:18px;display:grid;place-items:center;font-size:28px;border:2px solid #fff;box-shadow:0 4px 12px #263d4a33;background:linear-gradient(145deg,#d9e6e4,#b8cfcd)}
+.crestBadge.slifer{background:linear-gradient(145deg,#d56a61,#9e3437);color:#fff0de}
+.crestBadge.ra{background:linear-gradient(145deg,#f1d269,#c69b2e);color:#3f2d06}
+.crestBadge.obelisk{background:linear-gradient(145deg,#5a86c8,#264b84);color:#eef8ff}
+.academyHero{display:flex;gap:11px;align-items:center;margin:4px 0 10px;padding:10px;border-radius:16px;background:linear-gradient(135deg,#eef7f4,#fff6e2);border:1px solid #d6e1d8}
+.academyHero b{font-size:13px;color:#203f4e}
+.academyHero p{margin:3px 0 0;font-size:10px;line-height:1.35}
+.xSectionTitle{margin:14px 0 5px;color:#214358;font-size:14px}
+.academyExamBox{margin:8px 0;padding:11px;border-radius:14px;background:#eef5fb;border:1px solid #c7d9eb}
+.academyExamBox h4{margin:0 0 5px;color:#214358;font-size:12px}
+.examOpt{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 10px;border-radius:10px;border:1px solid #c9d8e4;background:#fff;color:#223e4b;font-size:10.5px;font-weight:800;cursor:pointer;line-height:1.35}
+.examOpt:hover{background:#f6fbff;border-color:#8fb3cc}
+.examOpt.correct{background:#dff3e2;border-color:#66a97c}
+.examOpt.wrong{background:#f9e0de;border-color:#cf7d75}
+.examOpt[disabled]{opacity:.8;cursor:default}
+.examProgress{font-size:9px;font-weight:900;color:#456d85;letter-spacing:.5px;margin-bottom:5px}
+.lectureCard{padding:10px;border-radius:14px;background:#fffaf0;border:1px solid #ead8b6;margin:7px 0}
+.lectureCard.done{background:#f2faf4;border-color:#b9dcc5}
+.lectureCard h4{margin:0 0 3px;font-size:12px;color:#2b4a58}
+.lectureCard p{margin:0 0 6px;font-size:10px;line-height:1.4;color:#5d5f55}
+.lectureFeedback{font-size:9.5px;font-weight:800;color:#3c6b50;margin:4px 0 0}
+.lectureFeedback.wrong{color:#9b4e45}
+.suiteCard{padding:11px;border-radius:14px;background:linear-gradient(145deg,#eaf3ff,#f8fbff);border:1px solid #bfd2e8;margin:7px 0}
+.suiteCard.owned{background:linear-gradient(145deg,#e7f3ee,#fffaf0);border-color:#a9d3c0}
+.suiteCard h4{margin:0 0 3px;font-size:12px;color:#1f4270}
+.suiteCard p{margin:0 0 6px;font-size:10px;line-height:1.4;color:#53616d}
+.familiarHero{display:flex;gap:11px;align-items:center;padding:10px;border-radius:16px;background:linear-gradient(135deg,#eef7f4,#fff4e8);border:1px solid #d7e3db;margin-bottom:8px}
+.familiarOrb{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:26px;border:2px solid #fff;box-shadow:0 0 16px var(--orb,#ffe08a),0 3px 9px #19344233;background:radial-gradient(circle at 35% 30%,#fff9,#c7d7dc)}
+.familiarGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.familiarCard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:9px;border-radius:13px;border:1px solid #e1d1b4;background:#fffaf0;text-align:left;cursor:pointer;color:#2a4550}
+.familiarCard.active{border-color:#dba94c;background:#fff1cf;box-shadow:0 0 0 2px #dba94c33}
+.familiarCard .fIcon{font-size:22px;line-height:1}
+.familiarCard b{font-size:10px;line-height:1.25}
+.familiarCard small{font-size:8.5px;color:#776b58;line-height:1.3}
+.familiarCard .fTag{font-size:8px;font-weight:900;color:#8a6f37;background:#f4e4bd;padding:2px 5px;border-radius:6px}
+.familiarCard.active .fTag{background:#e2a744;color:#422b08}
+.berryPanel{padding:10px;border-radius:14px;border:1px solid #c6dec8;background:#f2faf1;margin:8px 0}
+.berryPanel b{color:#255239;font-size:12px}
+.berryPanel p{margin:4px 0 7px;font-size:10px;line-height:1.4;color:#526454}
+.berryStats{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 7px}
+.berryPill{font-size:9px;font-weight:900;padding:4px 7px;border-radius:9px;background:#fff;border:1px solid #c9dfc9;color:#2c5e42}
+.berryPill.luck{background:#fff0c7;border-color:#e1bd6d;color:#6d4a0b}
+.berryActions{display:flex;flex-wrap:wrap;gap:6px}
+.berryActions button{font-size:10px;padding:8px 10px}
+.luckMeter{display:flex;gap:3px;margin:4px 0 2px}
+.luckMeter i{display:block;width:16px;height:6px;border-radius:4px;background:#e5dcc7;border:1px solid #d6c8a9}
+.luckMeter i.on{background:#e0a73d;border-color:#c58e2c}
+.spiritLuckBanner{margin:8px 0;padding:8px 10px;border-radius:12px;background:#f2faf1;border:1px solid #c4ddc7;color:#2b5942;font-size:10px;font-weight:800;line-height:1.4}
+.spiritLuckBanner button{font-size:9px;padding:6px 8px;margin-left:4px}
+.greenhouseEstate{margin-top:9px;padding:10px;border-radius:13px;background:#f2faf1;border:1px solid #c5ddc8}
+.greenhouseEstate b{font-size:11px;color:#255239}
+.greenhouseEstate p{font-size:10px;margin:3px 0 6px;color:#57685a;line-height:1.35}
+.greenhouseEstate button{font-size:9px;padding:7px 8px;margin:2px 3px 2px 0}
+.academyJournalBadge{display:flex;align-items:center;gap:8px}
+.academyJournalBadge .crestBadge{width:38px;height:38px;font-size:18px;border-radius:12px}
+.academyJournalBadge b{font-size:11px}
+.xQuestFloat{animation:xPulse 1.5s ease-in-out infinite}
+@keyframes xPulse{0%,100%{opacity:.75}50%{opacity:1}}
+@media (max-width:360px){.familiarGrid{grid-template-columns:1fr}.expansionShortcuts button{flex-basis:100%}}
+
+/* ===== Festival partner date overlay ===== */
+.festivalDateOverlay{display:none;position:absolute;inset:0;z-index:60;background:radial-gradient(circle at 50% 28%,#4a2b63dd,#081524f5);align-items:center;justify-content:center;padding:16px;overflow:auto}
+.festivalDateOverlay.open{display:flex}
+.festivalDateCard{position:relative;width:min(100%,360px);max-height:90%;overflow:auto;background:linear-gradient(160deg,#fff6e6,#f7e2c5);border:2px solid #ffe2ae;border-radius:22px;padding:18px 16px 16px;box-shadow:0 18px 60px #040a18aa;color:#223b4a}
+.festivalDateCard .close{position:absolute;top:10px;right:10px;float:none}
+.festivalDateEyebrow{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#a2571e;padding-right:36px}
+.festivalDateHead{display:flex;align-items:center;gap:11px;margin:8px 0 10px}
+.festivalDateEmoji{font-size:36px;line-height:1}
+.festivalDateHead h2{margin:0;font-size:20px;color:#1d3c4c}
+.festivalDateHead small{font-size:10px;color:#7a6a58;font-weight:700}
+.festivalDateScene{padding:11px 12px;border-radius:14px;background:#fffaf0;border:1px solid #ecd5ad;font-size:11px;line-height:1.45;color:#4a4a40}
+.festivalDateScene p{margin:0}
+.festivalDateScene blockquote{margin:9px 0 0;padding-left:9px;border-left:3px solid #e2a23e;font-style:italic;color:#7a4c1f;font-size:11px;line-height:1.4}
+.festivalDateScene .festivalDateMeta{margin-top:8px;font-size:9.5px;color:#7b6b55;font-weight:800}
+.festivalDateSpots,.festivalDateActions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.festivalDateSpots button,.festivalDateActions button{flex:1;font-size:10px;padding:9px 8px}
+.festivalDateActions button.gold{flex:1.4}
+.pill.district b,.pill.district small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:390px){
+ .topbar{gap:4px}
+ .pill{padding:7px 7px}
+ .pill.district b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .pill.district small{display:block;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .currency{font-size:10px}
+ .weatherPill{font-size:9px;padding:7px 6px}
+ #musicToggle{width:30px;height:30px;font-size:14px;box-shadow:0 3px 10px #163b4250}
+}
+
 </style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p><div class="rankBadgeHud" id="rankBadge" onclick="openRankInfo()">🎖 Duelist Rank: Rookie</div></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button><button id="leagueTabBtn" onclick="showJournalTab('league')">Pro League</button></div><div id="memoryPane"><div id="rankJournal"></div><div id="alignmentView"></div><div id="rivalJournal"></div><div id="legendsJournal"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div id="leaguePane" style="display:none"><div id="proLeagueJournal"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel" id="proLeaguePanel"><button class="close" onclick="closePanels()">×</button><h2>🏆 Starfall Pro League</h2><p class="muted">Live top-16 standings across the isles. Win duels to raise your rating; the league pays weekly Duel Coins to ranked duelists.</p><div id="proLeagueColiseum"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><button class="mapGate" id="proLeagueBtn" style="top:430px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openProLeague()">🏆 Starfall Pro League</button><div class="toast" id="toast"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
 /* ===== Starfall Solid Vision Hologram System ===== */
@@ -5264,8 +5390,18 @@ function ensureCollectorHub(){
  c.structureOwned.gravekeeper=true;c.structureOwned.toon=true;
  if(!c.tradeMemory||typeof c.tradeMemory!=='object')c.tradeMemory={};
  if(!c.anteHistory||typeof c.anteHistory!=='object')c.anteHistory={};
- if(!Array.isArray(c.sleevesOwned))c.sleevesOwned=['classic'];
- if(!Array.isArray(c.matsOwned))c.matsOwned=['harbor'];
+ if(!Array.isArray(c.sleevesOwned)){
+  if(c.sleevesOwned&&typeof c.sleevesOwned==='object'){
+   const legacySleeves=Object.keys(c.sleevesOwned).filter(k=>c.sleevesOwned[k]).map(k=>typeof c.sleevesOwned[k]==='string'?c.sleevesOwned[k]:k);
+   c.sleevesOwned=[...new Set(legacySleeves)];
+  }else c.sleevesOwned=['classic'];
+ }
+ if(!Array.isArray(c.matsOwned)){
+  if(c.matsOwned&&typeof c.matsOwned==='object'){
+   const legacyMats=Object.keys(c.matsOwned).filter(k=>c.matsOwned[k]).map(k=>typeof c.matsOwned[k]==='string'?c.matsOwned[k]:k);
+   c.matsOwned=[...new Set(legacyMats)];
+  }else c.matsOwned=['harbor'];
+ }
  if(!c.sleevesOwned.includes('classic'))c.sleevesOwned.unshift('classic');
  if(!c.matsOwned.includes('harbor'))c.matsOwned.unshift('harbor');
  if(!c.sleevesOwned.includes(c.sleeve))c.sleeve='classic';
@@ -8063,5 +8199,1986 @@ try{processProLeagueWeek({silent:true})}catch{}
 try{save()}catch{}
 try{updateUI()}catch{}
 })();
+</script>
+<script id="starfall-expansion-system">
+(function(){
+'use strict';
+
+/* ============================================================
+   Starfall Build 13C — Harbor Rumors, Duel Academy, Familiars,
+   Seasonal Festivals, and Procedural Web Audio Soundtrack
+   ============================================================ */
+
+const byId=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const persist=()=>{try{if(typeof window.save==='function')window.save()}catch(e){}};
+const refreshUI=()=>{try{if(typeof window.updateUI==='function')window.updateUI()}catch(e){}};
+const daysEqual=(a,b)=>Number(a)===Number(b);
+let pendingQuestDuel=null;
+
+const QUEST_DEFS=[
+ {
+  id:'stolen-ace',title:'The Stolen Ace',icon:'🃏',source:'Yugi & Joey',district:0,
+  blurb:'Joey’s Red-Eyes Black Dragon vanished from the Card Shop counter. Yugi has a lead, and Joey is trying very hard not to panic.',
+  steps:[
+   {district:0,kind:'investigate',text:'Meet Yugi and Joey by the Town Square fountain and examine the empty card sleeve.'},
+   {district:5,kind:'duel',opponent:'Bandit Keith',text:'Confront the Rare-Hunter courier in Neon Harbor Alley and win back the stolen ace.'},
+   {district:1,kind:'investigate',text:'Recover the card at Lighthouse Pier, where Joey first promised to become a true duelist.'}
+  ],
+  reward:{coins:240,chips:3},
+  resolvePrompt:'Red-Eyes is safe in your hands. Joey is waiting by the fountain.',
+  choices:[
+   {label:'Return Red-Eyes to Joey and help him report the theft honestly.',kind:'good',character:'Joey',points:3,reward:{coins:120,chips:1},feedback:'Joey hugs his ace and promises to pay your kindness forward.'},
+   {label:'Keep the recovered Red-Eyes as payment for your help.',kind:'ruthless',character:'Joey',points:-2,reward:{coins:300,chips:0},feedback:'Joey gets his card back—but he won’t forget that you turned a rescue into a price.'}
+  ]
+ },
+ {
+  id:'fountain-coins',title:'Fountain Coin Conspiracy',icon:'⛲',source:'Town Square Caretaker',district:0,
+  blurb:'Someone has been fishing wishing coins out of the Town Square fountain and replacing them with brass slugs.',
+  steps:[
+   {district:0,kind:'investigate',text:'Fish a strange brass token from the Town Square fountain and read its stamped serial.'},
+   {district:3,kind:'duel',opponent:'Tournament Contender',text:'Challenge the Coliseum ticket scalper who has been spending the brass tokens.'},
+   {district:0,kind:'investigate',text:'Return to the fountain with the recovered charity tin and decide what happens to it.'}
+  ],
+  reward:{coins:200,chips:2},
+  resolvePrompt:'The charity tin is full again. The caretaker asks what you should do with it.',
+  choices:[
+   {label:'Return every coin to the harbor children’s fountain fund.',kind:'good',character:'Tea',points:2,reward:{coins:0,chips:1},feedback:'Tea helps you count the coins back into the fund as the square cheers.'},
+   {label:'Pocket the loose coins and call it a finder’s fee.',kind:'ruthless',character:'Town Square Caretaker',points:-2,reward:{coins:180,chips:0},feedback:'The fountain shines on, but the caretaker watches your pockets.'}
+  ]
+ },
+ {
+  id:'sunken-wreck',title:'Sunken Shipwreck Boat Hunt',icon:'⛵',source:'Mako',district:1,
+  blurb:'Mako spotted a wreck off the pier at low tide—and the salvage chest inside is rumored to hold a duelist’s final deck.',
+  steps:[
+   {district:1,kind:'investigate',text:'Chart the tides with Mako beside Lighthouse Pier and mark the wreck’s location.'},
+   {district:1,kind:'duel',opponent:'Mako',text:'Duel Mako on the dock to prove you can handle the salvage route.'},
+   {district:1,kind:'investigate',text:'Dive the wreck and surface with the sealed dueling chest.'}
+  ],
+  reward:{coins:280,chips:3},
+  resolvePrompt:'The salt-stained chest opens on the pier. Inside is a preserved deck and a letter from its duelist.',
+  choices:[
+   {label:'Donate the recovered deck to the Harbor Museum.',kind:'good',character:'Mako',points:2,reward:{coins:100,chips:1},feedback:'The museum promises to display the deck with its duelist’s letter beside it.'},
+   {label:'Sell the rarest cards to a Neon collector.',kind:'ruthless',character:'Mako',points:-1,reward:{coins:220,chips:0},feedback:'Mako pockets his share, but the empty chest looks heavier than it should.'}
+  ]
+ },
+ {
+  id:'midnight-ghost',title:'Ghost of the Midnight Pier',icon:'👻',source:'Pier Watchman',district:1,
+  blurb:'Lanterns flicker along the Midnight Pier and a phantom duelist keeps challenging anyone who walks alone after dusk.',
+  steps:[
+   {district:1,kind:'investigate',text:'Follow the spectral lanterns along the Midnight Pier and listen for the ghost’s challenge.'},
+   {district:4,kind:'investigate',text:'Ask Ishizu about the restless spirit tied to the ancient shrine.'},
+   {district:1,kind:'duel',opponent:'Shadow Duelist',text:'Lay the Midnight Pier ghost to rest with a respectful duel.'}
+  ],
+  reward:{coins:300,chips:4},
+  resolvePrompt:'The ghost bows, its lantern dimming. One last choice remains.',
+  choices:[
+   {label:'Hear the ghost’s story and light a lantern for the lost duelist.',kind:'good',character:'Ishizu',points:3,reward:{coins:80,chips:1},feedback:'The lantern floats out to sea, and the pier feels warm again.'},
+   {label:'Bind the ghost’s power into your deck.',kind:'shadow',character:'Ishizu',points:-2,reward:{coins:120,chips:2},feedback:'Your deck hums with cold light. Ishizu watches you carefully.'}
+  ]
+ },
+ {
+  id:'seven-trials',title:'Seven Trials of the Sovereign',icon:'👑',source:'Harbor Gardener',district:2,
+  blurb:'Seven ancient seals mark the path of the Sovereign. The Cliffside garden holds the first gate, and the sky holds the last.',
+  steps:[
+   {district:2,kind:'investigate',text:'Begin the Sovereign’s trial among the Cliffside garden’s old stone markers.'},
+   {district:4,kind:'duel',opponent:'Ishizu',text:'Defeat the shrine’s trial keeper in the Whispering Forest.'},
+   {district:6,kind:'duel',opponent:'Kaiba',text:'Face Kaiba beneath the Sky-Tower helipad to complete the seventh trial.'}
+  ],
+  reward:{coins:420,chips:5},
+  resolvePrompt:'Seven gates stand open behind you. The Sovereign’s blessing waits for your decree.',
+  choices:[
+   {label:'Share the Sovereign’s blessing with every district shrine.',kind:'merciful',character:'Harbor Gardener',points:3,reward:{coins:120,chips:1},feedback:'Lanterns kindle across the islands, and the garden blooms out of season.'},
+   {label:'Claim the Sovereign title as your sole right.',kind:'ruthless',character:'Harbor Gardener',points:-2,reward:{coins:260,chips:0},feedback:'The crown fits. The garden’s gate closes a little tighter behind you.'}
+  ]
+ },
+ {
+  id:'wings-of-pride',title:'Wings of Pride',icon:'🪶',source:'Mai Valentine',district:3,
+  blurb:'Mai’s Harpie’s Feather Duster was lifted from her Coliseum locker. She wants it back—but she wants her pride more.',
+  steps:[
+   {district:3,kind:'investigate',text:'Meet Mai in the Coliseum tunnel and hear how her wings were stolen.'},
+   {district:5,kind:'duel',opponent:'Bandit Keith',text:'Trace the thief to Neon Harbor’s Rare-Hunter den and duel for Mai’s wings.'},
+   {district:3,kind:'investigate',text:'Return to the Coliseum and watch Mai decide how to answer the crowd.'}
+  ],
+  reward:{coins:260,chips:3},
+  resolvePrompt:'Mai holds the recovered card up to the arena lights. The crowd is waiting.',
+  choices:[
+   {label:'Let Mai choose how to answer the crowd herself.',kind:'good',character:'Mai',points:2,reward:{coins:60,chips:1},feedback:'Mai steps into the spotlight on her own terms, and the Coliseum roars.'},
+   {label:'Take credit for recovering the wings in front of everyone.',kind:'ruthless',character:'Mai',points:-2,reward:{coins:170,chips:0},feedback:'Mai smiles for the cameras, then walks ahead without waiting for you.'}
+  ]
+ },
+ {
+  id:'whispers-past',title:'Whispers of the Past',icon:'📜',source:'Ishizu',district:4,
+  blurb:'The Millennium Stone is whispering again—this time about a forgotten duel that changed the harbor’s fate.',
+  steps:[
+   {district:4,kind:'investigate',text:'Listen to the whispering stone tablet in the Forest Ruins.'},
+   {district:6,kind:'investigate',text:'Compare the tablet’s carvings with KaibaCorp’s archived duel records.'},
+   {district:4,kind:'duel',opponent:'Ishizu',text:'Duel Ishizu at the Millennium Shrine to quiet the voices of the past.'}
+  ],
+  reward:{coins:300,chips:4},
+  resolvePrompt:'The whispers fade into one clear sentence. Ishizu asks what you will do with it.',
+  choices:[
+   {label:'Preserve the tablet’s memory in the public archive.',kind:'good',character:'Ishizu',points:3,reward:{coins:80,chips:1},feedback:'Ishizu nods. The past belongs to everyone who calls this harbor home.'},
+   {label:'Keep the tablet’s secret for your own power.',kind:'shadow',character:'Ishizu',points:-2,reward:{coins:150,chips:2},feedback:'The words settle behind your ribs like a second heartbeat.'}
+  ]
+ },
+ {
+  id:'rare-hunter-bounty',title:'5-Target Rare-Hunter Bounty',icon:'🎯',source:'Rare-Hunter Den',district:5,
+  blurb:'Five stolen cards. Five names on a bounty sheet. The Rare-Hunter den wants them back before the trail goes cold.',
+  steps:[
+   {district:5,kind:'investigate',text:'Pick up the five-name Rare-Hunter bounty sheet in Neon Alley.'},
+   {district:5,kind:'duel',opponent:'Rare-Hunter',text:'Targets 1–2: recover the Blue-Eyes and Red-Eyes proxies from the arcade backroom.'},
+   {district:0,kind:'duel',opponent:'Bandit Keith',text:'Target 3: catch the courier cutting deals by the Town Square fountain.'},
+   {district:1,kind:'duel',opponent:'Duke',text:'Target 4: win the dock duel and recover the stolen Dark Magician Girl sleeve.'},
+   {district:6,kind:'investigate',text:'Target 5: deliver the final recovered card to KaibaCorp security.'}
+  ],
+  reward:{coins:450,chips:5},
+  resolvePrompt:'All five target cards are back in your binder. The original owners are waiting.',
+  choices:[
+   {label:'Turn the whole bounty over to the Collector Hub and let the owners reclaim their cards.',kind:'good',character:'Shopkeeper Mira',points:3,reward:{coins:90,chips:1},feedback:'Mira pins a thank-you note to the shop door with your name on it.'},
+   {label:'Keep the rarest target for your own binder.',kind:'ruthless',character:'Shopkeeper Mira',points:-2,reward:{coins:260,chips:2},feedback:'The bounty closes. One owner leaves without their card, and Mira notices.'}
+  ]
+ },
+ {
+  id:'neon-missing-disk',title:'Neon Alley Missing Duel Disk',icon:'💿',source:'Duke',district:5,
+  blurb:'A prototype Duel Disk vanished from the arcade prize counter between one cabaret show and the next.',
+  steps:[
+   {district:5,kind:'investigate',text:'Inspect the arcade’s prize counter with Duke and follow the scuff marks.'},
+   {district:5,kind:'duel',opponent:'Bandit Keith',text:'Duel Bandit Keith in the back alley to win back the prototype disk.'},
+   {district:3,kind:'investigate',text:'Return the disk to its owner at the Coliseum pro shop.'}
+  ],
+  reward:{coins:230,chips:2},
+  resolvePrompt:'The prototype disk hums in your hands. The pro shop owner offers a reward.',
+  choices:[
+   {label:'Return the prototype without taking a reward.',kind:'good',character:'Duke',points:2,reward:{coins:40,chips:1},feedback:'Duke grins. “Class act, Ultima. I’ll book you a front-row seat anytime.”'},
+   {label:'Accept the finder’s fee and the free upgrade.',kind:'ruthless',character:'Duke',points:-1,reward:{coins:150,chips:0},feedback:'The disk is returned, but the free upgrade feels a little less shiny.'}
+  ]
+ },
+ {
+  id:'sky-zero-day',title:'Sky-Tower Zero-Day Audit',icon:'🛰️',source:'Mokuba',district:6,
+  blurb:'A zero-day alert is blinking red inside KaibaCorp’s duel server. Mokuba needs a second pair of eyes on the helipad.',
+  steps:[
+   {district:6,kind:'investigate',text:'Help Mokuba trace the zero-day alert in KaibaCorp’s duel server.'},
+   {district:6,kind:'duel',opponent:'Yusei',text:'Duel Yusei on the helipad while the audit locks down the server.'},
+   {district:6,kind:'investigate',text:'Patch the server and choose who receives the security report.'}
+  ],
+  reward:{coins:360,chips:4},
+  resolvePrompt:'The patch holds. The report is encrypted and waiting for a recipient.',
+  choices:[
+   {label:'Disclose the flaw responsibly to every duelist on the isles.',kind:'good',character:'Mokuba',points:3,reward:{coins:70,chips:1},feedback:'Mokuba pushes the disclosure himself. “Seto would’ve done it—eventually,” he jokes.'},
+   {label:'Sell the exploit to a Rare-Hunter broker.',kind:'ruthless',character:'Mokuba',points:-3,reward:{coins:280,chips:0},feedback:'The audit closes quietly. Mokuba never quite meets your eyes again.'}
+  ]
+ },
+ {
+  id:'sky-roof-signal',title:'Sky-Tower Rooftop Signal',icon:'📡',source:'KaibaCorp Security',district:6,
+  blurb:'A repeating duel signal is bouncing off the Sky-Tower roof every sunset. Nobody on the security floor knows who is sending it.',
+  steps:[
+   {district:6,kind:'investigate',text:'Climb to the Sky-Tower helipad and decode the repeating duel signal.'},
+   {district:6,kind:'duel',opponent:'Jack',text:'Duel Jack beneath the signal tower to keep the channel open.'},
+   {district:6,kind:'investigate',text:'Send the final calibration and file the roof report.'}
+  ],
+  reward:{coins:280,chips:3},
+  resolvePrompt:'The rooftop signal locks into a clean harbor frequency. Who should own the map?',
+  choices:[
+   {label:'Share the signal map with the Harbor ferry service.',kind:'good',character:'Mokuba',points:2,reward:{coins:60,chips:1},feedback:'The ferries will navigate the autumn fog with a new beacon this season.'},
+   {label:'Keep the signal for your own private duel channel.',kind:'ruthless',character:'Kaiba',points:-1,reward:{coins:180,chips:0},feedback:'The channel is yours alone. It is very quiet up there.'}
+  ]
+ },
+ {
+  id:'blueprint-heist',title:'Harbor House Blueprint Heist',icon:'📐',source:'Harbor Gardener',district:2,
+  blurb:'Torn blueprint pages are fluttering through the Cliffside garden. Someone tried to steal the plans for a dream home.',
+  steps:[
+   {district:2,kind:'investigate',text:'Find the torn blueprint pages scattered through the Cliffside garden.'},
+   {district:5,kind:'duel',opponent:'Rare-Hunter',text:'Track the blueprint thief to Neon Alley and duel for the missing page.'},
+   {district:2,kind:'investigate',text:'Rebuild the Harbor House plans with the gardener.'}
+  ],
+  reward:{coins:260,chips:3},
+  resolvePrompt:'The blueprint is whole again, every room marked in hopeful pencil.',
+  choices:[
+   {label:'Make the restored plans public for every harbor builder.',kind:'good',character:'Harbor Gardener',points:2,reward:{coins:40,chips:1},feedback:'The gardener tapes the plans to the garden gate for all to share.'},
+   {label:'Sell the blueprint to a private developer.',kind:'ruthless',character:'Harbor Gardener',points:-2,reward:{coins:190,chips:0},feedback:'The gardener folds the last page and says nothing at all.'}
+  ]
+ },
+ {
+  id:'coliseum-ticket',title:'Coliseum Ticket Scandal',icon:'🎟️',source:'Bracket Keeper',district:3,
+  blurb:'Counterfeit tournament tickets are circulating at the Coliseum gate, and the junior league is taking the loss.',
+  steps:[
+   {district:3,kind:'investigate',text:'Inspect the counterfeit tournament tickets at the Coliseum gate.'},
+   {district:3,kind:'duel',opponent:'Duke',text:'Duel the ticket broker on the arena floor and recover the ledger.'},
+   {district:3,kind:'investigate',text:'Return the ticket money to the junior duelists waiting by the stands.'}
+  ],
+  reward:{coins:240,chips:3},
+  resolvePrompt:'The ledger lists every junior duelist who paid for a seat. There is cash left in the box.',
+  choices:[
+   {label:'Refund every junior duelist and ban the broker from the arena.',kind:'good',character:'Bracket Keeper',points:3,reward:{coins:50,chips:1},feedback:'The junior duelists get their seats—and their faith in the tournament—back.'},
+   {label:'Keep the unclaimed ticket money.',kind:'ruthless',character:'Bracket Keeper',points:-2,reward:{coins:180,chips:0},feedback:'The ledger goes in the trash. The Bracket Keeper’s jaw stays tight.'}
+  ]
+ },
+ {
+  id:'sakura-lanterns',title:'Sakura Grove Spirit Lanterns',icon:'🌸',source:'Shrine Keeper',district:4,
+  blurb:'The sakura grove is about to bloom out of season, and the shrine keeper wants spirit lanterns ready for the night.',
+  steps:[
+   {district:4,kind:'investigate',text:'Gather fallen sakura petals near the Ancient Ruins shrine.'},
+   {district:4,kind:'duel',opponent:'Ishizu',text:'Duel Ishizu to earn the shrine’s blessing for the lantern ritual.'},
+   {district:4,kind:'investigate',text:'Release the spirit lanterns into the Whispering Forest.'}
+  ],
+  reward:{coins:280,chips:3},
+  resolvePrompt:'The first lantern lifts into the branches. The grove holds its breath.',
+  choices:[
+   {label:'Release the lanterns for the whole harbor to see.',kind:'good',character:'Ishizu',points:2,reward:{coins:60,chips:1},feedback:'Pink light drifts over the rooftops, and the forest glows like a promise.'},
+   {label:'Bind one lantern’s spirit flame to your shadow deck.',kind:'shadow',character:'Ishizu',points:-2,reward:{coins:120,chips:2},feedback:'The flame bows to your wrist. The grove falls a little darker.'}
+  ]
+ },
+ {
+  id:'crowler-crest',title:'Crowler’s Crest Collector',icon:'🎓',source:'Dr. Crowler',district:7,
+  blurb:'Dr. Crowler is auditing every dorm crest on campus and has drafted you as his reluctant assistant.',
+  steps:[
+   {district:7,kind:'investigate',text:'Report to Dr. Crowler’s Lecture Hall for the dorm crest audit.'},
+   {district:7,kind:'duel',opponent:'Chazz',text:'Defeat Chazz in a dorm-pride exhibition duel.'},
+   {district:7,kind:'investigate',text:'Present the crest ledger to Crowler at the Academy gate.'}
+  ],
+  reward:{coins:320,chips:4},
+  resolvePrompt:'Crowler taps the ledger with one manicured nail. “Well? What is your recommendation?”',
+  choices:[
+   {label:'Recommend every dorm be judged by effort, not color.',kind:'good',character:'Dr. Crowler',points:2,reward:{coins:60,chips:1},feedback:'Crowler huffs, then quietly adds a note in the margin: “Consider.”'},
+   {label:'Recommend stricter crest rules that favor Obelisk Blue.',kind:'ruthless',character:'Dr. Crowler',points:-1,reward:{coins:170,chips:0},feedback:'Crowler beams. The Slifer students watching from the steps do not.'}
+  ]
+ },
+ {
+  id:'academy-bell',title:'Duel Academy Midnight Bell',icon:'🔔',source:'Jaden',district:7,
+  blurb:'The old Academy bell has been silent for years. Jaden swears it rings by itself at midnight—and he wants to find out why.',
+  steps:[
+   {district:7,kind:'investigate',text:'Check the old dorm bell with Jaden after curfew.'},
+   {district:7,kind:'duel',opponent:'Zane',text:'Duel Zane in the moonlit campus green to settle the dorm dare.'},
+   {district:7,kind:'investigate',text:'Ring the restored Academy bell with Jaden and Alexis.'}
+  ],
+  reward:{coins:260,chips:3},
+  resolvePrompt:'The old rope is in your hand. Three dorms are listening from their windows.',
+  choices:[
+   {label:'Ring the bell for all three dorms as a symbol of unity.',kind:'good',character:'Jaden',points:2,reward:{coins:50,chips:1},feedback:'The bell rings clear across the island, and every dorm answers with a cheer.'},
+   {label:'Use shadow energy to make the bell ring for miles.',kind:'shadow',character:'Jaden',points:-1,reward:{coins:100,chips:2},feedback:'The bell tolls like thunder. Jaden laughs nervously and steps back.'}
+  ]
+ }
+];
+const QUEST_BY_ID=Object.fromEntries(QUEST_DEFS.map(q=>[q.id,q]));
+
+const ACADEMY_CRESTS={
+ slifer:{id:'slifer',dorm:'Slifer Red',name:'Slifer Red Crest',icon:'🔴',rank:1,color:'#b5403d',perk:'Underdog resolve · +1 Greenhouse berry from each daily harvest.',reward:{coins:60,chips:1}},
+ ra:{id:'ra',dorm:'Ra Yellow',name:'Ra Yellow Crest',icon:'🟡',rank:2,color:'#d0a72e',perk:'Tactical balance · +25 bonus Coins whenever you resolve a side quest.',reward:{coins:120,chips:2}},
+ obelisk:{id:'obelisk',dorm:'Obelisk Blue',name:'Obelisk Blue Crest',icon:'🔵',rank:3,color:'#2f5d9e',perk:'Elite command · +1 bonus Star Chip whenever you resolve a side quest.',reward:{coins:200,chips:3}}
+};
+
+const ACADEMY_EXAM=[
+ {q:'A rival attacks your Attack Position monster with equal ATK. What happens by default?',options:['Only your monster is destroyed.','Neither monster is destroyed.','Both monsters are destroyed.','The attack is cancelled by the harbor judge.'],answer:2,tip:'Equal ATK in Attack Position destroys both monsters.'},
+ {q:'Which action is legal during Main Phase 1?',options:['Declare a direct attack.','Normal Summon a Level 4 monster.','Activate a Trap Card you just Set this turn.','Draw an extra card for free.'],answer:1,tip:'Normal Summons happen in Main Phase 1; attacks wait for the Battle Phase.'},
+ {q:'Toon Kingdom is face-up. What protection does it give your Toon monsters?',options:['It banishes the top card of your Deck instead of letting a Toon be destroyed.','It doubles your LP.','It negates every rival Spell Card.','It skips the rival’s Battle Phase.'],answer:0,tip:'Toon Kingdom protects Toons by banishing the top card of your Deck.'},
+ {q:'Necrovalley is active. Which kind of effect is it famous for restricting?',options:['Normal Summons from the hand.','Direct attacks with Toon monsters.','Setting Spell and Trap Cards.','Effects that move cards out of the Graveyard.'],answer:3,tip:'Necrovalley suppresses Graveyard movement and related effects.'},
+ {q:'An 1800 ATK monster attacks a 2000 DEF monster in Defense Position. What is the result?',options:['The defender is destroyed and its controller takes 200 damage.','Both monsters are destroyed.','The attacker is destroyed and its controller takes 200 damage.','Nothing happens and both monsters stay.'],answer:2,tip:'A weaker attacker that hits a stronger defender is destroyed and takes the difference as damage.'}
+];
+
+const ACADEMY_LECTURES=[
+ {id:'chain',title:'Lecture 101 · Chain Order',professor:'Dr. Crowler',summary:'Rival chains your Spell Card with a Trap. Two links form: CL1 is your Spell, CL2 is the rival’s Trap.',question:'Which Chain Link resolves first?',options:['CL1 — your Spell resolves first.','Both resolve at the same time.','CL2 — the rival’s Trap resolves first.','Neither resolves until the next turn.'],answer:2,tip:'Chains resolve backwards: the last link resolves first.',reward:{coins:45,chips:1}},
+ {id:'grave',title:'Lecture 102 · Gravekeeper’s Recursion',professor:'Prof. Willow',summary:'A Gravekeeper’s monster is sent to the Graveyard while Necrovalley is active. You want to move it back to hand with a card effect.',question:'What does Necrovalley do to that plan?',options:['It doubles the monster’s ATK instead.','It prevents cards from moving out of the Graveyard.','It banishes Necrovalley itself.','It lets the move happen twice.'],answer:1,tip:'Necrovalley locks down Graveyard recursion—plan around it.',reward:{coins:55,chips:1}},
+ {id:'toon',title:'Lecture 103 · Toon Direct Attack',professor:'Dr. Crowler',summary:'Toon Kingdom is active and your Toon monster is ready to attack. The rival has no monsters on the field.',question:'Why is Toon Kingdom so important for a Toon deck?',options:['It forces the rival to discard their whole hand.','It gives every Toon 10,000 ATK.','It prevents you from Normal Summoning.','It lets Toon monsters attack directly and protects them from destruction.'],answer:3,tip:'Toon Kingdom is the engine behind direct attacks and Toon protection.',reward:{coins:65,chips:2}}
+];
+const LECTURE_BY_ID=Object.fromEntries(ACADEMY_LECTURES.map(l=>[l.id,l]));
+
+const FAMILIARS=[
+ {id:'kuriboh',name:'Winged Starfall Kuriboh',short:'Starfall Kuriboh',emoji:'🐹',wing:true,color:'#f4c95d',glow:'#ffe9a6',desc:'A tiny winged wish-keeper that hums when booster packs are near.',shadowLine:'The shadows are watching us...'},
+ {id:'oracle',name:'Mini Gravekeeper Oracle',short:'Mini Oracle',emoji:'👁️',wing:false,color:'#b58de0',glow:'#d9bfff',desc:'A pocket oracle who reads the air like an ancient tablet.',shadowLine:'These shadows feel familiar.'},
+ {id:'toon',name:'Chibi Toon Magician',short:'Chibi Toon Mage',emoji:'🪄',wing:false,color:'#ff86c8',glow:'#ffc3e7',desc:'A storybook magician who treats every duel like a cartoon adventure.',shadowLine:'Ooh! Spooky shadow zone!'},
+ {id:'whelp',name:'Baby Stardust/Red-Eyes Whelp',short:'Baby Whelp',emoji:'🐉',wing:true,color:'#7cd8d0',glow:'#bdf6f2',desc:'A baby dragon with stardust scales and a Red-Eyes spark.',shadowLine:'Grr... I’ll protect you!'},
+ {id:'partner',name:'Partner Bond Spirit',short:'Bond Spirit',emoji:'💞',wing:false,color:'#ff8fa8',glow:'#ffd4de',desc:'A warm spirit shaped by your chosen partnership and shared memories.',shadowLine:'Stay close. I’m right here.'}
+];
+const FAMILIAR_BY_ID=Object.fromEntries(FAMILIARS.map(f=>[f.id,f]));
+const GROUND_THEMES={
+ coastal:{bpm:92,label:'Nostalgic Coastal Town',gain:.46},
+ romance:{bpm:72,label:'Harbor House Piano',gain:.44},
+ duel:{bpm:140,label:'Driving Duel',gain:.42},
+ boss:{bpm:156,label:'God-Tier Boss',gain:.46}
+};
+const SHADOW_ZONES={
+ 1:{x:.12,y:.82,r:.17,name:'Midnight Pier'},
+ 4:{x:.18,y:.82,r:.16,name:'Ruins Edge'},
+ 5:{x:.88,y:.80,r:.17,name:'Neon Alley'},
+ 7:{x:.88,y:.64,r:.16,name:'Abandoned Dorm'}
+};
+const SHADOW_ZONE_COUNT=Object.keys(SHADOW_ZONES).length;
+
+/* ---------- Save-safe expansion state ---------- */
+function ensureExpansionState(){
+ if(!gameState||typeof gameState!=='object')return gameState;
+ let sq=gameState.sideQuests;
+ if(!sq||typeof sq!=='object'||Array.isArray(sq))sq=gameState.sideQuests={quests:{},tracked:null};
+ if(!sq.quests||typeof sq.quests!=='object'||Array.isArray(sq.quests))sq.quests={};
+ Object.keys(sq.quests).forEach(id=>{
+  const rec=sq.quests[id],def=QUEST_BY_ID[id];
+  if(!def||!rec||typeof rec!=='object'){delete sq.quests[id];return}
+  if(!['active','done'].includes(rec.status)){delete sq.quests[id];return}
+  rec.step=Math.max(0,Math.min(def.steps.length,Math.floor(Number(rec.step)||0)));
+  if(rec.status==='done')rec.step=def.steps.length;
+ });
+ if(sq.tracked&&!sq.quests[sq.tracked])sq.tracked=null;
+
+ let ac=gameState.academy;
+ if(!ac||typeof ac!=='object'||Array.isArray(ac))ac=gameState.academy={};
+ if(!ac.crest||!ACADEMY_CRESTS[ac.crest])ac.crest=null;
+ if(!ac.lectures||typeof ac.lectures!=='object'||Array.isArray(ac.lectures))ac.lectures={};
+ ac.examScore=Math.max(0,Math.min(ACADEMY_EXAM.length,Math.floor(Number(ac.examScore)||0)));
+ ac.examAttempts=Math.max(0,Math.floor(Number(ac.examAttempts)||0));
+ ac.bestCrestRank=Math.max(0,Math.floor(Number(ac.bestCrestRank)||0));
+ ac.suiteOwned=!!ac.suiteOwned;
+ ac.suiteVisits=Math.max(0,Math.floor(Number(ac.suiteVisits)||0));
+ ac.suiteStipendDay=Math.max(0,Math.floor(Number(ac.suiteStipendDay)||0));
+ ac.lastExamDay=Math.max(0,Math.floor(Number(ac.lastExamDay)||0));
+ ac.lastExamScore=Math.max(0,Math.min(ACADEMY_EXAM.length,Math.floor(Number(ac.lastExamScore)||0)));
+ ac.lastCrestEarned=ACADEMY_CRESTS[ac.lastCrestEarned]?ac.lastCrestEarned:'';
+ ac.campusVisits=Math.max(0,Math.floor(Number(ac.campusVisits)||0));
+ ac.lectureBonusClaimed=!!ac.lectureBonusClaimed;
+
+ let fm=gameState.familiar;
+ if(!fm||typeof fm!=='object'||Array.isArray(fm))fm=gameState.familiar={};
+ if(!fm.active||!FAMILIAR_BY_ID[fm.active])fm.active='kuriboh';
+ fm.berries=Math.max(0,Math.floor(Number(fm.berries)||0));
+ if(fm.berries===0&&fm.berryHarvestDay===undefined)fm.berries=2;
+ fm.berryHarvestDay=Math.max(0,Math.floor(Number(fm.berryHarvestDay)||0));
+ fm.berryFed=Math.max(0,Math.floor(Number(fm.berryFed)||0));
+ fm.boosterLuck=Math.max(0,Math.min(5,Math.floor(Number(fm.boosterLuck)||0)));
+ fm.luckTriggers=Math.max(0,Math.floor(Number(fm.luckTriggers)||0));
+ fm.shadowReactions=Math.max(0,Math.floor(Number(fm.shadowReactions)||0));
+
+ let fn=gameState.festivalNight;
+ if(!fn||typeof fn!=='object'||Array.isArray(fn))fn=gameState.festivalNight={active:false,id:'',day:0,dates:0,lastPartner:'',dateDoneKey:''};
+ if(!fn.id||!STARFALL_FESTIVALS.some(f=>f.id===fn.id))fn.id='lantern';
+ fn.active=!!fn.active;
+ fn.day=Math.max(0,Math.floor(Number(fn.day)||0));
+ fn.dates=Math.max(0,Math.floor(Number(fn.dates)||0));
+ fn.lastPartner=String(fn.lastPartner||'');
+ fn.dateDoneKey=String(fn.dateDoneKey||'');
+ fn.spot=(fn.spot===1||fn.spot==='1')?1:0;
+ fn.noticeDay=Math.max(0,Math.floor(Number(fn.noticeDay)||0));
+
+ if(typeof gameState.musicMuted!=='boolean')gameState.musicMuted=false;
+ return gameState;
+}
+
+/* ---------- Shared HUD / panels ---------- */
+function injectExpansionUI(){
+ const shell=document.querySelector('main.shell');
+ if(!shell)return;
+ const world=shell.querySelector('.world');
+ if(world&&!byId('expansionFx')){
+  const fx=document.createElement('canvas');fx.id='expansionFx';fx.setAttribute('aria-hidden','true');world.appendChild(fx);
+ }
+ const topbar=shell.querySelector('.topbar');
+ if(topbar&&!byId('musicToggle')){
+  topbar.insertAdjacentHTML('beforeend',`<button type="button" id="musicToggle" onclick="toggleSoundtrack()" title="Mute or unmute the procedural soundtrack" aria-label="Toggle soundtrack">♪</button>`);
+ }
+ const toast=byId('toast');
+ if(toast&&!byId('rumorPanel')){
+  toast.insertAdjacentHTML('beforebegin',`
+   <div class="panel" id="rumorPanel"><button class="close" onclick="closePanels()">×</button><h2>📜 Harbor Rumors &amp; Side Quests</h2><p class="muted">Sixteen multi-step rumors ripple across the isles. Accept one, follow the gold <b>!</b> markers, win its duels, and choose how the story ends.</p><div id="rumorRoot"></div></div>
+   <div class="panel" id="academyPanel"><button class="close" onclick="closePanels()">×</button><h2>🎓 Starfall Duel Academy</h2><p class="muted">Dr. Crowler’s Practical Dorm Placement Exam, Lecture Hall duel-puzzle classes, and the Obelisk Cliffside Private Suite.</p><div id="academyRoot"></div></div>
+   <div class="panel" id="spiritPanel"><button class="close" onclick="closePanels()">×</button><h2>🐾 Duel Spirit &amp; Greenhouse</h2><p class="muted">Choose a following Duel Spirit companion. Feed Greenhouse berries to sharpen booster-pack luck.</p><div id="spiritRoot"></div></div>
+   <button type="button" class="mapGate expansionGate" id="academyGate" style="top:475px;display:none" onclick="openAcademyPanel()">🎓 Duel Academy</button>
+   <button type="button" class="mapGate expansionGate" id="festivalGate" style="top:475px;display:none" onclick="openEventsFestival()">🎆 Festival Night</button>
+   <button type="button" class="mapGate expansionGate" id="spiritGate" style="top:520px;display:none" onclick="openSpiritGarden()">🐾 Familiar</button>
+  `);
+ }
+ if(!byId('academyGate')){ /* panels inserted above */ }
+}
+
+function openRumorBoard(){try{openPanel('rumorPanel')}catch(e){}}
+function openAcademyPanel(){try{openPanel('academyPanel')}catch(e){}}
+function openSpiritGarden(){try{openPanel('spiritPanel')}catch(e){}}
+function openEventsFestival(){try{openPanel('eventsPanel')}catch(e){}}
+
+/* ---------- Side Quests ---------- */
+function sideQuestState(){ensureExpansionState();return gameState.sideQuests}
+function trackedSideQuest(){
+ const st=sideQuestState();
+ if(st.tracked){const rec=st.quests[st.tracked];if(rec&&rec.status==='active')return {def:QUEST_BY_ID[st.tracked],rec}}
+ const active=QUEST_DEFS.find(def=>st.quests[def.id]?.status==='active');
+ if(active)return {def:active,rec:st.quests[active.id]};
+ return null;
+}
+function activeSideQuestCount(){const st=sideQuestState();return QUEST_DEFS.filter(d=>st.quests[d.id]?.status==='active').length}
+function completedSideQuestCount(){const st=sideQuestState();return QUEST_DEFS.filter(d=>st.quests[d.id]?.status==='done').length}
+function questStepTarget(def,rec){return rec&&rec.step<def.steps.length?def.steps[rec.step]:null}
+function questDistrictsWithActiveSteps(){
+ const out={};const st=sideQuestState();
+ QUEST_DEFS.forEach(def=>{const rec=st.quests[def.id];if(!rec||rec.status!=='active')return;const step=questStepTarget(def,rec);if(step){out[step.district]=out[step.district]||[];out[step.district].push({def,rec,step})}});
+ return out;
+}
+function questAvailableCountsByDistrict(){
+ const out={};const st=sideQuestState();
+ QUEST_DEFS.forEach(def=>{if(st.quests[def.id])return;out[def.district]=(out[def.district]||0)+1});
+ return out;
+}
+function acceptSideQuest(id){
+ const def=QUEST_BY_ID[id];if(!def)return;const st=sideQuestState();
+ if(st.quests[id])return;
+ st.quests[id]={status:'active',step:0,startedDay:Number(gameState.day)||1};
+ st.tracked=id;
+ gameState.journal='Accepted side quest: '+def.title+' ('+def.source+').';
+ persist();refreshUI();renderRumorPanel();toast('📜 Side quest accepted: '+def.title+' — follow the ! marker to '+districts[def.steps[0].district][0]+'.');
+}
+function trackSideQuest(id){
+ const st=sideQuestState();if(st.quests[id]?.status!=='active')return;
+ st.tracked=id;persist();refreshUI();renderRumorPanel();toast('Tracking: '+QUEST_BY_ID[id].title);
+}
+function advanceSideQuest(id){
+ const def=QUEST_BY_ID[id],st=sideQuestState(),rec=st.quests[id];if(!def||!rec||rec.status!=='active')return;
+ const step=questStepTarget(def,rec);if(!step){renderRumorPanel();return}
+ if((gameState.districtIndex||0)!==step.district){
+  if(typeof travelTo==='function')travelTo(step.district);
+  toast('Traveled toward '+def.title+' — follow the ! marker.');
+  return;
+ }
+ if(step.kind==='duel'){
+  pendingQuestDuel={id,step:rec.step};
+  try{requestDuel(step.opponent,{context:'Side Quest · '+def.title+' — '+step.text,cancelLabel:'Not yet'});}catch(e){pendingQuestDuel=null;toast('The duel could not start right now.')}
+  return;
+ }
+ rec.step=Math.min(def.steps.length,rec.step+1);
+ gameState.journal='Side Quest · '+def.title+': '+step.text+' — clue found.';
+ persist();refreshUI();renderRumorPanel();
+ if(rec.step>=def.steps.length)toast('🔎 All clues gathered! Resolve the rumor on the Harbor Rumors board.');
+ else toast('🔎 Clue secured — next step marked on the map.');
+}
+function completeSideQuestDuelStep(id,stepIndex){
+ const def=QUEST_BY_ID[id],st=sideQuestState(),rec=st.quests[id];
+ if(!def||!rec||rec.status!=='active'||rec.step!==stepIndex)return false;
+ rec.step=Math.min(def.steps.length,rec.step+1);
+ gameState.journal='Side Quest · '+def.title+': Duel step cleared.';
+ persist();refreshUI();if(byId('rumorPanel')?.classList.contains('open'))renderRumorPanel();
+ toast(rec.step>=def.steps.length?'⚔ Duel won! The rumor is ready to resolve in Harbor Rumors.':'⚔ Duel won! Next side-quest step marked on the map.');
+ return true;
+}
+function resolveSideQuest(id,choiceIndex){
+ const def=QUEST_BY_ID[id],st=sideQuestState(),rec=st.quests[id];if(!def||!rec||rec.status!=='active')return;
+ if(rec.step<def.steps.length)return toast('Finish all steps of this rumor first.');
+ const choice=def.choices[choiceIndex];if(!choice)return;
+ gameState.coins=(Number(gameState.coins)||0)+(def.reward.coins||0)+(choice.reward?.coins||0);
+ gameState.chips=(Number(gameState.chips)||0)+(def.reward.chips||0)+(choice.reward?.chips||0);
+ const a=ensureExpansionState().academy;
+ if(a.crest==='ra')gameState.coins+=25;
+ if(a.crest==='obelisk')gameState.chips+=1;
+ rec.status='done';rec.step=def.steps.length;rec.completedDay=Number(gameState.day)||1;rec.branchLabel=choice.label;rec.kind=choice.kind;
+ if(st.tracked===id){const next=QUEST_DEFS.find(d=>st.quests[d.id]?.status==='active');st.tracked=next?next.id:null}
+ try{recordChoice(choice.kind,choice.character,choice.label,choice.points)}catch(e){}
+ gameState.journal='Side Quest complete · '+def.title+' — '+choice.feedback;
+ gameState.quest='Side quest complete: '+def.title+'.';
+ persist();refreshUI();renderRumorPanel();
+ toast('📜 '+def.title+' resolved · +'+(def.reward.coins+(choice.reward?.coins||0))+' Coins');
+}
+function rumorCardHTML(def){
+ const st=sideQuestState(),rec=st.quests[def.id];
+ const active=rec?.status==='active',done=rec?.status==='done',step=rec?.step||0;
+ let actions='';
+ if(done){
+  actions=`<div class="questStepNow"><b>✓ Memory recorded · Day ${rec.completedDay||1}</b><p>${esc(rec.branchLabel||'This rumor has been resolved.')}</p></div>`;
+ }else if(active){
+  const current=questStepTarget(def,rec);
+  if(current){
+   const at=(gameState.districtIndex||0)===current.district;
+   const districtName=districts[current.district][0];
+   let btn;
+   if(!at)btn=`<button type="button" class="action" onclick="advanceSideQuest('${def.id}')">Travel to ${esc(districtName.split(' & ')[0])} →</button>`;
+   else if(current.kind==='duel')btn=`<button type="button" class="action gold" onclick="advanceSideQuest('${def.id}')">⚔ Duel ${esc(current.opponent)} →</button>`;
+   else btn=`<button type="button" class="action gold" onclick="advanceSideQuest('${def.id}')">🔎 Investigate →</button>`;
+   actions=`<div class="questStepNow"><small>STEP ${step+1} OF ${def.steps.length} · ${esc(districtName)}</small><p>${esc(current.text)}</p>${btn}${st.tracked!==def.id?`<button type="button" class="action" onclick="trackSideQuest('${def.id}')">Track on HUD</button>`:''}</div>`;
+  }else{
+   actions=`<div class="questStepNow"><small>READY TO RESOLVE</small><p>${esc(def.resolvePrompt)}</p>${def.choices.map((c,i)=>`<button type="button" class="action ${i===0?'gold':''}" onclick="resolveSideQuest('${def.id}',${i})">${esc(c.label)}</button>`).join('')}</div>`;
+  }
+ }else{
+  actions=`<button type="button" class="action gold" onclick="acceptSideQuest('${def.id}')">Accept Rumor →</button>`;
+ }
+ const badges=def.steps.map((s,i)=>{
+  const cls=i<step?'done':(active&&i===step?'current':'');
+  const kind=s.kind==='duel'?'⚔':'🔎';
+  return `<span class="${cls}">${i+1}. ${esc(districts[s.district][0].split(' ')[0])} ${kind}</span>`;
+ }).join('');
+ return `<div class="eventCard questCardX ${active?'active':''} ${done?'done':''}">
+  <h3>${def.icon} ${esc(def.title)} ${done?'✓':''}</h3>
+  <div class="eventMeta"><span class="eventTag cup">${def.steps.length} STEPS</span><span class="eventReward">${esc(def.source)} · ${esc(districts[def.district][0])} · ${def.reward.coins} Coins + ${def.reward.chips} Chips</span></div>
+  <p>${esc(def.blurb)}</p>
+  <div class="questStepsX">${badges}</div>
+  ${actions}
+ </div>`;
+}
+function renderRumorPanel(){
+ const root=byId('rumorRoot');if(!root)return;
+ const st=sideQuestState();
+ const active=QUEST_DEFS.filter(d=>st.quests[d.id]?.status==='active');
+ const open=QUEST_DEFS.filter(d=>!st.quests[d.id]);
+ const done=QUEST_DEFS.filter(d=>st.quests[d.id]?.status==='done');
+ const tracked=trackedSideQuest();
+ let html=`<div class="card academyHero"><div class="crestBadge" style="background:linear-gradient(145deg,#f7e0a7,#e7b85d);color:#4a3006">📜</div><div><b>${done.length}/16 rumors resolved · ${active.length} active</b><p class="muted">${tracked?('Tracking: '+esc(tracked.def.title)+' — '+esc(tracked.def.steps[tracked.rec.step]?.text||'Ready to resolve')+'.'):'Choose a rumor to accept. Active quest steps place a gold ! marker on the Overworld Map.'}</p></div></div>`;
+ if(active.length){html+=`<h3 class="xSectionTitle">Active Rumors</h3>`+active.map(d=>rumorCardHTML(d)).join('')}
+ if(open.length){html+=`<h3 class="xSectionTitle">Harbor Rumors Board · ${open.length} waiting</h3>`+open.map(d=>rumorCardHTML(d)).join('')}
+ if(done.length){html+=`<h3 class="xSectionTitle">Resolved Stories · ${done.length}</h3>`+done.map(d=>rumorCardHTML(d)).join('')}
+ root.innerHTML=html;
+}
+function sideQuestHudLine(){
+ const st=sideQuestState(),solved=completedSideQuestCount();
+ if(solved===QUEST_DEFS.length)return {html:'✓ All 16 Harbor Rumors resolved',active:false};
+ const t=trackedSideQuest();
+ if(!t)return {html:`<b>📜 Harbor Rumors</b><small>${solved}/16 resolved · tap to open the board</small>`,active:false};
+ const step=questStepTarget(t.def,t.rec);
+ const stepTxt=step?(step.kind==='duel'?'Duel '+step.opponent:step.text):'Ready to resolve';
+ return {html:`<b>📜 ${esc(t.def.title)}</b><small>${step?('Step '+(t.rec.step+1)+'/'+t.def.steps.length+' · '+esc(districts[step.district][0])+' · '+esc(stepTxt)):'Ready to resolve on the board'}</small>`,active:true};
+}
+function expansionMapShortcutsHTML(){
+ const f=isFestivalNightActive();
+ return `<div class="expansionShortcuts">
+  <button type="button" class="gold" onclick="openRumorBoard()">📜 Harbor Rumors</button>
+  <button type="button" onclick="openAcademyPanel()">🎓 Duel Academy</button>
+  <button type="button" onclick="openSpiritGarden()">🐾 Duel Spirit</button>
+  <button type="button" onclick="openEventsFestival()">${f?'🎆 Festival Night · ON':'🎆 Festival Nights'}</button>
+  <div class="questLegend">Map badges: <b>!</b> = active side-quest step · pale <b>!</b> = rumor waiting in that district. Purple mist marks Shadow Zones (Pier, Ruins, Neon Alley, Academy).</div>
+ </div>`;
+}
+function expansionEventsHubHTML(){
+ const f=isFestivalNightActive(),fm=ensureExpansionState().familiar,fam=FAMILIAR_BY_ID[fm.active]||FAMILIARS[0];
+ const a=ensureExpansionState().academy,crest=a.crest?ACADEMY_CRESTS[a.crest]:null;
+ const tracked=trackedSideQuest();
+ let festivalBtns=STARFALL_FESTIVALS.map(fest=>`<button type="button" class="action ${f&&ensureExpansionState().festivalNight.id===fest.id?'gold':''}" onclick="beginFestivalNight('${fest.id}')">${fest.emoji} ${esc(fest.name.replace(' Festival',''))} Night</button>`).join('');
+ let nightControls='';
+ if(f){
+  const partner=festivalPartner();
+  nightControls=`<div class="xNotice" style="display:block"><b>🎆 ${esc(festivalNightTitle())} is glowing over the harbor!</b><div class="muted" style="margin:3px 0 6px">Lanterns decorate Town Square and Lighthouse Pier. Partner: ${esc(partner)}. Choose a place for your festival date.</div><div class="expansionShortcuts"><button type="button" class="gold" onclick="startFestivalDate()">💞 Festival Date with ${esc(partner.split(' ')[0])}</button><button type="button" onclick="travelFestivalSpot(0)">🏮 Town Square</button><button type="button" onclick="travelFestivalSpot(1)">🎡 Lighthouse Pier</button><button type="button" onclick="endFestivalNight()">End Night</button></div></div>`;
+ } else {
+  nightControls=`<p class="muted" style="font-size:10px">Trigger a festival night to hang lanterns over Town Square and the Pier, launch fireworks, and invite your chosen wife or partner to a Fireworks Embrace date.</p>`;
+ }
+ return `<div class="expansionEventsHub" id="expansionEventsHub">
+  <h3>🌟 Harbor Life &amp; Side Stories</h3>
+  <div class="eventCard"><h3>📜 Harbor Rumors &amp; Side Quests</h3><div class="eventMeta"><span class="eventTag cup">SIDE QUESTS</span><span class="eventReward">${completedSideQuestCount()}/16 resolved · ${activeSideQuestCount()} active</span></div><p>${tracked?('Tracking <b>'+esc(tracked.def.title)+'</b> — '+esc(tracked.def.steps[tracked.rec.step]?.text||'ready to resolve')+'.'):'Sixteen multi-step rumors span every district, including The Stolen Ace, Wings of Pride, Whispers of the Past, and the Seven Trials of the Sovereign.'}</p><button type="button" class="action gold" onclick="openRumorBoard()">Open Harbor Rumors &amp; Side Quests →</button></div>
+  <div class="eventCard"><h3>🎓 Starfall Duel Academy Campus Life</h3><div class="eventMeta"><span class="eventTag cup">ACADEMY</span><span class="eventReward">${crest?esc(crest.name):'Unplaced Applicant'} · ${a.campusVisits||0} campus visits${a.suiteOwned?' · Obelisk Suite owned':''}</span></div><p>${crest?esc(crest.perk):'Take Dr. Crowler’s Practical Dorm Placement Exam, solve Lecture Hall duel puzzles, and unlock the Obelisk Cliffside Private Suite for 4,000 Coins.'}</p><button type="button" class="action gold" onclick="openAcademyPanel()">Enter Duel Academy Panel →</button></div>
+  <div class="eventCard"><h3>🐾 Following Duel Spirit &amp; Greenhouse</h3><div class="eventMeta"><span class="eventTag cup">FAMILIAR</span><span class="eventReward">${fam.emoji} ${esc(fam.name)} · ${fm.berries} berries · luck ×${fm.boosterLuck}</span></div><p>Choose any of five companions to float beside Ultima, react to Shadow Zones, and bless your booster packs after eating Greenhouse berries.</p><button type="button" class="action gold" onclick="openSpiritGarden()">Open Spirit &amp; Greenhouse →</button></div>
+  <div class="eventCard festivalCardX"><h3>🎆 Seasonal Harbor Festivals &amp; Fireworks Nights</h3><div class="eventMeta"><span class="eventTag cup">FESTIVAL</span><span class="eventReward">${f?'● Festival Night Active':'○ Festival Night Ready'} · ${ensureExpansionState().festivalNight.dates||0} dates remembered</span></div>${nightControls}<div class="expansionShortcuts">${festivalBtns}</div></div>
+ </div>`;
+}
+
+/* ============================================================
+   Starfall Duel Academy · Placement Exam, Lectures, Suite
+   ============================================================ */
+const SUITE_COST=4000;
+const SUITE_STIPEND={coins:120,chips:1};
+let examSession=null;
+const lectureFeedback={};
+
+function academyState(){return ensureExpansionState().academy}
+function familiarState(){return ensureExpansionState().familiar}
+function activeFamiliar(){const fm=familiarState();return FAMILIAR_BY_ID[fm.active]||FAMILIARS[0]}
+function giveReward(coins,chips){
+ gameState.coins=(Number(gameState.coins)||0)+(Number(coins)||0);
+ gameState.chips=(Number(gameState.chips)||0)+(Number(chips)||0);
+}
+function crestOf(id){return id?ACADEMY_CRESTS[id]||null:null}
+function currentCrest(){return crestOf(academyState().crest)}
+function passedExamToday(){return Number(academyState().lastExamDay)===Number(gameState.day||1)}
+
+function renderAcademyPanel(){
+ const root=byId('academyRoot');if(!root)return;
+ const a=academyState(),crest=currentCrest();
+ const solved=ACADEMY_LECTURES.filter(l=>a.lectures[l.id]?.solved).length;
+ let html=`<div class="academyHero">
+  <div class="crestBadge ${a.crest||''}">${crest?crest.icon:'🎓'}</div>
+  <div><b>${crest?esc(crest.name):'Unplaced Applicant'}${a.bestCrestRank?` · Best rank ${a.bestCrestRank}/3`:''}</b>
+  <p class="muted">${crest?esc(crest.perk):'Dr. Crowler is waiting in the Lecture Hall. Pass his Practical Dorm Placement Exam to earn a dorm crest.'}</p>
+  <p class="muted">Campus visits: ${a.campusVisits||0} · Lecture puzzles: ${solved}/${ACADEMY_LECTURES.length} · Exams taken: ${a.examAttempts||0}${a.suiteOwned?' · Obelisk Suite owned':''}</p></div>
+ </div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px">
+  <button type="button" class="action gold" onclick="travelAcademy()">⚑ Visit Academy Island</button>
+  <button type="button" class="action" onclick="openRumorBoard()">📜 Harbor Rumors</button>
+ </div>`;
+ html+=renderExamSection();
+ html+=`<h3 class="xSectionTitle">Lecture Hall · Duel Puzzles</h3>`;
+ html+=ACADEMY_LECTURES.map(l=>lectureCardHTML(l)).join('');
+ html+=renderSuiteCard();
+ root.innerHTML=html;
+}
+
+function renderExamSection(){
+ const a=academyState(),today=Number(gameState.day)||1;
+ if(examSession&&examSession.day===today){
+  return examSession.done?examResultHTML():examQuestionHTML();
+ }
+ if(Number(a.lastExamDay)===today){
+  const sc=Number(a.lastExamScore)||0,dorm=crestOf(a.lastCrestEarned);
+  return `<div class="academyExamBox">
+   <h4>🧑🏻‍🏫 Dr. Crowler’s Practical Dorm Placement Exam</h4>
+   <div class="examProgress">COMPLETED TODAY · ${sc}/${ACADEMY_EXAM.length} CORRECT</div>
+   <p class="muted" style="font-size:10px">${dorm?('Placement: '+dorm.icon+' '+esc(dorm.name)+'. You may retake the exam tomorrow to try for a higher dorm.'):'Crowler dismissed the attempt. Return tomorrow for another placement exam.'}</p>
+   <button type="button" class="action" onclick="openRumorBoard()">Browse Harbor Rumors meanwhile →</button>
+  </div>`;
+ }
+ return `<div class="academyExamBox">
+  <h4>🧑🏻‍🏫 Dr. Crowler’s Practical Dorm Placement Exam</h4>
+  <p class="muted" style="font-size:10px">Five rules questions. <b>5/5 → Obelisk Blue</b>, <b>4/5 → Ra Yellow</b>, <b>3/5 → Slifer Red</b>. Below 3 is a fail with an immediate make-up attempt. One passing exam per day; retake tomorrow to improve your crest.</p>
+  <button type="button" class="action gold" onclick="startAcademyExam()">Start Placement Exam →</button>
+ </div>`;
+}
+
+function examQuestionHTML(){
+ const s=examSession,q=ACADEMY_EXAM[s.index],answered=s.answers[s.index];
+ let html=`<div class="academyExamBox">
+  <h4>🧑🏻‍🏫 Dr. Crowler’s Dorm Placement Exam</h4>
+  <div class="examProgress">QUESTION ${s.index+1} / ${ACADEMY_EXAM.length} · ${s.answers.filter(x=>x!==null).length} answered</div>
+  <p style="font-size:11px;font-weight:800;color:#1f3a48;line-height:1.4;margin:4px 0 6px">${esc(q.q)}</p>`;
+ q.options.forEach((o,i)=>{
+  let cls='examOpt';
+  if(answered!==null){
+   if(i===q.answer)cls+=' correct';
+   else if(i===answered)cls+=' wrong';
+  }
+  html+=`<button type="button" class="${cls}" ${answered!==null?'disabled':''} onclick="answerExamQuestion(${i})">${esc(o)}</button>`;
+ });
+ if(s.feedback){
+  html+=`<p class="lectureFeedback ${s.feedback.correct?'':'wrong'}">${s.feedback.correct?'✓ Correct. ':'✗ Not quite. '}${esc(q.tip)}</p>`;
+  html+=`<button type="button" class="action gold" onclick="nextExamQuestion()">${s.index+1>=ACADEMY_EXAM.length?'See Placement Results →':'Next Question →'}</button>`;
+ }
+ html+='</div>';
+ return html;
+}
+
+function examResultHTML(){
+ const s=examSession,dorm=crestOf(s.dorm),a=academyState(),cur=currentCrest();
+ let line;
+ if(dorm){
+  line=s.newCrest?`Dr. Crowler straightens his coat. “Effective immediately, you are assigned to ${esc(dorm.name)}.”`
+   :`Crowler reviews the paper. “${s.score}/${ACADEMY_EXAM.length}. ${esc(cur?cur.name:'Your current crest')} remains your placement.”`;
+ }else{
+  line=`Crowler taps the paper. “${s.score}/${ACADEMY_EXAM.length}. Report to the Lecture Hall, study the puzzles, and take the make-up exam.”`;
+ }
+ return `<div class="academyExamBox">
+  <h4>🧑🏻‍🏫 Placement Exam Results · ${s.score}/${ACADEMY_EXAM.length}</h4>
+  <div class="examProgress">${dorm?dorm.icon+' '+esc(dorm.name):'NOT YET PLACED'}</div>
+  <p class="muted" style="font-size:10px">${line}</p>
+  ${s.newCrest&&dorm?`<p class="lectureFeedback">New crest earned! +${dorm.reward.coins} Coins · +${dorm.reward.chips} Star Chip${dorm.reward.chips===1?'':'s'}</p>`:''}
+  ${dorm?`<p class="lectureFeedback">Crest perk: ${esc(dorm.perk)}</p>`:''}
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+   ${!dorm?`<button type="button" class="action gold" onclick="startAcademyExam()">Take Make-Up Exam →</button>`:`<button type="button" class="action gold" onclick="closeExamSession()">Return to Campus</button>`}
+  </div>
+ </div>`;
+}
+
+function renderSuiteCard(){
+ const a=academyState();
+ if(!a.suiteOwned){
+  const can=Number(gameState.coins||0)>=SUITE_COST;
+  return `<div class="suiteCard">
+   <h4>🏔 Obelisk Cliffside Private Suite · 4,000 Coins</h4>
+   <p>A private cliffside penthouse above the Obelisk Blue dorm. Own it to unlock a daily suite breakfast stipend of <b>${SUITE_STIPEND.coins} Coins + ${SUITE_STIPEND.chips} Star Chip</b>, a private study lounge, and a permanent mark of Obelisk ambition on your profile.</p>
+   <button type="button" class="action ${can?'gold':''}" onclick="purchaseAcademySuite()">${can?'Purchase Obelisk Cliffside Private Suite · 4,000 Coins':'Need 4,000 Coins · Current: '+(Number(gameState.coins)||0)}</button>
+  </div>`;
+ }
+ const claimed=Number(a.suiteStipendDay)===Number(gameState.day||1);
+ return `<div class="suiteCard owned">
+  <h4>✓ Obelisk Cliffside Private Suite · Owned</h4>
+  <p>Your cliffside retreat is ready. Suite visits: <b>${a.suiteVisits||0}</b>. Daily stipend: <b>${SUITE_STIPEND.coins} Coins + ${SUITE_STIPEND.chips} Star Chip</b>.</p>
+  <button type="button" class="action gold" onclick="visitAcademySuite()">🛏 ${claimed?'Relax in Your Suite':'Visit Suite · Claim Stipend +'+SUITE_STIPEND.coins+' Coins +'+SUITE_STIPEND.chips+' Chip'}</button>
+ </div>`;
+}
+
+function lectureCardHTML(l){
+ const a=academyState(),rec=a.lectures[l.id],solved=!!rec?.solved;
+ let body=`<h4>${solved?'✓ ':''}${esc(l.title)} · ${esc(l.professor)}</h4><p>${esc(l.summary)}</p>`;
+ if(solved){
+  body+=`<p class="lectureFeedback">Solved: ${esc(l.tip)} · +${l.reward.coins} Coins + ${l.reward.chips} Star Chip${l.reward.chips===1?'':'s'}</p>`;
+ }else{
+  body+=`<p style="font-size:10.5px;font-weight:800;color:#264453;margin:2px 0 4px">${esc(l.question)}</p>`;
+  body+=l.options.map((o,i)=>`<button type="button" class="examOpt" onclick="answerLecture('${l.id}',${i})">${esc(o)}</button>`).join('');
+  const fb=lectureFeedback[l.id];
+  if(fb&&!fb.correct)body+=`<p class="lectureFeedback wrong">${esc(fb.text)}</p>`;
+ }
+ return `<div class="lectureCard ${solved?'done':''}">${body}</div>`;
+}
+
+function startAcademyExam(){
+ const a=academyState();
+ if(passedExamToday()){
+  toast('Dr. Crowler allows one passing placement exam per day. Retake tomorrow to improve your crest.');
+  return;
+ }
+ examSession={day:Number(gameState.day)||1,index:0,answers:ACADEMY_EXAM.map(()=>null),feedback:null,done:false,score:0,dorm:'',newCrest:false};
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+}
+function answerExamQuestion(opt){
+ if(!examSession||examSession.done)return;
+ const s=examSession;if(s.answers[s.index]!==null)return;
+ const q=ACADEMY_EXAM[s.index];if(!q||opt<0||opt>=q.options.length)return;
+ s.answers[s.index]=opt;
+ s.feedback={correct:opt===q.answer};
+ renderAcademyPanel();
+}
+function nextExamQuestion(){
+ if(!examSession||examSession.done||examSession.feedback===null)return;
+ if(examSession.index+1>=ACADEMY_EXAM.length){finishAcademyExam();return}
+ examSession.index++;examSession.feedback=null;
+ renderAcademyPanel();
+}
+function finishAcademyExam(){
+ if(!examSession||examSession.done)return;
+ const s=examSession,a=academyState();
+ const score=ACADEMY_EXAM.reduce((n,q,i)=>n+(s.answers[i]===q.answer?1:0),0);
+ a.examAttempts++;a.examScore=score;a.lastExamScore=score;
+ const dorm=score>=5?ACADEMY_CRESTS.obelisk:score>=4?ACADEMY_CRESTS.ra:score>=3?ACADEMY_CRESTS.slifer:null;
+ let newCrest=false;
+ if(dorm){
+  const today=Number(gameState.day)||1;
+  a.lastExamDay=today;
+  if(dorm.rank>a.bestCrestRank){
+   a.bestCrestRank=dorm.rank;a.crest=dorm.id;newCrest=true;
+   giveReward(dorm.reward.coins,dorm.reward.chips);
+   try{recordChoice('good','Dr. Crowler','Passed the Starfall Dorm Placement Exam and earned the '+dorm.name+'.',2)}catch{}
+  }else if(!a.crest){a.crest=dorm.id;newCrest=true}
+  a.lastCrestEarned=a.crest||dorm.id;
+  gameState.journal='Passed Dr. Crowler’s Placement Exam with '+score+'/'+ACADEMY_EXAM.length+' — '+dorm.name+'.';
+ }else{
+  a.lastExamDay=0;a.lastCrestEarned='';
+  gameState.journal='Dr. Crowler’s Placement Exam: '+score+'/'+ACADEMY_EXAM.length+'. Make-up exam available.';
+ }
+ s.done=true;s.score=score;s.dorm=dorm?(crestOf(a.crest)?a.crest:dorm.id):'';s.newCrest=newCrest;
+ persist();
+ try{refreshUI()}catch{}
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+ if(dorm)toast((newCrest?'🎓 New crest: ':'🎓 Exam passed: ')+dorm.name+(newCrest?' · +'+dorm.reward.coins+' Coins':''));
+ else toast('📝 Placement exam failed — a make-up attempt is available now.');
+}
+function closeExamSession(){
+ if(examSession&&examSession.done)examSession=null;
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+}
+
+function answerLecture(id,opt){
+ const l=LECTURE_BY_ID[id],a=academyState();if(!l)return;
+ if(a.lectures[id]?.solved)return;
+ if(opt!==l.answer){
+  lectureFeedback[id]={correct:false,text:'Not quite. '+l.tip};
+  if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+  return;
+ }
+ a.lectures[id]={solved:true,chosen:opt,day:Number(gameState.day)||1};
+ lectureFeedback[id]={correct:true,text:l.tip};
+ giveReward(l.reward.coins,l.reward.chips);
+ let extra='';
+ const solved=ACADEMY_LECTURES.filter(x=>a.lectures[x.id]?.solved).length;
+ if(solved>=ACADEMY_LECTURES.length&&!a.lectureBonusClaimed){
+  a.lectureBonusClaimed=true;giveReward(150,2);
+  extra=' · Lecture Hall completion bonus: +150 Coins + 2 Star Chips';
+ }
+ gameState.journal='Lecture puzzle solved: '+l.title+'. +'+l.reward.coins+' Coins · +'+l.reward.chips+' Star Chip'+(extra||'')+'.';
+ try{recordChoice('good','Prof. Willow','Solved '+l.title+' in the Starfall Academy Lecture Hall.',1)}catch{}
+ persist();refreshUI();
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+ toast('🎓 '+l.title+' solved! +'+l.reward.coins+' Coins · +'+l.reward.chips+' Chip'+(extra?' · +150 Coins bonus':''));
+}
+
+function purchaseAcademySuite(){
+ const a=academyState();
+ if(a.suiteOwned){toast('You already own the Obelisk Cliffside Private Suite.');return}
+ if(Number(gameState.coins||0)<SUITE_COST){
+  toast('Not enough Duel Coins — the Obelisk Cliffside Private Suite costs 4,000 Coins.');
+  return;
+ }
+ gameState.coins=Number(gameState.coins||0)-SUITE_COST;
+ a.suiteOwned=true;a.suiteStipendDay=0;a.suiteVisits=Math.max(0,Number(a.suiteVisits)||0);
+ gameState.journal='Purchased the Obelisk Cliffside Private Suite for 4,000 Duel Coins.';
+ persist();refreshUI();
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+ toast('🏔 Obelisk Cliffside Private Suite purchased! Daily stipend unlocked: 120 Coins + 1 Star Chip.');
+}
+function visitAcademySuite(){
+ const a=academyState();
+ if(!a.suiteOwned){toast('Purchase the Obelisk Cliffside Private Suite first.');return}
+ a.suiteVisits=(Number(a.suiteVisits)||0)+1;
+ const today=Number(gameState.day)||1;
+ let msg='🛏 You relax in your private cliffside suite above the harbor.';
+ if(Number(a.suiteStipendDay)!==today){
+  a.suiteStipendDay=today;
+  giveReward(SUITE_STIPEND.coins,SUITE_STIPEND.chips);
+  msg='🛏 Suite breakfast served! +'+SUITE_STIPEND.coins+' Coins · +'+SUITE_STIPEND.chips+' Star Chip';
+  gameState.journal='Visited the Obelisk Cliffside Private Suite and claimed the daily stipend.';
+ }
+ persist();refreshUI();
+ if(byId('academyPanel')?.classList.contains('open'))renderAcademyPanel();
+ toast(msg);
+}
+function travelAcademy(){
+ try{if(typeof travelTo==='function')travelTo(7)}catch(e){}
+}
+
+/* ============================================================
+   Following Duel Spirits · Shadow Zone reactions · Berry luck
+   ============================================================ */
+let shadowInsideDistrict=-1;
+let packLuckActive=false;
+
+function harvestYield(){
+ const a=academyState();
+ const estateBonus=((Number(gameState.property?.tier)||0)>=1||gameState.property?.harborHouse)?1:0;
+ return 2+(a.crest==='slifer'?1:0)+estateBonus;
+}
+function harvestReady(){return Number(familiarState().berryHarvestDay)!==Number(gameState.day||1)}
+function selectFamiliar(id){
+ const fam=FAMILIAR_BY_ID[id];if(!fam)return;
+ const fm=familiarState();
+ if(fm.active===id){toast(fam.emoji+' '+fam.name+' is already following you.');return}
+ fm.active=id;
+ gameState.journal=fam.name+' now follows Ultima through the harbor and the islands.';
+ persist();refreshUI();
+ if(byId('spiritPanel')?.classList.contains('open'))renderSpiritPanel();
+ refreshEstateGreenhouse();
+ toast(fam.emoji+' '+fam.name+' now follows you! '+(fam.shadowLine||''));
+}
+function harvestGreenhouseBerries(){
+ const fm=familiarState(),today=Number(gameState.day)||1;
+ if(Number(fm.berryHarvestDay)===today){toast('🌿 The Greenhouse berries need another day to ripen.');return}
+ const y=harvestYield(),fam=activeFamiliar();
+ fm.berryHarvestDay=today;fm.berries=(Number(fm.berries)||0)+y;
+ gameState.journal='Harvested '+y+' Greenhouse berries for '+fam.name+'.';
+ persist();refreshUI();
+ if(byId('spiritPanel')?.classList.contains('open'))renderSpiritPanel();
+ refreshEstateGreenhouse();
+ toast('🌿 Harvested '+y+' Greenhouse berries! Berries: '+fm.berries);
+}
+function feedFamiliarBerry(){
+ const fm=familiarState(),fam=activeFamiliar();
+ if((Number(fm.berries)||0)<=0){toast('No Greenhouse berries left — harvest some from the Greenhouse first.');return}
+ if(fm.boosterLuck>=5){toast('🍀 '+fam.name+' is already glowing with maximum booster luck ×5.');return}
+ fm.berries=(Number(fm.berries)||0)-1;
+ fm.berryFed=(Number(fm.berryFed)||0)+1;
+ fm.boosterLuck=Math.min(5,(Number(fm.boosterLuck)||0)+1);
+ gameState.journal='Fed a Greenhouse berry to '+fam.name+'. Booster luck ×'+fm.boosterLuck+'.';
+ persist();refreshUI();
+ if(byId('spiritPanel')?.classList.contains('open'))renderSpiritPanel();
+ refreshEstateGreenhouse();
+ toast('🍓 '+fam.emoji+' '+fam.name+' savors the berry! Booster luck ×'+fm.boosterLuck+' (+'+(fm.boosterLuck*6)+'% rarity upgrade chance per pack card).');
+}
+function refreshEstateGreenhouse(){
+ try{if(byId('estatePanel')?.classList.contains('open')&&typeof window.renderEstatePanel==='function')window.renderEstatePanel()}catch{}
+}
+function luckMeterHTML(value){
+ const n=Math.max(0,Math.min(5,Number(value)||0));
+ let html='<div class="luckMeter" aria-label="Berry luck '+n+' of 5">';
+ for(let i=0;i<5;i++)html+=`<i class="${i<n?'on':''}"></i>`;
+ html+='</div>';
+ return html;
+}
+function renderSpiritPanel(){
+ const root=byId('spiritRoot');if(!root)return;
+ const fm=familiarState(),fam=activeFamiliar();
+ const ready=harvestReady(),y=harvestYield();
+ let html=`<div class="familiarHero">
+  <div class="familiarOrb" style="--orb:${fam.glow}">${fam.emoji}</div>
+  <div><b>${esc(fam.name)}</b>
+  <p class="muted" style="font-size:10px">${esc(fam.desc)}</p>
+  <p class="muted" style="font-size:10px">Shadow Zone line: “${esc(fam.shadowLine)}”</p></div>
+ </div>
+ <div class="berryStats">
+  <span class="berryPill">🌿 Greenhouse berries: <b>${fm.berries}</b></span>
+  <span class="berryPill luck">🍀 Booster luck: <b>×${fm.boosterLuck}</b></span>
+  <span class="berryPill">🌫 Shadow reactions: <b>${fm.shadowReactions||0}</b></span>
+  <span class="berryPill">🎁 Boosted packs: <b>${fm.luckTriggers||0}</b></span>
+ </div>`;
+ html+=`<div class="berryPanel">
+  <b>🌿 Greenhouse Berry Harvest</b>
+  <p>Harvest ripe berries once per in-game day (base 2, +1 with the Slifer Red crest, +1 with Harbor House or an Estate). Feed a berry to ${esc(fam.short||fam.name)} to raise booster luck, up to ×5. Each booster pack or box spends 1 luck and adds +6% rarity upgrade chance per card for every luck level.</p>
+  ${luckMeterHTML(fm.boosterLuck)}
+  <div class="berryActions">
+   <button type="button" class="action ${ready?'gold':''}" ${ready?'':'disabled'} onclick="harvestGreenhouseBerries()">${ready?'🌿 Harvest Berries (+'+y+')':'✓ Harvested Today'}</button>
+   <button type="button" class="action" ${fm.berries>0&&fm.boosterLuck<5?'gold':'disabled'} onclick="feedFamiliarBerry()">🍓 Feed Berry to ${esc(fam.short||fam.name)}</button>
+  </div>
+ </div>
+ <h3 class="xSectionTitle">Choose a Following Duel Spirit</h3>
+ <div class="familiarGrid">`;
+ html+=FAMILIARS.map(f=>`<button type="button" class="familiarCard ${fm.active===f.id?'active':''}" onclick="selectFamiliar('${f.id}')">
+   <span class="fIcon">${f.emoji}</span>
+   <b>${esc(f.name)}</b>
+   <small>${esc(f.desc)}</small>
+   <span class="fTag">${fm.active===f.id?'Following Ultima':(f.wing?'Winged spirit':'Duel Spirit')}</span>
+ </button>`).join('');
+ html+='</div>';
+ root.innerHTML=html;
+}
+function greenhouseEstateHTML(){
+ const fm=familiarState(),fam=activeFamiliar(),ready=harvestReady(),y=harvestYield();
+ return `<div class="greenhouseEstate">
+  <b>🌿 Greenhouse &amp; Duel Spirit</b>
+  <p>${fam.emoji} ${esc(fam.name)} follows you. Berries: <b>${fm.berries}</b> · Booster luck: <b>×${fm.boosterLuck}</b> (+${(fm.boosterLuck*6)}% per card on your next pack).</p>
+  <div class="berryActions">
+   <button type="button" class="action ${ready?'gold':''}" ${ready?'':'disabled'} onclick="harvestGreenhouseBerries()">${ready?'🌿 Harvest Berries (+'+y+')':'✓ Harvested Today'}</button>
+   <button type="button" class="action" ${fm.berries>0&&fm.boosterLuck<5?'gold':'disabled'} onclick="feedFamiliarBerry()">🍓 Feed Berry</button>
+   <button type="button" class="action" onclick="openSpiritGarden()">🐾 Spirit Panel</button>
+  </div>
+ </div>`;
+}
+function familiarShadowReact(district,zone){
+ const fm=familiarState(),fam=activeFamiliar();
+ fm.shadowReactions=(Number(fm.shadowReactions)||0)+1;
+ persist();
+ toast('🌫 '+fam.emoji+' '+esc(fam.short||fam.name)+': “'+esc(fam.shadowLine)+'” — Shadow Zone: '+esc(zone.name));
+ if(byId('spiritPanel')?.classList.contains('open'))renderSpiritPanel();
+ if(byId('eventsPanel')?.classList.contains('open'))renderEventsPanel();
+}
+function updateShadowPresence(){
+ let idx=-1,zone=null;
+ try{idx=Number(gameState.districtIndex)||0;zone=SHADOW_ZONES[idx]||null}catch{}
+ let inside=false;
+ if(zone&&!gameState.interior&&!(byId('duel')?.classList.contains('open'))){
+  const x=Number(gameState.x)||.5,y=Number(gameState.y)||.68;
+  inside=Math.hypot(x-zone.x,y-zone.y)<zone.r;
+ }
+ if(inside){
+  if(shadowInsideDistrict!==idx){shadowInsideDistrict=idx;familiarShadowReact(idx,zone)}
+ }else if(shadowInsideDistrict===idx){
+  shadowInsideDistrict=-1;
+ }else if(shadowInsideDistrict>=0&&!inside){
+  // keep state until that zone is exited if district changed by travel without being inside
+  const prevZone=SHADOW_ZONES[shadowInsideDistrict];
+  if(prevZone){const x=Number(gameState.x)||.5,y=Number(gameState.y)||.68;
+   if(Math.hypot(x-prevZone.x,y-prevZone.y)>=prevZone.r&&idx!==shadowInsideDistrict)shadowInsideDistrict=-1;
+  }else shadowInsideDistrict=-1;
+ }
+}
+
+/* ============================================================
+   Seasonal Harbor Festival Nights · Dates · Fireworks Embrace CG
+   ============================================================ */
+const FESTIVAL_PALETTES={
+ lantern:['#ffb347','#ff6b4a','#ffd980','#ff8c42','#ff9eb5'],
+ star:['#7fe7ff','#ffd36e','#ff7ce0','#9dffb0','#c9b8ff'],
+ masquerade:['#c38dff','#ffd36e','#ff6fae','#62d9ff','#ffb86b']
+};
+let fireworkBursts=[];
+let lastFireworkSpawn=0;
+
+function festivalState(){return ensureExpansionState().festivalNight}
+function isFestivalNightActive(){return !!festivalState().active}
+function festivalDef(){const fn=festivalState();return STARFALL_FESTIVALS.find(f=>f.id===fn.id)||STARFALL_FESTIVALS[0]}
+function festivalNightTitle(){const f=festivalDef();return f.name.endsWith('Night')?f.name:f.name+' Night'}
+function festivalPalette(){return FESTIVAL_PALETTES[festivalDef().id]||FESTIVAL_PALETTES.lantern}
+function festivalPartner(){
+ try{
+  if(gameState.marriage&&gameState.marriage.spouse)return gameState.marriage.spouse;
+  const chars=gameState.romance?.characters||{};
+  const committed=Object.keys(chars).find(n=>chars[n]?.committed);
+  if(committed)return committed;
+  const active=gameState.romance?.active;
+  if(active&&typeof romanceCast!=='undefined'&&romanceCast.some(x=>x.name===active))return active;
+ }catch{}
+ return 'Tea Gardner';
+}
+function partnerProfile(name){
+ const target=name||festivalPartner();
+ try{const p=romanceCast.find(x=>x.name===target);if(p)return p}catch{}
+ return {name:target,short:String(target||'Partner').split(' ')[0],emoji:'💖',voice:'steady warmth'};
+}
+function festivalDateKey(){const fn=festivalState();return (Number(gameState.day)||1)+':'+fn.id+':'+festivalPartner()}
+function dateDoneTonight(){const fn=festivalState();return fn.dateDoneKey===festivalDateKey()}
+
+function syncFestivalNightDay(){
+ const fn=festivalState();
+ if(fn.active&&Number(fn.day)&&Number(fn.day)!==Number(gameState.day||1)){
+  fn.active=false;
+  fireworkBursts=[];
+  if(Number(fn.noticeDay)!==Number(gameState.day||1)){
+   fn.noticeDay=Number(gameState.day||1);
+   try{toast('🌅 The festival night ended with the sunrise.')}catch(e){}
+  }
+ }
+}
+function beginFestivalNight(id){
+ const f=STARFALL_FESTIVALS.find(x=>x.id===id);if(!f)return;
+ const fn=festivalState();
+ if(fn.active&&fn.id===id){toast(f.emoji+' '+f.name+' is already glowing over the harbor.');return}
+ fn.active=true;fn.id=id;fn.day=Number(gameState.day)||1;
+ if(fn.spot===undefined||fn.spot===null)fn.spot=f.id==='lantern'?1:0;
+ fn.spot=Number(fn.spot)===1?1:0;
+ fn.lastPartner=festivalPartner();
+ gameState.journal='Festival night begins: '+f.name+' — lanterns and fireworks over Town Square and Lighthouse Pier.';
+ try{recordChoice('good','Ultima','Started the '+f.name+' and lit the harbor for everyone.',1)}catch(e){}
+ fireworkBursts=[];lastFireworkSpawn=0;
+ persist();refreshUI();
+ if(byId('eventsPanel')?.classList.contains('open'))renderEventsPanel();
+ toast('🎆 '+f.name+' night begins! Fireworks over the harbor — invite '+partnerProfile().short+' on a festival date.');
+}
+function endFestivalNight(){
+ const fn=festivalState();if(!fn.active){toast('No festival night is active right now.');return}
+ const f=festivalDef();
+ fn.active=false;fireworkBursts=[];
+ gameState.journal='The '+f.name+' night came to a close.';
+ persist();refreshUI();
+ if(byId('eventsPanel')?.classList.contains('open'))renderEventsPanel();
+ toast('🌙 '+f.name+' night ended.');
+}
+function setFestivalDateSpot(which){
+ const fn=festivalState();fn.spot=Number(which)===1?1:0;persist();
+ if(byId('festivalDateOverlay')?.classList.contains('open'))renderFestivalDateScene();
+}
+function travelFestivalSpot(which){
+ const fn=festivalState();
+ if(!fn.active){toast('Start a festival night first from Events.');return}
+ setFestivalDateSpot(which);
+ try{if(typeof travelTo==='function')travelTo(Number(which)===1?1:0)}catch(e){}
+ toast((Number(which)===1?'🎡 Walked to Lighthouse Pier':'🏮 Walked to Town Square')+' for the festival night.');
+}
+function festivalSpotName(){return Number(festivalState().spot)===1?'Lighthouse Pier':'Town Square'}
+function openFestivalDate(){
+ const fn=festivalState();
+ if(!fn.active){toast('Start a festival night first from Events.');return}
+ if(fn.spot===undefined||fn.spot===null){
+  const idx=Number(gameState.districtIndex)||0;
+  fn.spot=idx===1?1:(idx===0?0:(festivalDef().id==='lantern'?1:0));
+ }
+ renderFestivalDateScene();
+ byId('festivalDateOverlay')?.classList.add('open');
+}
+function closeFestivalDate(){byId('festivalDateOverlay')?.classList.remove('open')}
+function renderFestivalDateScene(){
+ const card=byId('festivalDateCard');if(!card)return;
+ const fn=festivalState(),f=festivalDef(),partner=partnerProfile();
+ const spot=Number(fn.spot)===1?1:0;
+ const done=dateDoneTonight();
+ const quotes={
+  lantern:[
+   'I used to watch these lanterns alone. I’m glad I’m not anymore.',
+   'If every wish we sent up came true, I’d still wish for tonight to last.'
+  ],
+  star:[
+   'The fireworks are loud, but I can still hear you.',
+   'You make the whole sky feel close enough to touch.'
+  ],
+  masquerade:[
+   'No mask could hide how I feel about you tonight.',
+   'One dance under the fireworks. Then a hundred more.'
+  ]
+ };
+ const quote=(quotes[f.id]||quotes.lantern)[spot];
+ const scene=spot===1
+  ?`The lighthouse sweeps gold across the water. Paper lanterns bob above the boardwalk, and the first firework climbs beyond the breakwater. ${partner.short} leans close, eyes bright with reflected light.`
+  :`The Town Square fountain catches every lantern color. Music drifts from the café while duelists and families gather beneath the lights. ${partner.short} takes your hand and pulls you toward the railing.`;
+ card.innerHTML=`<button class="close" onclick="closeFestivalDate()">×</button>
+  <div class="festivalDateEyebrow">${f.emoji} ${esc(festivalNightTitle())} · Partner Date</div>
+  <div class="festivalDateHead"><span class="festivalDateEmoji">${partner.emoji||'💖'}</span><div><h2>${esc(partner.name)}</h2><small>${esc(f.district)} · ${esc(festivalSpotName())}</small></div></div>
+  <div class="festivalDateScene"><p>${esc(scene)}</p><blockquote>“${esc(quote)}”</blockquote><p class="festivalDateMeta">${done?'✓ Fireworks Embrace memory recorded for tonight.':'Choose where to watch the fireworks, then share the moment.'}</p></div>
+  <div class="festivalDateSpots">
+   <button type="button" class="action ${spot===0?'gold':''}" onclick="setFestivalDateSpot(0)">🏮 Town Square</button>
+   <button type="button" class="action ${spot===1?'gold':''}" onclick="setFestivalDateSpot(1)">🎡 Lighthouse Pier</button>
+  </div>
+  <div class="festivalDateActions">
+   <button type="button" class="action gold" onclick="embraceFireworks()">${done?'💞 Replay Fireworks Embrace CG':'💞 Watch the Fireworks Together ❤'}</button>
+   <button type="button" class="action" onclick="closeFestivalDate()">${done?'Close':'Not yet'}</button>
+  </div>`;
+}
+function startFestivalDate(){openFestivalDate()}
+function embraceFireworks(){
+ const fn=festivalState();
+ if(!fn.active){toast('Start a festival night first from Events.');return}
+ const partner=festivalPartner(),profile=partnerProfile(),f=festivalDef(),key=festivalDateKey();
+ let first=false;
+ if(fn.dateDoneKey!==key){
+  first=true;fn.dateDoneKey=key;fn.dates=(Number(fn.dates)||0)+1;fn.lastPartner=partner;
+  giveReward(80,1);
+  try{if(typeof changeAffinity==='function')changeAffinity(partner,4)}catch(e){}
+  try{recordChoice('good',profile.short||partner,'Shared the '+f.name+' fireworks with '+partner+' at '+festivalSpotName()+'.',2)}catch(e){}
+  gameState.journal='Festival date · Watched the '+f.name+' fireworks with '+partner+' at '+festivalSpotName()+'. +80 Coins · +1 Star Chip';
+  persist();
+ }
+ closeFestivalDate();
+ try{window.showEventCG('fireworks',partner)}catch(e){}
+ if(first){
+  setTimeout(()=>{try{toast('🎆 Fireworks Embrace remembered with '+partner+' · +80 Coins · +1 Star Chip · +4 Affection')}catch(e){}},350);
+ }
+ if(byId('eventsPanel')?.classList.contains('open'))renderEventsPanel();
+}
+
+/* ---------- Fireworks Embrace CG ---------- */
+const baseShowEventCG=window.showEventCG;
+if(typeof baseShowEventCG==='function'){
+ window.showEventCG=function(type,heroine=''){
+  if(type==='fireworks'){
+   const name=heroine||'Tea Gardner';
+   const profile=partnerProfile(name);
+   const title=name+' — Fireworks Embrace';
+   const subtitle='Festival night at Lighthouse Pier · gold light, warm hands, and a promise beneath the fireworks.';
+   gameState.cgGallery=gameState.cgGallery||[];
+   if(!gameState.cgGallery.some(x=>x.id==='fireworks-'+name)){
+    gameState.cgGallery.unshift({id:'fireworks-'+name,type:'fireworks',heroine:name,title,subtitle,day:gameState.day});
+    persist();
+   }
+   const t=byId('cgTitle'),s=byId('cgSubtitle');
+   if(t)t.textContent=title;if(s)s.textContent=subtitle;
+   byId('eventCG')?.classList.add('open');
+   try{window.drawEventCG('fireworks',profile)}catch(e){}
+   return;
+  }
+  return baseShowEventCG.apply(this,arguments);
+ };
+}
+const baseDrawEventCG=window.drawEventCG;
+if(typeof baseDrawEventCG==='function'){
+ window.drawEventCG=function(type,profile){
+  if(type==='fireworks'){drawFireworksEmbraceCG(profile||{});return}
+  return baseDrawEventCG.apply(this,arguments);
+ };
+}
+function cgHeart(g,x,y,s){
+ g.beginPath();
+ g.moveTo(x,y+s*.9);
+ g.bezierCurveTo(x-s*1.4,y-s*.1,x-s*.75,y-s*1.25,x,y-s*.42);
+ g.bezierCurveTo(x+s*.75,y-s*1.25,x+s*1.4,y-s*.1,x,y+s*.9);
+ g.closePath();g.fill();
+}
+function cgBurst(g,cx,cy,R,colors,seed){
+ g.save();g.globalCompositeOperation='lighter';
+ const glow=g.createRadialGradient(cx,cy,1,cx,cy,R*1.35);
+ glow.addColorStop(0,'rgba(255,255,240,.85)');
+ glow.addColorStop(.22,(colors[0]||'#ffd36e')+'88');
+ glow.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=glow;g.beginPath();g.arc(cx,cy,R*1.35,0,Math.PI*2);g.fill();
+ const rays=22;
+ for(let i=0;i<rays;i++){
+  const a=i/rays*Math.PI*2+seed*.17;
+  const len=R*(.68+.26*Math.sin(i*7.3+seed*1.7));
+  const col=colors[i%colors.length]||'#ffd36e';
+  g.strokeStyle=col;g.globalAlpha=.78;g.lineWidth=Math.max(1.1,R*.04);
+  g.beginPath();g.moveTo(cx+Math.cos(a)*len*.16,cy+Math.sin(a)*len*.16);g.lineTo(cx+Math.cos(a)*len,cy+Math.sin(a)*len);g.stroke();
+  g.globalAlpha=.95;g.fillStyle='#fff9e6';
+  g.beginPath();g.arc(cx+Math.cos(a)*len,cy+Math.sin(a)*len,Math.max(1,R*.03),0,Math.PI*2);g.fill();
+  if(i%3===0){
+   g.fillStyle=col;g.globalAlpha=.6;
+   g.beginPath();g.arc(cx+Math.cos(a)*len*.62,cy+Math.sin(a)*len*.62,Math.max(.8,R*.02),0,Math.PI*2);g.fill();
+  }
+ }
+ g.restore();
+}
+function drawFireworksEmbraceCG(profile){
+ const c=byId('eventCanvas');if(!c)return;
+ const r=c.getBoundingClientRect();
+ const d=Math.min(window.devicePixelRatio||1,2);
+ const w=Math.max(240,r.width||320),h=Math.max(220,r.height||300);
+ c.width=Math.round(w*d);c.height=Math.round(h*d);
+ const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+ // Night sky
+ const sky=g.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,'#0d1734');sky.addColorStop(.42,'#27305e');sky.addColorStop(.7,'#784270');sky.addColorStop(1,'#19374f');
+ g.fillStyle=sky;g.fillRect(0,0,w,h);
+ // Stars (deterministic)
+ let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ for(let i=0;i<80;i++){
+  const x=rnd()*w,y=rnd()*h*.58,rad=rnd()*1.3+.25;
+  g.fillStyle='rgba(255,247,220,'+(.25+rnd()*.6)+')';
+  g.beginPath();g.arc(x,y,rad,0,Math.PI*2);g.fill();
+ }
+ // Moon
+ const mx=w*.82,my=h*.16;
+ const mg=g.createRadialGradient(mx,my,2,mx,my,h*.16);
+ mg.addColorStop(0,'#fff9e3');mg.addColorStop(.2,'rgba(255,238,184,.75)');mg.addColorStop(1,'rgba(255,235,180,0)');
+ g.fillStyle=mg;g.beginPath();g.arc(mx,my,h*.16,0,Math.PI*2);g.fill();
+ g.fillStyle='#fff3c9';g.beginPath();g.arc(mx,my,h*.042,0,Math.PI*2);g.fill();
+ // Firework bursts
+ const cx=w*.5;
+ cgBurst(g,w*.24,h*.25,h*.14,['#ffd36e','#ff8c42','#ff6b8a'],1);
+ cgBurst(g,w*.72,h*.31,h*.115,['#7fe7ff','#c38dff','#ff9fe0'],2);
+ cgBurst(g,w*.47,h*.16,h*.09,['#ffd980','#9dffb0','#ff8fb1'],3);
+ cgBurst(g,w*.9,h*.42,h*.06,['#ffb347','#ff7ce0'],4);
+ // Horizon and sea
+ const hy=h*.60;
+ g.fillStyle='#12273e';g.fillRect(0,hy,w,h-hy);
+ g.fillStyle='rgba(255,215,150,.14)';g.fillRect(0,hy,w,h*.012);
+ // Reflection shimmer
+ g.save();g.globalCompositeOperation='lighter';
+ for(let i=0;i<26;i++){
+  const yy=hy+h*.02+rnd()*h*.24,xx=rnd()*w,ww=w*(.02+rnd()*.09);
+  g.fillStyle=(i%3===0?'rgba(127,231,255,':'rgba(255,180,110,')+(.05+rnd()*.14)+')';
+  g.fillRect(xx-ww/2,yy,ww,1.3);
+ }
+ // reflected burst glows
+ const rg=g.createRadialGradient(w*.5,hy+h*.1,4,w*.5,hy+h*.1,w*.36);
+ rg.addColorStop(0,'rgba(255,200,130,.22)');rg.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=rg;g.fillRect(0,hy,w,h-hy);
+ g.restore();
+ // Distant lighthouse silhouette
+ g.fillStyle='#0c1a2a';
+ g.beginPath();g.moveTo(w*.11,hy+h*.02);g.lineTo(w*.125,hy-h*.15);g.lineTo(w*.145,hy+h*.02);g.closePath();g.fill();
+ g.fillRect(w*.118,hy-h*.17,w*.014,h*.04);
+ g.fillStyle='rgba(255,226,150,.85)';g.fillRect(w*.118,hy-h*.172,w*.014,h*.012);
+ const beam=g.createLinearGradient(w*.125,hy-h*.17,w*.36,hy-h*.12);
+ beam.addColorStop(0,'rgba(255,226,150,.32)');beam.addColorStop(1,'rgba(255,226,150,0)');
+ g.fillStyle=beam;g.beginPath();g.moveTo(w*.125,hy-h*.17);g.lineTo(w*.42,hy-h*.19);g.lineTo(w*.42,hy-h*.09);g.closePath();g.fill();
+ // Wooden pier foreground
+ g.fillStyle='#31243a';
+ g.beginPath();g.moveTo(0,h*.84);g.lineTo(w,h*.8);g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill();
+ g.fillStyle='rgba(255,196,120,.10)';
+ for(let i=0;i<7;i++){
+  const y=h*.855+i*h*.021;
+  g.fillRect(w*.04,y,w*.92,h*.004);
+ }
+ // String lights on pier
+ g.strokeStyle='rgba(50,35,30,.8)';g.lineWidth=1.4;
+ g.beginPath();g.moveTo(0,h*.7);g.quadraticCurveTo(w*.5,h*.78,w,h*.68);g.stroke();
+ for(let i=1;i<9;i++){
+  const u=i/9,x=u*w,y=h*(.7+.72*u*(1-u)*.38);
+  const lg=g.createRadialGradient(x,y+4,1,x,y+4,13);
+  lg.addColorStop(0,'rgba(255,214,130,.85)');lg.addColorStop(1,'rgba(255,180,80,0)');
+  g.fillStyle=lg;g.beginPath();g.arc(x,y+4,13,0,Math.PI*2);g.fill();
+  g.fillStyle=i%2?'#ffd980':'#ffb0c8';g.beginPath();g.arc(x,y+4,3,0,Math.PI*2);g.fill();
+ }
+ // Warm glow behind the couple
+ const baseY=h*.965;
+ const coupleGlow=g.createRadialGradient(cx,h*.76,4,cx,h*.76,h*.26);
+ coupleGlow.addColorStop(0,'rgba(255,190,115,.5)');coupleGlow.addColorStop(1,'rgba(255,150,60,0)');
+ g.fillStyle=coupleGlow;g.beginPath();g.arc(cx,h*.76,h*.26,0,Math.PI*2);g.fill();
+ // Silhouettes
+ g.fillStyle='#191424';
+ // left figure head + coat
+ g.beginPath();g.ellipse(cx-w*.045,baseY-h*.31,w*.041,h*.086,0,0,Math.PI*2);g.fill();
+ g.beginPath();
+ g.moveTo(cx-w*.088,baseY);
+ g.quadraticCurveTo(cx-w*.092,baseY-h*.17,cx-w*.045,baseY-h*.21);
+ g.quadraticCurveTo(cx-w*.004,baseY-h*.15,cx-w*.01,baseY);
+ g.closePath();g.fill();
+ // right figure head + flowing hair + dress
+ g.beginPath();g.ellipse(cx+w*.05,baseY-h*.29,w*.039,h*.082,0,0,Math.PI*2);g.fill();
+ g.beginPath();
+ g.moveTo(cx+w*.018,baseY-h*.31);
+ g.quadraticCurveTo(cx+w*.112,baseY-h*.27,cx+w*.086,baseY-h*.075);
+ g.quadraticCurveTo(cx+w*.064,baseY-h*.2,cx+w*.035,baseY-h*.245);
+ g.closePath();g.fill();
+ g.beginPath();
+ g.moveTo(cx+w*.012,baseY);
+ g.quadraticCurveTo(cx+w*.018,baseY-h*.13,cx+w*.05,baseY-h*.215);
+ g.quadraticCurveTo(cx+w*.086,baseY-h*.13,cx+w*.108,baseY);
+ g.closePath();g.fill();
+ // embracing arm from left figure to right waist
+ g.strokeStyle='#191424';g.lineWidth=Math.max(3.5,w*.017);g.lineCap='round';
+ g.beginPath();g.moveTo(cx-w*.045,baseY-h*.155);g.quadraticCurveTo(cx-w*.008,baseY-h*.152,cx+w*.045,baseY-h*.175);g.stroke();
+ // rim light
+ g.strokeStyle='rgba(255,206,138,.7)';g.lineWidth=1.4;
+ g.beginPath();g.arc(cx-w*.045,baseY-h*.31,w*.041,Math.PI*1.1,Math.PI*1.82);g.stroke();
+ g.beginPath();g.arc(cx+w*.05,baseY-h*.29,w*.039,Math.PI*1.15,Math.PI*1.86);g.stroke();
+ g.beginPath();g.moveTo(cx-w*.085,baseY-h*.29);g.quadraticCurveTo(cx-w*.092,baseY-h*.14,cx-w*.085,baseY-h*.02);g.stroke();
+ // floating hearts
+ g.fillStyle='rgba(255,150,175,.9)';
+ cgHeart(g,cx-w*.135,h*.57,5.5);cgHeart(g,cx+w*.13,h*.52,7);cgHeart(g,cx+w*.085,h*.62,4.2);
+ g.fillStyle='rgba(255,208,170,.8)';cgHeart(g,cx-w*.075,h*.46,3.8);
+ // Fireflies / sparks
+ g.save();g.globalCompositeOperation='lighter';
+ for(let i=0;i<18;i++){
+  const x=cx+(rnd()-.5)*w*.55,y=h*.45+rnd()*h*.4,rad=rnd()*1.5+.6;
+  g.fillStyle='rgba(255,224,160,'+(.25+rnd()*.45)+')';g.beginPath();g.arc(x,y,rad,0,Math.PI*2);g.fill();
+ }
+ g.restore();
+ // Vignette
+ const vg=g.createRadialGradient(w*.5,h*.52,h*.25,w*.5,h*.52,h*.78);
+ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(5,8,22,.55)');
+ g.fillStyle=vg;g.fillRect(0,0,w,h);
+}
+
+/* ============================================================
+   Procedural Web Audio Soundtrack (no external audio files)
+   ============================================================ */
+const SOUNDTRACK=(function(){
+ const THEMES={
+  coastal:{name:'Nostalgic Coastal Town',bpm:94,root:57,chords:[[0,4,7],[5,9,12],[7,11,14],[9,12,16]]},
+  romance:{name:'Harbor House Piano',bpm:74,root:53,chords:[[0,3,7],[5,8,12],[7,10,14],[3,7,10]]},
+  duel:{name:'Driving Duel',bpm:142,root:45,chords:[[0,3,7],[5,8,12],[3,7,10],[7,10,14]]},
+  boss:{name:'God-Tier Boss',bpm:158,root:41,chords:[[0,3,6],[1,4,8],[5,8,11],[6,10,13]]}
+ };
+ const VOLUME=.55;
+ let ctx=null,master=null,gains={},noiseBuf=null,current='coastal',step=0,nextTime=0,timer=null,started=false;
+ const isMuted=()=>!!(gameState&&gameState.musicMuted);
+ const toFreq=m=>440*Math.pow(2,(m-69)/12);
+
+ function ensureCtx(){
+  if(ctx)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return false;
+  try{ctx=new AC()}catch(e){return false}
+  master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);
+  Object.keys(THEMES).forEach(k=>{
+   const g=ctx.createGain();g.gain.value=k===current?1:0;g.connect(master);gains[k]=g;
+  });
+  try{
+   const len=Math.floor(ctx.sampleRate*.45);
+   noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+   const d=noiseBuf.getChannelData(0);
+   for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  }catch(e){noiseBuf=null}
+  return true;
+ }
+ function applyMute(){
+  if(!ctx||!master)return;
+  const target=isMuted()?0:VOLUME,now=ctx.currentTime;
+  try{master.gain.cancelScheduledValues(now);master.gain.setValueAtTime(Math.max(.0001,master.gain.value),now);master.gain.linearRampToValueAtTime(target,now+.18)}
+  catch(e){master.gain.value=target}
+ }
+ function tone(out,type,f0,when,dur,vol,slideTo){
+  if(!ctx||!out)return;
+  try{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type=type;o.frequency.setValueAtTime(Math.max(20,f0),when);
+   if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),when+dur);
+   g.gain.setValueAtTime(.0001,when);
+   g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),when+.018);
+   g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+   o.connect(g);g.connect(out);o.start(when);o.stop(when+dur+.05);
+  }catch(e){}
+ }
+ function noiseHit(out,when,dur,vol,hp,q){
+  if(!ctx||!out||!noiseBuf)return;
+  try{
+   const src=ctx.createBufferSource();src.buffer=noiseBuf;
+   const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.setValueAtTime(hp||3000,when);f.Q.value=q||.8;
+   const g=ctx.createGain();
+   g.gain.setValueAtTime(Math.max(.0002,vol),when);
+   g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+   src.connect(f);f.connect(g);g.connect(out);
+   src.start(when);src.stop(when+dur+.03);
+  }catch(e){}
+ }
+ function scheduleStep(name,th,s,when,d,out){
+  if(!out)return;
+  const chord=th.chords[Math.floor((s%32)/8)%th.chords.length];
+  const root=th.root;
+  if(name==='coastal'){
+   if(s%8===0){
+    chord.forEach((iv,i)=>tone(out,'triangle',toFreq(root+iv+12),when+i*.018,1.55,.032));
+    tone(out,'sine',toFreq(root-12+chord[0]),when,.9,.085);
+   }
+   if(s%2===0){
+    const seq=[0,2,1,2,0,2,1,2],idx=seq[(s/2)%8];
+    const notes=[chord[0],chord[1],chord[2],chord[0]+12];
+    tone(out,'triangle',toFreq(root+12+notes[idx]),when,d*2.2,.048);
+   }
+   if(s%16===12)tone(out,'sine',toFreq(root+24+chord[2]),when,d*3,.028);
+  }else if(name==='romance'){
+   if(s%8===0){
+    chord.forEach((iv,i)=>tone(out,'sine',toFreq(root+iv+12),when+i*.03,2.05,.044));
+    chord.forEach((iv,i)=>tone(out,'triangle',toFreq(root+iv+24),when+i*.03+.045,1.9,.017));
+    tone(out,'sine',toFreq(root-12+chord[0]),when,1.5,.06);
+   }
+   const seq=[0,2,1,0,2,1,2,0];
+   if(s%2===0){
+    const mel=seq[Math.floor(s/2)%8];
+    const notes=[chord[0],chord[2],chord[1],chord[0]+12];
+    tone(out,'triangle',toFreq(root+24+notes[mel%4]),when,d*3.4,.045);
+   }
+   if(s%16===14)tone(out,'sine',toFreq(root+36+chord[2]),when,d*4,.024);
+  }else if(name==='duel'){
+   const c=th.chords[Math.floor((s%16)/4)%th.chords.length];
+   if(s%2===0){
+    const oct=(s%8>=4)?12:0;
+    tone(out,'sawtooth',toFreq(root+c[0]+oct),when,d*1.35,.065);
+   }
+   if(s%4===0)tone(out,'sine',175,when,.13,.18,48);
+   if(s%8===4)noiseHit(out,when,.09,.07,1200,.6);
+   if(s%2===1)noiseHit(out,when,.03,.016,6500,1.2);
+   if(s%2===0||s%4===3){
+    const seq=[0,1,2,1,0,2,1,2],idx=seq[s%8];
+    tone(out,'square',toFreq(root+24+c[idx%3]+(s%16>8?12:0)),when,d*1.05,.032);
+   }
+   if(s%16===0)c.forEach((iv,i)=>tone(out,'triangle',toFreq(root+12+iv),when+i*.012,d*3.2,.026));
+  }else if(name==='boss'){
+   const c=th.chords[Math.floor((s%16)/4)%th.chords.length];
+   const oct=(s%8>=4)?12:0;
+   tone(out,'sawtooth',toFreq(root+c[0]+oct),when,d*.85,.07);
+   if(s%4===0)tone(out,'sine',168,when,.13,.2,45);
+   if(s%8===4)noiseHit(out,when,.1,.078,1000,.45);
+   if(s%2===1)noiseHit(out,when,.028,.022,7000,1.3);
+   if(s%2===0){
+    const seq=[0,2,1,2,0,1,2,0],note=c[seq[(s/2)%8]%3];
+    tone(out,'sawtooth',toFreq(root+24+note+(s%16>8?12:0)),when,d*1.15,.034);
+   }
+   if(s%8===0){
+    tone(out,'triangle',toFreq(root+12+c[0]),when,d*4,.038);
+    tone(out,'square',toFreq(root+18+c[2]),when,d*4,.017);
+   }
+   if(s%16===15)tone(out,'sawtooth',toFreq(root+36+c[2]),when,d*2,.038,toFreq(root+48+c[0]));
+  }
+ }
+ function schedule(){
+  if(!ctx||!started)return;
+  if(ctx.state==='suspended')return;
+  if(nextTime<ctx.currentTime-.35)nextTime=ctx.currentTime+.05;
+  const th=THEMES[current]||THEMES.coastal,out=gains[current];
+  const d=60/th.bpm/4;
+  let guard=0;
+  while(nextTime<ctx.currentTime+.15&&guard++<16){
+   try{scheduleStep(current,th,step,nextTime,d,out)}catch(e){}
+   step=(step+1)%64;
+   nextTime+=d;
+  }
+ }
+ function ensureStarted(){
+  if(!ensureCtx())return false;
+  if(ctx.state==='suspended'){try{ctx.resume().catch(()=>{})}catch(e){}}
+  if(!started){
+   started=true;nextTime=ctx.currentTime+.08;
+   timer=setInterval(schedule,60);
+  }
+  applyMute();
+  return true;
+ }
+ function setTheme(name){
+  if(!THEMES[name])name='coastal';
+  if(name===current)return;
+  current=name;
+  if(!ctx)return;
+  const now=ctx.currentTime;
+  Object.keys(THEMES).forEach(k=>{
+   const g=gains[k];if(!g)return;
+   const target=k===current?1:0;
+   try{
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(g.gain.value,now);
+    g.gain.linearRampToValueAtTime(target,now+(k===current?.6:.45));
+   }catch(e){g.gain.value=target}
+  });
+  step=0;nextTime=now+.07;
+ }
+ function toggle(){
+  ensureStarted();
+  gameState.musicMuted=!gameState.musicMuted;
+  applyMute();
+  try{persist()}catch(e){}
+  try{updateMusicButton()}catch(e){}
+  try{toast(gameState.musicMuted?'🔇 Soundtrack muted':('♪ Soundtrack: '+(THEMES[current]||THEMES.coastal).name))}catch(e){}
+ }
+ return {ensureCtx,ensureStarted,applyMute,setTheme,toggle,schedule,
+  current:()=>current,
+  label:()=>((THEMES[current]||THEMES.coastal).name),
+  isStarted:()=>started
+ };
+})();
+function currentSoundtrackTheme(){
+ try{
+  const duelOpen=byId('duel')?.classList.contains('open');
+  if(duelOpen){
+   let boss=false;
+   try{
+    if(typeof endgameRun!=='undefined'&&endgameRun&&endgameRun.kind==='superboss')boss=true;
+    else if(typeof duel!=='undefined'&&duel&&duel.meta&&duel.meta.special&&duel.meta.special.kind==='superboss')boss=true;
+   }catch(e){}
+   return boss?'boss':'duel';
+  }
+  if(byId('eventCG')?.classList.contains('open'))return 'romance';
+  if(byId('festivalDateOverlay')?.classList.contains('open'))return 'romance';
+  if(String(gameState.interior||'').toLowerCase().includes('harbor house'))return 'romance';
+  if(isFestivalNightActive()&&!gameState.interior){
+   const idx=Number(gameState.districtIndex)||0;
+   if(idx===0||idx===1)return 'romance';
+  }
+ }catch(e){}
+ return 'coastal';
+}
+function syncSoundtrackTheme(){try{SOUNDTRACK.setTheme(currentSoundtrackTheme());updateMusicButton()}catch(e){}}
+function updateMusicButton(){
+ const btn=byId('musicToggle');if(!btn)return;
+ const muted=!!gameState.musicMuted;
+ btn.classList.toggle('muted',muted);
+ btn.textContent=muted?'🔇':'♪';
+ btn.title=(muted?'Unmute':'Mute')+' procedural soundtrack · '+SOUNDTRACK.label();
+ btn.setAttribute('aria-label',(muted?'Unmute':'Mute')+' procedural soundtrack');
+}
+function toggleSoundtrack(){SOUNDTRACK.toggle();}
+function startAudioFromGesture(){
+ try{SOUNDTRACK.ensureStarted();SOUNDTRACK.applyMute();syncSoundtrackTheme();updateMusicButton()}catch(e){}
+}
+
+/* ============================================================
+   Overlay canvas: quest markers, Shadow Zones, Festival nights,
+   fireworks, and the following Duel Spirit companion
+   ============================================================ */
+const QUEST_MARKER_ANCHORS={0:{x:.5,y:.42},1:{x:.5,y:.42},2:{x:.5,y:.42},3:{x:.5,y:.42},4:{x:.5,y:.42},5:{x:.5,y:.42},6:{x:.5,y:.42},7:{x:.5,y:.42}};
+let fxRaf=0,lastThemeSync=0,overlayLastTime=0;
+
+function rr(g,x,y,w,h,r){
+ g.beginPath();
+ if(typeof g.roundRect==='function')g.roundRect(x,y,w,h,r);
+ else{
+  const rad=Math.min(r,w/2,h/2);
+  g.moveTo(x+rad,y);g.arcTo(x+w,y,x+w,y+h,rad);g.arcTo(x+w,y+h,x,y+h,rad);g.arcTo(x,y+h,x,y,rad);g.arcTo(x,y,x+w,y,rad);g.closePath();
+ }
+}
+function drawQuestMarkersOverlay(g,w,h,t,idx){
+ const map=questDistrictsWithActiveSteps();
+ const list=map[idx]||[];
+ if(!list.length)return;
+ const base=QUEST_MARKER_ANCHORS[idx]||{x:.5,y:.42};
+ const tracked=trackedSideQuest();
+ const visible=tracked?list.slice().sort((a,b)=>((b.def.id===tracked.def.id)?1:0)-((a.def.id===tracked.def.id)?1:0)):list;
+ visible.forEach((item,i)=>{
+  const isTracked=!!(tracked&&tracked.def.id===item.def.id);
+  const total=visible.length;
+  const x=Math.max(34,Math.min(w-34,w*(base.x+(i-(total-1)/2)*0.085)));
+  const y=h*base.y+Math.sin(t*2.1+i*1.4)*5;
+  const r=isTracked?17:13;
+  g.save();
+  const grd=g.createLinearGradient(x,y-r,x,y+r*1.5);
+  if(isTracked){grd.addColorStop(0,'#ffe37e');grd.addColorStop(1,'#e2961d')}
+  else{grd.addColorStop(0,'#fff5de');grd.addColorStop(1,'#d9bd85')}
+  g.shadowColor=isTracked?'rgba(240,169,47,.8)':'rgba(120,90,30,.4)';
+  g.shadowBlur=isTracked?16:8;
+  g.fillStyle=grd;g.strokeStyle='#fffdf4';g.lineWidth=2.5;
+  g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.stroke();
+  g.beginPath();g.moveTo(x-r*.32,y+r*.82);g.lineTo(x+r*.32,y+r*.82);g.lineTo(x,y+r*1.55);g.closePath();g.fill();g.stroke();
+  g.shadowBlur=0;
+  g.fillStyle=isTracked?'#5b3500':'#7a5b20';
+  g.font='900 '+(isTracked?20:15)+'px system-ui';
+  g.textAlign='center';g.textBaseline='middle';
+  g.fillText('!',x,y+1);
+  if(isTracked){
+   const label=item.step.kind==='duel'?('Duel '+item.step.opponent):item.def.title;
+   g.font='800 9px system-ui';
+   const tw=Math.min(w-12,Math.max(52,g.measureText(label).width+16));
+   const lx=Math.max(tw/2+4,Math.min(w-tw/2-4,x));
+   const ly=y+r*1.75+13;
+   g.fillStyle='rgba(15,41,54,.86)';
+   rr(g,lx-tw/2,ly-9,tw,18,9);g.fill();
+   g.fillStyle='#fff2d0';g.fillText(label,lx,ly+.5,Math.max(30,tw-8));
+  }
+  g.restore();
+ });
+}
+function drawShadowMistOverlay(g,w,h,t,idx){
+ const z=SHADOW_ZONES[idx];if(!z)return;
+ const cx=z.x*w,cy=z.y*h,rx=z.r*1.15*w,ry=z.r*.68*h;
+ g.save();
+ const grd=g.createRadialGradient(cx,cy,2,cx,cy,Math.max(rx,ry));
+ grd.addColorStop(0,'rgba(112,62,150,.34)');
+ grd.addColorStop(.55,'rgba(74,40,116,.18)');
+ grd.addColorStop(1,'rgba(40,20,70,0)');
+ g.fillStyle=grd;
+ g.beginPath();g.ellipse(cx,cy,rx*(1+Math.sin(t*.8)*.025),ry,0,0,Math.PI*2);g.fill();
+ for(let i=0;i<5;i++){
+  const a=t*.24+i*1.6;
+  const px=cx+Math.cos(a)*rx*.45,py=cy+Math.sin(a*1.3+i)*ry*.35;
+  const wg=g.createRadialGradient(px,py,1,px,py,rx*.28);
+  wg.addColorStop(0,'rgba(180,130,240,.15)');wg.addColorStop(1,'rgba(80,40,130,0)');
+  g.fillStyle=wg;g.beginPath();g.arc(px,py,rx*.28,0,Math.PI*2);g.fill();
+ }
+ g.font='800 8px system-ui';g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='rgba(58,28,90,.58)';
+ const zLabel='SHADOW ZONE · '+z.name,lx=Math.max(g.measureText(zLabel).width/2+6,Math.min(w-g.measureText(zLabel).width/2-6,cx));
+ g.fillText(zLabel,lx,cy+ry+11);
+ g.restore();
+}
+function drawPaperLantern(g,x,y,scale,color,t,i){
+ g.save();
+ g.translate(x,y);
+ g.rotate(Math.sin(t*1.6+i*1.25)*.055);
+ // cord
+ g.strokeStyle='rgba(255,244,210,.5)';g.lineWidth=1.1;
+ g.beginPath();g.moveTo(0,0);g.lineTo(0,scale*5);g.stroke();
+ const rw=scale*9.5,rh=scale*12.5;
+ const grd=g.createRadialGradient(0,rh*1.1,1,0,rh*1.1,rw*3.6);
+ grd.addColorStop(0,'rgba(255,214,130,.55)');grd.addColorStop(1,'rgba(255,170,60,0)');
+ g.fillStyle=grd;g.beginPath();g.arc(0,rh*1.1,rw*3.6,0,Math.PI*2);g.fill();
+ g.fillStyle=color;
+ g.beginPath();g.ellipse(0,rh*1.1,rw,rh,0,0,Math.PI*2);g.fill();
+ g.strokeStyle='rgba(120,50,20,.35)';g.lineWidth=1;
+ g.beginPath();g.ellipse(0,rh*1.1,rw*.55,rh*.94,0,0,Math.PI*2);g.stroke();
+ g.beginPath();g.ellipse(0,rh*1.1,rw*.18,rh*.96,0,0,Math.PI*2);g.stroke();
+ g.fillStyle='#3b2a1f';
+ g.fillRect(-rw*.42,rh*.02,rw*.84,rh*.22);
+ g.fillRect(-rw*.36,rh*2.05,rw*.72,rh*.18);
+ g.strokeStyle='#d9a441';g.lineWidth=1.2;
+ g.beginPath();g.moveTo(0,rh*2.24);g.lineTo(0,rh*2.58);g.stroke();
+ g.restore();
+}
+function drawLanternStrings(g,w,h,t,idx,fest){
+ const pal=festivalPalette();
+ const colors=fest.id==='masquerade'?['#c38dff','#ffd36e','#ff6fae','#7fe7ff','#ffb86b']:fest.id==='star'?['#c9b8ff','#ffd980','#ff9eb5','#9de8ff','#ffe9a6']:['#ff9b54','#ffd36e','#ff6b6b','#ffb0c8','#ffc857'];
+ const strings=idx===1?[{y:h*.12,amp:h*.03,n:6},{y:h*.2,amp:h*.024,n:5}]:[{y:h*.12,amp:h*.035,n:6},{y:h*.205,amp:h*.026,n:5}];
+ strings.forEach((s,si)=>{
+  g.save();
+  g.strokeStyle='rgba(60,40,25,.5)';g.lineWidth=1.4;
+  g.beginPath();
+  for(let x=0;x<=w;x+=8){
+   const u=x/w,yy=s.y+Math.sin(u*Math.PI)*s.amp;
+   if(x===0)g.moveTo(x,yy);else g.lineTo(x,yy);
+  }
+  g.stroke();
+  for(let i=0;i<s.n;i++){
+   const u=(i+.5)/s.n,x=u*w,yy=s.y+Math.sin(u*Math.PI)*s.amp;
+   drawPaperLantern(g,x,yy,si===0?1:.78,colors[(i+si*2)%colors.length],t,i+si*6);
+  }
+  g.restore();
+ });
+ // subtle warm ground vignette for festival atmosphere
+ const glow=g.createRadialGradient(w*.5,h*.95,10,w*.5,h*.95,w*.65);
+ glow.addColorStop(0,'rgba(255,180,90,.12)');glow.addColorStop(1,'rgba(255,170,80,0)');
+ g.fillStyle=glow;g.fillRect(0,h*.72,w,h*.28);
+}
+function drawFireworksOverlay(g,w,h,t,active,pal){
+ if(!active){
+  if(fireworkBursts.length)fireworkBursts=[];
+  lastFireworkSpawn=t;
+  return;
+ }
+ if(t-lastFireworkSpawn>.62&&fireworkBursts.length<4){
+  lastFireworkSpawn=t;
+  const x=w*(.13+Math.random()*.74),y=h*(.12+Math.random()*.27);
+  const base=Math.min(w,h)*(.085+Math.random()*.075);
+  const color=pal[Math.floor(Math.random()*pal.length)];
+  const parts=[],n=24+Math.floor(Math.random()*15);
+  for(let i=0;i<n;i++){
+   const a=i/n*Math.PI*2+Math.random()*.22;
+   const sp=base*(.55+Math.random()*.7);
+   parts.push({a,sp,size:1+Math.random()*1.6,tail:.32+Math.random()*.42});
+  }
+  fireworkBursts.push({x,y,color,born:t,life:1.05+Math.random()*.5,parts});
+ }
+ g.save();g.globalCompositeOperation='lighter';
+ for(let bi=fireworkBursts.length-1;bi>=0;bi--){
+  const b=fireworkBursts[bi],age=t-b.born;
+  if(age>b.life){fireworkBursts.splice(bi,1);continue}
+  const k=age/b.life,ease=1-Math.pow(1-k,2.2),fade=Math.max(0,1-k);
+  const flash=Math.max(0,1-age/.22);
+  if(flash>0){
+   const gr=g.createRadialGradient(b.x,b.y,1,b.x,b.y,40*flash+8);
+   gr.addColorStop(0,'rgba(255,255,235,'+(.88*flash)+')');
+   gr.addColorStop(.4,b.color+'99');
+   gr.addColorStop(1,'rgba(0,0,0,0)');
+   g.fillStyle=gr;g.beginPath();g.arc(b.x,b.y,40*flash+8,0,Math.PI*2);g.fill();
+  }
+  for(const p of b.parts){
+   const dist=p.sp*ease;
+   const x=b.x+Math.cos(p.a)*dist,y=b.y+Math.sin(p.a)*dist+age*age*15;
+   const prev=Math.max(0,dist-p.sp*p.tail*(1-k));
+   const px=b.x+Math.cos(p.a)*prev,py=b.y+Math.sin(p.a)*prev+age*age*15;
+   g.strokeStyle=b.color;g.globalAlpha=Math.max(0,.82*fade);g.lineWidth=p.size;
+   g.beginPath();g.moveTo(px,py);g.lineTo(x,y);g.stroke();
+   g.globalAlpha=Math.max(0,fade);g.fillStyle='#fff8dc';
+   g.beginPath();g.arc(x,y,Math.max(.5,p.size*.65),0,Math.PI*2);g.fill();
+  }
+ }
+ g.restore();
+}
+function drawFamiliarOverlay(g,w,h,t){
+ const fm=familiarState(),fam=activeFamiliar();
+ const fx=(typeof facingX!=='undefined'&&facingX<0)?-1:1;
+ const px=Math.max(20,Math.min(w-20,(Number(gameState.x)||.5)*w+fx*27));
+ const py=Math.max(20,Math.min(h-20,(Number(gameState.y)||.68)*h-18+Math.sin(t*2.4)*5));
+ g.save();
+ for(let i=0;i<3;i++){
+  const a=t*1.6+i*2.1;
+  const sx=px+Math.cos(a)*(16+i*3),sy=py+Math.sin(a*1.2)*(10+i*2);
+  g.globalAlpha=.45;g.fillStyle=fam.glow;
+  g.beginPath();g.arc(sx,sy,1.8-i*.35,0,Math.PI*2);g.fill();
+ }
+ g.globalAlpha=1;
+ const grd=g.createRadialGradient(px,py,2,px,py,23);
+ grd.addColorStop(0,fam.glow+'dd');grd.addColorStop(1,'rgba(0,0,0,0)');
+ g.fillStyle=grd;g.beginPath();g.arc(px,py,23,0,Math.PI*2);g.fill();
+ if(fam.wing){
+  g.strokeStyle=fam.glow;g.fillStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;
+  g.beginPath();g.ellipse(px-12.5,py-5,6.2,3.2,-.5,0,Math.PI*2);g.fill();g.stroke();
+  g.beginPath();g.ellipse(px+12.5,py-5,6.2,3.2,.5,0,Math.PI*2);g.fill();g.stroke();
+ }
+ g.fillStyle='rgba(255,250,238,.95)';
+ g.beginPath();g.arc(px,py,12.5,0,Math.PI*2);g.fill();
+ g.strokeStyle=fam.color;g.lineWidth=2;g.stroke();
+ g.font='700 15px system-ui';g.textAlign='center';g.textBaseline='middle';
+ g.fillText(fam.emoji,px,py+1);
+ g.restore();
+}
+function overlayFrame(ts){
+ fxRaf=requestAnimationFrame(overlayFrame);
+ const canvas=byId('expansionFx');if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ const cw=Math.round(rect.width*dpr),ch=Math.round(rect.height*dpr);
+ if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+ const g=canvas.getContext('2d');
+ if(!g)return;
+ g.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height;
+ g.clearRect(0,0,w,h);
+ const t=ts*.001;
+ try{
+  if(ts-lastThemeSync>380){
+   lastThemeSync=ts;
+   syncFestivalNightDay();
+   syncSoundtrackTheme();
+  }
+  const duelOpen=!!byId('duel')?.classList.contains('open');
+  if(duelOpen)return;
+  const inInterior=!!gameState.interior;
+  const idx=Number(gameState.districtIndex)||0;
+  const fn=festivalState(),festActive=!!fn.active;
+  const fest=festActive?festivalDef():null;
+  if(festActive){
+   const pal=festivalPalette();
+   drawFireworksOverlay(g,w,h,t,!inInterior,pal);
+   if(!inInterior&&(idx===0||idx===1||(idx===7&&fest.id==='star')))drawLanternStrings(g,w,h,t,idx,fest);
+  }else{
+   drawFireworksOverlay(g,w,h,t,false,[]);
+  }
+  if(!inInterior){
+   if(SHADOW_ZONES[idx])drawShadowMistOverlay(g,w,h,t,idx);
+   drawQuestMarkersOverlay(g,w,h,t,idx);
+  }
+  drawFamiliarOverlay(g,w,h,t);
+  updateShadowPresence();
+ }catch(e){}
+}
+
+/* ============================================================
+   Journal, HUD, Map markers, and save-safe wrappers
+   ============================================================ */
+function renderExpansionJournalCard(){
+ const pane=byId('memoryPane');if(!pane)return;
+ let card=byId('expansionJournalCard');
+ if(!card){card=document.createElement('div');card.id='expansionJournalCard';pane.appendChild(card)}
+ const a=academyState(),fm=familiarState(),fn=festivalState(),fam=activeFamiliar(),crest=currentCrest();
+ const lectures=ACADEMY_LECTURES.filter(l=>a.lectures[l.id]?.solved).length;
+ card.innerHTML=`<div class="card"><b>🌟 Harbor Life &amp; Side Stories</b>
+  <div class="muted" style="line-height:1.55">Harbor Rumors: <b>${completedSideQuestCount()}/16</b> resolved · Active: <b>${activeSideQuestCount()}</b><br>
+  Duel Academy: <b>${crest?esc(crest.name):'Unplaced applicant'}</b> · Lectures ${lectures}/${ACADEMY_LECTURES.length}${a.suiteOwned?' · Obelisk Suite owned':''}<br>
+  Familiar: <b>${fam.emoji} ${esc(fam.name)}</b> · Berries ${fm.berries} · Booster luck ×${fm.boosterLuck} · Shadow reactions ${fm.shadowReactions||0}<br>
+  Festival night: <b>${fn.active?esc(festivalNightTitle()):'None active'}</b> · Festival dates remembered: ${fn.dates||0}</div>
+  <div class="expansionShortcuts" style="margin-top:7px"><button type="button" onclick="openRumorBoard()">📜 Harbor Rumors</button><button type="button" onclick="openAcademyPanel()">🎓 Duel Academy</button><button type="button" onclick="openSpiritGarden()">🐾 Duel Spirit</button></div></div>`;
+}
+function refreshExpansionHud(){
+ try{
+  ensureExpansionState();
+  const sh=byId('sideQuestHud');
+  if(sh){
+   const line=sideQuestHudLine();
+   sh.innerHTML=line.html;
+   sh.classList.toggle('active',!!line.active);
+  }
+  const inInterior=!!gameState.interior,idx=Number(gameState.districtIndex)||0;
+  const acadVisible=idx===7&&!inInterior;
+  const ag=byId('academyGate');
+  if(ag){ag.style.display=acadVisible?'block':'none';ag.style.top='475px'}
+  const sg=byId('spiritGate');
+  if(sg){sg.style.display=inInterior?'none':'block';sg.style.top=acadVisible?'520px':'475px'}
+  const festivalActive=isFestivalNightActive();
+  const fg=byId('festivalGate');
+  if(fg){
+   fg.style.display=(festivalActive&&!inInterior)?'block':'none';
+   fg.style.top=acadVisible?'565px':'520px';
+   fg.textContent=festivalActive?'🎆 Festival Night · ON':'🎆 Festival Night';
+  }
+  updateMusicButton();
+ }catch(e){}
+}
+function injectExpansionExtras(){
+ const questBox=document.querySelector('.quest');
+ if(questBox&&!byId('sideQuestHud')){
+  const rb=byId('rankBadge');
+  const html='<div id="sideQuestHud" role="button" tabindex="0" onclick="openRumorBoard()"></div>';
+  if(rb)rb.insertAdjacentHTML('afterend',html);else questBox.insertAdjacentHTML('beforeend',html);
+ }
+ const toast=byId('toast');
+ if(toast&&!byId('festivalDateOverlay')){
+  toast.insertAdjacentHTML('beforebegin',`<div class="festivalDateOverlay" id="festivalDateOverlay" role="dialog" aria-modal="true" aria-label="Festival partner date"><div class="festivalDateCard" id="festivalDateCard"></div></div>`);
+ }
+ const grid=byId('worldMapGrid');
+ if(grid&&!byId('mapExpansionShortcuts')&&!grid.parentElement.querySelector('.expansionShortcuts')){
+  grid.insertAdjacentHTML('afterend',`<div class="expansionShortcuts" id="mapExpansionShortcuts">
+   <button type="button" class="gold" onclick="openRumorBoard()">📜 Harbor Rumors</button>
+   <button type="button" onclick="openAcademyPanel()">🎓 Duel Academy</button>
+   <button type="button" onclick="openSpiritGarden()">🐾 Duel Spirit</button>
+   <button type="button" onclick="openEventsFestival()">🎆 Festival Nights</button>
+   <div class="questLegend">Map badges: <b>!</b> = active side-quest step · pale <b>!</b> = rumor waiting in that district. Purple mist marks Shadow Zones (Pier, Ruins, Neon Alley, Academy).</div>
+  </div>`);
+ }
+}
+
+/* ---------- Wrappers ---------- */
+const baseSaveX=window.save;
+window.save=function(){try{ensureExpansionState()}catch(e){}return baseSaveX.apply(this,arguments)};
+const baseLoadX=window.load;
+window.load=function(){
+ const ret=baseLoadX.apply(this,arguments);
+ try{ensureExpansionState();shadowInsideDistrict=-1;examSession=null;if(byId('expansionFx'))refreshExpansionHud()}catch(e){}
+ return ret;
+};
+const baseUpdateUIX=window.updateUI;
+window.updateUI=function(){
+ try{ensureExpansionState();syncFestivalNightDay()}catch(e){}
+ const ret=baseUpdateUIX.apply(this,arguments);
+ try{refreshExpansionHud();syncSoundtrackTheme()}catch(e){}
+ return ret;
+};
+const baseOpenPanelX=window.openPanel;
+window.openPanel=function(id){
+ const ret=baseOpenPanelX.apply(this,arguments);
+ try{
+  if(id==='rumorPanel')renderRumorPanel();
+  else if(id==='academyPanel')renderAcademyPanel();
+  else if(id==='spiritPanel')renderSpiritPanel();
+ }catch(e){}
+ return ret;
+};
+const baseRenderEventsPanelX=window.renderEventsPanel;
+window.renderEventsPanel=function(){
+ const ret=baseRenderEventsPanelX.apply(this,arguments);
+ try{
+  const el=byId('eventsList');
+  if(el&&!el.querySelector('#expansionEventsHub'))el.insertAdjacentHTML('beforeend',expansionEventsHubHTML());
+ }catch(e){}
+ return ret;
+};
+const baseRenderJournalX=window.renderJournal;
+window.renderJournal=function(){
+ const ret=baseRenderJournalX.apply(this,arguments);
+ try{renderExpansionJournalCard()}catch(e){}
+ return ret;
+};
+const baseRenderEstatePanelX=window.renderEstatePanel;
+window.renderEstatePanel=function(){
+ const ret=baseRenderEstatePanelX.apply(this,arguments);
+ try{
+  const panel=byId('estatePanel');
+  if(panel&&!panel.querySelector('.greenhouseEstate'))panel.insertAdjacentHTML('beforeend',greenhouseEstateHTML());
+ }catch(e){}
+ return ret;
+};
+const baseRenderWorldMapX=window.renderWorldMap;
+window.renderWorldMap=function(){
+ const ret=baseRenderWorldMapX.apply(this,arguments);
+ try{
+  const grid=byId('worldMapGrid');if(!grid)return ret;
+  const active=questDistrictsWithActiveSteps(),avail=questAvailableCountsByDistrict();
+  grid.querySelectorAll('.districtCard').forEach((card,i)=>{
+   card.querySelectorAll('.questPin').forEach(n=>n.remove());
+   const a=active[i],n=avail[i];
+   let pin=null;
+   if(a&&a.length){
+    pin=document.createElement('span');pin.className='questPin active';pin.textContent='!';
+    pin.title=a.map(x=>x.def.title).join(' · ');
+   }else if(n){
+    pin=document.createElement('span');pin.className='questPin available';pin.textContent='!';
+    pin.title=n+' rumor'+(n===1?'':'s')+' waiting in this district';
+   }
+   if(pin)card.appendChild(pin);
+  });
+ }catch(e){}
+ return ret;
+};
+const baseTravelToX=window.travelTo;
+window.travelTo=function(i){
+ const ret=baseTravelToX.apply(this,arguments);
+ try{
+  shadowInsideDistrict=-1;
+  if(Number(i)===7){
+   const a=academyState();a.campusVisits=(Number(a.campusVisits)||0)+1;
+   persist();
+   const busy=byId('ambushModal')?.classList.contains('open')||byId('preDuelModal')?.classList.contains('open');
+   if(!busy)toast('🎓 Welcome to Starfall Duel Academy Island — tap 🎓 Duel Academy to see Dr. Crowler.');
+  }
+  refreshExpansionHud();
+ }catch(e){}
+ return ret;
+};
+const baseEndDuelX=window.endDuel;
+window.endDuel=function(win){
+ const q=pendingQuestDuel;
+ const ret=baseEndDuelX.apply(this,arguments);
+ try{
+  if(q){
+   pendingQuestDuel=null;
+   if(win)completeSideQuestDuelStep(q.id,q.step);
+   else toast('Duel lost — the side-quest step remains open. Challenge them again from Harbor Rumors.');
+  }
+  refreshExpansionHud();
+  syncSoundtrackTheme();
+ }catch(e){}
+ return ret;
+};
+const baseCancelPreDuelX=window.cancelPreDuel;
+window.cancelPreDuel=function(){
+ pendingQuestDuel=null;
+ return baseCancelPreDuelX.apply(this,arguments);
+};
+
+/* ---------- Berry luck hooks on booster packs ---------- */
+if(typeof window.rollRarity==='function'){
+ const baseRollRarityX=window.rollRarity;
+ window.rollRarity=function(minRank){
+  let r=baseRollRarityX.apply(this,arguments);
+  try{
+   if(packLuckActive){
+    const fm=familiarState();
+    if(fm.boosterLuck>0){
+     const order=['common','rare','ultra','secret','ghost'];
+     const idx=order.indexOf(r),minIdx=Math.max(0,order.indexOf(minRank||'common'));
+     if(idx>=0&&idx<order.length-1&&Math.random()<fm.boosterLuck*.06){
+      r=order[Math.max(idx+1,minIdx+1)]||r;
+     }
+    }
+   }
+  }catch(e){}
+  return r;
+ };
+}
+function wrapBoosterPurchase(fnName){
+ const base=window[fnName];if(typeof base!=='function')return;
+ window[fnName]=function(){
+  const fm=familiarState();
+  const wasLuck=Number(fm.boosterLuck)||0;
+  const beforeCoins=Number(gameState.coins)||0;
+  packLuckActive=wasLuck>0;
+  let ret;
+  try{ret=base.apply(this,arguments)}finally{packLuckActive=false}
+  try{
+   const spent=(Number(gameState.coins)||0)<beforeCoins;
+   if(spent){
+    if(wasLuck>0){
+     fm.boosterLuck=Math.max(0,wasLuck-1);
+     fm.luckTriggers=(Number(fm.luckTriggers)||0)+1;
+    }
+    persist();
+    if(byId('spiritPanel')?.classList.contains('open'))renderSpiritPanel();
+    if(byId('estatePanel')?.classList.contains('open'))refreshEstateGreenhouse();
+    try{refreshUI()}catch(e){}
+    if(wasLuck>0){
+     const fam=activeFamiliar();
+     toast('🍀 '+fam.emoji+' '+fam.name+'’s berry luck blessed that pack! Luck left: ×'+fm.boosterLuck);
+    }
+   }
+  }catch(e){}
+  return ret;
+ };
+}
+wrapBoosterPurchase('buyBoosterPack');
+wrapBoosterPurchase('buyBoosterBox');
+
+/* ---------- Expose inline-handler functions ---------- */
+Object.assign(window,{
+ openRumorBoard,openAcademyPanel,openSpiritGarden,openEventsFestival,
+ acceptSideQuest,advanceSideQuest,trackSideQuest,resolveSideQuest,
+ toggleSoundtrack,
+ startAcademyExam,answerExamQuestion,nextExamQuestion,closeExamSession,answerLecture,purchaseAcademySuite,visitAcademySuite,travelAcademy,
+ selectFamiliar,harvestGreenhouseBerries,feedFamiliarBerry,
+ beginFestivalNight,endFestivalNight,setFestivalDateSpot,travelFestivalSpot,startFestivalDate,embraceFireworks,closeFestivalDate,openFestivalDate
+});
+
+/* ---------- Init ---------- */
+function initExpansionSystems(){
+ ensureExpansionState();
+ try{injectExpansionUI()}catch(e){}
+ injectExpansionExtras();
+ refreshExpansionHud();
+ updateMusicButton();
+ syncFestivalNightDay();
+ syncSoundtrackTheme();
+ if(!fxRaf)fxRaf=requestAnimationFrame(overlayFrame);
+ window.addEventListener('pointerdown',startAudioFromGesture,{once:true,capture:true});
+ window.addEventListener('keydown',startAudioFromGesture,{once:true,capture:true});
+}
+initExpansionSystems();
+
+})();
+
 </script>
 </body></html>
