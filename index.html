@@ -1648,8 +1648,8 @@ function plazaFountain(g,cx,y,s=1){
 
 const SPRITE_BASE={skin:'#f2c5a1',hair:'#3e3040',hi:'#6b5662',bang:null,sideTint:null,coat:'#55798a',trim:'#e6c76c',shirt:'#f1e8d8',pants:'#34455b',accent:'#e6c76c',boots:'#25313d',style:'short',outfit:'jacket',disk:false,bandana:null,moustache:false,glasses:false};
 const SPRITE_LOOKS={
-Ultima:{...SPRITE_BASE,eye:'#23d6b2',hair:'#132951',hi:'#4d73a8',bang:'#d8e4ef',coat:'#f0f5f1',trim:'#2794a0',shirt:'#1c293c',pants:'#315b96',accent:'#5ff4ff',boots:'#17243b',style:'spiky',outfit:'open',disk:true},
-Yugi:{...SPRITE_BASE,eye:'#7141b8',hair:'#181b2e',hi:'#6b5b7c',bang:'#f3cf45',sideTint:'#e44855',coat:'#242a3d',trim:'#d1b342',shirt:'#33394d',pants:'#2b3148',accent:'#f3cf45',style:'wild',outfit:'jacket'},
+Ultima:{...SPRITE_BASE,eye:'#23d6b2',hair:'#132951',hi:'#4d73a8',bang:'#e9f2fc',coat:'#f0f5f1',trim:'#2794a0',shirt:'#1c293c',pants:'#315b96',accent:'#5ff4ff',boots:'#17243b',style:'spiky',outfit:'open',disk:true},
+Yugi:{...SPRITE_BASE,eye:'#7141b8',hair:'#181b2e',hi:'#6b5b7c',bang:'#f3cf45',sideTint:'#c23a8e',coat:'#242a3d',trim:'#d1b342',shirt:'#33394d',pants:'#2b3148',accent:'#f3cf45',style:'wild',outfit:'jacket'},
 Joey:{...SPRITE_BASE,eye:'#63462f',hair:'#efb53a',hi:'#ffe08a',coat:'#3f6d99',trim:'#f1d56a',shirt:'#f0eadf',pants:'#293b55',accent:'#f1d56a',style:'wild',outfit:'vest'},
 Tea:{...SPRITE_BASE,eye:'#3f82bd',hair:'#7b4336',hi:'#b76f58',coat:'#f4eee2',trim:'#d4677a',shirt:'#f4eee2',pants:'#5d4b62',accent:'#d4677a',style:'boblong',outfit:'top'},
 Mai:{...SPRITE_BASE,eye:'#7c4aa8',hair:'#ebc45a',hi:'#fff0a7',coat:'#a976b9',trim:'#e7c6f2',shirt:'#e7d1f1',pants:'#54456e',accent:'#f08bb5',style:'long',outfit:'dress'},
@@ -1665,7 +1665,7 @@ Zane:{...SPRITE_BASE,hair:'#4a5968',hi:'#8c9aa6',coat:'#dce4e7',trim:'#5d80a7',s
 Aster:{...SPRITE_BASE,hair:'#d3ad62',hi:'#f3da93',coat:'#4c6284',trim:'#dce5ee',shirt:'#ece7dc',pants:'#31405a',accent:'#dce5ee',style:'swept',outfit:'suit'},
 Chazz:{...SPRITE_BASE,hair:'#3a3044',hi:'#5f4e66',coat:'#5b3d78',trim:'#d1a84d',shirt:'#27283a',pants:'#242738',accent:'#d1a84d',style:'spiky',outfit:'jacket'},
 Syrus:{...SPRITE_BASE,hair:'#9a6339',hi:'#ca9870',coat:'#6f8da2',trim:'#dce77a',shirt:'#dce77a',pants:'#38485a',accent:'#dce77a',style:'tufts',outfit:'jacket'},
-Alexis:{...SPRITE_BASE,hair:'#3c4e86',hi:'#667bb7',coat:'#edf0f5',trim:'#3e78ba',shirt:'#3e78ba',pants:'#2f405b',accent:'#3e78ba',style:'long',outfit:'jacket'},
+Alexis:{...SPRITE_BASE,hair:'#d9a94e',hi:'#f7dc8a',coat:'#edf0f5',trim:'#3e78ba',shirt:'#3e78ba',pants:'#2f405b',accent:'#3e78ba',style:'long',outfit:'jacket'},
 Serenity:{...SPRITE_BASE,hair:'#b87943',hi:'#d9a46f',coat:'#79b8a5',trim:'#f2e3c1',shirt:'#f2e3c1',pants:'#5f7d88',accent:'#f2e3c1',style:'long',outfit:'dress'},
 Rebecca:{...SPRITE_BASE,hair:'#7c4a35',hi:'#a66b50',coat:'#6690c3',trim:'#f2e7c6',shirt:'#f2e7c6',pants:'#364761',accent:'#f2e7c6',style:'twin',outfit:'dress'},
 Vivian:{...SPRITE_BASE,hair:'#27253a',hi:'#514864',coat:'#c25e8a',trim:'#f1d8e2',shirt:'#f1d8e2',pants:'#4b3558',accent:'#f1d8e2',style:'bob',outfit:'robe'},
@@ -1708,6 +1708,39 @@ function spriteShade(hex,amt){
  return '#'+[f(r),f(gr),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
 }
 /* ===== Authentic GBA 20x28 pixel-matrix character renderer (all areas) ===== */
+const SPR_HAIR_MASKS={
+'ultima':{base:['..........bH........','......bH..hH..bH....','....hHH..hHHH.hHH...','..hH..hHHHHHHH..hH..','.hHH.hHHHHHHHHh.hHH.','.hH.hHHHHHHHHHHh.hH.','...hHHHHHHHHHHh.....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHbbSHHHHSbbHH...','...HH.bb.HH.bb.HH...','...HH..b..H.b..HH...','....T..........T....'],sideY:9,side:['......HHbbHHbbHH....','......HH.bHH.bb.....','......HH...H..b.....','......T.............']},
+'yugi':{base:['....TT...TT...TT....','...HHHH.HHHH.HHHH...','..HHHH.HHHHHH.HHHH..','.TT.HHHHHHHHHHHH.TT.','.TTTHHHHHHHHHHHHTTT.','..THHHHHHHHHHHHHHT..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['......bb.bb..bb.....','...TTbb...bb.bbTT...','.....b.....b..b.....'],sideY:9,side:['.....HHHbbHHbbHH....','......HH.bH.bbb.....','......TH..b..b......','......T.............']},
+'atem':{base:['....TT...TT...TT....','...HHHH.HHHH.HHHH...','..HHHH.HHHHHH.HHHH..','.TT.HHHHHHHHHHHH.TT.','.TTTHHHHHHHHHHHHTTT.','..THHHHHHHHHHHHHHT..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['......bb.bb..bb.....','...TTbb...bb.bbTT...','.....b.....b..b.....'],sideY:9,side:['.....HHHbbHHbbHH....','......HH.bH.bbb.....','......TH..b..b......','......T.............']},
+'joey':{base:['.........HH.........','.....HH..HH..HH.HH..','...HHH..HHHH.HHH.HH.','..HHH.HH.HHHH.HHHH..','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHSHHSHHSHHHH...','...H.HH.HH.HH.HH....','....H.H..HH.HH.H....','..........H..H......'],sideY:9,side:['.....HHHHHHSHHH.....','.....HHHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'wild':{base:['.........HH.........','.....HH..HH..HH.HH..','...HHH..HHHH.HHH.HH.','..HHH.HH.HHHH.HHHH..','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHSHHSHHSHHHH...','...H.HH.HH.HH.HH....','....H.H..HH.HH.H....','..........H..H......'],sideY:9,side:['.....HHHHHHSHHH.....','.....HHHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'tea':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','...HHH.HHHHHH.HHH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','...HHHHHHHHHHHHH....','...HHHHHHHHHHHHH....','..HH............HH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['...HHHHHHSSHHHHHH...','....HHHHSSSSHHHH....','....HHHSSSSSSHHH....','....HHSSSSSSSSHH....','....H..........H....'],sideY:9,side:['.....HHHHHSHHHHH....','......HHHH..HHH.....','......HH.....HH.....','......H.............']},
+'mai':{base:['..........HHH.......','.......HHH.HHH......','....HHHH.HHHHHHHH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHHHHHHHSSSHH..','..HH.HHHHHHHHHSSHHH.','..HH...HHHHHHHH..HH.','..HH......HHHHHH.HH.','..HH.........HH..HH.'],sideY:9,side:['.....HHHHHHHHSSS....','......HHH.HHHHHH....','......HH....HHHH....','......HH......HH....']},
+'kaiba':{base:['........HHH.........','.....HHH.HHH.HH.....','...HHH.HHHHHHH.HH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','..HH.HHHHHHHHHH.HH..','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHHHHHHHHSSS....','...HH.HH.HHHHH.H....','....H.....HHHH.H....','............HH......'],sideY:9,side:['.....HHHHHHSSHHH....','......HH.HHHHH......','......HH...HHH......','............HH......']},
+'swept':{base:['........HHH.........','.....HHH.HHH.HH.....','...HHH.HHHHHHH.HH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','..HH.HHHHHHHHHH.HH..','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHHHHHHHHSSS....','...HH.HH.HHHHH.H....','....H.....HHHH.H....','............HH......'],sideY:9,side:['.....HHHHHHSSHHH....','......HH.HHHHH......','......HH...HHH......','............HH......']},
+'duke':{base:['........HHH.........','.....HHH.HHH.HH.....','...HHH.HHHHHHH.HH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','..HH.HHHHHHHHHH.HH..','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHHHHHHHHSSS....','...HH.HH.HHHHH.H....','....H.....HHHH.H....','............HH......'],sideY:9,side:['.....HHHHHHSSHHH....','......HH.HHHHH......','......HH...HHH......','............HH......']},
+'yusei':{base:['..........HHH.HH....','......HHH.HHHHHH....','...HHHHHHHHHHHHHHH..','.HHHHH.HHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHSHHHSHHHHH....','...HHH.HH..HH.HH....','.....HH.HH..HH.H....','.........HH.........'],sideY:9,side:['.....HHHHSHHHSHH....','......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'pegasus':{base:['..........HHH.......','.......HHH.HHH......','....HHHH.HHHHHHHH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['...HHHHHHHHHHSSSHH..','......HHHHHHHHHH....','........HHHHHHHH....','..........HHHHHH....','...........HHHHH....','............HHH.....','.............HH.....'],sideY:9,side:['.....HHHHHHHHHHH....','......HHHHHHHHHH....','......HH..HHHHHH....','...........HHHHH....','...........HHHH.....','............HHH.....','.............HH.....']},
+'silver':{base:['..........HHH.......','.......HHH.HHH......','....HHHH.HHHHHHHH...','..HHH.HHHHHHHHHHHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['...HHHHHHHHHHSSSHH..','......HHHHHHHHHH....','........HHHHHHHH....','..........HHHHHH....','...........HHHHH....','............HHH.....','.............HH.....'],sideY:9,side:['.....HHHHHHHHHHH....','......HHHHHHHHHH....','......HH..HHHHHH....','...........HHHHH....','...........HHHH.....','............HHH.....','.............HH.....']},
+'ishizu':{base:['........HHHH........','.....HHH.HHHH.......','...HHH.HHHHHHHHH....','..HHH.HHHHHHHHHHH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..'],frontY:8,front:['....DAAAAaaAAAAD....','..HHHHHHSAASHHHHHH..','.....H........H.....','.....H........H.....','.....H........H.....'],sideY:8,side:['....AAAAaaAAAA......','....HHHSSSHHHH......','......HH...HH.......','......HH...HH.......','......HH............']},
+'alexis':{base:['........HHH.........','.....HHH.HHH........','...HHH.HHHHHHHHH....','..HHH.HHHHHHHHHHHH..','..HHHHHHHHHHHHHHHHH.','..HHHHHHHHHHHHH.HHH.','...HHHHHHHHHHHH.HHH.','....HHHHHHHHHHHHHHH.','....HHHHHHHHHHHHHHH.','...HH...........HHH.','...HH............HH.','..HH.............HH.','..HH.............HH.','..HH............HHH.','..HH............HHH.','..HH...........HHH..','..HH...........HHH..','..HH...........HHH..','..HH...........HH...','..HH...........HH...'],frontY:9,front:['..HHHHHSSSSSSHHHHHH.','....HH........HH....','....H..........H....'],sideY:9,side:['.....HHHHHSSSHHH....','......HH.....HH.....','......HH............']},
+'akiza':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','..HHH.HHHHHHHH.HHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHSHHHSHHSHHH..','...HHHH.HH..HH.HH...','.....HH..H...H......','.........H..........'],sideY:9,side:['.....HHHHSHHHSHH....','......HHH.HH.HHH....','......HH...HH.HH....','......HH....HH......']},
+'jaden':{base:['.......HH.HH........','.....HHH.HHH.HHH....','...HHHHHHHHHHHHHH...','..HHH.HH.HHHH.HHHH..','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHSHHHSHHHHHH...','...HHHH.HH.HH.HH....','......HH.HH.HH.H....','..........HH........'],sideY:9,side:['.....HHHHHSHHSHH....','......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'tufts':{base:['.........HH.........','.....HH..HH..HH.....','...HHH..HHHH..HHH...','..HHH.HH.HHHH.HHHH..','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['...HHHSHHHSHHHHHH...','...HHHH.HH.HH.HH....','......HH.HH.HH.H....','..........HH........'],sideY:9,side:['.....HHHHHSHHSHH....','......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'long':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','...HHH.HHHHHH.HHH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','...HHHHHHHHHHHHH....','...HHHHHHHHHHHHH....','..HH............HH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HH..............HH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHHHSSHHHHHHH..','..HHHHHHSSSSHHHHHH..','....HHHSSSSSSHHH....','....HHSSSSSSSSHH....','.....H........H.....'],sideY:9,side:['.....HHHHSSHHHHH....','......HHH...HHH.....','......HH.....HH.....','......H.............']},
+'bob':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','..HHH.HHHHHHHH.HHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHHHHHHSSSHHH..','..HHH..HHHHHHHSSHHH.','..HH.....HHHHH..HHH.','..HH........HHH.HHH.'],sideY:9,side:['.....HHHHHHSSHHH....','......HHH.HHHHH.....','......HH....HHH.....','......HH.....HH.....']},
+'boblong':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','..HHH.HHHHHHHH.HHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..','..HH............HH..','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHHHHHHSSSHHH..','..HHH..HHHHHHHSSHHH.','..HH.....HHHHH..HHH.','..HH........HHH.HHH.'],sideY:9,side:['.....HHHHHHSSHHH....','......HHH.HHHHH.....','......HH....HHH.....','......HH.....HH.....']},
+'bun':{base:['........HHHH........','........HHHH........','......HH...HH.......','.....HHH.HHH.HH.....','...HHH.HHHHHHH.HH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['..HHHHHHSSSSHHHHHH..','...HHH........HH....','...HH..........H....'],sideY:9,side:['.....HHHHHSSHHH.....','......HH....HH......','......HH............']},
+'twin':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','..HHH.HHHHHHHH.HHH..','.HHH.HHHHHHHHHH.HHH.','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHHHHH..','...HHHHHHHHHHHHH....','...HHHHHHHHHHHHH....','..HHH..........HH...','.HHH.............HH.','.HHH.............HH.','.HH..............HH.','.HH..............HH.','.HH..............HH.','..HH............HH..','..HH............HH..','..HH............HH..'],frontY:9,front:['..HHHHHSSSSHHHHHHH..','...HHHHH....HHHHH...','....HHHH....HHHH....','.......H....H.......'],sideY:9,side:['.....HHHHSSHHHHH....','......HH....HHH.....','......HH.....HH.....','......HH.....HH.....']},
+'ponytail':{base:['.........HHH........','......HHH.HHH.......','....HHH.HHHHHH.HH...','..HHH.HHHHHHHHHHHH..','..HHHHHHHHHHHHHHHHH.','..HHHHHHHHHHHHH.HHH.','...HHHHHHHHHHHH.HHH.','....HHHHHHHHHHHHHHH.','....HHHHHHHHHHHHHHH.','...HH...........HHH.','...HH............HH.','..HH.............HH.','..HH.............HH.','..HH............HHH.','..HH............HHH.','..HH............HH..','..HH............HH..','..HH...........HH...','..HH...........HH...','..HH...........HH...'],frontY:9,front:['..HHHHHHHHHSSSSSHHH.','..HHHHHHHHHHSSSSHHH.','..HH...HHHHH....HHH.','..HH.....HHH...HHH..'],sideY:9,side:['.....HHHHHHSSSHH....','......HHH.HHHH......','......HH....HH......','......HH....HH......']},
+'short':{base:['.........HH.........','......HH.HH.HH......','....HHH.HHHH.HHH....','..HHH.HHHHHHHH.HHH..','.HHH.HHHHHHHHHH.HHH.','..HHHHHHHHHHHHH.HH..','...HHHHHHHHHHHHHH...','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....'],frontY:9,front:['....HHHSHHHSHHHH....','....HH..HH..HH......','.....HH..HH..HH.....','..........HH........'],sideY:9,side:['.....HHHHSSHHH......','......HHH.HHH.......','.......HH..HH.......','...........HH.......']},
+'bandana':{base:['.......HH.HH........','.....HHH.HHH.HHH....','...HHH..HHHH..HHH...','..HHH..HHHHHH..HHH..','.....HHHHHHHHHH.....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..'],frontY:10,front:['...HHHH.HH.HH.HH....','......HH.HH.HH.H....','..........HH........'],sideY:10,side:['......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'keith':{base:['.......HH.HH........','.....HHH.HHH.HHH....','...HHH..HHHH..HHH...','..HHH..HHHHHH..HHH..','.....HHHHHHHHHH.....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..'],frontY:10,front:['...HHHH.HH.HH.HH....','......HH.HH.HH.H....','..........HH........'],sideY:10,side:['......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'mako':{base:['.......HH.HH........','.....HHH.HHH.HHH....','...HHH..HHHH..HHH...','..HHH..HHHHHH..HHH..','.....HHHHHHHHHH.....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','....HHHHHHHHHHHH....','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','..HHH..........HHH..','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..'],frontY:10,front:['...HHHH.HH.HH.HH....','......HH.HH.HH.H....','..........HH........'],sideY:10,side:['......HHH.HH.HHH....','.......HH..HH.HH....','............HH......']},
+'hat':{base:['........HHHH........','.....HHH.HHHH.......','...HHH.HHHHHHHHH....','..HHH.HHHHHHHHHHH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHH..........HHH..','..HH............HHH.','.HHH............HHH.','.HHH............HHH.','..HH............HH..'],frontY:10,front:['....HH..HH..HH.H....','.....H...HH..HH.....','..........H.........'],sideY:10,side:['......HH.HH..HH.....','..........HH..H.....','..........HH........']},
+'mage':{base:['........HHHH........','.....HHH.HHHH.......','...HHH.HHHHHHHHH....','..HHH.HHHHHHHHHHH...','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','..HHHHHHHHHHHHHHHH..','.HHH............HHH.','.HHH............HHH.','.HHH............HHH.','..HH............HH..','..HH............HH..'],frontY:10,front:['....HH..HH.HH.HH....','.....HH..H..H.H.....','......H..HH..H......'],sideY:10,side:['.......HH.HH.HH.....','........HH.HH.H.....','.........HH.HH......']}
+};
+
  const SPR_GRID_W=20,SPR_GRID_H=28,OUT='#000000';
  const sprGridCache=new Map();
 
@@ -1744,8 +1777,9 @@ function spriteShade(hex,amt){
   if(nm.startsWith('serenity'))return 'long';
   if(nm.startsWith('rebecca'))return 'twin';
   if(nm.startsWith('blair'))return 'bob';
-  if(nm.startsWith('akiza'))return 'long';
+  if(nm.startsWith('akiza'))return 'akiza';
   if(nm.startsWith('astral'))return 'silver';
+ if(nm.startsWith('yusei'))return 'yusei';
   return L.style||'short';
  }
 
@@ -1798,94 +1832,29 @@ function spriteShade(hex,amt){
   const outfit=L.outfit||'jacket';
 
   // ---------- HAIR SILHOUETTE (behind head) ----------
+  const maskPal={H:hair,h:hi,d:hdk,A:accent,a:accentHi,D:accentDk,b:bang||hair,g:bang?sprShade(bang,-.18):hlt,S:skin,s:slt,T:sideTint||hair,K:sdk};
+  function paintMask(rows,y0,clipFront){
+   for(let j=0;j<rows.length;j++){
+    const row=rows[j],y=y0+j;
+    for(let i=0;i<row.length;i++){
+     const ch=row[i];
+     if(ch==='.')continue;
+     if(clipFront&&y>=10&&i>=15)continue;
+     const col=maskPal[ch];
+     if(col)put(i,y,col);
+    }
+   }
+  }
+  function hairMask(){
+   const m=SPR_HAIR_MASKS[st]||SPR_HAIR_MASKS.short;
+   return m||SPR_HAIR_MASKS.short;
+  }
   function baseHairMass(){
    if(st==='bald')return;
-   if(st==='mage'){
-    // hair under hat
-    mrect(4,3,12,10,hair);mrect(3,5,14,6,hair);
-    return;
-   }
-   if(st==='hat'){
-    mrect(4,3,12,9,hair);mrect(3,5,14,6,hair);
-    return;
-   }
-   if(st==='bandana'||st==='keith'||st==='mako'){
-    mrect(4,2,12,10,hair);mrect(3,4,14,7,hair);
-    rect(5,1,2,2,hair);rect(8,1,2,1,hair);rect(11,1,3,2,hair);rect(14,2,2,2,hair);
-    return;
-   }
-   mrect(4,2,12,10,hair);
-   mrect(3,4,14,7,hair);
-   if(st==='ultima'){
-    rect(5,1,3,2,hair);rect(9,1,2,1,hair);rect(12,1,4,2,hair);rect(16,2,2,4,hair);
-    rect(2,5,2,4,hair);rect(17,5,1,4,hair);put(4,2,hair);put(15,1,hair);
-   }else if(st==='yugi'||st==='atem'){
-    rect(4,1,3,3,hair);rect(8,1,2,2,hair);rect(12,1,3,3,hair);
-    rect(2,4,3,5,hair);rect(15,4,3,5,hair);rect(6,1,2,2,hair);rect(14,2,2,2,hair);
-    put(1,6,hair);put(18,6,hair);
-   }else if(st==='joey'||st==='wild'){
-    rect(5,1,2,4,hair);rect(8,1,3,2,hair);rect(13,2,3,4,hair);
-    rect(2,5,2,5,hair);rect(16,5,2,4,hair);rect(4,2,2,2,hair);
-   }else if(st==='spiky'){
-    rect(5,1,2,3,hair);rect(9,1,3,2,hair);rect(13,1,3,3,hair);
-    rect(2,5,2,4,hair);rect(16,4,2,5,hair);rect(7,2,2,2,hair);
-   }else if(st==='swept'||st==='kaiba'||st==='duke'){
-    rect(6,1,5,3,hair);rect(11,2,4,3,hair);rect(15,4,2,4,hair);
-    rect(2,5,2,4,hair);rect(4,2,2,2,hair);
-   }else if(st==='tufts'||st==='jaden'){
-    rect(4,2,4,3,hair);rect(8,1,4,3,hair);rect(13,2,4,3,hair);
-    rect(2,6,3,5,hair);rect(15,6,3,5,hair);rect(6,1,2,2,hair);rect(11,1,3,2,hair);
-   }else if(st==='long'||st==='tea'||st==='mai'||st==='alexis'||st==='pegasus'||st==='silver'){
-    rect(3,2,14,11,hair);rect(2,4,16,8,hair);
-    if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'){
-     rect(2,10,3,8,hair);rect(15,10,3,8,hair);
-     put(2,18,hair);put(3,18,hair);put(16,18,hair);put(17,18,hair);
-    }
-    if(st==='tea'){
-     rect(2,10,3,7,hair);rect(15,10,3,7,hair);
-     put(2,16,hair);put(17,16,hair);
-    }
-   }else if(st==='bob'||st==='boblong'){
-    rect(3,2,14,10,hair);rect(2,5,16,7,hair);
-    rect(2,10,3,6,hair);rect(15,10,3,6,hair);
-    put(3,16,hair);put(16,16,hair);
-   }else if(st==='bun'||st==='ishizu'){
-    rect(4,3,12,9,hair);rect(3,5,14,6,hair);
-    // top bun
-    const bx=variant%2?8:9;
-    rect(bx,1,4,4,hair);put(bx+1,2,hi);put(bx+2,3,hdk);
-   }else if(st==='twin'){
-    rect(4,2,12,9,hair);rect(3,5,14,6,hair);
-    rect(1,8,3,8,hair);rect(16,8,3,8,hair);
-    rect(2,15,2,2,hair);rect(16,15,2,2,hair);
-   }else if(st==='ponytail'){
-    rect(4,2,12,9,hair);rect(3,5,14,6,hair);
-    rect(16,4,2,11,hair);rect(15,13,2,3,hair);put(17,6,hi);put(17,10,hdk);
-   }else{
-    // short + variants
-    if(variant===1){rect(6,1,3,2,hair);rect(11,1,2,2,hair);}
-    else if(variant===2){rect(8,1,4,2,hair);}
-    else if(variant===3){rect(5,1,2,2,hair);rect(13,1,2,2,hair);}
-   }
+   const m=hairMask();
+   if(m.base)paintMask(m.base,1,side);
   }
   baseHairMass();
-
-  // forward/side long locks and style accents that need to sit behind the torso
-  if(!side && mode==='down'){
-   if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'){
-    rect(2,10,3,8,hair);rect(15,10,3,8,hair);
-    rect(3,17,2,2,hdk);rect(15,17,2,2,hdk);
-   }
-  }
-  if(side){
-   // hair down the back for long styles
-   if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'||st==='tea'||st==='bob'||st==='boblong'){
-    mrect(2,9,4,st==='tea'||st==='bob'||st==='boblong'?7:9,hair);
-    put(2,16,hdk);put(3,17,hdk);
-   }
-   if(st==='ponytail'){mrect(1,5,3,10,hair);put(2,6,hi);put(2,12,hdk);}
-   if(st==='twin'){mrect(1,9,3,8,hair);put(2,10,hi);}
-  }
 
   // ---------- LEGS & BOOTS (drawn before torso; boots re-drawn over hem) ----------
   function drawLegs(layer){
@@ -2133,202 +2102,68 @@ function spriteShade(hex,amt){
 
   // ---------- FRONT / SIDE HAIR DETAILS & ACCESSORIES ----------
   function frontBangs(){
-   // common fringe coverage row10-11 with jagged tips
    if(st==='bald'){
-    // bare head highlight only
     put(7,11,slt);put(8,11,slt);put(12,10,slt);
     return;
    }
-   if(st==='ultima'){
-    rect(4,10,5,2,hair);rect(11,10,5,2,hair);
-    const sb=bang||'#d8e4ef';
-    rect(5,10,3,1,sb);rect(8,10,2,2,sb);rect(11,10,3,1,sb);
-    put(7,11,hdk);put(12,11,hdk);
-    rect(13,9,3,2,hair);put(14,11,hair);
-    put(5,4,hi);put(6,4,hi);put(10,4,hi);put(14,4,hi);put(3,7,hdk);put(16,8,hdk);
-    return;
-   }
-   if(st==='yugi'||st==='atem'){
-    rect(4,10,12,2,hair);
-    const gb=bang||'#f3cf45';
-    rect(5,10,2,2,gb);rect(9,10,2,3,gb);rect(13,10,2,2,gb);
-    if(sideTint){put(4,11,sideTint);put(4,12,sideTint);put(15,11,sideTint);put(15,12,sideTint);}
-    put(6,4,hi);put(7,4,hi);put(10,3,hi);put(14,4,hi);
-    put(3,8,hdk);put(16,8,hdk);
-    return;
-   }
-   if(st==='joey'||st==='wild'){
-    rect(4,10,12,2,hair);
-    put(5,12,hair);put(8,12,hair);put(11,12,hair);put(14,12,hair);
-    put(6,3,hi);put(7,4,hi);put(10,3,hi);put(14,3,hi);
-    put(3,7,hdk);put(16,8,hdk);
-    return;
-   }
-   if(st==='spiky'){
-    rect(4,10,12,2,hair);
-    put(5,12,hair);put(9,12,hair);put(13,12,hair);
-    put(6,3,hi);put(10,2,hi);put(14,3,hi);put(16,6,hdk);put(2,7,hdk);
-    return;
-   }
-   if(st==='swept'||st==='kaiba'||st==='duke'){
-    rect(4,10,12,2,hair);
-    // long asymmetric diagonal fringe
-    rect(11,9,5,3,hair);rect(14,11,2,2,hair);
-    put(9,11,skin);put(10,11,skin);
-    rect(5,10,2,1,hair);
-    put(6,3,hi);put(7,3,hi);put(11,4,hi);put(15,5,hi);
-    put(4,7,hdk);put(12,14,hair);put(13,13,hair);
-    return;
-   }
-   if(st==='tufts'||st==='jaden'){
-    rect(4,10,12,2,hair);
-    put(6,12,hair);put(9,12,hair);put(13,12,hair);
-    put(5,4,hi);put(9,3,hi);put(14,4,hi);put(3,7,hdk);put(16,8,hdk);
-    if(st==='jaden'){put(4,9,hi);put(15,9,hi);}
-    return;
-   }
-   if(st==='mai'||st==='tea'||st==='alexis'||st==='long'||st==='pegasus'||st==='silver'||st==='bob'||st==='boblong'){
-    rect(4,10,12,2,hair);
-    if(st==='alexis'||st==='pegasus'){
-     rect(10,9,5,3,hair);put(15,12,hair);put(9,11,skin);
-    }else if(st==='mai'){
-     rect(12,9,4,2,hair);put(8,11,skin);put(9,11,skin);
-    }else if(st==='tea'){
-     put(9,11,skin);put(10,11,skin);put(11,11,hair);
-    }else{
-     put(5,12,hair);put(9,12,hair);put(13,12,hair);
-    }
-    put(5,4,hi);put(6,5,hi);put(11,3,hi);put(15,4,hi);
-    put(3,8,hdk);put(16,9,hdk);
-    if(st==='tea'){put(2,9,hi);put(16,9,hi);}
-    return;
-   }
-   if(st==='bun'||st==='ishizu'){
-    rect(4,10,12,2,hair);
-    put(5,12,hair);put(15,12,hair);
-    // circlet / hairband for Ishizu
-    if(L.accent){
-     rect(4,9,12,1,accent);put(9,9,accentHi);put(10,9,accentHi);
-    }else{
-     rect(4,9,12,1,trimDk);
-    }
-    put(6,4,hi);put(11,4,hi);put(3,8,hdk);
-    if(st==='ishizu'){put(3,11,accent);put(16,11,accent);}
-    return;
-   }
-   if(st==='twin'){
-    rect(4,10,12,2,hair);
-    put(5,12,hair);put(9,12,hair);put(14,12,hair);
-    // twin tail ribbons
-    put(2,9,accent);put(3,9,accent);put(17,9,accent);put(16,9,accent);
-    put(2,8,accentHi);put(17,8,accentHi);
-    put(6,4,hi);put(12,4,hi);put(3,6,hdk);
-    return;
-   }
-   if(st==='ponytail'){
-    rect(4,10,12,2,hair);
-    put(6,12,hair);put(12,12,hair);
-    put(17,6,accent);put(16,6,accent);
-    put(6,4,hi);put(9,3,hi);put(13,4,hi);
-    return;
-   }
-   // short / fallback
-   rect(4,10,12,2,hair);
-   put(5,12,hair);put(9,12,hair);put(13,12,hair);
-   put(6,4,hi);put(10,3,hi);put(14,4,hi);put(3,7,hdk);put(16,8,hdk);
+   const m=hairMask();
+   if(m.front)paintMask(m.front,m.frontY||9,false);
   }
 
   function sideBangs(){
    if(st==='bald')return;
-   if(st==='ultima'){
-    mrect(8,9,7,2,hair);
-    const sb=bang||'#d8e4ef';
-    mrect(10,9,4,1,sb);mrect(8,10,3,1,hair);
-    mrect(12,11,2,1,hair);
-    put(5,3,hi);put(6,4,hi);put(8,4,hi);put(11,3,hi);
-    put(3,7,hdk);put(2,10,hdk);
-    return;
-   }
-   if(st==='yugi'||st==='atem'){
-    mrect(8,9,7,2,hair);
-    const gb=bang||'#f3cf45';
-    mrect(10,9,3,2,gb);if(sideTint){put(8,11,sideTint);put(7,12,sideTint);}
-    put(5,4,hi);put(7,4,hi);put(11,3,hi);put(2,7,hdk);
-    return;
-   }
-   if(st==='swept'||st==='kaiba'||st==='duke'){
-    mrect(8,9,7,2,hair);mrect(11,11,4,1,hair);
-    put(10,10,hair);put(5,4,hi);put(8,3,hi);put(11,4,hi);put(2,7,hdk);
-    return;
-   }
-   if(st==='tufts'||st==='jaden'){
-    mrect(8,9,7,2,hair);mrect(13,10,2,2,hair);put(5,4,hi);put(8,3,hi);put(11,4,hi);
-    return;
-   }
-   if(st==='mai'||st==='tea'||st==='alexis'||st==='long'||st==='pegasus'||st==='silver'||st==='bob'||st==='boblong'){
-    mrect(8,9,7,2,hair);
-    mrect(11,9,4,3,hair);put(15,11,hair);
-    put(5,4,hi);put(7,5,hi);put(10,3,hi);put(2,8,hdk);
-    return;
-   }
-   if(st==='bun'||st==='ishizu'){
-    mrect(8,9,7,2,hair);
-    if(L.accent){mrect(5,9,8,1,accent);put(11,9,accentHi);}
-    put(5,4,hi);put(8,4,hi);
-    return;
-   }
-   if(st==='twin'||st==='ponytail'){
-    mrect(8,9,7,2,hair);put(3,9,accent);put(4,9,accent);
-    put(5,4,hi);put(9,4,hi);
-    return;
-   }
-   mrect(8,9,7,2,hair);
-   put(11,11,hair);put(5,4,hi);put(8,3,hi);put(11,4,hi);put(2,7,hdk);
+   const m=hairMask();
+   if(m.side)paintMask(m.side,m.sideY||9,false);
   }
 
   if(mode==='down'){
    frontBangs();
-   // front long locks overlay sides of face/neck
-   if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'){
+   // front long locks overlay beside the face
+   if(st==='mai'||st==='long'||st==='silver'||st==='pegasus'||st==='akiza'){
     rect(2,11,2,8,hair);rect(16,11,2,8,hair);
     put(2,18,hdk);put(17,18,hdk);put(3,12,hi);put(16,12,hi);
-   }else if(st==='tea'||st==='bob'||st==='boblong'){
-    rect(2,11,3,6,hair);rect(15,11,3,6,hair);
+   }else if(st==='tea'){
+    rect(2,11,2,6,hair);rect(16,11,2,6,hair);
     put(2,16,hair);put(17,16,hair);put(3,12,hi);put(16,12,hi);
+   }else if(st==='alexis'){
+    rect(2,11,2,6,hair);rect(16,11,2,7,hair);
+    put(3,12,hi);put(16,12,hi);put(16,17,hdk);
    }else if(st==='ishizu'){
-    rect(3,11,1,5,hair);rect(16,11,1,5,hair);put(3,15,accent);put(16,15,accent);
+    rect(3,11,2,6,hair);rect(15,11,2,6,hair);
+    put(3,16,hdk);put(16,16,hdk);put(4,12,hi);put(15,12,hi);
+   }else if(st==='bob'||st==='boblong'){
+    rect(2,11,3,5,hair);rect(15,11,3,5,hair);
+    put(2,16,hair);put(17,16,hair);put(3,12,hi);put(16,12,hi);
    }
   }else if(mode==='up'){
-   // Back of hair covers head / shoulders for long styles
    if(st==='bald'){
-    rect(6,10,8,6,skin);put(6,15,sdk);put(13,15,sdk);
-    rect(4,13,1,2,skin);rect(15,13,1,2,skin);
+    rect(6,10,8,1,skin);rect(5,11,10,4,skin);rect(6,15,8,1,skin);
+    put(6,15,sdk);put(13,15,sdk);rect(4,13,1,2,skin);rect(15,13,1,2,skin);
    }else{
-    // full back-of-head hair coverage for every style, then longer locks
-    rect(4,10,12,4,hair);
-    rect(5,14,10,2,hair);
-    put(4,11,hdk);put(4,12,hdk);put(15,11,hdk);put(15,12,hdk);
-    if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'||st==='tea'||st==='bob'||st==='boblong'){
-     rect(3,11,14,6,hair);rect(4,17,12,2,hair);put(4,18,hdk);put(15,18,hdk);
+    // rounded back of head
+    rect(6,10,8,1,hair);rect(5,11,10,2,hair);rect(4,13,12,2,hair);
+    rect(5,15,10,1,hair);rect(6,16,8,1,hair);
+    if(st==='bob'||st==='boblong'){
+     rect(3,12,14,3,hair);rect(4,15,12,2,hair);rect(5,17,10,1,hair);
+     put(4,17,hdk);put(15,17,hdk);
+    }else if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'||st==='tea'||st==='akiza'||st==='ishizu'){
+     rect(3,12,14,5,hair);rect(4,17,12,2,hair);rect(5,19,10,1,hair);
+     put(4,18,hdk);put(15,18,hdk);put(8,13,hi);put(11,14,hi);
     }
-    // highlight band across crown
-    rect(5,4,4,1,hi);rect(11,5,3,1,hi);rect(5,8,2,2,hlt);
-    put(14,8,hdk);put(15,10,hdk);put(3,10,hdk);
-    // ears peeking
-    rect(3,13,1,2,sdk);rect(16,13,1,2,sdk);
-    // tie accessories at back
-    if(st==='twin'){put(3,9,accent);put(16,9,accent);put(2,10,accentHi);put(17,10,accentHi);}
-    if(st==='ponytail'){rect(15,6,3,2,accent);put(16,6,accentHi);rect(16,8,2,8,hair);}
-    if(st==='bun'||st==='ishizu'){put(9,2,hi);put(10,3,hdk);}
+    if(st==='ponytail'){put(15,5,accent);put(16,5,accent);put(16,4,accentHi);}
+    if(st==='bun'){put(8,3,accent);put(9,3,accentHi);}
+    if(st==='ishizu'){rect(4,8,12,1,accent);put(4,8,accentDk);put(15,8,accentDk);put(9,8,accentHi);}
+    put(5,5,hi);put(12,6,hi);put(4,14,hdk);put(15,14,hdk);
    }
-   if(L.accent&&(st==='ishizu')){put(8,9,accent);put(11,9,accent);}
   }else{
    sideBangs();
-   // side long lock near neck
-   if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'){
-    mrect(3,12,2,6,hair);put(3,17,hdk);put(4,13,hi);
+   // side locks near neck and shoulder
+   if(st==='mai'||st==='alexis'||st==='long'||st==='silver'||st==='pegasus'||st==='akiza'||st==='ishizu'){
+    mrect(3,11,3,7,hair);put(3,18,hdk);put(4,12,hi);
+    mrect(11,16,2,2,hair);put(11,18,hdk);
    }else if(st==='tea'||st==='bob'||st==='boblong'){
-    mrect(3,12,2,5,hair);put(3,16,hdk);put(4,13,hi);
+    mrect(3,11,3,5,hair);put(3,16,hdk);put(4,12,hi);
+    mrect(11,16,2,2,hair);
    }
   }
 
