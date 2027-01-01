@@ -577,7 +577,37 @@
 .loungeBoardCard .loungeBoardRow:last-child{border-bottom:0}
 .loungeBoardCard .loungeBoardRow.you{background:#fff1c9;border-radius:8px;color:#173a4b;font-weight:800}
 @media(max-width:700px){.loungeArcadeWrap{grid-template-columns:1fr}.loungeBattlefield{grid-template-columns:1fr}.loungeHud{align-items:flex-start}.loungeArcadeStage{width:min(100%,calc(46vh * 360 / 440))}}
-</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button></div><div id="memoryPane"><div id="alignmentView"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><div class="toast" id="toast"></div></main>
+</style><style id="duelist-rank-league-style">
+.rankBadgeHud{margin-top:6px;padding:5px 7px;border-radius:9px;background:linear-gradient(135deg,#fff3cd,#f1d089);border:1px solid #e0b35d;color:#62410f;font-size:9px;font-weight:900;line-height:1.25;cursor:pointer;box-shadow:0 2px 8px #6d4e1b33}
+.rankProfileBadge{display:flex;align-items:center;gap:7px;width:100%;margin:6px 0;padding:7px 9px;border-radius:11px;border:1px solid #e6c16d;background:linear-gradient(135deg,#3b2a57,#7d533c);color:#fff2c4;text-align:left;cursor:pointer;font:inherit;box-shadow:0 3px 10px #0004}
+.rankProfileBadge .rankIcon{font-size:20px;line-height:1}
+.rankProfileBadge span{display:flex;flex-direction:column;gap:1px}
+.rankProfileBadge small{font-size:8px;letter-spacing:.06em;color:#f6d89b;font-weight:800}
+.rankProfileBadge b{font-size:12px;line-height:1.1;color:#fff7d6}
+.rankCard .rankTrack{height:9px;border-radius:9px;background:#eadfc8;overflow:hidden;margin:7px 0}
+.rankCard .rankTrack span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#c58d47,#f7d77e,#fff0b8)}
+.proLeagueSummary{background:linear-gradient(145deg,#17364a,#0d2232);color:#eef8fb;border-color:#3f6c80}
+.proLeagueSummary .muted{color:#b7d1db}
+.proLeagueTable{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+.proLeagueRow{display:grid;grid-template-columns:27px 1fr auto auto;align-items:center;gap:6px;padding:5px 7px;border-radius:9px;background:#f8ecd1;border:1px solid #e0d0ae;font-size:10px}
+.proLeagueRow.top3{background:linear-gradient(90deg,#fff2c0,#f5d889);border-color:#d9ae54}
+.proLeagueRow.player{box-shadow:0 0 0 2px #2f7f86 inset;background:#e7f7f5;border-color:#4d9aa1;font-weight:900}
+.proLeagueRow .plRank{font-weight:900;text-align:center;color:#315a65}
+.proLeagueRow .plName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.proLeagueRow .plRating{font-weight:900;color:#7b4b14}
+.proLeagueRow .plRecord{font-size:8.5px;color:#587078;white-space:nowrap}
+.proLeagueNote{font-size:9px;color:#b7d1db;margin-top:6px;line-height:1.35}
+.proLeagueOut{font-size:10px;color:#6c5643;margin:5px 0;font-weight:800}
+.trophyShelf{margin-top:8px;background:linear-gradient(145deg,#33253f,#151a2a);color:#fff1c4;border-color:#c89c45}
+.trophyShelf .muted{color:#e3c891}
+.trophyGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.trophySlot{padding:7px 4px;border-radius:10px;border:1px solid #5d5470;background:#1d2333;text-align:center;font-size:8.5px;line-height:1.2;color:#9e9bb0}
+.trophySlot.earned{border-color:#f2cd6c;background:linear-gradient(160deg,#5a3d15,#a87524 55%,#f4d378);color:#fff8d8;box-shadow:0 0 12px #ffcf6a55}
+.trophySlot .trophyIcon{display:block;font-size:21px;margin-bottom:2px;filter:grayscale(1);opacity:.4}
+.trophySlot.earned .trophyIcon{filter:none;opacity:1;text-shadow:0 2px 6px #5c3500}
+.proLeagueTeaser{background:linear-gradient(145deg,#17364a,#0d2232);color:#eef8fb;border-color:#3f6c80}
+.proLeagueTeaser .muted{color:#b7d1db}
+</style></head><body><main class="shell"><section class="world"><canvas id="scene"></canvas></section><div class="topbar"><div class="pill district"><b id="district">Crescent Harbor Square</b><small id="day">Monday · Day 1</small></div><div class="pill currency">✦ <span id="coins">120</span></div><div class="pill currency">◈ <span id="chips">8</span></div><div class="pill weatherPill" id="weatherPill">☀ Day</div></div><div class="quest" id="quest"><button onclick="toggleQuest()">⌃</button><h3>✧ Current Quest</h3><p id="questText">Meet Yugi &amp; Tea by the fountain.</p><div class="rankBadgeHud" id="rankBadge" onclick="openRankInfo()">🎖 Duelist Rank: Rookie</div></div><div class="map"><canvas id="minimap"></canvas></div><button class="mapGate" id="mapGate" onclick="exitToMap()">↗ OVERWORLD MAP</button><div class="hint" id="hint">Tap or drag anywhere to walk · Tap a character to talk</div><div class="hud"><button class="talk" onclick="talk()">TALK / DUEL</button><nav class="nav"><button onclick="openPanel('mapPanel')"><i>⌖</i>World Map</button><button onclick="openPanel('deckPanel')"><i>▤</i>Deck</button><button onclick="openPanel('journalPanel')"><i>✎</i>Journal</button><button onclick="openPanel('eventsPanel')"><i>✦</i>Events</button><button onclick="openPanel('settingsPanel')"><i>⚙</i>Settings</button><button onclick="openPanel('wardrobePanel')"><i>♙</i>Wardrobe</button><button onclick="openPanel('armoryPanel')"><i>⚔</i>Armory</button><button onclick="openPanel('estatePanel')"><i>⌂</i>Estate</button></nav></div><div class="dialog" id="dialog"><div class="portrait" id="portrait">✦</div><div style="flex:1"><b id="speaker">Ultima</b><p id="line"></p><div id="storyChoices" class="storyChoices" style="display:none"></div><button id="dialogNext" onclick="nextDialogue()">Next</button></div></div><div class="panel" id="mapPanel"><button class="close" onclick="closePanels()">×</button><h2>Island Chain</h2><p class="muted">Choose a district to travel there. Animated pins mark duelists and quests.</p><div id="worldMapGrid" class="worldMapGrid"></div><div class="mapActions"><button class="action" onclick="togglePartner()" id="partnerBtn">Travel with Tea: OFF</button><button class="action" onclick="exitToMap()">◎ Exit to Overworld Map</button><button class="action gold" onclick="travel()">Travel to next district →</button></div></div><div class="panel" id="deckPanel"><button class="close" onclick="closePanels()">×</button><h2>Deck Builder</h2><p class="muted">Build from 45+ iconic collectible cards. Set Ultima’s Sovereign Domain, auto-tune archetype synergy, filter the card library, and store six recipes.</p><div class="card domainBox"><b>Sovereign Domain Skill</b><p class="muted">At the start of every duel, Ultima activates the matching Field Spell face-up at 0 LP cost with first-turn protection. Toon World Domain disables Toon summoning sickness and self-destruction.</p><div id="domainPicker" class="domainPicker"></div><div id="domainPreview" class="domainPreview"></div></div><div class="deckToolbar"><button class="action gold primary" onclick="autoTuneSynergy()">⚡ Auto-Tune Synergy</button><button class="action" onclick="loadStructureDeck('gravekeeper')">🏺 Gravekeeper’s Structure</button><button class="action" onclick="loadStructureDeck('toon')">★ Toon Structure</button><button class="action" onclick="drawCard()">✦ Buy a card · 20 coins</button></div><div id="deckStats" class="deckStats"></div><h3 class="deckHeading">Collectible Card Library</h3><div id="deckTabs" class="deckTabs"></div><div id="deckLibrary" class="deckLibrary"></div><h3 class="deckHeading">Active Deck · <span id="deckCount">0</span>/40</h3><div id="deckCards"></div><div class="recipeBook"><h3 class="deckHeading">Deck Recipe Book · 6 slots</h3><p class="muted">Save your active deck into any slot, then load it in one tap. Slots 1–2 begin with tuned structure recipes.</p><div id="recipeBook" class="recipeGrid"></div></div></div><div class="panel" id="journalPanel"><button class="close" onclick="closePanels()">×</button><h2>Journal</h2><div class="card"><b>Starfall notes</b><p class="muted" id="journalText">A new journey begins at Crescent Harbor.</p></div><div class="journalTabs"><button id="memoryTabBtn" class="active" onclick="showJournalTab('memory')">Soul Alignment</button><button id="relicTabBtn" onclick="showJournalTab('relics')">Millennium Relics</button><button id="storyTabBtn" onclick="showJournalTab('story')">Story Arcs</button><button id="heartsTabBtn" onclick="showJournalTab('hearts')">Hearts & Bonds</button><button id="galleryTabBtn" onclick="showJournalTab('gallery')">Unlocked Memories</button><button id="leagueTabBtn" onclick="showJournalTab('league')">Pro League</button></div><div id="memoryPane"><div id="rankJournal"></div><div id="alignmentView"></div><div id="rivalJournal"></div><div id="legendsJournal"></div><div id="memoryLogs"></div><button class="action" onclick="useShadowBoost()">☾ Invoke Shadow Power · 2 Star Chips</button><div class="muted">A dark duel boost adds power to your next duel and may unsettle your allies.</div></div><div id="relicPane" style="display:none"><div id="relicList"></div><div id="sealClimax"></div></div><div id="storyPane" style="display:none"><div id="storyArcList"></div></div><div id="heartsPane" style="display:none"><div id="romanceRoot"></div><div class="card" id="romanceGiftBox"><b>Gift Counter · Town Square / Card Shop</b><p class="muted">Choose a heroine above, then find a thoughtful gift. Gifts are tailored to each person.</p><div id="romanceGiftList" class="giftList"></div></div></div><div id="galleryPane" style="display:none"><div id="cgGallery"></div></div><div id="leaguePane" style="display:none"><div id="proLeagueJournal"></div></div><div class="card"><b>Save Slots</b><div id="slots"></div></div><button class="action gold" onclick="freshStart()">New Journey (Fresh Start)</button><button class="action" onclick="newGamePlus()">New Game+</button><div class="card"><b>Export / Import Save Code</b><p class="muted">Copy your journey code to keep it safe or move it to another device.</p><button class="action" onclick="exportSave()">Export Save Code</button><button class="action" onclick="importSave()">Import Save Code</button><textarea id="saveCode" placeholder="Paste save code here" style="width:100%;height:54px;border-radius:9px;border:1px solid #ddcba8;padding:8px"></textarea></div></div><div class="cgScreen" id="eventCG"><canvas id="eventCanvas"></canvas><div class="cgCaption"><div><b id="cgTitle"></b><small id="cgSubtitle"></small></div><button class="action gold" onclick="closeCG()">Continue</button></div></div><div class="panel" id="wardrobePanel"><button class="close" onclick="closePanels()">×</button><h2>Wardrobe</h2><p class="muted">Choose your island look.</p><div id="looks"></div><div id="ultimaWardrobe"></div><div id="companionWardrobe"></div></div><div class="panel" id="armoryPanel"><button class="close" onclick="closePanels()">×</button><h2>Armory</h2><p class="muted">Arm-mounted 3D Duel Disks, custom blade paint &amp; hologram glow dye, and Ultima’s duelist profile.</p><div id="armoryRoot"></div></div><div class="panel" id="eventsPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournaments &amp; Exhibitions</h2><p class="muted">Archetype-locked story events, weekend championship brackets, and 2v2 Tag-Team venues. Restricted duels require a matching deck — use the one-tap Switch Deck button on the pre-duel banner.</p><div id="eventsList"></div></div><div class="panel" id="proLeaguePanel"><button class="close" onclick="closePanels()">×</button><h2>🏆 Starfall Pro League</h2><p class="muted">Live top-16 standings across the isles. Win duels to raise your rating; the league pays weekly Duel Coins to ranked duelists.</p><div id="proLeagueColiseum"></div></div><div class="panel bracketPanel" id="bracketPanel"><button class="close" onclick="closePanels()">×</button><h2>Tournament Bracket</h2><p class="muted" id="bracketSubtitle">Follow every round from Open Qualifiers to the Championship Finals. Progress saves automatically after each victory.</p><div id="bracketTabs" class="bracketTabs"></div><div id="bracketContent"></div></div><div class="panel" id="settingsPanel"><button class="close" onclick="closePanels()">×</button><h2>Settings</h2><p class="muted">Tune the rival AI and duel presentation. Changes are saved to your journey immediately.</p><div class="card"><b>Duel Difficulty</b><p class="muted">Controls how aggressively the rival reads the board, reserves removal, sets Traps and chains combos.</p><div id="difficultyPicker" class="difficultyPicker"></div><div id="difficultyNote" class="difficultyNote"></div></div><div class="card"><b>Duel Presentation</b><p class="muted">Full TV-show pacing: DRAW → STANDBY → MAIN 1 → BATTLE → MAIN 2 → END, 0.8s AI spotlight steps, interactive chain windows with 3D card flips, tap/hold card previews, and a Destiny Draw button at ≤1,000 LP.</p></div></div><div class="panel shopPanel" id="shopPanel"><button class="close" onclick="closePanels()">×</button><div id="shopRoot"></div></div><div class="packReveal" id="packReveal" role="dialog" aria-modal="true" aria-label="Booster pack reveal"><div id="packRevealRoot"></div></div><div class="duel" id="duel"><div class="arena3d"><canvas id="duelCanvas"></canvas></div><button class="close" onclick="endDuel(false)">×</button><h2>✧ SOLID VISION DUEL ✧</h2><div class="arenaWeather" id="arenaWeather"></div><div class="furyBadge" id="furyBadge"></div><div class="duel-ui"><div class="duel-header"><div class="life"><span id="rivalName">Mai</span><br>LP <span id="rivalLife">2000</span> · <span id="duelDifficultyTag">STANDARD</span></div><div class="life"><span id="playerTeamLabel">ULTIMA</span><br>LP <span id="playerLife">2000</span></div></div><div class="phase" id="phaseLabel">DRAW PHASE</div><div class="tagHud" id="tagHud"><div class="tagHudTop"><span id="tagHudPartner">TAG SYNC</span><span id="tagGaugeText">0%</span></div><div class="tagGauge"><span id="tagGaugeFill"></span></div><div class="tagTurnOrder" id="tagTurnOrder"></div></div><div class="rivalField" id="rivalField"></div><div class="duel-spacer"><div class="fieldZoneWrap"><span class="zone-label">FIELD SPELL ZONE</span><div class="fieldSpellCard empty" id="fieldSpellZone"></div><div class="duelHand" id="duelHand"></div></div><div class="handTray" id="handTray"></div></div><div class="duel-log" id="duelLog">Draw phase — begin your turn.</div><div class="duel-actions"><select id="cardSelect" aria-label="Select monster"></select><button class="action gold" id="summonBtn" onclick="duelTurn('summon')">Summon</button><button class="action" id="attackBtn" onclick="duelTurn('attack')">Attack</button><button class="action" id="defenseBtn" onclick="duelTurn('defense')">Defense</button><button class="action" id="trapBtn" onclick="duelTurn('settrap')">Set Trap</button><button class="action" id="previewBtn" onclick="previewSelectedCard()">👁 Preview</button><button class="action" id="comicBtn" onclick="activateComicHand()" style="display:none">🃏 Comic Hand</button><button class="action destiny" id="destinyBtn" onclick="activateDestinyDraw()" style="display:none">✦ Destiny Draw</button><button class="action tagOverdriveBtn" id="overdriveBtn" onclick="activateUnitedOverdrive()" style="display:none">⚡ United Overdrive</button><button class="action" id="phaseBtn" onclick="advancePhase()">Next Phase</button></div></div><div class="cardPreviewPop" id="cardPreviewPop" role="dialog" aria-label="Card preview"></div><div class="spotlightCard" id="spotlightCard"><small id="spotlightLabel">RIVAL PLAY</small><b id="spotlightName">Card</b><span id="spotlightStats"></span></div><div class="duelBanter" id="duelBanter"><div class="portrait" id="banterPortrait">🧑🏻‍🎤</div><div><b id="banterSpeaker">Ultima</b><p id="banterLine"></p></div></div><div class="duelFlash" id="duelFlash"><span>DUEL!</span></div><div class="sovereignCutIn" id="sovereignCutIn" data-theme="necrovalley"><div class="cutPortrait" id="cutInPortrait">🧑🏻‍🎤</div><div class="cutCopy"><small>ULTIMA · SOVEREIGN DOMAIN</small><b>My Sovereign Domain activates!</b><span id="cutInField">Necrovalley — Tomb of the Ancients</span></div></div><div class="tagOverdriveOverlay" id="tagOverdrive" role="dialog" aria-label="United Overdrive"><div class="odBeam"></div><div class="odBeam b"></div><div class="odCards"><div class="odSide"><span id="odUltimaEmoji">🧑🏻‍🎤</span><small>ULTIMA · TAG LEAD</small><b>Ultima</b></div><div class="odSide"><span id="odPartnerEmoji">🧑🏻</span><small>TAG PARTNER · SYNC</small><b id="odPartnerName">Yugi</b></div></div><div class="odTitle"><small>TEAM FINISHER</small>UNITED OVERDRIVE</div><div class="odPower" id="odPower">Team power <b>0</b> damage</div></div><div class="duelStoryBeat" id="duelStoryBeat"><div class="portrait" id="duelBeatPortrait">✦</div><div style="flex:1"><b id="duelBeatSpeaker">Yugi</b><p id="duelBeatLine"></p><button class="action gold" onclick="continueDuelStory()">Continue Duel</button></div></div><div class="trapPrompt" id="trapPrompt" role="dialog" aria-label="Chain window"><small class="chainLabel" id="chainLabel">CHAIN WINDOW · LINK 2</small><b id="chainTitle">CHAIN / ACTIVATE TRAP?</b><div id="chainCardWrap"><div class="chainCard3d" id="chainCard3d"><div class="chainFace chainBack">SOLID<br>VISION<br>✦</div><div class="chainFace chainFront"><span id="chainCardName">Starflare Snare</span><small id="chainCardType">TRAP</small></div></div></div><p id="chainText">A face-down card is reacting to the attack.</p><div class="chainActions"><button class="action gold" id="chainActivateBtn" onclick="resolveTrap(true)">Flip Trap</button><button class="action" id="chainHideBtn" onclick="resolveTrap(false)">Keep Hidden</button></div></div><div class="summonCutIn" id="summonCutIn" data-side="player"><div class="cutHalf cutPortraitHalf"><span id="summonCutPortrait">✦</span><small id="summonCutOwner">ULTIMA SUMMON</small></div><div class="cutHalf cutArtHalf"><b id="summonCutName">Hologram</b><span id="summonCutStats">2000 ATK</span><small id="summonCutTraits">Hologram Creature</small></div></div></div><div class="preDuelModal" id="preDuelModal" role="dialog" aria-modal="true" aria-label="Pre-duel setup"><div id="preDuelContent"></div></div><div class="eventBox" id="ambushModal"><h2>! AMBUSH !</h2><p id="ambushText">A Rare Hunter blocks your path!</p><p class="muted" id="anteText">Ante: 100 Duel Coins</p><button class="action gold" onclick="startAmbush()">Accept the Shadow Duel</button><button class="action" onclick="escapeAmbush()">Retreat to safety</button></div><div class="eventBox" id="moralModal"><h2 id="moralTitle">The Duel Is Decided</h2><p id="moralText">Choose what kind of duelist you will be.</p><button class="action gold" onclick="resolveMoral('mercy')">Show Mercy</button><button class="action" onclick="resolveMoral('confiscate')">Confiscate the Ante</button></div><button class="mapGate" id="shopHubBtn" style="top:160px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openCardShop()">🛍 Card Shop Hub</button><button class="mapGate" id="charmBtn" style="top:205px" onclick="buyWardCharm()">✧ Buy Millennium Ward Charm · 80</button><button class="mapGate" id="restockBtn" style="top:250px" onclick="rareRestock()">✦ Rare Shelf Restock · 40</button><button class="mapGate" id="romanceShopBtn" style="top:295px" onclick="openRomanceShop()">♡ Gift Stall</button><button class="mapGate" id="houseBtn" style="top:340px" onclick="harborHouseAction()">⌂ Harbor House</button><button class="mapGate" id="tagGateBtn" style="top:385px;display:none" onclick="quickTagVenue()">⚔ Tag-Team Duel</button><button class="mapGate" id="proLeagueBtn" style="top:430px;display:none;background:#ffe8bd;border-color:#e1b567" onclick="openProLeague()">🏆 Starfall Pro League</button><div class="toast" id="toast"></div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script id="holo-system">
 /* ===== Starfall Solid Vision Hologram System ===== */
 const HOLO_STYLE_LABELS={mage:'Arcane Mage',oracle:'Temple Oracle',priest:'Abyssal Priest',knight:'Armored Knight','toon-knight':'Toon Knight',dragon:'Winged Dragon',fiend:'Strike Fiend','toon-fiend':'Toon Fiend',beast:'Spirit Beast',sprite:'Star Sprite',phoenix:'Solar Phoenix',titan:'Ancient Titan',golem:'Rune Golem',serpent:'Storm Serpent'};
@@ -7364,4 +7394,674 @@ function renderRetroStarfall(){
 try{updateUI()}catch{}
 
 </script>
-<div class="panel" id="estatePanel"><button class="close" onclick="closePanels()">×</button><h2>Harbor Estate</h2></div></main></body></html>
+<div class="panel" id="estatePanel"><button class="close" onclick="closePanels()">×</button><h2>Harbor Estate</h2></div></main>
+<script id="duelist-rank-league-system">
+(function(){
+'use strict';
+const RANKS=[
+ {id:'rookie',name:'Rookie',min:0,icon:'🎖',color:'#9fb1b4',stipend:0,sleeve:null},
+ {id:'bronze',name:'Bronze',min:4,icon:'🥉',color:'#cd8a54',stipend:120,sleeve:'crimson'},
+ {id:'silver',name:'Silver',min:10,icon:'🥈',color:'#b8c6d1',stipend:220,sleeve:'celestial'},
+ {id:'gold',name:'Gold',min:18,icon:'🥇',color:'#f3c66a',stipend:380,sleeve:'royal'},
+ {id:'platinum',name:'Platinum',min:28,icon:'💠',color:'#9fe7ee',stipend:600,sleeve:'emerald'},
+ {id:'master',name:'Master',min:40,icon:'👑',color:'#d8b4fe',stipend:900,sleeve:'phantom'},
+ {id:'sovereign',name:'Starfall Sovereign',min:55,icon:'🌟',color:'#ffd477',stipend:1500,sleeve:'prismatic'}
+];
+const LEAGUE_RIVALS=[
+ {name:'Yugi',emoji:'🧑🏻',base:1640},{name:'Kaiba',emoji:'🧑🏻‍💼',base:1610},
+ {name:'Pegasus',emoji:'🧑🏼‍🎨',base:1560},{name:'Mai',emoji:'👩🏼',base:1500},
+ {name:'Jaden',emoji:'🧑🏻',base:1470},{name:'Yusei',emoji:'🧑🏻‍🔧',base:1440},
+ {name:'Ishizu',emoji:'👩🏽',base:1410},{name:'Zane',emoji:'🧑🏻‍💼',base:1380},
+ {name:'Jack',emoji:'🧑🏻',base:1350},{name:'Aster',emoji:'🧑🏻‍🎤',base:1320},
+ {name:'Akiza',emoji:'👩🏻',base:1290},{name:'Joey',emoji:'🧑🏼',base:1260},
+ {name:'Alexis',emoji:'👩🏻',base:1230},{name:'Chazz',emoji:'🧑🏻',base:1200},
+ {name:'Mako',emoji:'🧑🏽‍✈️',base:1170},{name:'Duke',emoji:'🧑🏻‍🎲',base:1140},
+ {name:'Kite',emoji:'🧑🏻',base:1110},{name:'Shark',emoji:'🧑🏽',base:1080},
+ {name:'Yuma',emoji:'🧒🏻',base:1050},{name:'Astral',emoji:'✨',base:1020}
+];
+const SUPERBOSS_REWARDS={
+ spirit:{boss:'Spirit of the Ancient Pharaoh',trophy:'Golden Pharaoh Trophy',card:'Magician of Black Chaos'},
+ kaiba:{boss:'Kaiba’s Ultimate Prototype AI',trophy:'Golden Prototype Trophy',card:'Blue-Eyes Alternative White Dragon'},
+ mirror:{boss:'The Shadow Mirror of Ultima',trophy:'Golden Mirror Trophy',card:"Gravekeeper's Abyssal High Priest"}
+};
+const NON_RIVAL_NAMES=new Set(['Harbor Gardener','Tournament Contender','Bracket Keeper','Shadow Duelist','Island Duelist','Duelist','Rare-Hunter','Shopkeeper Mira']);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hashStr(str){let h=2166136261;str=String(str||'');for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function currentLeagueWeek(){return Math.max(1,Math.floor((Math.max(1,Number(gameState.day)||1)-1)/7)+1)}
+function rankIndexForRp(rp){let idx=0;for(let i=0;i<RANKS.length;i++){if((Number(rp)||0)>=RANKS[i].min)idx=i}return idx}
+function rankInfo(){
+ const d=gameState.duelistRank||{rp:0,rankIndex:0};
+ const idx=clamp(rankIndexForRp(d.rp),0,RANKS.length-1);
+ return {def:RANKS[idx],index:idx,next:RANKS[idx+1]||null,rp:Number(d.rp)||0};
+}
+function sleeveName(id){try{const s=(typeof COSMETIC_SLEEVES!=='undefined'?COSMETIC_SLEEVES:[]).find(x=>x.id===id);return s?s.name:id}catch{return String(id||'')}}
+function ensureNewSystems(){
+ if(!gameState||typeof gameState!=='object')return gameState;
+ const winSeed=Math.max(0,Math.floor(Number(gameState.wins)||0));
+ let d=gameState.duelistRank;
+ if(!d||typeof d!=='object'){
+  d=gameState.duelistRank={rp:Math.max(0,winSeed*2),rankIndex:0,wins:winSeed,losses:0,rewardsClaimed:{},unlockedSleeves:[],promotions:[]};
+ }
+ if(!Number.isFinite(Number(d.rp)))d.rp=Math.max(0,winSeed*2);
+ d.rp=Math.max(0,Math.floor(Number(d.rp)||0));
+ if(!Number.isFinite(Number(d.wins)))d.wins=winSeed;
+ if(!Number.isFinite(Number(d.losses)))d.losses=0;
+ d.wins=Math.max(0,Math.floor(Number(d.wins)||0));d.losses=Math.max(0,Math.floor(Number(d.losses)||0));
+ if(!d.rewardsClaimed||typeof d.rewardsClaimed!=='object')d.rewardsClaimed={};
+ if(!Array.isArray(d.unlockedSleeves))d.unlockedSleeves=[];
+ if(!Array.isArray(d.promotions))d.promotions=[];
+ const computedRank=rankIndexForRp(d.rp);
+ d.rankIndex=computedRank;
+ if(computedRank>0){
+  try{grantRankRewards(1,computedRank)}catch{}
+ }
+ if(!gameState.rivals||typeof gameState.rivals!=='object'||Array.isArray(gameState.rivals))gameState.rivals={};
+ let pg=gameState.postGame;
+ if(!pg||typeof pg!=='object')pg=gameState.postGame={unlocked:false,openingSeen:false,pendingOpening:false,monument:'',routines:0,exhibitionWins:0,exhibitionCleared:false,bossRushWins:0,bossRushCleared:false,superbosses:{spirit:false,kaiba:false,mirror:false},trueFinaleCleared:false};
+ if(!pg.superbosses||typeof pg.superbosses!=='object')pg.superbosses={spirit:false,kaiba:false,mirror:false};
+ if(!pg.trophies||typeof pg.trophies!=='object')pg.trophies={spirit:false,kaiba:false,mirror:false};
+ if(!pg.superbossRewards||typeof pg.superbossRewards!=='object')pg.superbossRewards={spirit:false,kaiba:false,mirror:false};
+ ['spirit','kaiba','mirror'].forEach(k=>{
+  pg.superbosses[k]=!!pg.superbosses[k];pg.trophies[k]=!!pg.trophies[k];pg.superbossRewards[k]=!!pg.superbossRewards[k];
+ });
+ let pl=gameState.proLeague;
+ if(!pl||typeof pl!=='object'){
+  const seed=Math.min(1500,1000+winSeed*8);
+  pl=gameState.proLeague={rating:seed,week:currentLeagueWeek(),lastPayoutWeek:currentLeagueWeek(),initialized:true,history:[],lastRanks:{}};
+ }else{
+  pl.rating=Number.isFinite(Number(pl.rating))?Math.round(Number(pl.rating)):1000;
+  if(!pl.initialized){
+   pl.initialized=true;pl.week=currentLeagueWeek();pl.lastPayoutWeek=currentLeagueWeek();
+  }
+  if(!Number.isFinite(Number(pl.week)))pl.week=currentLeagueWeek();
+  if(!Number.isFinite(Number(pl.lastPayoutWeek)))pl.lastPayoutWeek=currentLeagueWeek();
+  if(!Array.isArray(pl.history))pl.history=[];
+  if(!pl.lastRanks||typeof pl.lastRanks!=='object')pl.lastRanks={};
+ }
+ return gameState;
+}
+function rivalRecord(name){
+ ensureNewSystems();
+ if(!gameState.rivals[name]||typeof gameState.rivals[name]!=='object')gameState.rivals[name]={wins:0,losses:0,heat:0,lastDay:0};
+ const r=gameState.rivals[name];
+ r.wins=Math.max(0,Math.floor(Number(r.wins)||0));
+ r.losses=Math.max(0,Math.floor(Number(r.losses)||0));
+ r.heat=clamp(Number(r.heat)||0,0,10);
+ r.lastDay=Math.max(0,Math.floor(Number(r.lastDay)||0));
+ return r;
+}
+function isMajorDuelistName(name){
+ name=String(name||'').trim();
+ if(!name||name.length>48||NON_RIVAL_NAMES.has(name))return false;
+ if(/^Shadow Echo:/i.test(name))return false;
+ if(Object.keys(SUPERBOSS_REWARDS).some(k=>SUPERBOSS_REWARDS[k].boss===name))return false;
+ return true;
+}
+function isGrudgeCandidate(name){
+ if(!isMajorDuelistName(name))return false;
+ try{if(Object.keys(superbossInfo||{}).some(k=>superbossInfo[k]?.title===name))return false}catch{}
+ return true;
+}
+function grantRankRewards(from,to){
+ const d=gameState.duelistRank,msgs=[];
+ for(let i=from;i<=to;i++){
+  const r=RANKS[i];if(!r)continue;
+  const parts=[];
+  if(r.stipend>0&&!d.rewardsClaimed['stipend-'+r.id]){
+   d.rewardsClaimed['stipend-'+r.id]=true;
+   gameState.coins=(Number(gameState.coins)||0)+r.stipend;
+   parts.push('+'+r.stipend+' Duel Coins');
+  }
+  if(r.sleeve&&!d.rewardsClaimed['sleeve-'+r.id]){
+   d.rewardsClaimed['sleeve-'+r.id]=true;
+   let c=shopCollector();
+   if(!Array.isArray(c.sleevesOwned))c.sleevesOwned=['classic'];
+   if(!c.sleevesOwned.includes(r.sleeve))c.sleevesOwned.push(r.sleeve);
+   if(!d.unlockedSleeves.includes(r.sleeve))d.unlockedSleeves.push(r.sleeve);
+   parts.push(sleeveName(r.sleeve)+' foil sleeves');
+  }
+  if(parts.length){
+   d.promotions.push({rank:r.name,day:Number(gameState.day)||1});
+   msgs.push('Rank up — '+r.name+'!'+(parts.length?' '+parts.join(' · '):''));
+  }
+ }
+ d.rankIndex=Math.max(d.rankIndex||0,to);
+ return msgs;
+}
+function addRankProgress(amount){
+ const d=gameState.duelistRank;
+ const oldIdx=rankIndexForRp(d.rp);
+ d.rp=Math.max(0,d.rp+Math.max(0,Math.floor(Number(amount)||0)));
+ const newIdx=rankIndexForRp(d.rp);
+ const start=Math.max(oldIdx,d.rankIndex||0)+1;
+ d.rankIndex=Math.max(d.rankIndex||0,newIdx);
+ if(newIdx>=start)return grantRankRewards(start,newIdx);
+ return [];
+}
+function rankGreeting(index,n){
+ const name=n&&n.name?n.name:'friend';
+ const lines=[
+  'A Rookie with a full deck and something to prove—I like that fire. Keep climbing.',
+  "You're climbing the ladder, Bronze Duelist. I'll treat our next match seriously.",
+  'A Silver Duelist—word travels fast around '+name+'’s corner of the harbor.',
+  'Gold rank suits you, Ultima. The isles are watching your next move.',
+  'Platinum Duelist. It would be an honor to cross cards with you.',
+  'Master Ultima. Your reputation arrives before you do—respect.',
+  'Starfall Sovereign! The whole archipelago speaks your name with respect.'
+ ];
+ return lines[index]||lines[lines.length-1];
+}
+function collectDuelContext(win){
+ if(typeof duel==='undefined'||!duel)return null;
+ const ctx={kind:'normal',names:[],label:'',key:''};
+ const special=duel.meta&&duel.meta.special?duel.meta.special:null;
+ try{
+  if(typeof endgameRun!=='undefined'&&endgameRun){
+   if(endgameRun.kind==='superboss'){
+    ctx.kind='superboss';ctx.key=endgameRun.key;
+    ctx.label=(typeof superbossInfo!=='undefined'&&superbossInfo[endgameRun.key]?.title)||'Hidden Superboss';
+    ctx.names=[ctx.label];
+   }else if(endgameRun.kind==='exhibition'){
+    ctx.kind='exhibition';
+    const opp=typeof exhibitionOpponents!=='undefined'?exhibitionOpponents[endgameRun.round]:null;
+    ctx.label=(opp&&opp.name)||($('rivalName')&&$('rivalName').textContent)||'Exhibition Duelist';
+    ctx.names=[ctx.label];
+   }else if(endgameRun.kind==='rush'){
+    ctx.kind='rush';
+    const nm=typeof memoryOpponents!=='undefined'?memoryOpponents[endgameRun.round]:null;
+    ctx.label='Shadow Echo: '+(nm||'Rival');
+    ctx.names=[ctx.label];
+   }
+  }else if(special){
+   ctx.kind='special';
+   if(special.kind==='tournament'){
+    let t=null;try{t=(WEEKEND_TOURNAMENTS||[]).find(x=>x.id===special.id)||null}catch{}
+    if(!t){try{t=activeTournament||null}catch{}}
+    const idx=Number.isFinite(special.round)?special.round:(t&&Number.isFinite(t.round)?t.round:0);
+    let opp=special.opponent||'';
+    if(!opp&&t){try{opp=tournamentOpponent(t.rounds[idx])}catch{}}
+    ctx.label=opp||'Tournament Rival';ctx.names=[ctx.label];
+   }else if(special.kind==='ante'){
+    ctx.label=($('rivalName')&&$('rivalName').textContent)||'Rare-Hunter';ctx.names=[ctx.label];
+   }else if(special.kind==='event'){
+    ctx.label=special.title||'Event Rival';ctx.names=[];
+   }else{
+    ctx.label=special.opponent||special.title||($('rivalName')&&$('rivalName').textContent)||'Event Rival';
+    ctx.names=[ctx.label];
+   }
+  }else if(typeof ambushRecord!=='undefined'&&ambushRecord){
+   if(ambushRecord.kind==='grudge'){ctx.kind='grudge';ctx.label=ambushRecord.rival;ctx.names=[ambushRecord.rival];}
+   else{ctx.kind='ambush';ctx.label='Shadow Duelist';ctx.names=['Shadow Duelist'];}
+  }else if(typeof storySession!=='undefined'&&storySession&&storySession.inBattle){
+   ctx.kind='story';ctx.label=($('rivalName')&&$('rivalName').textContent)||'Story Rival';ctx.names=[ctx.label];
+  }else{
+   ctx.label=($('rivalName')&&$('rivalName').textContent)||'Island Duelist';
+   ctx.names=String(ctx.label).split(/\s*&\s*/).map(x=>x.trim()).filter(Boolean);
+  }
+ }catch{}
+ if(duel.tag&&Array.isArray(duel.tag.opponents)&&duel.tag.opponents.length){
+  ctx.names=duel.tag.opponents.slice(0,2).map(x=>String(x));
+  if(!ctx.label)ctx.label=ctx.names.join(' & ');
+ }
+ if(!ctx.names.length&&ctx.label)ctx.names=[ctx.label];
+ ctx.names=Array.from(new Set(ctx.names.map(n=>String(n||'').trim()).filter(Boolean)));
+ return ctx;
+}
+function recordDuelProgress(ctx,win){
+ const d=gameState.duelistRank;
+ if(win)d.wins++;else d.losses++;
+ let gain=win?3:1;
+ if(ctx.kind==='superboss')gain=win?10:2;
+ else if(ctx.kind==='grudge')gain=win?4:1;
+ else if(ctx.kind==='special')gain=win?4:1;
+ else if(ctx.kind==='exhibition'||ctx.kind==='rush')gain=win?3:1;
+ const rankUps=addRankProgress(gain);
+ ctx.names.forEach(name=>{
+  if(!isMajorDuelistName(name))return;
+  const r=rivalRecord(name);
+  if(win)r.wins++;else r.losses++;
+  let heat=win?2:1;
+  if(ctx.kind==='grudge')heat+=1;
+  if(['special','story','superboss','exhibition','rush'].includes(ctx.kind))heat+=1;
+  r.heat=clamp(r.heat+heat,0,10);
+  r.lastDay=Math.max(1,Number(gameState.day)||1);
+ });
+ const pl=gameState.proLeague;
+ if(pl){
+  let delta=win?26:-16;
+  if(ctx.kind==='grudge')delta+=win?6:-2;
+  if(ctx.kind==='superboss'&&win)delta+=14;
+  if(ctx.kind==='special'&&win)delta+=4;
+  pl.rating=clamp(Math.round(pl.rating+delta),600,2400);
+ }
+ return {rankUps};
+}
+function awardSuperbossReward(key,opts={}){
+ ensureNewSystems();
+ const info=SUPERBOSS_REWARDS[key];if(!info)return '';
+ const pg=gameState.postGame;
+ if(pg.superbossRewards[key])return '';
+ if(!pg.superbosses[key]&&!opts.force)return '';
+ pg.superbossRewards[key]=true;pg.trophies[key]=true;
+ let c=shopCollector();
+ if(!c.collection||typeof c.collection!=='object')c.collection={};
+ let e=c.collection[info.card];
+ if(!e||typeof e!=='object')e=c.collection[info.card]={count:0,prismatic:0,ghostFoil:0};
+ e.count=Math.max(0,Math.floor(Number(e.count)||0))+1;
+ e.prismatic=Math.min(e.count,Math.max(0,Math.floor(Number(e.prismatic)||0))+1);
+ if(!Number.isFinite(Number(e.ghostFoil)))e.ghostFoil=0;
+ const title=(typeof superbossInfo!=='undefined'&&superbossInfo[key]?.title)||info.boss;
+ const msg='🏆 '+info.trophy+' earned — '+info.card+' (Prismatic Secret Rare) added to your collection!';
+ gameState.journal='Superboss '+title+' defeated! '+info.trophy+' placed in the Grand Hall of Legends · Prismatic Secret Rare “'+info.card+'” added to your collection.';
+ if(!opts.noSave)save();
+ if(!opts.silent)toast(msg);
+ return msg;
+}
+let syncingSuperbossRewards=false;
+function maybeSyncLegacySuperbossRewards(){
+ if(syncingSuperbossRewards)return;
+ syncingSuperbossRewards=true;
+ try{
+  const pg=gameState.postGame;
+  Object.keys(SUPERBOSS_REWARDS).forEach(key=>{
+   if(pg.superbosses[key]&&!pg.superbossRewards[key])awardSuperbossReward(key,{silent:true,noSave:true});
+  });
+ }finally{syncingSuperbossRewards=false}
+}
+function resetAmbushModalLabels(){
+ try{
+  const modal=$('ambushModal');if(!modal)return;
+  const h=modal.querySelector('h2');if(h)h.textContent='! AMBUSH !';
+  const bs=modal.querySelectorAll('button');
+  if(bs[0])bs[0].textContent='Accept the Shadow Duel';
+  if(bs[1])bs[1].textContent='Retreat to safety';
+ }catch{}
+}
+function resetMoralModalLabels(){
+ try{
+  const modal=$('moralModal');if(!modal)return;
+  const bs=modal.querySelectorAll('button');
+  if(bs[0])bs[0].textContent='Show Mercy';
+  if(bs[1])bs[1].textContent='Confiscate the Ante';
+ }catch{}
+}
+function configureGrudgeMoral(){
+ try{
+  const a=(typeof ambushRecord!=='undefined')?ambushRecord:null;if(!a)return;
+  const r=rivalRecord(a.rival);
+  $('moralTitle').textContent=a.win?'Grudge Rematch Won — Choose Your Response':'Grudge Rematch Lost — Choose Your Response';
+  $('moralText').textContent='Rivalry Heat '+r.heat+'/10 with '+a.rival+'. Show sportsmanship to cool the rivalry, or humiliate them for a bigger reward at a moral cost.';
+  const bs=$('moralModal').querySelectorAll('button');
+  if(bs[0])bs[0].textContent='🤝 Sportsmanship · Cool the rivalry';
+  if(bs[1])bs[1].textContent='😈 Humiliate · Bigger reward';
+ }catch{}
+}
+function showGrudgeAmbush(name){
+ const r=rivalRecord(name);
+ if(typeof ambushRecord!=='undefined')ambushRecord={kind:'grudge',rival:name,idx:gameState.districtIndex||0,ante:0,win:false,heat:r.heat};
+ const modal=$('ambushModal');if(!modal)return;
+ const h=modal.querySelector('h2');if(h)h.textContent='! GRUDGE REMATCH !';
+ $('ambushText').textContent=name+' steps into your path — Rivalry Heat '+r.heat+'/10! A Grudge Rematch ignites in '+(gameState.district||'town')+'.';
+ $('anteText').textContent='No ante · Pride and Rivalry Heat are on the line.';
+ const bs=modal.querySelectorAll('button');
+ if(bs[0])bs[0].textContent='Accept the Grudge Rematch';
+ if(bs[1])bs[1].textContent='Walk Away';
+ modal.classList.add('open');
+}
+function maybeTriggerGrudgeAmbush(){
+ ensureNewSystems();
+ if(typeof ambushRecord!=='undefined'&&ambushRecord)return false;
+ if(gameState.interior)return false;
+ try{if($('duel')?.classList.contains('open')||$('preDuelModal')?.classList.contains('open')||$('dialog')?.classList.contains('open'))return false}catch{}
+ try{if(typeof endgameRun!=='undefined'&&endgameRun)return false}catch{}
+ const dayKey=String(Number(gameState.day)||1);
+ if(gameState.grudgeAmbushDay===dayKey)return false;
+ const list=[];
+ Object.keys(gameState.rivals).forEach(name=>{
+  if(!isGrudgeCandidate(name))return;
+  const r=gameState.rivals[name];
+  if(r&&Number(r.heat)>=5)list.push({name,heat:Number(r.heat)});
+ });
+ if(!list.length)return false;
+ list.sort((a,b)=>b.heat-a.heat||a.name.localeCompare(b.name));
+ gameState.grudgeAmbushDay=dayKey;
+ showGrudgeAmbush(list[0].name);
+ return true;
+}
+function leaguePayoutForRank(rank){
+ if(rank<=0)return 0;
+ if(rank===1)return 1500;if(rank===2)return 1000;if(rank===3)return 750;if(rank===4)return 550;
+ if(rank<=8)return 400;if(rank<=12)return 250;if(rank<=16)return 150;return 0;
+}
+function computeLeagueEntries(playerRating,week){
+ const entries=LEAGUE_RIVALS.map(def=>{
+  const swing=(hashStr(def.name+'|'+week)%61)-30;
+  const rating=Math.max(650,def.base+swing);
+  const played=24+(hashStr(def.name+'p'+week)%11);
+  const pct=clamp((rating-700)/1000,.35,.78);
+  const wins=Math.round(played*pct);
+  return {name:def.name,emoji:def.emoji,rating,wins,losses:played-wins,isPlayer:false};
+ });
+ const d=gameState.duelistRank;
+ entries.push({name:'Ultima',emoji:'🧑🏻‍🎤',rating:Math.round(Number(playerRating)||1000),wins:d.wins,losses:d.losses,isPlayer:true});
+ entries.sort((a,b)=>b.rating-a.rating||b.wins-a.wins||(a.isPlayer===b.isPlayer?a.name.localeCompare(b.name):(a.isPlayer?-1:1)));
+ entries.forEach((e,i)=>{e.rank=i+1});
+ return entries;
+}
+function processProLeagueWeek(opts={}){
+ ensureNewSystems();
+ const pl=gameState.proLeague,week=currentLeagueWeek();
+ let paid=0,lastRank=0;const events=[];
+ if(pl.lastPayoutWeek<week){
+  while(pl.lastPayoutWeek<week){
+   const finished=pl.lastPayoutWeek;
+   if(finished>=1){
+    const entries=computeLeagueEntries(pl.rating,finished);
+    const p=entries.find(e=>e.isPlayer)||{rank:entries.length};
+    const coins=leaguePayoutForRank(p.rank);
+    paid+=coins;lastRank=p.rank;
+    const event={week:finished,rank:p.rank,coins,rating:pl.rating,day:Number(gameState.day)||1};
+    events.push(event);pl.history.unshift(event);
+   }
+   pl.lastPayoutWeek++;
+  }
+  pl.history=pl.history.slice(0,12);pl.week=week;
+  if(paid>0){
+   gameState.coins=(Number(gameState.coins)||0)+paid;
+   gameState.journal='Starfall Pro League · Week '+(week-1)+' payout: Rank #'+lastRank+' · +'+paid+' Duel Coins.';
+   if(!opts.silent)toast('🏆 Starfall Pro League payout: +'+paid+' Duel Coins (Rank #'+lastRank+')');
+  }else if(events.length){
+   gameState.journal='Starfall Pro League · Week '+(week-1)+' ended outside the top 16. Win duels to climb back in.';
+   if(!opts.silent)toast('Starfall Pro League: week rolled over — finish in the top 16 for Duel Coin payouts.');
+  }
+  if(events.length&&!opts.silent){try{save()}catch{}}
+ }else pl.week=week;
+ return {paid,lastRank,events};
+}
+function getPlayerLeagueRank(){
+ const entries=computeLeagueEntries(gameState.proLeague.rating,currentLeagueWeek());
+ return entries.find(e=>e.isPlayer)||{rank:entries.length};
+}
+function rankJournalHTML(){
+ const info=rankInfo(),d=gameState.duelistRank,next=info.next;
+ let pct=100;
+ if(next){const span=Math.max(1,next.min-info.def.min);pct=clamp((info.rp-info.def.min)/span*100,0,100)}
+ const sleeves=(d.unlockedSleeves||[]).map(sleeveName);
+ const nextTxt=next?('Next: '+next.icon+' '+next.name+' at '+next.min+' RP · Reward '+next.stipend+' Duel Coins + '+sleeveName(next.sleeve)+' foil sleeves'):'Maximum rank reached — all rank stipends and foil sleeves unlocked.';
+ return `<div class="card rankCard"><b>${info.def.icon} Duelist Rank — ${esc(info.def.name)}</b><div class="muted">${info.rp} RP · ${next?Math.max(0,next.min-info.rp)+' RP to '+esc(next.name):'Peak of the Starfall ladder'}</div><div class="rankTrack"><span style="width:${pct.toFixed(1)}%"></span></div><div class="muted">${nextTxt}</div><div class="muted">Rank foil sleeves unlocked: ${sleeves.length?sleeves.map(esc).join(', '):'None yet — reach Bronze for your first foil sleeves.'}</div></div>`;
+}
+function rivalJournalHTML(){
+ const rows=Object.keys(gameState.rivals).map(name=>({name,...gameState.rivals[name]})).filter(r=>isMajorDuelistName(r.name)&&((r.wins||0)+(r.losses||0)>0||(r.heat||0)>0));
+ rows.sort((a,b)=>(b.heat||0)-(a.heat||0)||((b.wins||0)+(b.losses||0))-((a.wins||0)+(a.losses||0))||a.name.localeCompare(b.name));
+ const body=rows.length?rows.slice(0,14).map(r=>`<div class="card slot"><span><b>${esc(r.name)}</b> <small class="muted">${r.wins}W · ${r.losses}L · Rivalry Heat ${clamp(r.heat||0,0,10)}/10${(r.heat||0)>=5?' 🔥 Grudge risk':''}</small></span></div>`).join(''):'<p class="muted">No rival records yet. Duel the island’s major duelists to build Win/Loss records and Rivalry Heat.</p>';
+ return `<div class="card"><b>⚔ Rival Nemesis Records</b><p class="muted">Rivalry Heat builds with every duel. At 5+ Heat, a rival may roam town or wait outside Harbor House for a Grudge Rematch.</p>${body}</div>`;
+}
+function proLeagueHTML(){
+ ensureNewSystems();
+ const pl=gameState.proLeague,week=currentLeagueWeek();
+ const entries=computeLeagueEntries(pl.rating,week);
+ const top=entries.slice(0,16),player=entries.find(e=>e.isPlayer)||{rank:entries.length,rating:pl.rating,wins:0,losses:0,emoji:'🧑🏻‍🎤'};
+ const row=e=>`<div class="proLeagueRow ${e.rank<=3?'top3':''} ${e.isPlayer?'player':''}"><span class="plRank">${e.rank===1?'🥇':e.rank===2?'🥈':e.rank===3?'🥉':'#'+e.rank}</span><span class="plName">${e.emoji} ${esc(e.name)}${e.isPlayer?' · YOU':''}</span><span class="plRating">${e.rating}</span><span class="plRecord">${e.wins}-${e.losses}</span></div>`;
+ const rows=top.map(row).join('');
+ const outRow=player.rank>16?`<div class="proLeagueOut">Your position: #${player.rank} · ${player.rating} rating — climb into the top 16 to earn weekly payouts.</div>${row(player)}`:'';
+ const payout=leaguePayoutForRank(player.rank);
+ const resetDays=7-((Math.max(1,Number(gameState.day)||1)-1)%7);
+ const last=pl.history&&pl.history[0];
+ return `<div class="card proLeagueSummary"><b>🏆 Starfall Pro League · Week ${week}</b><div class="muted">Your live rating: <b>${pl.rating}</b> · Rank <b>#${player.rank}</b> of ${entries.length}</div><div class="muted">Weekly payout at current rank: <b>${payout?payout+' Duel Coins':'Outside top 16'}</b> · Resets in ${resetDays} day${resetDays===1?'':'s'}</div>${last?`<div class="muted">Last payout: Week ${last.week} · Rank #${last.rank} · +${last.coins} Duel Coins</div>`:''}<div class="proLeagueNote">Win duels to raise your rating; rival ratings shift every week. Top 16 payouts: #1 1,500 · #2 1,000 · #3 750 · #4 550 · #5–8 400 · #9–12 250 · #13–16 150 Duel Coins.</div></div><div class="proLeagueNote">Top 16 · Rating · Record (W-L)</div><div class="proLeagueTable">${rows}</div>${outRow}`;
+}
+function renderRankHud(){
+ try{
+  const el=$('rankBadge'),info=rankInfo(),next=info.next;
+  if(!el)return;
+  el.innerHTML=info.def.icon+' Duelist Rank: <b>'+esc(info.def.name)+'</b>';
+  el.title='Duelist Rank: '+info.def.name+' · '+info.rp+' RP'+(next?' · '+Math.max(0,next.min-info.rp)+' RP to '+next.name:' · Maximum rank');
+ }catch{}
+}
+function renderRankJournal(){try{const el=$('rankJournal');if(el)el.innerHTML=rankJournalHTML()}catch{}}
+function renderRivalJournal(){try{const el=$('rivalJournal');if(el)el.innerHTML=rivalJournalHTML()}catch{}}
+function renderTrophyJournal(){try{const el=$('legendsJournal');if(el)el.innerHTML=grandHallTrophyHTML()}catch{}}
+function renderProLeagueViews(){
+ try{const html=proLeagueHTML();['proLeagueColiseum','proLeagueJournal'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html})}catch{}
+}
+function refreshProLeagueIfOpen(){
+ try{if($('proLeaguePanel')?.classList.contains('open'))renderProLeagueViews()}catch{}
+}
+function decorateArmoryRank(){
+ try{
+  const root=$('armoryRoot');if(!root)return;
+  const copy=root.querySelector('.armoryHeroCopy');if(!copy)return;
+  copy.querySelectorAll('.rankProfileBadge').forEach(n=>n.remove());
+  const info=rankInfo(),next=info.next;
+  const html=`<div class="rankProfileBadge" role="button" tabindex="0" onclick="openRankInfo()"><span class="rankIcon">${info.def.icon}</span><span><small>DUELIST RANK</small><b>${esc(info.def.name)}</b><small>${info.rp} RP${next?' · next '+esc(next.name):''}</small></span></div>`;
+  const anchor=copy.querySelector('.awMiniBtn');
+  if(anchor)anchor.insertAdjacentHTML('beforebegin',html);else copy.insertAdjacentHTML('beforeend',html);
+ }catch{}
+}
+function grandHallTrophyHTML(){
+ const pg=gameState.postGame||{},t=pg.trophies||{};
+ let count=0;
+ const slots=Object.keys(SUPERBOSS_REWARDS).map(key=>{
+  const info=SUPERBOSS_REWARDS[key],earned=!!t[key];if(earned)count++;
+  return `<div class="trophySlot ${earned?'earned':''}"><span class="trophyIcon">🏆</span><b>${earned?esc(info.trophy):'Sealed Trophy'}</b><br>${earned?'✨ '+esc(info.card)+' (Prismatic)':esc(info.boss)}</div>`;
+ }).join('');
+ return `<div class="card trophyShelf"><b>🏆 Grand Hall of Legends · Golden Trophies ${count}/3</b><p class="muted">Defeat the three hidden post-game superbosses to claim their golden trophies and prismatic Secret Rares.</p><div class="trophyGrid">${slots}</div></div>`;
+}
+
+/* ===== Save-safe wrappers around the existing game systems ===== */
+const baseSave=window.save;
+window.save=function(){try{ensureNewSystems()}catch{}return baseSave.apply(this,arguments)};
+const baseLoad=window.load;
+window.load=function(){const ret=baseLoad.apply(this,arguments);try{ensureNewSystems();maybeSyncLegacySuperbossRewards()}catch{}return ret};
+const baseUpdateUI=window.updateUI;
+window.updateUI=function(){
+ ensureNewSystems();
+ maybeSyncLegacySuperbossRewards();
+ processProLeagueWeek({silent:false});
+ const ret=baseUpdateUI.apply(this,arguments);
+ try{
+  renderRankHud();
+  const btn=$('proLeagueBtn');if(btn)btn.style.display=((gameState.districtIndex||0)===3&&!gameState.interior)?'block':'none';
+  refreshProLeagueIfOpen();
+ }catch{}
+ return ret;
+};
+const baseEndDuel=window.endDuel;
+window.endDuel=function(win){
+ ensureNewSystems();
+ let ctx=null,result=null;
+ try{
+  if(typeof duel!=='undefined'&&duel&&!duel.__rankOutcomeRecorded){
+   ctx=collectDuelContext(!!win);
+   if(ctx){duel.__rankOutcomeRecorded=true;result=recordDuelProgress(ctx,!!win)}
+  }
+ }catch{}
+ const ret=baseEndDuel.apply(this,arguments);
+ try{
+  if(typeof ambushRecord!=='undefined'&&ambushRecord){
+   if(ambushRecord.kind==='grudge')configureGrudgeMoral();else resetMoralModalLabels();
+  }
+  let rewardMsg='';
+  if(ctx&&ctx.kind==='superboss'&&win&&ctx.key)rewardMsg=awardSuperbossReward(ctx.key,{silent:true,noSave:true});
+  if(ctx){save();updateUI()}
+  if(result&&result.rankUps&&result.rankUps.length){
+   toast('🎖 '+result.rankUps.join(' · ')+(rewardMsg?' · '+rewardMsg:''));
+   renderRankHud();
+   if($('armoryPanel')?.classList.contains('open'))renderArmory(true);
+  }else if(rewardMsg){toast(rewardMsg)}
+ }catch{}
+ return ret;
+};
+const baseShowAmbush=window.showAmbush;
+window.showAmbush=function(idx){resetAmbushModalLabels();return baseShowAmbush.apply(this,arguments)};
+const baseStartAmbush=window.startAmbush;
+window.startAmbush=function(){
+ if(typeof ambushRecord!=='undefined'&&ambushRecord&&ambushRecord.kind==='grudge'){
+  const a=ambushRecord,name=a.rival,rec=rivalRecord(name);
+  $('ambushModal')?.classList.remove('open');
+  requestDuel(name,{
+   context:'GRUDGE REMATCH · '+name+' · Rivalry Heat '+rec.heat+'/10. A roaming rematch with no ante — pride is on the line.',
+   cancelLabel:'Walk away',
+   onCancel(){
+    if(ambushRecord===a){
+     ambushRecord=null;const rr=rivalRecord(name);rr.heat=Math.max(0,rr.heat-1);
+     gameState.journal='Walked away from a Grudge Rematch with '+name+'.';
+     save();updateUI();toast('You walked away — '+name+' cools off slightly.');
+    }
+   },
+   onConfirm(){}
+  });
+  return;
+ }
+ return baseStartAmbush.apply(this,arguments);
+};
+const baseEscapeAmbush=window.escapeAmbush;
+window.escapeAmbush=function(){
+ if(typeof ambushRecord!=='undefined'&&ambushRecord&&ambushRecord.kind==='grudge'){
+  const name=ambushRecord.rival,rr=rivalRecord(name);rr.heat=Math.max(0,rr.heat-1);
+  ambushRecord=null;$('ambushModal')?.classList.remove('open');
+  gameState.journal='Declined a Grudge Rematch from '+name+'.';
+  save();updateUI();toast('You slipped away — '+name+' will remember.');return;
+ }
+ return baseEscapeAmbush.apply(this,arguments);
+};
+const baseResolveMoral=window.resolveMoral;
+window.resolveMoral=function(choice){
+ if(typeof ambushRecord!=='undefined'&&ambushRecord&&ambushRecord.kind==='grudge'){
+  const a=ambushRecord,r=rivalRecord(a.rival),won=!!a.win;
+  if(choice==='mercy'){
+   r.heat=Math.max(0,r.heat-4);
+   recordChoice('sportsmanship',a.rival,'Sportsmanship — offered a respectful handshake after the Grudge Rematch.',2);
+   gameState.coins=(Number(gameState.coins)||0)+(won?120:40);
+   gameState.chips=(Number(gameState.chips)||0)+(won?1:0);
+   gameState.journal='You showed sportsmanship to '+a.rival+' after the Grudge Rematch · Rivalry Heat cooled to '+r.heat+'/10.';
+   toast('🤝 Sportsmanship recorded — '+a.rival+'’s Rivalry Heat cools.');
+  }else{
+   r.heat=Math.min(10,r.heat+1);
+   recordChoice('humiliation',a.rival,'Humiliation — mocked '+a.rival+' after the Grudge Rematch.',-2);
+   gameState.coins=(Number(gameState.coins)||0)+(won?220:60);
+   gameState.chips=(Number(gameState.chips)||0)+(won?2:0);
+   gameState.journal='You humiliated '+a.rival+' after the Grudge Rematch · Rivalry Heat rises to '+r.heat+'/10.';
+   toast('😈 Humiliation recorded — '+a.rival+' seethes.');
+  }
+  if(won){gameState.wins++;gameState.day++}
+  gameState.quest=won?'Grudge Rematch won. Decide what kind of rival you will be.':gameState.quest;
+  ambushRecord=null;$('moralModal')?.classList.remove('open');
+  resetMoralModalLabels();save();updateUI();return;
+ }
+ return baseResolveMoral.apply(this,arguments);
+};
+const baseCheckAmbush=window.checkAmbush;
+window.checkAmbush=function(){
+ if(maybeTriggerGrudgeAmbush())return;
+ return baseCheckAmbush.apply(this,arguments);
+};
+const baseLeaveInterior=window.leaveInterior;
+window.leaveInterior=function(){
+ const ret=baseLeaveInterior.apply(this,arguments);
+ try{maybeTriggerGrudgeAmbush()}catch{}
+ return ret;
+};
+const baseRenderJournal=window.renderJournal;
+window.renderJournal=function(){
+ const ret=baseRenderJournal.apply(this,arguments);
+ try{renderRankJournal();renderRivalJournal();renderTrophyJournal();renderProLeagueViews()}catch{}
+ return ret;
+};
+const baseShowJournalTab=window.showJournalTab;
+window.showJournalTab=function(tab){
+ ensureNewSystems();
+ if(tab==='league'){
+  ['memoryPane','relicPane','storyPane','heartsPane','galleryPane'].forEach(id=>{const el=$(id);if(el)el.style.display='none'});
+  const lp=$('leaguePane');if(lp)lp.style.display='block';
+  ['memoryTabBtn','relicTabBtn','storyTabBtn','heartsTabBtn','galleryTabBtn','leagueTabBtn'].forEach(id=>{const el=$(id);if(el)el.classList.toggle('active',id==='leagueTabBtn')});
+  renderProLeagueViews();return;
+ }
+ const ret=baseShowJournalTab.apply(this,arguments);
+ const lp=$('leaguePane');if(lp)lp.style.display='none';
+ const lt=$('leagueTabBtn');if(lt)lt.classList.remove('active');
+ return ret;
+};
+const baseOpenPanel=window.openPanel;
+window.openPanel=function(id){
+ const ret=baseOpenPanel.apply(this,arguments);
+ try{
+  if(id==='proLeaguePanel'||id==='journalPanel')renderProLeagueViews();
+ }catch{}
+ return ret;
+};
+const baseRenderEventsPanel=window.renderEventsPanel;
+window.renderEventsPanel=function(){
+ const ret=baseRenderEventsPanel.apply(this,arguments);
+ try{
+  const el=$('eventsList');
+  if(el&&!el.querySelector('.proLeagueTeaser')){
+   const p=getPlayerLeagueRank();
+   const teaser=`<div class="eventCard proLeagueTeaser"><h3>🏆 Starfall Pro League · Top 16</h3><div class="eventMeta"><span class="eventTag cup">LIVE</span><span class="eventReward">Ultima #${p.rank} · ${gameState.proLeague.rating} rating · Weekly Duel Coin payouts</span></div><p>Win duels to raise your league rating. Ranked duelists receive weekly Duel Coin payouts.</p><button class="action gold" onclick="openProLeague()">Open Pro League Leaderboard →</button></div>`;
+   el.insertAdjacentHTML('afterbegin',teaser);
+  }
+ }catch{}
+ return ret;
+};
+const baseRenderArmory=window.renderArmory;
+window.renderArmory=function(){
+ const ret=baseRenderArmory.apply(this,arguments);
+ try{decorateArmoryRank()}catch{}
+ return ret;
+};
+const baseDrawArmoryPreview=window.drawArmoryPreview;
+window.drawArmoryPreview=function(){
+ const ret=baseDrawArmoryPreview.apply(this,arguments);
+ try{
+  const canvas=$('armoryProfileCanvas');if(!canvas)return ret;
+  const dpr=Math.min(devicePixelRatio||1,2),w=canvas.width/dpr,h=canvas.height/dpr;
+  const g=canvas.getContext('2d'),info=rankInfo();
+  g.save();g.setTransform(dpr,0,0,dpr,0,0);
+  const text=info.def.icon+' '+info.def.name;
+  g.font='bold 7.5px system-ui';g.textAlign='left';g.textBaseline='middle';
+  const tw=g.measureText(text).width,bw=Math.min(w-8,tw+10),bx=(w-bw)/2,by=21,bh=12;
+  g.fillStyle='#241a38d9';g.strokeStyle=info.def.color;g.lineWidth=1;
+  if(typeof g.roundRect==='function'){g.beginPath();g.roundRect(bx,by,bw,bh,6);g.fill();g.stroke()}else{g.fillRect(bx,by,bw,bh);g.strokeRect(bx,by,bw,bh)}
+  g.fillStyle='#fff2c4';g.textAlign='center';g.fillText(text,w/2,by+bh/2+.5);
+  g.restore();
+ }catch{}
+ return ret;
+};
+const baseNpcChatLinesFor=window.npcChatLinesFor;
+window.npcChatLinesFor=function(n){
+ let lines=[];
+ try{lines=baseNpcChatLinesFor.apply(this,arguments)||[]}catch(e){lines=[]}
+ try{
+  const info=rankInfo();
+  if(n&&n.name!=='Ultima')lines=[rankGreeting(info.index,n)].concat(Array.isArray(lines)?lines.slice():[]);
+ }catch{}
+ return lines;
+};
+const baseRenderEstatePanel=window.renderEstatePanel;
+window.renderEstatePanel=function(){
+ const ret=baseRenderEstatePanel.apply(this,arguments);
+ try{
+  const p=gameState.property;
+  if(p&&p.room==='Grand Hall'){
+   const panel=$('estatePanel');
+   if(panel&&!panel.querySelector('.trophyShelf')){
+    const anchor=panel.querySelector('.estateActions')||panel;
+    anchor.insertAdjacentHTML('afterend',grandHallTrophyHTML());
+   }
+  }
+ }catch{}
+ return ret;
+};
+
+window.openProLeague=function(){openPanel('proLeaguePanel');renderProLeagueViews()};
+window.openRankInfo=function(){openPanel('journalPanel');showJournalTab('memory')};
+
+/* ===== Initialise save-safe defaults and refresh ===== */
+try{ensureNewSystems()}catch{}
+try{maybeSyncLegacySuperbossRewards()}catch{}
+try{processProLeagueWeek({silent:true})}catch{}
+try{save()}catch{}
+try{updateUI()}catch{}
+})();
+</script>
+</body></html>
